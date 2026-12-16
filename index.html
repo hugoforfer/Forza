@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ferro · Gym y carreras</title>
+<meta name="description" content="Ferro: registra tus entrenos de gym y tus carreras desde el iPhone.">
+<link rel="icon" type="image/png" href="app/icons/icon-192.png">
+<link rel="apple-touch-icon" href="app/icons/icon-180.png">
+<meta name="theme-color" content="#f2f2f7">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2f2f7,#000);--card:light-dark(rgba(255,255,255,.75),rgba(44,44,48,.6));--ink:light-dark(#1c1c1e,#f2f2f7);--mute:light-dark(#6e6e73,#98989f);--acc:light-dark(#007AFF,#0A84FF);--gr:light-dark(#34C759,#30D158);--edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.1))}
+*{box-sizing:border-box;margin:0}
+body{font:17px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:radial-gradient(70% 45% at 15% 0%,light-dark(rgba(0,122,255,.18),rgba(10,132,255,.22)),transparent 70%),radial-gradient(60% 40% at 100% 30%,light-dark(rgba(52,199,89,.14),rgba(48,209,88,.14)),transparent 70%),var(--bg);min-height:100vh;-webkit-font-smoothing:antialiased}
+.w{max-width:980px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px 60px}
+header{display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 0 10px}
+.ic{width:120px;height:120px;border-radius:27px;box-shadow:0 18px 50px rgba(0,40,120,.25),0 2px 6px rgba(0,0,0,.1)}
+h1{font-size:52px;letter-spacing:-.03em;margin-top:22px;line-height:1}
+.tag{font-size:21px;color:var(--mute);margin-top:12px;max-width:520px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;margin-top:26px;min-height:54px;padding:0 30px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;font-size:18px;text-decoration:none;box-shadow:0 10px 26px color-mix(in srgb,var(--acc) 40%,transparent);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.cta:active{transform:scale(.95)}
+.small{font-size:14px;color:var(--mute);margin-top:10px}
+.card{background:var(--card);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);border:1px solid var(--edge);border-radius:28px;padding:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 30px rgba(0,0,40,.08)}
+h2{font-size:28px;letter-spacing:-.02em;margin:48px 0 16px;text-align:center}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.step b.n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-size:17px;margin-bottom:10px}
+.step p{color:var(--mute);font-size:15px;margin-top:4px}
+.shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 18px;justify-content:safe center;scrollbar-width:none}
+.shots img{width:230px;flex:none;border-radius:30px;scroll-snap-align:center;box-shadow:0 14px 40px rgba(0,0,40,.18);border:1px solid var(--edge)}
+.feat{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.feat h3{font-size:18px}.feat p{color:var(--mute);font-size:15px;margin-top:4px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:1px}
+footer{text-align:center;color:var(--mute);font-size:13px;margin-top:50px}
+.warn{display:none;margin-top:16px;font-size:15px;max-width:520px}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+ <img class="ic" src="app/icons/icon-512.png" alt="Icono de Ferro">
+ <h1>Ferro</h1>
+ <p class="tag">Tu gym y tus carreras en una sola app. Sencilla, rápida y sin anuncios.</p>
+ <a class="cta" href="app/">Abrir Ferro</a>
+ <p class="small">Gratis · funciona sin conexión · tus datos se quedan en tu móvil</p>
+ <p class="card warn" id="notSafari">En iPhone, abre esta página con <b>Safari</b> para poder instalarla en la pantalla de inicio.</p>
+</header>
+
+<h2>Instálala en tu iPhone</h2>
+<div class="steps">
+ <div class="card step"><b class="n">1</b><b>Abre Ferro en Safari</b><p>Toca el botón «Abrir Ferro» de arriba.</p></div>
+ <div class="card step"><b class="n">2</b><b>Toca Compartir</b><p>El cuadrado con la flecha hacia arriba, en la barra de Safari.</p></div>
+ <div class="card step"><b class="n">3</b><b>Añadir a pantalla de inicio</b><p>Baja en el menú, tócalo y luego «Añadir». Aparecerá con su icono.</p></div>
+ <div class="card step"><b class="n">4</b><b>Ábrela desde el icono</b><p>Se abre a pantalla completa, como cualquier app. Cuando haya cambios, se actualiza sola al abrirla con conexión.</p></div>
+</div>
+
+<h2>Así se ve</h2>
+<div class="shots">
+ <img src="img/inicio.jpg" alt="Pantalla de inicio de Ferro" loading="lazy">
+ <img src="img/correr.jpg" alt="Sección Correr" loading="lazy">
+ <img src="img/progreso.jpg" alt="Sección Progreso" loading="lazy">
+</div>
+
+<h2>Qué puedes hacer</h2>
+<div class="feat">
+ <div class="card"><h3><span class="dot" style="background:var(--acc)"></span>Gym</h3><p>Entrenos en vivo serie a serie con peso, reps, RPE y temporizador de descanso. Rutinas, carpetas, programas listos y sugerencias para progresar.</p></div>
+ <div class="card"><h3><span class="dot" style="background:var(--gr)"></span>Correr</h3><p>Rodajes, series, tempo, tiradas largas, fartlek, cuestas, competiciones y descanso activo. Ritmo, pulso, esfuerzo, zapatillas y récords.</p></div>
+ <div class="card"><h3><span class="dot" style="background:#FF9500"></span>Progreso</h3><p>Volumen por semana con el detalle de cada día, mapa muscular, calendario, récords, estancamientos y medidas corporales.</p></div>
+ <div class="card"><h3><span class="dot" style="background:#AF52DE"></span>Tus datos</h3><p>Todo se guarda en tu móvil. Puedes guardar una copia en Archivos y restaurarla cuando quieras.</p></div>
+</div>
+
+<footer>Ferro</footer>
+</div>
+<script>
+const ua=navigator.userAgent;if(/iPhone|iPad/.test(ua)&&/CriOS|FxiOS|EdgiOS|Instagram|FBAN|GSA/.test(ua))document.getElementById('notSafari').style.display='block';
+</script>
+</body>
+</html>
