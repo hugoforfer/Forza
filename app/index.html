@@ -25,17 +25,22 @@
 --b1:light-dark(rgba(0,122,255,.2),rgba(10,132,255,.3));--b2:light-dark(rgba(88,86,214,.16),rgba(94,92,230,.24));--b3:light-dark(rgba(90,200,250,.22),rgba(100,210,255,.14));
 --wall:radial-gradient(70% 45% at 0% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 45% at 25% 100%,var(--b3),transparent 70%);
 --hd:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,system-ui,sans-serif}
-.exa{--hair:light-dark(#7c808a,#64666d);--f1:light-dark(#a9aeb8,#8d8f97);--f2:light-dark(#d0d3d9,#55565d);--eq:light-dark(#34363c,#d4d4da);--eq2:light-dark(#55585f,#a0a0a8);--eqd:light-dark(#2a2b30,#e6e6ea);--pad:light-dark(#d5d7dd,#3c3c43);--mach:light-dark(#e4e5ea,#2b2b30);--k:light-dark(#b4b7be,#5a5a61);--ln:light-dark(#d8d8de,#38383d);display:block}
+.exa{--hair:light-dark(#6f737d,#5d5f66);--sk:light-dark(#aab0ba,#74767e);--mu:light-dark(#c4c8d0,#8a8c94);--ed:light-dark(#848a95,#4a4b51);--sk2:light-dark(#d3d6dc,#4c4d53);--mu2:light-dark(#dfe1e6,#57585f);--ed2:light-dark(#b3b7bf,#3a3b40);--eq:light-dark(#34363c,#d4d4da);--eq2:light-dark(#55585f,#a0a0a8);--eqd:light-dark(#2a2b30,#e6e6ea);--pad:light-dark(#d5d7dd,#3c3c43);--mach:light-dark(#e4e5ea,#2b2b30);--k:light-dark(#b4b7be,#5a5a61);--ln:light-dark(#d8d8de,#38383d);display:block}
 .exa line,.exa polygon,.exa path{stroke-linecap:round;stroke-linejoin:round}
-.exa .b1{stroke:var(--f1);fill:var(--f1)}.exa .b2{stroke:var(--f2);fill:var(--f2)}.exa .hr{fill:var(--hair);stroke:var(--hair)}.exa .hrp{fill:none}.exa .hl{stroke:var(--acc);fill:var(--acc)}
+.exa .bd path{stroke-linejoin:round}.exa .sk{fill:var(--sk);stroke:var(--ed);stroke-width:.6}.exa .mu{fill:var(--mu);stroke:var(--ed);stroke-width:.4}.exa .ln{fill:none;stroke:var(--ed);stroke-width:.4}.exa .hr{fill:var(--hair);stroke:var(--ed);stroke-width:.4}.exa .mu.hl{fill:var(--acc)}.exa .mu.hs{fill:color-mix(in srgb,var(--acc) 42%,var(--mu))}.exa .fr .sk{fill:var(--sk2);stroke:var(--ed2)}.exa .fr .mu{fill:var(--mu2);stroke:var(--ed2)}.exa .fr .ln{stroke:var(--ed2)}.exa .fr .mu.hl{fill:color-mix(in srgb,var(--acc) 72%,var(--mu2))}.exa .fr .mu.hs{fill:color-mix(in srgb,var(--acc) 30%,var(--mu2))}
 .exa .p{fill:var(--pad);stroke:var(--pad)}.exa .m{fill:var(--mach);stroke:var(--mach)}.exa .k{fill:var(--k);stroke:var(--k)}.exa .fl{stroke:var(--ln)}
-.exa .pl{fill:var(--eq);stroke:var(--eq)}.exa .pl2{fill:var(--eq2);stroke:none}.exa .kk{fill:var(--eqd);stroke:var(--eqd)}.exa .cb{stroke:var(--eqd)}.exa .lv{stroke:var(--k)}.exa .pd{fill:var(--pad);stroke:var(--pad)}.exa .kbh{stroke:var(--eq);fill:none}.exa .rp{stroke:var(--eqd);fill:none}.exa .bd{stroke:#FF9500}
+.exa .pl{fill:var(--eq);stroke:var(--eq)}.exa .pl2{fill:var(--eq2);stroke:none}.exa .kk{fill:var(--eqd);stroke:var(--eqd)}.exa .cb{stroke:var(--eqd)}.exa .lv{stroke:var(--k)}.exa .pd,.exa .slb{fill:var(--pad);stroke:var(--pad)}.exa .kbh{stroke:var(--eq);fill:none}.exa .rp{stroke:var(--eqd);fill:none}.exa .bd{stroke:#FF9500}
 .exhero{padding:6px 8px 2px}.exhero svg{width:100%;height:auto;max-height:260px}.exhero .xs{text-align:center;margin-top:-2px}
 .av.fig{width:56px;height:46px;border-radius:12px;background:var(--field);overflow:hidden}.av.fig svg{width:56px;height:45px}.av.fig.on{background:var(--acc);color:var(--on)}
 .exfig{width:58px;height:46px;flex:none;border-radius:12px;background:var(--field);overflow:hidden;margin-right:10px}.exfig svg{width:58px;height:46px}
 .mcal .g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:8px}.mcal .g7.hd{margin-top:14px}.mcal .g7.hd span{text-align:center;font-size:11px;font-weight:700;color:var(--mute)}
 .mcal .g7 i{position:relative;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;background:var(--field)}.mcal .g7 i.x{background:none}.mcal .g7 i.fu{opacity:.45}
 .mcal .g7 i.g{background:var(--gym);color:#fff}.mcal .g7 i.r{background:var(--run);color:#fff}.mcal .g7 i.gr{background:linear-gradient(135deg,var(--gym) 50%,var(--run) 50%);color:#fff}.mcal .g7 i.td{outline:2px solid var(--ink);outline-offset:2px}
+.flm{display:inline-block;font-style:normal;transform-origin:50% 90%;animation:flk 1.8s ease-in-out infinite}
+@keyframes flk{0%,100%{transform:scale(1) rotate(-4deg)}30%{transform:scale(1.14,1.08) rotate(3deg)}60%{transform:scale(.96,1.04) rotate(-1deg)}}
+.prog i{transform-origin:left center}
+.cft{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+@media (prefers-reduced-motion:reduce){.flm{animation:none}}
 .mcal .fire{position:absolute;top:-9px;right:-11px;font-size:10px;font-weight:800;line-height:1;padding:3px 5px 3px 3px;border-radius:10px;background:light-dark(#fff,#2c2c30);color:#FF6B00;box-shadow:0 2px 6px rgba(0,0,0,.18);white-space:nowrap}
 .mcal .stk{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:14px;background:rgba(255,149,0,.14);color:#FF7A00;font-size:15px}.mcal .stk b{font-size:18px}.mcal .stk span{font-size:11px;font-weight:600}
 .mcal .mg{display:flex;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mcal .mg b{font-size:22px;font-variant-numeric:tabular-nums}.mcal .mg b.up{color:#34C759}.mcal .mg b.dn{color:#FF3B30}
@@ -203,7 +208,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 #nav{position:fixed;top:0;left:0;right:0;z-index:25;height:calc(50px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:17px;opacity:0;transform:translateY(-10px);pointer-events:none;border-radius:0 0 22px 22px;border-top:0}
 #nav.show{opacity:1;transform:none}
 .bars div{transform-origin:bottom}.hb .tr i{transform-origin:left}.bm g.mu,.trophy svg{transform-box:fill-box;transform-origin:center}
-.bm g.mu path{stroke:var(--body);stroke-width:1.3;stroke-linejoin:round}.bm g.sh path{stroke:none;pointer-events:none}.bm .dl path{fill:none;stroke:var(--body2);stroke-width:1;stroke-linecap:round}
+.bm g.mu path{stroke:var(--body);stroke-width:1.2;stroke-linejoin:round}.bm .sil{fill:var(--body)}.bm .mn path{fill:var(--body2);fill-opacity:.5;stroke:var(--body);stroke-width:1.2;stroke-linejoin:round}.bm g.sh path{stroke:none;pointer-events:none}.bm .dl path{fill:none;stroke:var(--body2);stroke-width:1;stroke-linecap:round}
 #rest .bar{transition:width .5s linear}
 @media(prefers-reduced-motion:no-preference){
 #nav{transition:opacity .25s,transform .45s cubic-bezier(.32,.72,0,1)}
@@ -532,39 +537,58 @@ const weekOf=iso=>day(monday(iso));
 
 /* ============ mapa muscular ============ */
 const mir=d=>d.replace(/([MLCQ])([^MLCQZ]*)/g,(m,c,a)=>{const n=a.trim().split(/[\s,]+/).filter(Boolean).map(Number);return c+n.map((v,i)=>i%2?v:+(200-v).toFixed(1)).join(' ')+' '});
-const SILL='M100.5 57 L92 57 C82 59 70 61 62 65 C52 69 46 79 46 91 C45 99 47 105 49 110 C45 122 44 136 46 148 C43 160 41 172 42 184 C41 191 43 198 47 201 C51 203 56 201 56 195 C56 187 58 178 59 170 C61 158 62 146 62 132 L63 113 L67 116 C68 140 68 160 68 176 C64 190 61 206 62 222 C61 252 63 282 69 304 C67 320 65 342 67 362 C67 372 64 382 69 388 L85 389 C87 381 84 372 84 362 C88 340 90 320 88 304 C92 280 96 250 98 228 L100.5 228 Z';
-const SIL=`<ellipse cx="100" cy="29" rx="14.5" ry="17.5"/><path d="M92.5 42 L107.5 42 L109.5 60 L90.5 60 Z"/><path d="${SILL}"/><path d="${mir(SILL)}"/>`;
+/* mapa anatómico: se dibuja la mitad izquierda y se refleja. Proporción de 7,7 cabezas. */
+const SILL='M100 49.5 L89.4 49.5 C89.1 55 88.4 60.5 86 64 C80 67 70 69.5 62 72.5 C52 76 46.5 83 45 93 C44 100 44.5 108 45.5 114 C43.5 122 42.5 132 42.5 140 C42 146 40.5 151 39.5 156 C36.5 166 33.5 178 32 190 C31 197 30.5 203 30.5 208 C29 216 28 226 29 236 C29.5 243 32 248 35 248 C37.5 248 38.5 244 38.5 239 L39 230 C40 224 40.5 218 40 212 C40 207 40.5 204 41.5 201 C44 190 47 176 49 164 C50 158 51.5 154 52.5 150 C54 142 55 134 55.5 126 L56.5 116 C58 116 60 117 61.5 119 C63 130 64.5 142 66 154 C66.5 160 66 166 65 172 C62.5 182 61 194 61.5 206 C61 222 62.5 240 65.5 256 C67.5 266 69 276 70 284 C70.5 290 69.5 296 68 302 C66 314 66 328 68.5 342 C70 352 72 360 73.5 368 C73.5 374 71.5 380 70.5 385 C70 389 72 391.5 76 391.5 L88 391.5 C91 391.5 92.5 389 92 386 C91.5 381 89.5 375 89 369 C90.5 360 93 350 94.5 340 C96 326 95.5 312 93.5 300 C93 294 93 288 94 282 C97 270 98.5 252 98.5 236 C98.5 224 99 212 100 204 Z';
+const HEADL='M100 6 C89 6 81 13.5 81 26 C81 33 82 38.5 84 43 C86 48 89.5 52.5 94 54.6 C96 55.4 98 55.7 100 55.7 Z';
+const EARL='M81.6 27.5 C78.9 26.5 77.7 29.5 78.1 33 C78.5 36.5 80.1 38.8 82.7 38.3 Z';
 const BF={
-trapecio:['M93 57 C85 59 75 62 67 66 L80 70 C86 68 91 64 94 61 Z'],
-hombro:['M65 67 C55 70 49 78 49 90 C49 98 51 104 53 108 C55 100 57 92 60 85 C62 78 64 72 65 67 Z','M67 67 C64 74 62 82 60 90 C58 98 57 104 56 108 C60 100 65 92 70 84 C73 79 76 74 78 70 C74 68 70 67 67 67 Z'],
-pecho:['M99 74 C90 72 80 73 73 79 C70 83 68 87 67 91 C76 88 88 87 99 88 Z','M99 91 C88 90 77 91 67 94 C66 99 66 103 68 106 C76 111 88 112 99 108 Z'],
-biceps:['M50 112 C48 122 48 134 50 142 C52 145 54 145 54.5 144 L54.5 112 C53 110 51 110 50 112 Z','M55.5 112 L55.5 144 C57 145 59 144 60 141 C61 132 61 121 59 112 C58 110 56.5 110 55.5 112 Z'],
-antebrazo:['M49 150 C46 158 44 168 44 178 L48 183 C49 170 51 160 53 150 Z','M54.5 150 C53 162 50 174 50 184 L54 185 C57 175 59 163 59.5 151 Z'],
-abdomen:['M99 115 L87 115 L87 129 L99 129 Z','M99 132 L87 132 L87 147 L99 147 Z','M99 150 L87 150 L87 166 L99 166 Z','M99 169 L88 169 C88 178 93 186 99 190 Z','M84 118 C78 120 73 125 72 132 L84 134 Z','M72 136 L84 138 L84 152 C80 152 75 151 72 150 Z','M72 154 C75 156 80 157 84 157 L84 168 L82 176 C77 170 73 162 72 154 Z','M67 110 L73 113 L68 119 Z','M67 121 L73 124 L68 130 Z'],
-abductor:['M70 184 C64 192 62 204 64 216 L72 211 C72 201 72 191 74 186 Z'],
-cuadriceps:['M75 198 C68 212 65 236 66 262 C67 280 71 294 77 302 C78 280 78 250 80 228 C80 216 78 206 75 198 Z','M82 206 C80 228 80 258 81 284 C82 292 85 297 88 293 C90 268 89 238 86 214 C85 210 84 207 82 206 Z','M90.5 266 C96 276 96 291 90 300 C87 298 85 292 86 283 C87 276 89 270 90.5 266 Z'],
-aductor:['M91 214 C97 222 99 236 98 250 C96 260 93 266 91 263 C90 246 90 230 88 218 Z'],
-gemelo:['M72 316 C68 330 68 348 71 366 L76 366 C77 348 77 330 76.5 316 Z','M84.5 318 C90 330 91 346 88 360 L84 360 C84 346 83 332 83 318 Z']};
-const BFD=['M84 304 C80 306 79 312 81 316 C83 319 87 319 89 316 C91 312 89 306 84 304 Z','M93 46 C94 52 97 57 100 60','M80 69 C86 70 93 70 99 71','M74 200 C82 230 88 262 91 298'];
+trapecio:['M90.2 57 C89.6 61.5 86.5 64.8 80.5 67.4 C74.5 69.6 67.5 71.2 62 73 C67.5 74.2 73.5 73.7 79.3 72.7 C84.3 71.9 88.5 70.8 91.8 69 C91.4 65 91 61 90.2 57 Z'],
+hombro:['M62 74.5 C54 77 47.5 83 46 92 C45 100 45.5 108 47 114 C48.5 119 50.5 123 52.5 126 C52.5 112 53.5 99 56.5 89 C58 83 60 78 62 74.5 Z','M63 75.2 C60.3 79 58.4 84 57.2 90 C54.7 100 53.6 112 53.6 125 C55.5 118 57 110 59 103 C61.5 95 65 88 69 83 C71 80.5 72.8 78.2 74.2 76.8 C70.4 75.6 66.6 75.1 63 75.2 Z'],
+pecho:['M98.5 75 C92 74 84.5 74.6 77.5 77 C72.5 79 68.5 83.5 65.8 88.5 C64 92 62.8 95 62 97.6 C70 94.6 79 92.7 88 92.3 C92 92.1 95.5 92.5 98.5 93.3 Z','M98.5 95.3 C93 94.4 86.5 94.1 80 94.7 C73 95.5 67 97.3 61.8 100.2 C64.5 104.6 69 109.8 75.5 114.6 C81 118.6 87.5 121.6 93 122.8 C95 123.2 97 123.3 98.5 123.2 Z'],
+biceps:['M51 114.5 C47.4 119 45.8 127 45.8 135.5 C45.8 142.5 47.4 148.4 50.3 151.8 C53.1 148.4 55 142.5 55.4 135.5 C55.8 127 54.4 119 51 114.5 Z','M45.2 125 C43.6 131.5 43.6 140 45 147.5 L46.6 148 C45.2 140 45.2 131.5 47 125.8 Z'],
+triceps:['M55.9 117.5 C57 124.5 57.1 133.5 56 141.5 L54.9 141 C55.6 133 55.6 125.5 54.9 118.5 Z'],
+antebrazo:['M40.5 152.5 C37 161 34 173 32.6 185 C32.2 190 32.2 195 32.7 199 L36.2 199 C36.8 189 38.6 176 41.8 165.5 C43.4 160.5 45 156 46.2 152.8 C44.3 152.2 42.3 152.2 40.5 152.5 Z','M47.6 152.6 C45.4 160 42.6 172 40.6 184 C39.7 191 39.2 197.5 39.3 203.6 L41 203.4 C42.6 195 45 184 47.6 174 C49.3 167 50.7 160 51.6 153.6 C50.3 152.8 49 152.5 47.6 152.6 Z'],
+abdomen:['M98.8 127 L90.6 126.6 C89 126.6 88.2 127.6 88.2 129 L88.4 140.2 L98.8 140.6 Z','M98.8 143.2 L88.5 142.8 L88.7 156 L98.8 156.4 Z','M98.8 159 L88.8 158.6 L89.2 172 L98.8 172.4 Z','M98.8 175 L89.3 174.6 C89.8 184 92.2 192 95.6 196.8 C97 198.6 98.1 199.4 98.8 199.4 Z','M85.8 125.4 C80.4 124.6 75 125.9 70.6 128.6 C68.4 136 67.9 144 68.3 152 C68.8 162 70.8 172 74.2 180 C77.7 185.2 82 189 86.4 191.8 C86 182 86 170 86.1 158 C86.2 147 86.3 136 85.8 125.4 Z'],
+abductor:['M65.6 174.5 C63.1 184.5 62.1 194.5 62.6 204.5 C63.1 210.5 64.1 214.5 65.6 217.5 C67.6 209.5 70.1 201.5 73.6 194.5 C71.1 188.5 68.6 181.5 65.6 174.5 Z'],
+cuadriceps:['M66.6 216 C63.9 230 63.4 246 65.4 260 C66.9 270 68.9 278 71.4 283.5 C73.1 278 74.1 270 73.9 260 C73.5 250 72.1 240 70.9 230 C70.3 224 69.7 219 69.1 214 Z','M72.1 204 C70.1 218 70.6 238 73.1 254 C74.6 264 77.1 272 80.1 278 C82.6 271 84.1 260 84.1 249 C84.1 240 82.6 234 80.6 228 C78.6 220 76.1 212 72.1 204 Z','M84.6 254 C88.1 258 90.1 266 90.1 273.5 C90.1 279 87.9 283.5 84.6 284.5 C82.1 282 81.1 276 81.6 270 C82.1 264 83.1 258 84.6 254 Z'],
+aductor:['M98.6 206.5 C93 207.5 88 209 83.2 211.4 C85.6 220.4 88.1 232.4 89.6 244.4 C90.4 250.4 91.1 256.4 91.6 262.4 C94.6 254.4 96.9 244.4 97.9 234.4 C98.5 225.4 98.8 214.4 98.6 206.5 Z'],
+gemelo:['M85.1 300.5 C90.6 306.5 94.1 316.5 94.4 328.5 C94.6 336.5 93.1 342.5 90.1 346.5 C87.6 340.5 85.6 330.5 84.9 320.5 C84.4 312.5 84.4 305.5 85.1 300.5 Z','M70.1 303.5 C67.9 312.5 67.6 324.5 69.1 336.5 C69.9 342.5 71.1 348.5 72.6 352.5 C73.1 342.5 72.9 330.5 72.3 318.5 C71.9 312.5 71.3 307.5 70.1 303.5 Z','M88.6 344.5 C91.1 350.5 91.6 358.5 90.1 366.5 L87.6 366.5 C88.1 358.5 88.1 350.5 87.1 346.5 Z']};
+// músculos sin grupo (se ven, no cuentan)
+const BFN=['M87.5 46 C90 54 94 62 98.5 69.5 L96 71 C92 64 88.5 57 86.5 50 Z',
+'M62.6 113.2 C65.2 114.8 67.8 116.4 70 117.2 L69.4 120.6 C66.8 120 64.4 118.8 63.4 117.8 Z','M63.6 122 C66.2 123.8 68.6 125.2 70.6 125.8 L70 129.2 C67.4 128.8 64.9 127.4 64.2 126.4 Z','M64.5 130.8 C66.9 132.3 69 133.5 70.8 133.9 L70.4 137.3 C68 137 65.6 135.9 65 134.9 Z',
+'M71 184 C75 198 81 216 85.5 232 C89 246 91.5 262 93.2 280 L91 281 C89.5 264 87 249 83.5 236 C79 220 73.5 203 69 189 Z',
+'M73.6 300 C72.1 312 72.6 326 74.6 340 C75.6 348 76.6 356 77.6 362 L79.6 362 C79.6 350 79.6 338 79.9 326 C80.1 316 79.6 306 78.1 299 Z',
+'M31 208.5 C29.5 216 28.8 226 29.5 235 C30 242 32.5 247 35 247.5 C37.5 247.5 38.3 243 38.5 238 L39 226 C40 219 40.2 213 39.6 208.5 Z',
+'M74 369.5 C72 375 70.5 382 70.5 386 C70.5 389.5 72.5 391 76 391 L88 391 C90.5 391 91.8 389.5 91.5 387 C91 381 89.5 375 88.8 369.5 Z',
+'M80 284.5 C77 286.5 76.5 291 78 294.5 C80 297.5 84 297.5 86 294.5 C87.5 291 86.5 286.5 83.5 284.5 Z'];
+const BFD=['M98 71.6 C90 71 80 72.6 72 74.8','M98.5 124.5 L98.5 126.5','M100 149 C99 150.5 99 152 100 153','M33.2 236 L33.6 246','M35.8 237 L36 247.2'];
 const BB={
-trapecio:['M100.5 49 L94 55 C86 61 75 65 66 67 C76 70 86 74 100.5 77 Z','M100.5 80 C90 79 80 77 71 73 C80 82 88 94 92 104 C95 114 98 122 100.5 132 Z'],
-hombro:BF.hombro,
-espalda:['M70 79 C78 83 85 89 89 98 L86 103 C80 97 74 91 68 86 Z','M88 107 C79 102 70 97 63 94 C63 106 65 119 68 133 C72 151 78 167 86 177 C90 167 94 155 96 141 C94 129 91 117 88 107 Z'],
-triceps:['M50 110 C48 120 48 132 50 142 C52 145 54 145 54.5 144 L54.5 108 C53 106 51 107 50 110 Z','M55.5 108 L55.5 144 C57 145 59 144 60 141 C61 130 61 118 58 108 C57.5 106 56.5 106 55.5 108 Z'],
-antebrazo:BF.antebrazo,
-lumbar:['M100.5 140 L97 142 C93 156 90 170 90 184 C94 191 98 195 100.5 195 Z'],
-abductor:['M69 184 C64 190 62 198 63 206 C68 201 74 197 82 194 C78 189 74 186 69 184 Z'],
-gluteo:['M100.5 197 C92 195 82 197 74 203 C66 211 64 224 68 236 C75 246 88 248 100.5 242 Z'],
-isquios:['M70 249 C66 268 66 290 70 304 C76 307 80 304 82 298 C83 282 83 264 81 251 C78 252 74 251 70 249 Z','M84 252 C88 266 90 282 88 298 C86 302 84 300 84 296 C85 282 85 266 84 252 Z','M86 251 C90 252 93 250 95 248 C95 262 93 280 90 296 C91 280 90 264 86 251 Z'],
-gemelo:['M70 312 C64 324 64 342 69 355 C73 357 77 353 79 345 C79 331 78 319 76 312 Z','M82 312 C90 322 92 338 88 352 C84 357 80 353 80 345 C81 333 81 321 82 312 Z']};
-const BBD=['M78 358 C79 366 80 374 80 382','M100 60 L100 196','M82 236 C88 240 94 241 100 240'];
+espalda:['M62.5 121 C63.5 132 64.8 145 66 156 C67.5 166 70.5 174 75 180 C81 184 88 182 93 178 C95 170 96 160 95.8 150 C94 140 92 131 89.5 124 C88 120 86 116.5 83.5 114.5 C78 118.5 71 121.5 62.5 121 Z','M71.2 88.2 C67.4 93.4 64.6 99.4 63.4 105.4 C67.6 108.8 73.2 111 79.2 111.8 C83 112.2 86.4 111.8 89.4 110.8 C87.6 104 84.4 97.6 79.8 92.6 C77.2 90 74.4 88.6 71.2 88.2 Z','M89 113.4 C82 116.6 73 118.4 63.2 117.2 C62.4 114.2 62.6 111 63.4 108 C70 111.8 79 113.6 89 113.4 Z'],
+trapecio:['M99 50 C96 56 92 62 86 65.5 C79 68.5 70 71 62 73.5 C68 76 75 78 82 80 C88 82 94 84 99 85.5 Z','M99 88 C92 86 84 84 76 82.5 C70 81.5 66 81 63.5 81.5 C71 86.5 80 94.5 86 102 C90.5 109 93.5 118 95.2 128 C96.5 137 97.8 144 99 150 Z'],
+hombro:['M62 75 C54 77.5 48 83.5 46 92 C45 100 45.5 108 47 114 C48.5 119 50.5 123 52.5 126 C54.5 118 57.5 110 61 103 C64 97 67.5 91 71 86.5 C68 82 65 78.5 62 75 Z'],
+triceps:['M46.5 112 C44.5 120 43.5 130 44 140 C44.5 145 46 149 48 151 C49.5 145 50.3 137 50.4 129 C50.5 122 50 116 49 112 C48.2 111.6 47.4 111.6 46.5 112 Z','M51 112 C52.2 120 52.6 130 52.2 140 C52 145 51 149 50 152 C52.5 151 54.5 147 55.4 141 C56.2 133 56 124 54.8 116 C53.6 113.5 52.4 112.2 51 112 Z'],
+antebrazo:['M40.5 152.5 C37 161 34 173 32.6 185 C32.2 190 32.2 195 32.7 199 L36.2 199 C36.8 189 38.6 176 41.8 165.5 C43.4 160.5 45 156 46.2 152.8 C44.3 152.2 42.3 152.2 40.5 152.5 Z','M47.6 152.6 C45.4 160 42.6 172 40.6 184 C39.7 191 39.2 197.5 39.3 203.6 L41 203.4 C42.6 195 45 184 47.6 174 C49.3 167 50.7 160 51.6 153.6 C50.3 152.8 49 152.5 47.6 152.6 Z'],
+lumbar:['M99 150.5 C96 151.5 93.5 153.5 92 156.5 C91 166 91 178 92 188 C93.5 193 96 196 99 197 Z'],
+abdomen:['M66.4 158 C66 166 65.2 172 64.6 178 C67.6 180 71 181 74.4 181 C71 175 68.4 167 66.4 158 Z'],
+abductor:['M65 179.5 C62.8 186 62 194 62.3 201 C67 198 73 196 79.5 195.5 C84.5 195 89 195.5 92.5 196.5 C90.5 191 86 186 80.5 183 C75.5 181 70 180 65 179.5 Z'],
+gluteo:['M99 198 C93 197 86 197 79.5 198 C72.5 199.5 66.5 203 63.2 208.5 C62 216 63 226 66.5 234 C70 241 76.5 245 84 246 C90.5 246.8 95.8 245.5 99 244 Z'],
+isquios:['M66.8 238.5 C65 250 65.2 263 67.2 274 C68.5 280 70.5 285 73 288 C75.8 282 77.8 273 78.3 263 C78.8 254 78 246 76.5 240.5 C73 241 69.8 240.3 66.8 238.5 Z','M80 247.5 C80.5 257 81.2 268 82 278 C82.5 284 84 289 86 292 C88.5 286 90.5 278 91.2 269 C91.8 261 91.5 254 90.5 248.5 C87 249 83.5 248.7 80 247.5 Z','M92.5 252 C94.5 260 95.2 270 94.5 280 C94 284 93 287 91.8 289 L90.3 288 C91.7 280 92.3 270 92.1 260 Z'],
+aductor:['M98.5 236.5 C96 239.5 93.5 242.5 91.5 246.5 C92 250.5 92.5 254.5 92.6 258.5 C95 252.5 97 245.5 98.5 238.5 Z'],
+gemelo:['M70.5 296 C68 304 67.2 316 68.2 328 C69 336 71.5 342 75 345 C77.8 340 79.5 332 80 322 C80.4 312 79.6 303 77.5 297 C75 296 72.8 295.8 70.5 296 Z','M82 297 C81 305 81 316 82 327 C82.8 336 85 343 88.5 347 C92 343 94.5 335 94.8 325 C95 314 93.5 304 90.5 298 C87.5 296.5 84.8 296.5 82 297 Z','M70.7 341 C71.2 348.5 72.6 356 74.5 362 L77 362 C77.4 354 76.6 348.5 75 345.5 Z','M89.5 348.5 C91.5 352.5 92.5 358.5 91 366 L88.5 366 C89 358.5 89 352.5 88 349.5 Z']};
+const BBN=['M63.8 236 C63.5 250 64.2 264 66.3 276 C67.5 282 69 287 70.5 290 L72 289 C69.5 281 67.6 270 66.6 258 C66 250 65.8 243 66 236 Z',
+'M79.5 346.5 C80.5 354 81 362 81 370 L85 370 C85 362 85.5 354 86.5 347.5 C84.5 346.5 82 346.3 79.5 346.5 Z',
+'M74 369.5 C73 376 72.5 382 73 386 C74 390 77.5 391.5 82 391.5 C86.5 391.5 90 390 91 386 C91.5 382 91 376 89.5 369.5 Z',
+'M31 208.5 C29.5 216 28.8 226 29.5 235 C30 242 32.5 247 35 247.5 C37.5 247.5 38.3 243 38.5 238 L39 226 C40 219 40.2 213 39.6 208.5 Z'];
+const BBD=['M100 199 L100 240','M72 292 C76 294.5 80 295 84 294.5 C87 294 89.5 293 91.5 291.5','M100 86 L100 196'];
+const HAIRM_F='M100 5.4 C88.4 5.4 80.6 12.4 80.6 24.4 C82 20 85.2 15.6 90.2 13.6 C93.6 12.3 97 12 100 12.2 Z';
+const HAIRM_B='M100 5.4 C88.4 5.4 80.6 12.8 80.6 25.4 C80.6 32.8 81.8 38.4 84.4 42.4 C89 45 94.4 46 100 46 Z';
 const BMAP={front:Object.entries(BF),back:Object.entries(BB)};
 /* ============ muñecos de ejercicios ============ */
 const XA=(()=>{let FEM=false;
-const LN={t:44,h:14,ua:25,fa:23,th:37,sh:36,ft:11},R=Math.PI/180;
+const LN={t:44,h:15,ua:25,fa:23,th:37,sh:36,ft:11},R=Math.PI/180;
 const P=(o,a,l)=>[o[0]+Math.cos(a*R)*l,o[1]+Math.sin(a*R)*l];
 const D={T:-90,A:[92,88],L:[90,90,0],at:['an1',100,146],sy:0,hd:0};
-function fk(q){const J={},f=q.v==='f',T=q.T,fr=T+90,up=[Math.cos(T*R),Math.sin(T*R)],fw=[Math.cos(fr*R),Math.sin(fr*R)];
+function fk(q){const J={},f=q.v==='f'||q.v==='b',T=q.T,fr=T+90,up=[Math.cos(T*R),Math.sin(T*R)],fw=[Math.cos(fr*R),Math.sin(fr*R)];
  J.hip=[0,0];J.sh=P(J.hip,T,LN.t);J.sa=P(J.sh,T,q.sy||0);J.hd=P(J.sh,T+(q.hd||0),LN.h);J.up=up;J.fw=fw;
  const mir=a=>2*T-a;
  const arm=(n,A,root)=>{J['el'+n]=P(root,A[0],LN.ua*(A[2]??1));J['ha'+n]=P(J['el'+n],A[1],LN.fa*(A[3]??1))};
@@ -577,25 +601,121 @@ function fk(q){const J={},f=q.v==='f',T=q.T,fr=T+90,up=[Math.cos(T*R),Math.sin(T
   leg(1,q.L,h1);const M2=q.M||q.L;leg(2,[mir(M2[0]),mir(M2[1]),mir(M2[2]??0),M2[3],M2[4],M2[5]],h2)}
  const a=J[q.at[0]],dx=q.at[1]-a[0],dy=q.at[2]-a[1];
  for(const k in J){if(k==='up'||k==='fw'||!Array.isArray(J[k]))continue;J[k]=[J[k][0]+dx,J[k][1]+dy]}
- J.mid=[(J.ha1[0]+J.ha2[0])/2,(J.ha1[1]+J.ha2[1])/2];J.v=f;J.T=T;J.ry=q.ry;return J}
+ J.mid=[(J.ha1[0]+J.ha2[0])/2,(J.ha1[1]+J.ha2[1])/2];for(const n of [1,2]){const a=J['an'+n],t=J['to'+n],L=Math.hypot(t[0]-a[0],t[1]-a[1])||1,ux=(t[0]-a[0])/L,uy=(t[1]-a[1])/L;J['fp'+n]=[a[0]+ux*L*.45-uy*5.6,a[1]+uy*L*.45+ux*5.6]}J.v=f;J.T=T;J.ry=q.ry;return J}
 const lerp=(a,b,t)=>typeof a==='number'?a+(b-a)*t:Array.isArray(a)?a.map((x,i)=>lerp(x,b[i]??x,t)):a;
 function mix(p,q,t){const o={};for(const k in p)o[k]=k==='v'?p[k]:k==='at'?[p.at[0],lerp(p.at[1],q.at[1],t),lerp(p.at[2],q.at[2],t)]:lerp(p[k],q[k]??p[k],t);return o}
 function pt(J,s){if(typeof s==='string')return J[s];if(typeof s[0]==='number')return s;const b=J[s[0]],f=s[1]||0,u=s[2]||0;return [b[0]+J.fw[0]*f+J.up[0]*u,b[1]+J.fw[1]*f+J.up[1]*u]}
 const F=n=>+n.toFixed(1);
-// --- dibujo ---
-const SEG=[['ua2','sr2','el2',8.5,2],['fa2','el2','ha2',7.5,2],['th2','hp2','kn2',11,2],['sh2','kn2','an2',9,2],['ft2','an2','to2',6,2],['th1','hp1','kn1',11.5,1],['sh1','kn1','an1',9.5,1],['ft1','an1','to1',6.5,1],['ua1','sr1','el1',9,1],['fa1','el1','ha1',8,1]];
-const HL={pecho:['ch'],espalda:['bk'],hombro:['dl'],biceps:['ua'],triceps:['ua'],antebrazo:['fa'],cuadriceps:['th'],isquios:['th'],aductor:['th'],abductor:['th'],gluteo:['gl'],gemelo:['sh'],abdomen:['ab'],lumbar:['lb'],trapecio:['tr'],full:['th','ch'],cardio:[]};
-function build(sp,mus){const hl=new Set(HL[mus]||[]);const fv=sp.f[0].v==='f';
+// --- dibujo: cuerpo anatómico. Cada segmento es una forma fija en sus coordenadas locales (x a lo largo del hueso, y hacia delante / hacia fuera);
+// por fotograma solo cambian las matrices, así que animar cuesta casi nada ---
+const LR={ua:25,fa:23,th:37,sh:36,ft:11};
+const g3=a=>{const o=[];for(let i=0;i<a.length;i+=3)o.push([a[i],a[i+1],a[i+2]]);return o},g2=a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push([a[i],a[i+1]]);return o};
+function crp(p,cl){const n=p.length,g=i=>cl?p[(i+n)%n]:p[Math.max(0,Math.min(n-1,i))];let d=`M${F(p[0][0])} ${F(p[0][1])}`;
+ for(let i=0;i<(cl?n:n-1);i++){const a=g(i-1),b=g(i),c=g(i+1),e=g(i+2);d+=`C${F(b[0]+(c[0]-a[0])/6)} ${F(b[1]+(c[1]-a[1])/6)} ${F(c[0]-(e[0]-b[0])/6)} ${F(c[1]-(e[1]-b[1])/6)} ${F(c[0])} ${F(c[1])}`}
+ return cl?d+'Z':d}
+const full=h=>h.concat(h.slice(1,-1).reverse().map(p=>[-p[0],p[1]]));
+// segmentos: o = contorno [t, extra, ancho]; m = músculos [grupo, puntos, línea abierta?]
+const LB={
+ua:{s:{o:[0,-4.4,.5,0,-3.4,3.6,.1,0,5.4,.3,0,4.9,.55,0,4.7,.8,0,4,1,0,3.2,1,2,1.8,1,2.6,-.8,1,1.2,-3,.8,0,-4,.55,0,-4.8,.3,0,-5.3,.1,0,-5.4,0,-3.2,-3.8],
+  m:[['biceps',[.36,0,3.9,.55,0,4.2,.75,0,3.5,.9,0,2.2,.78,0,.7,.56,0,.5,.42,0,1.6]],['biceps',[.58,0,-.3,.76,0,.3,.93,0,1.1,.95,0,-.5,.8,0,-1.3]],
+   ['triceps',[.3,0,-4.8,.55,0,-4.3,.78,0,-3.5,.92,0,-2.2,.78,0,-.9,.5,0,-.6,.36,0,-2.4]],['',[.42,0,-3.3,.62,0,-2.7,.84,0,-2.4],1],
+   ['hombro',[0,-3.9,.4,0,-2.9,3.6,.08,0,4.8,.2,0,3.9,.44,0,.5,.22,0,-3.9,.07,0,-4.8,0,-2.8,-3.4]],['',[0,-3.2,1.4,.2,0,1.6,.4,0,1.1],1]]},
+ f:{o:[0,-4.6,0,0,-3.4,3.8,.12,0,6,.32,0,5,.55,0,4.3,.8,0,3.8,1,0,3.2,1,2.2,1.8,1,2.4,-1.6,1,.6,-3.2,.75,0,-4,.5,0,-4.2,.25,0,-3.8,.05,0,-3.4,0,-3,-1.8],
+  m:[['triceps',[.32,0,4.5,.55,0,3.9,.82,0,3.3,.7,0,2.6,.5,0,3]],['biceps',[.36,0,1.8,.6,0,2.4,.85,0,1.6,.94,0,-.4,.82,0,-2.6,.56,0,-3.3,.38,0,-2.2]],
+   ['hombro',[0,-4.1,.2,0,-3,3.4,.12,0,5.5,.3,0,4.4,.5,0,2.2,.32,0,-.6,.12,0,-2.2,0,-2.6,-1.6]],['',[0,-3.4,1.6,.18,0,2.2,.36,0,1.8],1]]},
+ b:{m:[['triceps',[.3,0,3.9,.55,0,4,.82,0,3.2,.96,0,1,.92,0,-2.2,.7,0,-3.6,.45,0,-3.6,.3,0,-2.4]],['',[.6,0,2.4,.78,0,.6,.7,0,-1.6],1],
+   ['hombro',[0,-4.1,.2,0,-3,3.4,.12,0,5.5,.3,0,4.4,.48,0,2.4,.3,0,0,.12,0,-1.8,0,-2.6,-1.4]]]}},
+fa:{s:{o:[0,-1.6,3,.15,0,4.3,.4,0,3.6,.7,0,2.6,1,-3.6,2,1,-2.2,2.6,1,.6,2.9,1,2.8,2.4,1,3.8,.4,1,3.2,-2,1,.8,-2.7,1,-2.4,-2.3,1,-3.8,-1.9,.7,0,-2.6,.4,0,-3.6,.15,0,-3.9,0,-1.8,-3.2],
+  m:[['antebrazo',[0,-.6,2.8,.15,0,3.8,.4,0,3.1,.66,0,2.2,.55,0,.6,.3,0,.2,.08,0,1]],['antebrazo',[.06,0,-.6,.15,0,-3.4,.4,0,-3.1,.66,0,-2.1,.56,0,-.6,.32,0,0]],
+   ['',[1,-2.6,2.2,1,-.6,.8,1,1.4,1.2],1]]},
+ f:{o:[0,-1.6,3.4,.18,0,4.4,.45,0,3.4,.72,0,2.6,1,-3.6,2.1,1,-2.2,2.6,1,.8,2.8,1,3,2,1,3.8,0,1,3,-2,1,.8,-2.6,1,-2.2,-2.4,1,-3.6,-1.9,.72,0,-2.4,.45,0,-3.2,.18,0,-4,0,-1.8,-3.4],
+  m:[['antebrazo',[0,-.6,3,.18,0,3.9,.42,0,3,.66,0,2.1,.5,0,1,.22,0,1]],['antebrazo',[.04,0,-.4,.18,0,-3.5,.42,0,-2.8,.66,0,-1.8,.48,0,0,.22,0,.2]]]}},
+th:{s:{o:[0,-3.6,4.2,.08,0,6.4,.3,0,7.2,.55,0,6.6,.8,0,5.4,.95,0,4.4,1,1.8,3.6,1,3.2,1,1,3,-2.4,1,1,-4,.85,0,-4.6,.6,0,-5.9,.32,0,-6.8,.1,0,-7.2,0,-3.6,-5.6],
+  m:[['cuadriceps',[.14,0,3.4,.42,0,3.2,.7,0,2.8,.9,0,2.2,.92,0,.2,.75,0,-1.8,.45,0,-2.6,.2,0,-1.6]],['cuadriceps',[.06,0,5.9,.3,0,6.7,.58,0,5.9,.82,0,4.6,.86,0,3.3,.62,0,3.6,.32,0,4,.12,0,4.4]],
+   ['isquios',[.14,0,-6.6,.4,0,-6.3,.66,0,-5.3,.9,0,-3.8,.84,0,-2.6,.6,0,-3.4,.34,0,-3.8,.16,0,-3.8]],['x',[.95,0,4.2,1,1.4,3.8,1,2.4,2.4,.99,0,1.9,.95,0,2.6]]]},
+ f:{o:[0,-3.6,4.6,.06,0,7.8,.3,0,8,.6,0,6.8,.85,0,5,1,0,4.3,1,2.4,3.4,1,3.4,0,1,2.4,-3.6,1,0,-4.3,.85,0,-5.6,.6,0,-5.4,.3,0,-6.3,.06,0,-6.6,0,-3.6,-4],
+  m:[['aductor',[.04,0,-5.6,.24,0,-5.6,.5,0,-4.6,.6,0,-3.2,.4,0,-1.4,.16,0,-1.6,.04,0,-3.6]],['cuadriceps',[.1,0,6.6,.4,0,6.8,.7,0,5.4,.88,0,4.2,.8,0,2.6,.5,0,3.2,.25,0,4.4]],
+   ['cuadriceps',[.06,0,3,.14,0,5.2,.42,0,5.4,.72,0,3.2,.86,0,.8,.72,0,-1.2,.45,0,-.6,.2,0,1.2]],['cuadriceps',[.58,0,-3.2,.78,0,-4.8,.94,0,-3.8,.94,0,-1.4,.8,0,-.8]],
+   ['',[.06,0,5.6,.4,0,1,.78,0,-3],1]]},
+ b:{m:[['cuadriceps',[.2,0,7,.5,0,6.6,.78,0,5,.6,0,5,.35,0,6]],['aductor',[.04,0,-5.6,.3,0,-5.6,.5,0,-4.6,.36,0,-3.4,.14,0,-3.6]],
+   ['isquios',[.1,0,4.8,.4,0,5.8,.75,0,3.8,.92,0,1.4,.92,0,-2,.7,0,-4.2,.38,0,-4.4,.12,0,-2.6]],['',[.2,0,1,.5,0,.6,.88,0,-.2],1]]}},
+sh:{s:{o:[0,-2.8,3.2,.06,0,3.8,.3,0,3.3,.6,0,2.6,.9,0,2.1,1,1.4,1.8,1,2.2,0,1,1.2,-1.9,.85,0,-2.2,.6,0,-3.3,.3,0,-4.9,.12,0,-4.7,0,-2.6,-3.6],
+  m:[['x',[.08,0,3,.3,0,2.8,.6,0,2.1,.56,0,.9,.28,0,1,.1,0,1.4]],['gemelo',[.42,0,-3.6,.62,0,-3.1,.8,0,-2.1,.68,0,-1.2,.52,0,-1.4]],
+   ['gemelo',[.05,0,-3.6,.2,0,-4.5,.36,0,-4.4,.55,0,-3,.5,0,-1.6,.3,0,-1,.1,0,-1.6]],['',[.12,0,-2.6,.3,0,-2.8,.46,0,-2.4],1]]},
+ f:{o:[0,-2.8,4.2,.22,0,5,.5,0,3.4,.85,0,2.2,1,0,2,1,.6,2.6,1,3,4,1,4.4,3.8,1,4.8,1,1,4.6,-2.6,1,3.6,-3.2,1,.8,-2.6,1,0,-2.3,.85,0,-2.4,.5,0,-3.6,.22,0,-5.2,0,-2.8,-4.2],
+  m:[['gemelo',[.08,0,4,.25,0,4.3,.45,0,3.2,.35,0,2.4,.15,0,2.8]],['gemelo',[.08,0,-4,.25,0,-4.5,.48,0,-3.3,.38,0,-2.4,.15,0,-2.8]],
+   ['x',[.06,0,2.2,.3,0,2.6,.65,0,1.4,.6,0,.2,.3,0,.4,.08,0,.6]],['',[1,3.4,3.2,1,4.3,1.4],1],['',[1,3.6,-.4,1,4.4,-1.6],1]]},
+ b:{m:[['gemelo',[.04,0,-3.8,.04,0,3.8,.25,0,4.4,.5,0,2.8,.56,0,.4,.52,0,-2.6,.25,0,-4.6]],['',[.1,0,0,.4,0,.2,.54,0,.3],1],['',[.72,0,-1,.96,0,-.4,.72,0,1],1]]}},
+ft:{s:{o:[0,-2.4,2.6,.35,0,2.2,.7,0,1.2,.95,0,.4,1,.9,-1.2,.92,0,-3,.6,0,-3.4,.35,0,-3,.05,0,-3.5,0,-3.4,-3.3,0,-4.6,-1.4,0,-3.6,1.2],m:[['',[.62,0,1.6,.75,0,-.4,.8,0,-1.8],1]]}}};
+// tronco (t en unidades de LN.t, f hacia delante) y cabeza (coordenadas propias, centro en el cuello + LN.h)
+const TS={b:{fr:[-.15,2.5,-.04,5.2,.12,6.4,.3,6.8,.48,7,.6,7.6,.7,9,.8,9.6,.9,8.8,.98,6.6,1.05,4.6],bk:[-.2,-3,-.16,-7.6,-.05,-9.5,.1,-8.8,.24,-6.4,.4,-5.4,.56,-6.6,.74,-8,.9,-8.2,1.02,-6.4,1.09,-3.6],
+  hw:[-.21,0,-.18,6,-.1,11.8,.02,13.2,.14,12.4,.3,11.6,.46,11.8,.64,13.2,.8,14.6,.94,14,1.02,12,1.06,8.4,1.1,4.6]},
+ m:{fr:[-.15,2.6,-.04,5.4,.12,6.8,.3,7.2,.48,7.5,.6,8.2,.7,9.8,.8,10.4,.9,9.6,.98,7.2,1.05,4.8],bk:[-.2,-3,-.16,-7.6,-.05,-9.2,.1,-8.6,.24,-6.6,.4,-5.8,.56,-7.2,.74,-8.8,.9,-9,1.02,-7,1.09,-3.8],
+  hw:[-.21,0,-.18,6.2,-.1,12.2,.02,13.6,.14,12.8,.3,12,.46,12.4,.64,14,.8,15.6,.94,15.2,1.02,13,1.06,9,1.1,4.8]},
+ f:{fr:[-.15,2.5,-.04,5.1,.12,6.2,.3,6,.48,6,.58,6.8,.66,9.6,.74,11,.83,10.2,.92,7.8,.99,5.8,1.05,3.9],bk:[-.2,-3,-.16,-8.2,-.05,-9.8,.1,-9,.24,-6.4,.4,-4.8,.56,-5.8,.74,-7.4,.9,-7.6,1.02,-5.8,1.09,-3.2],
+  hw:[-.21,0,-.18,6.4,-.1,13.2,.02,14.6,.14,13,.3,10.4,.46,9.6,.64,10.8,.8,12,.94,12,1.02,10.4,1.06,7.4,1.1,4]}};
+const blk=(a,b,x0,x1)=>[a,x0+.6,a,x1-.8,a-.02,x1,b+.02,x1,b,x1-.8,b,x0+.6,b+.02,x0,a-.02,x0];
+const TM={s:[['lumbar',[.56,-6.2,.4,-5.1,.26,-5.9,.2,-4.2,.32,-3.6,.48,-4.2]],['espalda',[.82,-6.8,.66,-7,.5,-5.8,.42,-3.8,.52,-1.6,.66,-.8,.78,-2.6]],['espalda',[.92,-7.4,.82,-7.6,.8,-5.6,.88,-4.6]],
+  ['trapecio',[1.07,-3.4,1,-6,.92,-7.6,.9,-4.6,.98,-2.8]],['abdomen',[.6,4.2,.45,3.8,.28,3.6,.12,3.2,.14,.6,.3,-1.6,.46,-1.8,.58,.4]],['abdomen',[.66,6.9,.5,6.5,.32,6.3,.14,6,.02,4.6,.1,3.8,.34,4.3,.6,4.9]],
+  ['',[.53,6.7,.53,4.8],1],['',[.42,6.5,.42,4.6],1],['',[.3,6.4,.3,4.4],1],['pecho',[.97,6,.88,8.6,.78,9,.71,7.8,.7,5.4,.76,2.6,.86,1.8,.94,3.2]],
+  ['gluteo',[.2,-6,.08,-8.4,-.05,-9,-.14,-7.4,-.1,-4.6,.04,-3.6,.14,-4.2]],['abductor',[.24,-3.6,.22,-.4,.14,1.8,.04,.8,.06,-2.6]]],
+ f:[['trapecio',[1.1,4.4,1.07,8,1.03,11.6,1,9.4,1.02,5.6]],['espalda',[.88,13.6,.72,14.4,.58,12.8,.62,12,.74,12.8,.84,12.4]],['x',[.7,10.6,.67,12.6,.63,12.2,.65,10.6]],['x',[.62,10.4,.59,12,.56,11.4,.58,10.2]],
+  ['abdomen',[.58,6.2,.5,10.6,.34,10.8,.18,11.2,.08,8.4,.1,5.6,.3,5.6,.46,5.8]],['abdomen',blk(.665,.56,.7,4.6)],['abdomen',blk(.545,.44,.7,4.9)],['abdomen',blk(.425,.32,.7,4.9)],['abdomen',blk(.305,.1,.7,4.2)],
+  ['pecho',[.98,.8,.99,5.4,.96,10.6,.9,12.8,.82,12.4,.74,9.4,.7,5,.72,.8]],['abductor',[.14,12.2,.04,13,-.06,11.8,0,10,.1,10.6]]],
+ b:[['espalda',[.82,13.8,.7,14.6,.55,12.8,.42,11,.3,6,.34,1.2,.5,1.4,.66,4.6,.76,8.6]],['espalda',[.95,9.8,.93,12.8,.84,13.6,.79,10.4,.84,6.4,.9,5.8]],
+  ['trapecio',[1.1,.5,1.1,4.4,1.06,8.4,1.03,11.6,.96,9.6,.86,5.2,.72,2.4,.6,.5]],['lumbar',[.46,.5,.42,3.4,.26,4,.12,3.2,.12,.5]],['abdomen',[.42,11.4,.3,11.4,.16,12.2,.2,10.2,.32,9.6]],
+  ['gluteo',[.17,.6,.16,8.4,.08,12.2,-.06,12.6,-.17,9.2,-.21,3.6,-.19,.6]],['abductor',[.22,9,.2,12,.08,13,.1,9.6]]]};
+const BUSTF=[.97,.8,.98,5,.95,9.4,.86,11,.75,10.8,.68,8.2,.66,3.8,.71,1];
+const HD={s:[.6,8.9,4.8,7.5,6.9,3.8,6.5,1.8,7.9,-1.2,6.7,-2.8,6.9,-4.6,6.2,-6.8,4,-8.7,.6,-8,-3,-6.4,-6.4,-3,-7.6,1.4,-6,6.4],f:[0,9,4.8,7.8,6.7,3.6,6.6,-.6,5.6,-4.8,3.4,-7.8,0,-9],
+ ear:[-.2,.8,-1,2.2,-2.6,1.6,-3,-1.4,-2,-3.4,-.8,-2.6],earf:[6,1.4,7.6,1,7.9,-2.2,6.6,-3.8,5.8,-2],
+ hm:{s:[6.4,5.6,5.6,7.9,1,9.7,-4.9,8.4,-8,3.6,-7.9,-1.4,-6,-3.8,-5.4,-2.4,-3.4,-1.2,-3,2,.4,1.4,1.6,4.2,4.4,5.2],f:[0,9.8,5.4,8.4,7.3,4,7.1,.2,6.3,.6,5.8,4,3.2,5.8,0,6.4],b:[0,9.8,5.4,8.4,7.3,4,7,-1.6,5.6,-4.4,3,-5.6,0,-5.8]},
+ hf:{s:[6.5,5.6,5.8,8.2,1,10.2,-5.2,9,-8.6,4,-8.8,-1.6,-7.6,-5.4,-6,-5,-3.4,-2.2,-2.8,1.6,.6,1.2,1.8,4.2,4.6,5.4],f:[0,10.2,5.8,8.6,7.6,3.6,7.6,-2,6.6,-1.4,6.2,3,3.6,5.4,.8,6.4,0,5.8],
+  fb:[0,10.4,6.2,8.6,8.4,3,8.8,-4,8.8,-10,7.2,-12,5.2,-11,0,-6],b:[0,10.4,6,8.6,8.2,3,8.4,-4.4,7.8,-10.2,5.2,-12,0,-12.6],pony:[-2.3,-1.2,2.3,-1.6,3,3,2.6,9,1.3,14,0,15.4,-1.1,13.6,-1.7,8,-2.6,3]}};
+const NK={s:[4.6,45.6,3.4,50.5,3,54.6,-3.4,55.2,-4.2,50.8,-4.4,47.4],f:[-4.4,46,-4.2,52,-3.8,55.4,3.8,55.4,4.2,52,4.4,46]};
+const FW={f:{ua:.82,fa:.86,th:1,sh:.92,ft:.9},m:{ua:1.06,fa:1.02,th:1.05,sh:1.05,ft:1}};
+const ip=(a,t)=>{if(t<=a[0])return a[1];for(let i=2;i<a.length;i+=2)if(t<=a[i]){const k=(t-a[i-2])/(a[i]-a[i-2]);return a[i-1]+(a[i+1]-a[i-1])*k}return a[a.length-1]};
+const GC={};
+function geo(sx,vw){const key=sx+vw;if(GC[key])return GC[key];const fe=sx==='f',fv=vw!=='s',G={};
+ for(const k in LB){if(fv&&k==='ft')continue;const v=LB[k][fv?(vw==='b'&&LB[k].b?'b':'f'):'s']||LB[k].s,o=LB[k][fv?'f':'s']||LB[k].s,w=FW[sx][k],L=LR[k];
+  const loc=a=>g3(a).map(p=>[p[0]*L+p[1],p[2]*w]);G[k]={o:crp(loc(o.o),1),m:(vw==='b'&&LB[k].b?LB[k].b.m:v.m).map(([g,a,op])=>[g,crp(loc(a),!op),op])}}
+ const M=TS.b,W=TS[sx],lt=LN.t,c=[];const hc=lt+LN.h,hs=fe?.9:.95;
+ const wf=fv?(t,x)=>{const m=ip(M.hw,t);return m>.5?x*ip(W.hw,t)/m:x}:(t,f)=>{const a=f>0?M.fr:M.bk,b=f>0?W.fr:W.bk,m=ip(a,t);return Math.abs(m)>.5?f*ip(b,t)/m:f};
+ const tp=(a,mi)=>g2(a).map(([t,x])=>[(mi?-1:1)*wf(t,x),t*lt]);
+ const hp=a=>g2(a).map(([x,y])=>[x*hs,hc+y*hs]);
+ const add=(c_,d,g)=>c.push([c_,d,g]);
+ if(fv){const hh=fe?HD.hf:HD.hm;
+  if(fe&&vw==='f')add('hr',crp(full(hp(hh.fb)),1));
+  if(vw==='f'){add('sk',crp(hp(HD.earf),1));add('sk',crp(hp(HD.earf).map(p=>[-p[0],p[1]]),1))}
+  add('sk',crp(g2(NK.f).map(p=>[p[0]*(fe?.88:1),p[1]]),1));
+  if(vw==='f')for(const m of [1,-1])add('ln',crp([[3.6*m,54.4],[1.2*m,47.4]],0));
+  add('sk',crp(full([[0,1.11*lt]].concat(g2(W.hw).reverse().map(([t,x])=>[x,t*lt]))),1));
+  for(const [g,a,op] of TM[vw]){if(fe&&vw==='f'&&g==='pecho')continue;for(const mi of [0,1])add(op?'ln':'mu',crp(tp(a,mi),!op),g)}
+  if(fe&&vw==='f')for(const mi of [0,1])add('mu',crp(g2(BUSTF).map(([t,x])=>[(mi?-1:1)*x,t*lt]),1),'pecho');
+  if(vw==='b')add('ln',crp([[0,lt*1.06],[0,lt*.22]],0));
+  add('sk',crp(full(hp(HD.f)),1));
+  if(vw==='b'&&!fe){add('sk',crp(hp(HD.earf),1));add('sk',crp(hp(HD.earf).map(p=>[-p[0],p[1]]),1))}
+  add('hr',crp(full(hp(vw==='b'?hh.b:hh.f)),1))}
+ else{if(fe)G.pony=crp(g2(HD.hf.pony).map(([x,y])=>[x*hs,y*hs]),1);
+  add('sk',crp(g2(NK.s).map(p=>[p[0]*(fe?.88:1),p[1]]),1));add('ln',crp([[-1.4*hs,hc-4.6*hs],[1.6,50],[3.4,46.4]],0));
+  const fr=g2(W.fr),bk=g2(W.bk);add('sk',crp(fr.concat(bk.slice().reverse()).map(([t,f])=>[f,t*lt]),1));
+  for(const [g,a,op] of TM.s)add(op?'ln':'mu',crp(tp(a),!op),g);
+  add('sk',crp(hp(HD.s),1));add('hr',crp(hp((fe?HD.hf:HD.hm).s),1));add('sk',crp(hp(HD.ear),1))}
+ G.core=c;return GC[key]=G}
+const HLM={full:['cuadriceps','gluteo','abdomen','hombro','pecho','espalda'],cardio:['cuadriceps','gemelo','gluteo','isquios']};
+function build(sp,mus,sec){const vw=sp.f[0].v||'s',fv=vw!=='s',G=geo(FEM?'f':'m',vw);
+ const P1=new Set(HLM[mus]||[mus]),P2=new Set(String(sec||'').split(',').filter(k=>k&&!P1.has(k)));
+ const cl=g=>!g||g==='x'?'mu':P1.has(g)?'mu hl':P2.has(g)?'mu hs':'mu';
+ const part=(o,m)=>`<path class="sk" d="${o}"/>`+m.map(([g,d,op])=>`<path class="${op?'ln':cl(g)}" d="${d}"/>`).join('');
+ const limb=(k,n)=>G[k]?`<g data-k="${k}${n}"${n===2&&!fv?' class="fr"':''}>${part(G[k].o,G[k].m)}</g>`:'';
+ const arm=n=>limb('fa',n)+limb('ua',n),leg=n=>limb('ft',n)+limb('sh',n)+limb('th',n);
+ const core=`<g data-k="core">${G.core.map(([c,d,g])=>`<path class="${c==='mu'?cl(g):c}" d="${d}"/>`).join('')}</g>`;
  const sc=(sp.s||[]).map(drawS).join(''),scF=(sp.sf||[]).map(drawS).join('');
- const seg=(k,w,n)=>`<line data-k="${k}" class="${hl.has(k.slice(0,2))?'hl':'b'+n}" stroke-width="${w}"/>`;
- const segs=(list)=>list.map(s=>seg(s[0],s[3],s[4])).join('');
- const far=SEG.filter(s=>s[4]===2),near=SEG.filter(s=>s[4]===1);
- const props=(sp.p||[]).map((p,i)=>propEl(p,i));const back=props.filter((p,i)=>sp.p[i][0]==='cable'||sp.p[i][0]==='lever'||/2$/.test(String(sp.p[i][1]))).join(''),front=props.filter((p,i)=>!(sp.p[i][0]==='cable'||sp.p[i][0]==='lever'||/2$/.test(String(sp.p[i][1])))).join('');
- const ov=['ch','ab','bk','lb','tr'].filter(k=>hl.has(k)).map(k=>`<line data-k="o${k}" class="hl o" stroke-width="${k==='bk'?9:7}"/>`).join('')+(hl.has('gl')?'<circle data-k="ogl" class="hl" r="8"/>':'')+(hl.has('dl')?'<circle data-k="odl1" class="hl" r="6.5"/>'+(fv?'<circle data-k="odl2" class="hl" r="6.5"/>':''):'');
- const torso=(FEM?(fv?'<line data-k="hs1" class="hr" stroke-width="5"/><line data-k="hs2" class="hr" stroke-width="5"/>':'<path data-k="hp" class="hr hrp" stroke-width="5.5"/>'):'')+`<polygon data-k="tor" class="${'b1'}" stroke-width="5"/><line data-k="nk" class="b1" stroke-width="${FEM?6:7}"/>${FEM?'<circle data-k="hc" class="hr" r="9.4"/>':''}<circle data-k="hd" class="b1" r="${FEM?8:8.5}"/>`;
- const body=fv?segs(SEG.filter(s=>s[0].startsWith('th')||s[0].startsWith('sh')||s[0].startsWith('ft')))+torso+ov+segs(SEG.filter(s=>s[0].startsWith('ua')||s[0].startsWith('fa'))):segs(far)+torso+ov+segs(near);
- // en vista lateral: brazo/pierna lejanos detrás, props lejanos detrás del cuerpo
- return `<g class="sc">${sc}</g>${back}${body}${front}<g class="sc">${scF}</g>`}
+ const props=(sp.p||[]).map((p,i)=>propEl(p,i)),bk=i=>{const t=sp.p[i][0];return t==='cable'||t==='lever'||/2$/.test(String(sp.p[i][1]))};
+ const back=props.filter((p,i)=>bk(i)).join(''),front=props.filter((p,i)=>!bk(i)).join('');
+ const pony=G.pony?`<path data-k="pony" class="hr" d="${G.pony}"/>`:'';
+ const body=fv?leg(2)+leg(1)+core+arm(2)+arm(1):arm(2)+leg(2)+leg(1)+pony+core+arm(1);
+ return `<g class="sc">${sc}</g>${back}<g class="bd">${body}</g>${front}<g class="sc">${scF}</g>`}
+const SGS=[['ua','sr','el'],['fa','el','ha'],['th','hp','kn'],['sh','kn','an'],['ft','an','to']];
 function drawS(s){const [t,...a]=s;if(t==='r')return `<rect x="${a[0]}" y="${a[1]}" width="${a[2]}" height="${a[3]}" rx="${a[4]||0}" class="${a[5]||'m'}"/>`;
  if(t==='l')return `<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke-width="${a[4]||3}" class="${a[5]||'k'}"/>`;
  if(t==='c')return `<circle cx="${a[0]}" cy="${a[1]}" r="${a[2]}" class="${a[3]||'k'}"/>`;
@@ -613,25 +733,16 @@ function propEl(p,i){const t=p[0];
  if(t==='padl')return `<g data-p="${i}"><line class="pd" stroke-width="${p[3]||8}"/></g>`;
  if(t==='rope')return `<g data-p="${i}"><path class="rp" stroke-width="1.6"/></g>`;
  if(t==='band')return `<g data-p="${i}"><line class="bd" stroke-width="2.4"/></g>`;
+ if(t==='slab')return `<g data-p="${i}"><rect x="${-p[2]/2}" y="${-(p[4]||4)/2}" width="${p[2]}" height="${p[4]||4}" rx="1.5" class="slb"/></g>`;
  return ''}
-function apply(el,sp,J){const q=(k)=>el._k[k];
- for(const s of SEG){const l=q(s[0]);if(!l)continue;const a=J[s[1]],b=J[s[2]];l.setAttribute('x1',F(a[0]));l.setAttribute('y1',F(a[1]));l.setAttribute('x2',F(b[0]));l.setAttribute('y2',F(b[1]))}
- const fw=J.fw,up=J.up,h=J.hip,s=J.sh;const w=J.v?[12,15]:[6.5,8];const at=(t,o)=>[h[0]+up[0]*LN.t*t+fw[0]*o,h[1]+up[1]*LN.t*t+fw[1]*o];
- const tp=FEM?(J.v?[[0,13],[.45,9.6],[.74,11.2],[1,12],[1,-12],[.74,-11.2],[.45,-9.6],[0,-13]]:[[0,7.6],[.42,5.6],[.66,9.8],[.8,9],[1,6.6],[1,-5.6],[.45,-5.4],[.14,-9.4],[0,-8.2]]).map(a=>at(a[0],a[1])):[[h[0]+fw[0]*w[0],h[1]+fw[1]*w[0]],[s[0]+fw[0]*w[1],s[1]+fw[1]*w[1]],[s[0]-fw[0]*(J.v?w[1]:6),s[1]-fw[1]*(J.v?w[1]:6)],[h[0]-fw[0]*(J.v?w[0]:7.5),h[1]-fw[1]*(J.v?w[0]:7.5)]];
- if(FEM){const hd=J.hd,hp=(f,u)=>[hd[0]+fw[0]*f+up[0]*u,hd[1]+fw[1]*f+up[1]*u];const c=hp(J.v?0:-1.6,J.v?1.4:1.2);q('hc').setAttribute('cx',F(c[0]));q('hc').setAttribute('cy',F(c[1]));
-  if(J.v){for(const [k,sg] of [['hs1',1],['hs2',-1]]){const a=hp(8*sg,-1),b=hp(9.5*sg,-13),l=q(k);l.setAttribute('x1',F(a[0]));l.setAttribute('y1',F(a[1]));l.setAttribute('x2',F(b[0]));l.setAttribute('y2',F(b[1]))}}
-  else{const a=hp(-7,4),m=hp(-15,1),b=hp(-14,-10);q('hp').setAttribute('d',`M${F(a[0])} ${F(a[1])} Q${F(m[0])} ${F(m[1])} ${F(b[0])} ${F(b[1])}`)}}
- q('tor').setAttribute('points',tp.map(p=>F(p[0])+','+F(p[1])).join(' '));
- const nk=q('nk'),hd=J.hd,n0=P(s,J.T,2);nk.setAttribute('x1',F(n0[0]));nk.setAttribute('y1',F(n0[1]));nk.setAttribute('x2',F(hd[0]));nk.setAttribute('y2',F(hd[1]));
- q('hd').setAttribute('cx',F(hd[0]));q('hd').setAttribute('cy',F(hd[1]));
- const tl=(a,b,o)=>{const A=[h[0]+up[0]*LN.t*a+fw[0]*o,h[1]+up[1]*LN.t*a+fw[1]*o],B=[h[0]+up[0]*LN.t*b+fw[0]*o,h[1]+up[1]*LN.t*b+fw[1]*o];return [A,B]};
- const OV=J.v?{ch:[.72,.86,0,1],ab:[.12,.55,0],bk:[.4,.85,0],lb:[.05,.3,0],tr:[.88,1,0]}:{ch:[.62,.88,4.2],ab:[.12,.52,3.8],bk:[.38,.86,-3.2],lb:[.05,.34,-4.2],tr:[.86,1.04,-3]};
- for(const k in OV){const l=q('o'+k);if(!l)continue;let [a,b]=tl(OV[k][0],OV[k][1],OV[k][2]);if(J.v&&k==='ch'){const m=tl(.8,.8,0)[0];a=[m[0]-fw[0]*9,m[1]-fw[1]*9];b=[m[0]+fw[0]*9,m[1]+fw[1]*9]}
-  l.setAttribute('x1',F(a[0]));l.setAttribute('y1',F(a[1]));l.setAttribute('x2',F(b[0]));l.setAttribute('y2',F(b[1]))}
- const g=q('ogl');if(g){const c=[h[0]-fw[0]*6+up[0]*1,h[1]-fw[1]*6+up[1]*1];g.setAttribute('cx',F(c[0]));g.setAttribute('cy',F(c[1]))}
- for(const n of [1,2]){const d=q('odl'+n);if(d){const c=J['sr'+n];d.setAttribute('cx',F(c[0]));d.setAttribute('cy',F(c[1]))}}
+function apply(el,sp,J){const q=k=>el._k[k];
+ const mx=(k,a,b,c,d,e,f)=>{const g=q(k);if(g)g.setAttribute('transform',`matrix(${a.toFixed(3)} ${b.toFixed(3)} ${c.toFixed(3)} ${d.toFixed(3)} ${F(e)} ${F(f)})`)};
+ mx('core',J.fw[0],J.fw[1],J.up[0],J.up[1],J.hip[0],J.hip[1]);
+ if(el._k.pony){const hs=.9,u=LN.t+LN.h+4*hs,f=-7.2*hs,r=[J.hip[0]+J.up[0]*u+J.fw[0]*f,J.hip[1]+J.up[1]*u+J.fw[1]*f];let gx=-J.fw[0]*.35,gy=1-J.fw[1]*.35;const gl=Math.hypot(gx,gy);gx/=gl;gy/=gl;mx('pony',-gy,gx,gx,gy,r[0],r[1])}
+ for(const n of [1,2]){const sg=J.v&&n===2?-1:1;
+  for(const [k,a,b] of SGS){const A=J[a+n],B=J[b+n],dx=B[0]-A[0],dy=B[1]-A[1],L=Math.hypot(dx,dy)||.001,ux=dx/L,uy=dy/L,s=L/LR[k];mx(k+n,ux*s,uy*s,uy*sg,-ux*sg,A[0],A[1])}}
  (sp.p||[]).forEach((p,i)=>{const g=el._p[i];if(!g)return;const t=p[0];
-  if(['db','dbh','plate','kb','hdl','pad'].includes(t)){const c=pt(J,p[1]);g.setAttribute('transform',`translate(${F(c[0])} ${F(c[1])})${p[3]?` rotate(${p[3]})`:''}`)}
+  if(['db','dbh','plate','kb','hdl','pad','slab'].includes(t)){const c=pt(J,p[1]);g.setAttribute('transform',`translate(${F(c[0])} ${F(c[1])})${p[3]?` rotate(${p[3]})`:''}`)}
   else if(t==='bar'){const a=pt(J,p[1]),b=pt(J,p[2]);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,e=p[3]||22;const ls=g.querySelectorAll('line');
    const A=[a[0]-ux*e,a[1]-uy*e],B=[b[0]+ux*e,b[1]+uy*e];const set=(l,x1,y1,x2,y2)=>{l.setAttribute('x1',F(x1));l.setAttribute('y1',F(y1));l.setAttribute('x2',F(x2));l.setAttribute('y2',F(y2))};
    set(ls[0],A[0],A[1],B[0],B[1]);set(ls[1],A[0]+ux*2,A[1]+uy*2-9,A[0]+ux*2,A[1]+uy*2+9);set(ls[2],B[0]-ux*2,B[1]-uy*2-9,B[0]-ux*2,B[1]-uy*2+9)}
@@ -641,20 +752,28 @@ function apply(el,sp,J){const q=(k)=>el._k[k];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 function poseAt(sp,u){const f=sp.f,n=f.length;if(n===1)return f[0];const seg=u*n,i=Math.floor(seg)%n,t=seg-Math.floor(seg);
  const hold=sp.h??.18;const tt=t<hold?0:ease((t-hold)/(1-hold));return mix(f[i],f[(i+1)%n],tt)}
-function mount(el){if(el._k&&el._fem===FEM)return;el._fem=FEM;const sp=el._sp;el.setAttribute('viewBox',sp.vb||'0 0 200 160');el.innerHTML=build(sp,el.dataset.m);el._k={};el.querySelectorAll('[data-k]').forEach(x=>el._k[x.dataset.k]=x);el._p=[];el.querySelectorAll('[data-p]').forEach(x=>el._p[+x.dataset.p]=x)}
-function fit(el){const sp=el._sp;const fl=el.querySelector('.fl');if(fl)fl.style.display='none';if(sp.bb===undefined){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;try{for(let i=0;i<8;i++){apply(el,sp,fk(poseAt(sp,i/8)));const b=el.getBBox();if(!b.width)throw 0;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)}
-  y1=Math.max(y1,150);x0-=12;x1+=12;sp.fx=[x0,x1];let w=x1-x0,h=y1-y0+10;if(w<h*.8){x0-=(h*.8-w)/2;w=h*.8}const mh=Math.max(84,w*.42);if(h<mh){y0-=(mh-h)*.6;h=mh}sp.bb=[F(x0-4),F(y0-6),F(w+8),F(h)].join(' ')}catch(e){sp.bb=null}}
- if(fl){fl.style.display='';if(sp.fx){fl.setAttribute('x1',F(sp.fx[0]));fl.setAttribute('x2',F(sp.fx[1]))}}if(sp.bb)el.setAttribute('viewBox',sp.bb)}
-function draw(el,u){const nw=!el._k;FEM=el.dataset.sex?el.dataset.sex==='f':figF()==='f';mount(el);if(nw)fit(el);apply(el,el._sp,fk(poseAt(el._sp,u)))}
-let raf=0;const t0=performance.now();
-function loop(now){raf=0;const els=document.querySelectorAll('svg.exa');if(!els.length){setTimeout(kick,400);return}const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
- for(const el of els){if(!el._sp)el._sp=XS(el.dataset.x,el.dataset.n,el.dataset.m);if(el.classList.contains('st')){if(!el._k)draw(el,.5/el._sp.f.length);continue}const per=(el._sp.d||2.6)*1000*el._sp.f.length/2;draw(el,still?.5/el._sp.f.length:((now-t0)%per)/per)}
- raf=requestAnimationFrame(loop)}
+function mount(el){if(el._k&&el._fem===FEM)return;el._fem=FEM;const sp=el._sp;el.setAttribute('viewBox',sp.vb||'0 0 200 160');const tk=(FEM?'f':'m')+'|'+el.dataset.m+'|'+el.dataset.s,tc=sp._tc||(sp._tc={});el.innerHTML=tc[tk]||(tc[tk]=build(sp,el.dataset.m,el.dataset.s));el._k={};el.querySelectorAll('[data-k]').forEach(x=>el._k[x.dataset.k]=x);el._p=[];el.querySelectorAll('[data-p]').forEach(x=>el._p[+x.dataset.p]=x)}
+function fit(el){const sp=el._sp,bk=FEM?'bbf':'bbm';const fl=el.querySelector('.fl');if(fl)fl.style.display='none';if(sp[bk]===undefined){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;try{for(let i=0;i<8;i++){apply(el,sp,fk(poseAt(sp,i/8)));const b=el.getBBox();if(!b.width)throw 0;x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.width);y1=Math.max(y1,b.y+b.height)}
+  y1=Math.max(y1,150);x0-=12;x1+=12;sp.fx=[x0,x1];let w=x1-x0,h=y1-y0+10;if(w<h*.8){x0-=(h*.8-w)/2;w=h*.8}const mh=Math.max(84,w*.42);if(h<mh){y0-=(mh-h)*.6;h=mh}sp[bk]=[F(x0-4),F(y0-6),F(w+8),F(h)].join(' ')}catch(e){sp[bk]=null}}
+ if(fl){fl.style.display='';if(sp.fx){fl.setAttribute('x1',F(sp.fx[0]));fl.setAttribute('x2',F(sp.fx[1]))}}if(sp[bk])el.setAttribute('viewBox',sp[bk])}
+function draw(el,u){if(!el._sp)el._sp=XS(el.dataset.x,el.dataset.n,el.dataset.m);FEM=el.dataset.sex?el.dataset.sex==='f':figF()==='f';const nw=!el._k||el._fem!==FEM;mount(el);if(nw)fit(el);apply(el,el._sp,fk(poseAt(el._sp,u)))}
+// solo se animan los muñecos que se ven; los estáticos (listas) se dibujan una vez al aparecer
+let raf=0,dirty=1;const t0=performance.now(),VIS=new Set(),OBS=new Set(),RM=matchMedia('(prefers-reduced-motion: reduce)');
+const io=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?VIS.add(e.target):VIS.delete(e.target);kick()},{rootMargin:'80px'}):null;
+function scan(){dirty=0;for(const el of OBS)if(!el.isConnected){OBS.delete(el);VIS.delete(el);io&&io.unobserve(el)}
+ document.querySelectorAll('svg.exa:not([data-o])').forEach(el=>{el.dataset.o=1;OBS.add(el);io?io.observe(el):VIS.add(el)})}
+function loop(now){raf=0;if(dirty)scan();let any=0;const still=RM.matches,fz=figF()==='f';
+ for(const el of VIS){if(!el.isConnected){VIS.delete(el);continue}if(!el._sp)el._sp=XS(el.dataset.x,el.dataset.n,el.dataset.m);const n=el._sp.f.length;
+  if(still||el.classList.contains('st')){if(!el._k||el._fem!==(el.dataset.sex?el.dataset.sex==='f':fz))draw(el,.5/n);if(!still&&io){io.unobserve(el);VIS.delete(el)}continue}
+  const per=(el._sp.d||2.6)*1000*n/2;draw(el,((now-t0)%per)/per);any=1}
+ if(any)raf=requestAnimationFrame(loop)}
 function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+new MutationObserver(()=>{dirty=1;kick()}).observe(document.documentElement,{childList:true,subtree:true});
 return {LN,P,fk,mix,poseAt,draw,kick,D}})();
 const XS=(()=>{const D=XA.D,P=XA.P;const S=o=>Object.assign({},D,o);
 const FL=[['l',8,150,192,150,2,'fl']];
 const rad=Math.PI/180;
+const ik=(H,A,l1,l2,s=1)=>{const dx=A[0]-H[0],dy=A[1]-H[1],D=Math.min(Math.hypot(dx,dy),l1+l2-.01),b=Math.atan2(dy,dx),k=Math.acos(Math.max(-1,Math.min(1,(l1*l1+D*D-l2*l2)/(2*l1*D))));const a1=b-s*k,E=[H[0]+Math.cos(a1)*l1,H[1]+Math.sin(a1)*l1];return [a1/rad,Math.atan2(A[1]-E[1],A[0]-E[0])/rad]};
 // escenografía
 const bench=(x1,x2,y)=>[['r',x1,y,x2-x1,7,3.5,'p'],['l',x1+9,y+7,x1+9,150,4,'k'],['l',x2-9,y+7,x2-9,150,4,'k']];
 const backPad=(hx,hy,T,len=56,off=9.5)=>{const d=[Math.cos(T*rad),Math.sin(T*rad)],b=[Math.cos((T-90)*rad),Math.sin((T-90)*rad)];const a=[hx-d[0]*6+b[0]*off,hy-d[1]*6+b[1]*off],e=[hx+d[0]*len+b[0]*off,hy+d[1]*len+b[1]*off];return [['l',+a[0].toFixed(1),+a[1].toFixed(1),+e[0].toFixed(1),+e[1].toFixed(1),8,'p']]};
@@ -677,18 +796,19 @@ const benchPress=(eq,inc=0,narrow)=>{const T=180+inc,hx=inc>0?126:inc<0?130:128,
  const s=inc===0?bench(58,138,113):inc>0?[...seat(hx,hy,28),...backPad(hx,hy,T)]:[...backPad(hx,hy,T,62),['l',hx+10,hy+10,hx+30,hy+20,8,'p'],['l',hx-20,hy+14,hx-20,150,4,'k'],['l',hx+20,hy+18,hx+20,150,4,'k']];
  return sp(f,eq==='db'?[db(2),db(1)]:[pl('ha1',14)],s)};
 const flyLying=(eq)=>{const f=[S({T:180,A:[-88,-90],at:['hip',128,106]}),S({T:180,A:[100,90,.22,.3],at:['hip',128,106]})];return sp(f,eq==='db'?[db(2),db(1)]:[],bench(58,138,113))};
-const seatedPushMachine=()=>sp([SIT(92,110,{A:[125,8]}),SIT(92,110,{A:[14,8]})],[['lever',[118,22],'ha1',5],['hdl','ha1']],[...seat(92,110,28),['l',80,112,80,62,8,'p'],...stack(160)]);
+const seatedPushMachine=()=>sp([SIT(92,110,{A:[125,8]}),SIT(92,110,{A:[14,8]})],[['lever',[98,22],'ha1',5],['hdl','ha1']],[...seat(92,110,28),['l',80,112,80,62,8,'p'],['l',70,150,70,18,5,'m'],['l',68,20,152,20,5,'m'],['c',98,22,4,'k'],...stack(150,20)]);
 const pushup=(feetUp)=>{const ty=feetUp?118:146;const mk=(T,A)=>S({T,A,L:[T+180,T+180,T+270],at:['to1',30,ty]});
  return sp([mk(feetUp?-9:-22,[90,90]),mk(feetUp?-2:-14.5,[150,58])],[],feetUp?box(10,118,34,32):[])};
-const dips=(assist,benchDip)=>{if(benchDip){const f=[S({T:-80,A:[115,90],L:[5,85,0],at:['ha1',70,108]}),S({T:-80,A:[160,55],L:[-15,62,0],at:['ha1',70,108]})];return sp(f,[],[['r',40,108,40,7,3,'p'],['l',48,115,48,150,4,'k'],['l',74,115,74,150,4,'k']])}
- const f=[S({T:-82,A:[92,90],L:[100,125,10],at:['ha1',104,82]}),S({T:-60,A:[140,62],L:[110,130,20],at:['ha1',104,82]})];
- return sp(f,assist?[['lever',[150,140],'kn1',4,6]]:[],[['l',104,82,104,150,4,'m'],['c',104,82,3.6,'k'],...(assist?stack(166):[])])};
+const dips=(assist,benchDip)=>{if(benchDip){const f=[S({T:-84,A:[100,90],L:[18,62,0],at:['ha1',74,108]}),S({T:-80,A:[175,85],L:[2,38,0],at:['ha1',74,108]})];return sp(f,[],[['r',28,108,50,7,3,'p'],['l',36,115,36,150,4,'k'],['l',70,115,70,150,4,'k']])}
+ const L0=assist?[92,178,178]:[104,150,30],L1=assist?[96,178,178]:[110,158,40];const f=[S({T:-84,A:[92,90],L:L0,at:['ha1',104,64]}),S({T:-66,A:[165,86],L:L1,at:['ha1',104,64]})];
+ return sp(f,assist?[['lever',[150,138],['kn1',-1,-6],4,6]]:[],[['l',62,64,150,64,4,'m'],['l',68,64,68,150,4,'m'],['l',144,64,144,150,4,'m'],...(assist?[...stack(166),['l',150,138,166,138,4,'k']]:[])])};
 const pullup=(assist,sup)=>{const f=[S({T:-92,A:[-88,-90],L:[95,130,15],at:['ha1',100,20]}),S({T:-80,A:[75,sup?-95:-85],L:[100,135,20],at:['ha1',100,20]})];
  return sp(f,assist?[['lever',[150,140],'kn1',4,6]]:[],[...bar(100,20),...(assist?stack(166):[])],{d:2.8,vb:'0 -14 200 174'})};
 const pulldown=(narrow)=>sp([SIT(96,110,{A:[-84,-88]}),SIT(96,110,{T:-98,A:[95,-72]})],[['cable',[100,10],'ha1'],['hdl','ha1',0,90]],[...seat(96,110,30),['l',134,94,134,102,9,'p'],['l',100,10,100,4,3,'k'],...stack(168,6)]);
 const rowBent=(eq,tbar)=>{const f=[S({T:-25,A:[92,90],L:[60,112,0]}),S({T:-25,A:[195,92],L:[60,112,0]})];
  return sp(f,tbar?[['lever',[18,146],'ha1',3.5],pl(['ha1',0,0],11)]:eq==='db'?[db(1)]:[pl('ha1',14)])};
-const rowDb=()=>{const f=[S({T:-6,A:[92,90],B:[92,92],L:[55,105,0],M:[120,180,0],at:['an1',130,146]}),S({T:-6,A:[200,95],B:[92,92],L:[55,105,0],M:[120,180,0],at:['an1',130,146]})];return sp(f,[db(1)],bench(40,104,110))};
+const rowDb=()=>{const mk=A=>S({T:-13,A,B:[90,90],L:[88,92,0],M:[90,180,180],at:['hip',84,73]});return sp([mk([92,90]),mk([200,95])],[db(1)],bench(60,142,114))};
+const rowMach=()=>{const b=SIT(78,108,{T:-80,L:[2,88,0]});return sp([S({...b,A:[4,6]}),S({...b,A:[172,-6]})],[['lever',[112,12],'ha1',5],['hdl','ha1']],[...seat(78,108,26),['l',112,12,152,12,5,'m'],['l',150,12,150,150,5,'m'],['l',100,76,150,76,4,'m'],['r',93,54,9,36,4,'p'],['l',118,146,146,146,5,'k'],['c',112,12,4,'k']])};
 const rowSeated=(mach)=>{const f=[S({T:-75,A:[-5,-5],L:[-8,30,-80],at:['hip',70,128]}),S({T:-96,A:[160,-2],L:[-8,30,-80],at:['hip',70,128]})];
  return sp(f,mach?[['lever',[150,60],'ha1',5],['hdl','ha1']]:[['cable',[178,118],'ha1'],['hdl','ha1']],mach?[['r',56,136,30,6,3,'p'],['l',70,142,70,150,4,'k'],['l',118,70,118,92,9,'p'],...stack(170)]:[['r',52,134,40,6,3,'p'],['l',62,140,62,150,4,'k'],['l',84,140,84,150,4,'k'],['l',150,104,150,140,4,'m'],...stack(172)])};
 const invRow=()=>{const mk=(T,A)=>S({T,A,L:[T+180,T+180,T+270],at:['ha1',70,72]});return sp([mk(192.8,[-90,-90]),mk(214,[120,-60])],[],[['c',70,72,3.6,'k'],['l',70,72,60,72,3,'m'],['l',60,66,60,150,4,'m']])};
@@ -696,16 +816,18 @@ const straightArm=()=>sp([S({T:-75,A:[-40,-38],L:[95,85,0]}),S({T:-75,A:[95,95],
 const deadlift=(eq,sumo)=>{const a=sumo?S({T:-60,A:[92,90],L:[25,110,0]}):S({T:-32,A:[92,90],L:[38,108,0]});return sp([a,S({A:[92,88]})],[eq==='db'?db(1):pl('ha1',14)],[],{h:.25})};
 const rdl=(eq)=>sp([S({A:[92,88]}),S({T:-12,A:[90,90],L:[78,98,0]})],[eq==='db'?db(1):pl('ha1',14)]);
 const goodMorning=()=>sp([S({A:[150,-40]}),S({T:-12,A:[110,-10],L:[80,98,0]})],[pl(['sh',-7,2],14)]);
-const hyper=()=>{const mk=T=>S({T,A:[T+120,T+150],L:[150,150,240],at:['hip',95,96]});return sp([mk(5),mk(-30)],[],[['l',90,104,122,104,8,'p'],['l',100,108,100,150,4,'k'],['l',60,128,46,138,7,'p'],['l',100,110,56,132,4,'k']])};
-const shrug=(eq)=>sp([S({A:[92,88]}),S({sy:-6,A:[92,88]})],[eq==='db'?db(1):pl('ha1',14)],[],{d:1.8});
+const hyper=()=>{const mk=T=>S({T,A:[T+165,T-15],L:[135,135,45],at:['hip',104,82]});return sp([mk(-45),mk(48)],[],[['l',110,88,84,114,8,'p'],['l',97,104,97,150,4,'k'],['c',49,130,3.4,'p'],['l',46,134,60,148,4,'p'],['l',50,148,110,148,3,'k']],{d:2.8})};
+const shrug=(eq)=>sp([S({...STF,A:[86,90]}),S({...STF,sy:5,A:[86,90]})],eq==='db'?[db(1),db(2)]:[['bar','ha1','ha2',22]],[],{d:1.8});
 const facePull=()=>sp([S({A:[-8,-6]}),S({A:[195,-70]})],[['cable',[178,30],'ha1'],['hdl','ha1']],stack(172,10));
 const ohp=(eq,seated,mach)=>{const base=seated?SIT(96,110,{}):S({});const f=[Object.assign({},base,{A:[100,-88]}),Object.assign({},base,{A:[-86,-90]})];
- const p=mach?[['lever',[50,70],'ha1',5],['hdl','ha1']]:eq==='db'?[db(2),db(1)]:[pl('ha1',14)];return sp(f,p,seated?[...seat(96,110,28),...backPad(96,110,-92,52)]:[])};
-const latRaise=(eq)=>{const f=[S({...STF,A:[84,88]}),S({...STF,A:[-4,-2]})];
- const p=eq==='polea'?[['cable',[100,146],'ha1'],['cable',[100,146],'ha2'],['hdl','ha1'],['hdl','ha2']]:eq==='maquina'?[['padl','el1','ha1',8],['padl','el2','ha2',8]]:[db(1),db(2)];
- return sp(f.map(x=>eq==='maquina'?{...x,A:[x.A[0],90,1,.4]}:x),p,eq==='polea'?[['r',94,136,12,14,2,'m']]:eq==='maquina'?[['r',88,73,24,10,3,'p']]:[])};
+ const p=mach?[['lever',[40,37],'ha1',5],['hdl','ha1']]:eq==='db'?[db(2),db(1)]:[pl('ha1',14)];return sp(f,p,seated?[...(mach?[['l',40,37,40,150,5,'m'],['l',40,140,82,140,4,'k'],['c',40,37,4,'k']]:[]),...seat(96,110,28),...backPad(96,110,-92,52)]:[])};
+const latRaise=(eq)=>{if(eq==='maquina'){const b={...SIT(100,99),v:'f',L:[80,92,0,.35,1,.6]};const f=[S({...b,A:[84,90,1,.4]}),S({...b,A:[-6,-6,1,.4]})];
+  return sp(f,[['lever',[110,58],'el1',4],['lever',[90,58],'el2',4],['pad',['el1',4,0],4.5],['pad',['el2',-4,0],4.5],['hdl','ha1'],['hdl','ha2']],[['r',86,58,28,48,6,'p'],['r',80,106,40,7,3,'p'],['l',100,113,100,150,4,'k'],['l',72,40,128,40,5,'m'],['l',72,40,72,150,4,'m'],['l',128,40,128,150,4,'m']])}
+ const f=[S({...STF,A:[84,88]}),S({...STF,A:[-4,-2]})];
+ const p=eq==='polea'?[['cable',[100,146],'ha1'],['cable',[100,146],'ha2'],['hdl','ha1'],['hdl','ha2']]:[db(1),db(2)];
+ return sp(f,p,eq==='polea'?[['r',94,136,12,14,2,'m']]:[])};
 const frontRaise=()=>sp([S({A:[88,88]}),S({A:[-8,-8]})],[db(2),db(1)]);
-const rearFly=(mach)=>{if(mach){const f=[S({...SIT(100,99),v:'f',A:[180,-90,.45],L:[80,92,0,.35,1,.6]}),S({...SIT(100,99),v:'f',A:[0,-90],L:[80,92,0,.35,1,.6]})];return sp(f,[['padl','el1','ha1',8],['padl','el2','ha2',8]],[['r',86,58,28,48,6,'p'],['r',80,106,40,7,3,'p'],['l',100,113,100,150,4,'k']])}
+const rearFly=(mach)=>{if(mach){const b={...SIT(100,99),v:'b',L:[80,92,0,.35,1,.6]};const f=[S({...b,A:[158,158,.26,.26]}),S({...b,A:[0,2]})];return sp(f,[['lever',[100,42],'ha1',4],['lever',[100,42],'ha2',4],['hdl','ha1'],['hdl','ha2']],[['r',92,22,16,128,4,'m'],['r',84,42,32,18,6,'p'],['r',80,106,40,7,3,'p'],['l',100,113,100,150,4,'k']])}
  return sp([S({T:-15,A:[92,90],L:[70,105,0]}),S({T:-15,A:[100,100,.32,.4],L:[70,105,0]})],[db(2),db(1)])};
 const uprightRow=()=>sp([S({...STF,A:[100,80]}),S({...STF,A:[-28,150]})],[['bar','ha1','ha2',24]]);
 const curl=(eq,o={})=>{const base=o.base||S({});const f=[Object.assign({},base,{A:o.a||[93,90]}),Object.assign({},base,{A:o.b||[82,-78]})];
@@ -713,7 +835,7 @@ const curl=(eq,o={})=>{const base=o.base||S({});const f=[Object.assign({},base,{
 const tricepsCable=(rope)=>sp([S({T:-82,A:[100,-30]}),S({T:-82,A:[100,92]})],[['cable',[140,10],'ha1'],['hdl','ha1']],stack(150,4));
 const tricepsOver=()=>sp([S({T:-80,A:[-80,140]}),S({T:-80,A:[-80,-80]})],[['cable',[30,140],'ha1'],['hdl','ha1']],stack(16,10));
 const skull=(eq)=>sp([SUP(128,106,{A:[-100,-100]}),SUP(128,106,{A:[-100,150]})],eq==='db'?[db(2),db(1)]:[pl('ha1',12)],bench(58,138,113));
-const kickback=()=>sp([S({T:-18,A:[168,90],L:[70,105,0]}),S({T:-18,A:[168,172],L:[70,105,0]})],[db(1)]);
+const kickback=()=>{const mk=A=>S({T:-13,A,B:[90,90],L:[88,92,0],M:[90,180,180],at:['hip',84,73]});return sp([mk([167,90]),mk([167,170])],[db(1)],bench(60,142,114))};
 const wristCurl=()=>sp([SIT(96,110,{T:-75,A:[55,8]}),SIT(96,110,{T:-75,A:[55,-14]})],[db(1)],seat(96,110,28),{d:1.6});
 const walk=(arms,eq,d=1.4)=>sp([S({A:arms||[92,88],L:[70,110,0],M:[112,80,0]}),S({A:arms||[92,88],L:[112,80,0],M:[70,110,0]})],eq?[db(2),db(1)]:[],[],{d,h:0});
 const squat=(kind)=>{const deep={T:-50,L:[8,118,0]};const up={};let A=[150,-40],p=[pl(['sh',-7,2],14)],s=[];
@@ -724,14 +846,15 @@ const squat=(kind)=>{const deep={T:-50,L:[8,118,0]};const up={};let A=[150,-40],
  if(kind==='hack'){return sp([S({T:-112,A:[100,-60],L:[100,82,-20],at:['an1',128,134]}),S({T:-112,A:[100,-60],L:[20,102,-20],at:['an1',128,134]})],[['padl',['hip',-10,-4],['sh',-10,6],8],['pad',['sh',-1,5],5]],[['l',40,150,96,12,4,'m'],['l',118,140,150,128,6,'p'],['l',140,132,140,150,4,'k']])}
  const f=[S({A,...up}),S({A:kind==='bw'?[2,0]:A,...deep})];return sp(f,p,s)};
 const bulgarian=()=>sp([S({T:-88,A:[92,88],L:[60,110,0],M:[118,150,180],at:['an1',120,146]}),S({T:-80,A:[92,88],L:[10,112,0],M:[100,165,180],at:['an1',120,146]})],[db(2),db(1)],box(24,114,30,36));
-const sissy=()=>sp([S({}),S({T:-115,A:[0,0],L:[-20,130,40],at:['to1',111,146]})],[],[]);
-const legPress=()=>{const f=[S({T:-140,A:[60,40],L:[-25,15,-60],at:['hip',70,118]}),S({T:-140,A:[60,40],L:[-75,30,-50],at:['hip',70,118]})];return sp(f,[['padl',['to1',-3,0],['an1',-3,0],14]],[...backPad(70,118,-140,50),['r',56,126,30,6,3,'p'],['l',60,132,60,150,4,'k'],['l',120,150,190,40,3,'m']])};
+const sissy=()=>sp([S({A:[70,0],at:['to1',111,146]}),S({T:-142,A:[-28,-28],L:[36,132,50],at:['to1',111,146]})],[],[],{d:2.4});
+const legPress=()=>{const H=[66,122],d=[Math.cos(-40*rad),Math.sin(-40*rad)];const mk=D=>{const [a,b]=ik(H,[H[0]+d[0]*D,H[1]+d[1]*D],37,36,1);return S({T:-150,A:[70,30],L:[a,b,-130],at:['hip',H[0],H[1]]})};
+ return sp([mk(64),mk(36)],[['slab','fp1',28,50,4]],[...backPad(66,122,-150,52),['r',50,128,32,6,3,'p'],['l',62,134,62,150,4,'k'],['l',95,104,155,54,4,'m'],['l',128,77,128,150,4,'k'],['l',40,150,150,150,4,'k']])};
 const legExt=()=>sp([SIT(92,110,{L:[0,92,0]}),SIT(92,110,{L:[0,-2,-90]})],[['lever',[130,112],'an1',3.5,5]],[...seat(92,110,30),['l',80,112,80,64,8,'p']]);
 const lunge=(eq)=>sp([S({A:[92,88],at:['an1',112,146]}),S({T:-90,A:[92,88],L:[10,95,0],M:[100,175,40],at:['an1',130,146]})],eq?[db(2),db(1)]:[]);
 const stepUp=()=>sp([S({L:[0,95,0],M:[60,115,0],at:['an1',120,120]}),S({L:[90,90,0],M:[95,100,0],at:['an1',120,120]})],[db(2),db(1)],box(96,120,56,30));
 const hamCurl=(lying)=>{if(lying){const mk=(sh)=>S({T:0,A:[160,10],L:[180,sh,sh+90],at:['hip',100,104]});return sp([mk(180),mk(-60)],[['pad',['an1',0,-4],5]],bench(52,150,112))}
  return sp([SIT(80,110,{L:[0,0,-90]}),SIT(80,110,{L:[0,105,15]})],[['pad',['an1',0,0],5]],[...seat(80,110,30),['l',68,112,68,64,8,'p'],['l',100,100,130,100,7,'p']])};
-const nordic=()=>{const mk=(T)=>S({T,A:[T+150,T+150],L:[T+180,180,180],at:['kn1',80,144]});return sp([mk(-90),mk(-25)],[],[['r',62,144,40,6,3,'p'],['pad',[60,140],0]])};
+const nordic=()=>{const mk=(T)=>S({T,A:[T+150,T+150],L:[T+180,180,180],at:['kn1',80,144]});return sp([mk(-90),mk(-25)],[],[['r',50,144,52,6,3,'p'],['l',38,150,38,136,4,'k'],['c',42,137.6,3.8,'p']])};
 const hipThrust=(eq)=>{const mk=(T,L)=>S({T,A:[60,-110],L,at:['sh',74,104]});const f=[mk(198,[-30,92,0]),mk(180,[2,95,0])];
  const p=eq==='bb'?[pl(['hip',12,0],14)]:eq==='db'?[['db',['hip',9,0]]]:eq==='maq'?[['pad',['hip',10,0],6],['lever',[150,90],['hip',10,0],5]]:[];
  return sp(f,p,[['r',40,104,40,8,3,'p'],['l',50,112,50,150,4,'k'],['l',70,112,70,150,4,'k']])};
@@ -742,7 +865,7 @@ const abd=(open)=>{const a=S({...SIT(100,99),v:'f',A:[100,60],L:[84,90,0,.4,1,.6
 const bandAbd=()=>sp([S({...STF,A:[92,90],L:[92,90,0,1,1,.6]}),S({...STF,A:[92,90],L:[70,90,0,1,1,.6],M:[92,90,0,1,1,.6]})],[['band','kn1','kn2']],[],{d:1.8});
 const calf=(kind)=>{if(kind==='sit'){const mk=a=>SIT(80,108,{L:[0,90,a],at:['to1',124,140]});return sp([mk(0),mk(-40)],[['pad',['kn1',0,-6],5]],[...seat(80,108,30),['r',112,140,30,10,2,'p']],{d:1.6})}
  const mk=a=>S({A:kind==='maq'?[130,-40]:[92,88],L:[90,90,a],at:['to1',111,138]});return sp([mk(20),mk(-30)],kind==='db'?[db(2),db(1)]:kind==='maq'?[['pad',['sh',-2,4],6]]:[],[['r',100,138,34,12,2,'p'],...(kind==='maq'?stack(30,10):[])],{d:1.6})};
-const plank=(side)=>{if(side){const f=S({v:'f',T:-25,A:[90,90],B:[-80,-90],L:[155,155,240,1,1,.6],M:[155,155,240,1,1,.6],at:['ha2',150,146]});return sp([f,{...f,T:-31}],[],[],{d:2.6})}
+const plank=(side)=>{if(side){const mk=T=>S({v:'f',T,A:[90,0,1,.45],B:[2*T+90,2*T+90],L:[T+180,T+180,0],M:[T+180,T+180,0],at:['el1',140,145]});return sp([mk(-12),mk(-17)],[],[],{d:2.6})}
  const mk=T=>S({T,A:[90,0],L:[T+180,T+180,T+270],at:['to1',40,146]});return sp([mk(-12),mk(-14)],[],[],{d:2.4})};
 const crunch=()=>{const mk=(T,A)=>S({T,A,L:[-50,95,0],at:['hip',110,140]});return sp([mk(180,[200,-30]),mk(212,[235,-10])],[],[],{d:1.8})};
 const cableCrunch=()=>{const mk=T=>S({T,A:[T+30,T+110],L:[90,0,90],at:['kn1',110,144]});return sp([mk(-80),mk(-15)],[['cable',[120,10],'ha1']],[['l',120,10,120,4,3,'k']])};
@@ -755,20 +878,20 @@ const hollow=()=>{const mk=(T)=>S({T,A:[T,T],L:[540-T,540-T,540-T],at:['hip',100
 const burpee=()=>sp([S({}),S({T:-30,A:[80,90],L:[20,120,0]}),S({T:-12,A:[90,90],L:[168,168,258],at:['ha1',122,146]}),S({T:-30,A:[80,90],L:[20,120,0]}),S({A:[-80,-85],L:[95,92,30],at:['an1',100,136]})],[],[],{d:1.1,h:.05});
 const run=(tread,d=.9)=>sp([S({T:-80,A:[60,-30],B:[125,60],L:[55,95,-5],M:[115,150,60],at:['hip',100,74]}),S({T:-80,A:[125,60],B:[60,-30],L:[115,150,60],M:[55,95,-5],at:['hip',100,70]})],[],tread?[['r',40,144,130,6,3,'p'],['l',150,144,160,60,3,'m'],['l',160,60,140,60,4,'m']]:[],{d,h:0});
 const bike=()=>{const pp=[[-15,60],[20,105],[-10,140],[-40,95]];const f=pp.map(([a,b],i)=>SIT(88,94,{T:-75,A:[5,40],L:[a,b,0],M:pp[(i+2)%4].concat(0)}));return sp(f,[],[['r',72,100,28,6,3,'p'],['l',86,106,96,138,4,'k'],['c',112,128,12,'m'],['l',96,138,150,140,4,'k'],['l',150,140,140,60,4,'k'],['l',140,60,126,60,4,'k']],{d:.5,h:0})};
-const ellip=()=>sp([S({T:-85,A:[-20,-40],B:[40,-20],L:[70,110,0],M:[100,85,0],at:['an1',110,138]}),S({T:-85,A:[40,-20],B:[-20,-40],L:[100,85,0],M:[70,110,0],at:['an1',110,138]})],[],[['l',60,140,160,140,6,'p'],['l',150,140,140,40,4,'m']],{d:1.1,h:0});
+const ellip=()=>sp([S({T:-85,A:[-20,-40],B:[40,-20],L:[70,110,0],M:[100,85,0],at:['an1',110,138]}),S({T:-85,A:[40,-20],B:[-20,-40],L:[100,85,0],M:[70,110,0],at:['an1',110,138]})],[['lever',[146,96],'ha2',3],['slab','fp2',18,0,3],['slab','fp1',18,0,3],['lever',[146,96],'ha1',3]],[['l',60,146,160,146,6,'p'],['l',150,146,140,40,4,'m'],['c',146,96,3,'k']],{d:1.1,h:0});
 const rower=()=>{const mk=(T,A,L,x)=>S({T,A,L,at:['hip',x,128]});return sp([mk(-60,[0,0],[-55,75,-80],95),mk(-105,[150,0],[-5,5,-80],65)],[['cable',[170,118],'ha1']],[['l',30,136,190,136,4,'k'],['r',55,132,48,4,2,'p'],['c',172,118,10,'m']],{d:1.5,h:.05})};
-const climber=()=>sp([S({A:[-10,-20],L:[40,110,0],M:[95,90,0],at:['hip',100,70]}),S({A:[-10,-20],L:[95,90,0],M:[40,110,0],at:['hip',100,70]})],[],[['l',140,20,140,150,4,'m'],['l',120,40,150,40,4,'m']],{d:1.2,h:0});
+const climber=()=>sp([S({A:[60,-10],L:[40,110,0],M:[95,90,0],at:['hip',100,70]}),S({A:[60,-10],L:[95,90,0],M:[40,110,0],at:['hip',100,70]})],[],[['r',78,146,32,4,1.5,'p'],['r',106,131,40,19,2,'p'],['l',106,140,146,140,1,'k'],['l',146,40,146,150,4,'m'],['l',116,44,150,44,4,'m'],['r',138,30,16,12,3,'m']],{d:1.2,h:0});
 const rope=()=>{const a=S({...STF,A:[75,40],ry:-24}),b=S({...STF,A:[75,40],ry:166,at:['hip',100,66]});return sp([a,b],[['rope']],[],{d:.45,h:0})};
 // ---------- mapa ejercicio -> muñeco ----------
 const M={
 press_banca:()=>benchPress('bb'),press_banca_manc:()=>benchPress('db'),press_inclinado:()=>benchPress('bb',35),press_inclinado_manc:()=>benchPress('db',35),press_declinado:()=>benchPress('bb',-15),press_cerrado:()=>benchPress('bb',0,1),
 press_pecho_maq:seatedPushMachine,aperturas_manc:()=>flyLying('db'),
 aperturas_polea:()=>sp([S({...STF,A:[-25,-10]}),S({...STF,A:[115,135]})],[['cable',[26,22],'ha1'],['cable',[174,22],'ha2'],['hdl','ha1'],['hdl','ha2']],[['r',18,10,14,140,3,'m'],['r',168,10,14,140,3,'m']]),
-pec_deck:()=>sp([S({...SIT(100,99),v:'f',A:[0,-90],L:[80,92,0,.35,1,.6]}),S({...SIT(100,99),v:'f',A:[180,-90,.45],L:[80,92,0,.35,1,.6]})],[['padl','el1','ha1',8],['padl','el2','ha2',8]],[['r',86,58,28,48,6,'p'],['r',80,106,40,7,3,'p'],['l',100,113,100,150,4,'k']]),
+pec_deck:()=>sp([S({...SIT(100,99),v:'f',A:[0,-90],L:[80,92,0,.35,1,.6]}),S({...SIT(100,99),v:'f',A:[180,-90,.45],L:[80,92,0,.35,1,.6]})],[['lever',[113,34],'el1',4],['lever',[87,34],'el2',4],['padl','el1','ha1',8],['padl','el2','ha2',8]],[['l',58,32,142,32,5,'m'],['l',60,32,60,150,4,'m'],['l',140,32,140,150,4,'m'],['r',86,58,28,48,6,'p'],['r',80,106,40,7,3,'p'],['l',100,113,100,150,4,'k']]),
 flexiones:()=>pushup(),flexiones_pies_elevados:()=>pushup(1),fondos:()=>dips(),fondos_asistidos:()=>dips(1),fondos_banco:()=>dips(0,1),
 pullover_manc:()=>sp([SUP(128,106,{A:[-90,-90]}),SUP(128,106,{A:[175,175]})],[['db',['ha1',0,0]]],bench(58,138,113)),
 dominada:()=>pullup(),dominada_supina:()=>pullup(0,1),dominada_asistida:()=>pullup(1),jalon_polea:()=>pulldown(),jalon_estrecho:()=>pulldown(1),
-remo_barra:()=>rowBent('bb'),remo_manc:rowDb,remo_maquina:()=>rowSeated(1),remo_polea:()=>rowSeated(),remo_t:()=>rowBent('bb',1),remo_invertido:invRow,pullover_polea:straightArm,
+remo_barra:()=>rowBent('bb'),remo_manc:rowDb,remo_maquina:rowMach,remo_polea:()=>rowSeated(),remo_t:()=>rowBent('bb',1),remo_invertido:invRow,pullover_polea:straightArm,
 peso_muerto:()=>deadlift('bb'),peso_muerto_sumo:()=>deadlift('bb',1),hiperextension:hyper,encogimientos_manc:()=>shrug('db'),encogimientos_barra:()=>shrug('bb'),face_pull:facePull,
 press_militar:()=>ohp('bb'),press_militar_manc_sentado:()=>ohp('db',1),press_hombro_maq:()=>ohp('bb',1,1),press_arnold:()=>ohp('db',1),
 elev_lateral:()=>latRaise('db'),elev_lateral_polea:()=>latRaise('polea'),elev_lateral_maq:()=>latRaise('maquina'),elev_frontal:frontRaise,pajaro_manc:()=>rearFly(),pajaro_maquina:()=>rearFly(1),remo_al_menton:uprightRow,
@@ -801,25 +924,24 @@ const BYM={pecho:'press_banca_manc',espalda:'remo_manc',hombro:'press_militar_ma
 const C={};
 function pick(id,name,mus){if(M[id])return id;const n=String(name||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');for(const [r,k] of KW)if(r.test(n))return k;return BYM[mus]||'sentadilla_pc'}
 return function(id,name,mus){const k=pick(id,name,mus);if(!C[k])C[k]=M[k]();return C[k]}})();
-const exFig=(x,c='')=>`<svg class="exa ${c}" data-x="${esc(x.id||'')}" data-n="${esc(x.name||'')}" data-m="${esc(x.muscle||'')}" viewBox="0 0 200 160" aria-hidden="true"></svg>`;
-/* figura femenina: deformación de proporciones + pelo */
-const FEMK=[[0,1],[52,.96],[64,.86],[90,.88],[112,.9],[150,.86],[172,.84],[196,.98],[220,1.1],[250,1.08],[290,1.02],[315,.97],[389,.94],[400,.94]];
-const femk=y=>{for(let i=1;i<FEMK.length;i++)if(y<=FEMK[i][0]){const [y0,k0]=FEMK[i-1],[y1,k1]=FEMK[i];return k0+(k1-k0)*(y-y0)/(y1-y0)}return .94};
-const fwarp=d=>d.replace(/([MLCQ])([^MLCQZ]*)/g,(m,c,a)=>{const n=a.trim().split(/[\s,]+/).filter(Boolean).map(Number);const o=[];for(let i=0;i<n.length;i+=2){const x=n[i],y=n[i+1];o.push(+(100+(x-100)*femk(y)).toFixed(1),y)}return c+o.join(' ')+' '});
-let BFEMC=null;
-function BX(){if(figF()!=='f')return {SIL,front:BMAP.front,back:BMAP.back,fd:BFD,bd:BBD,hf:'',hf2:'',hb:''};
- if(!BFEMC){const W=ds=>ds.map(fwarp);const sl=fwarp(SILL);
-  BFEMC={SIL:`<ellipse cx="100" cy="30" rx="13.2" ry="16.5"/><path d="${fwarp('M93 42 L107 42 L108.5 60 L91.5 60 Z')}"/><path d="${sl}"/><path d="${mir(sl)}"/>`,
-   front:BMAP.front.map(([k,ds])=>[k,W(ds)]),back:BMAP.back.map(([k,ds])=>[k,W(ds)]),
-   fd:[...W(BFD),'M73 101 C76 113 90 116 99 109'],bd:W(BBD),
-   hf:'<path d="M100 10 C83 10 81 24 82 36 C82 50 79 62 76 72 C82 75 89 71 92 60 L108 60 C111 71 118 75 124 72 C121 62 118 50 118 36 C119 24 117 10 100 10 Z"/>',
-   hf2:'<path d="M100 11.5 C89 11.5 85.5 18 86 27 C90 20.5 95 17.5 101 18 C107 18.5 111.5 22 114.2 27.5 C115 18 111 11.5 100 11.5 Z"/>',
-   hb:'<path d="M100 11 C85 11 84 23 85 35 C85 50 86 62 88 73 C94 78 106 78 112 73 C114 62 115 50 115 35 C116 23 115 11 100 11 Z"/><path d="M100 18 L100 70" stroke="var(--body)" stroke-width=".8" fill="none" opacity=".5"/>'}}
- return BFEMC}
+const exFig=(x,c='')=>`<svg class="exa ${c}" data-x="${esc(x.id||'')}" data-n="${esc(x.name||'')}" data-m="${esc(x.muscle||'')}" data-s="${esc((x.sec||[]).join(','))}" viewBox="0 0 200 160" aria-hidden="true"></svg>`;
+/* figura femenina: deformación de proporciones (los brazos se desplazan sin abrirse) + pelo y pecho */
+const FEMK=[[0,.95],[56,.95],[64,.86],[82,.87],[100,.89],[124,.88],[150,.83],[172,.93],[190,1.04],[206,1.08],[232,1.07],[262,1.03],[286,.98],[322,.96],[396,.95]];
+const HAIRF_BACK='M100 3.6 C86 3.6 77.4 12 77.6 27 C77.8 42 77 58 72.6 72 C78.6 77 86.8 74.4 89.6 64 L90.4 50 C86 46 82.6 38 82.8 27 C83 19 89 12.6 100 12.6 Z';
+const HAIRF_TOP='M100 5 C88 5 80.4 12 80.2 25.4 C83.2 18.2 89 14.2 96 13.6 C97.6 13.5 99 13.6 100 13.8 Z';
+const HAIRF_B='M100 4 C86.5 4 79.4 12.4 79.6 27 C79.8 37 81.4 45 84.6 51 C87.6 57 90 63 92.2 70 C94 76 96.4 81 100 83 Z';
+const BUST='M74.2 104 C71.6 109.4 72 116.4 76.4 120.6 C81.6 125.4 90.4 125.8 96.8 121.8';
+const femk=y=>{for(let i=1;i<FEMK.length;i++)if(y<=FEMK[i][0]){const [y0,k0]=FEMK[i-1],[y1,k1]=FEMK[i];return k0+(k1-k0)*(y-y0)/(y1-y0)}return .95};
+const femx=(x,y)=>{const a=x>142?200-x:x;const k=a<58&&y>92?Math.min(1,(y-92)/10):0;const r=k*(a+7.2)+(1-k)*(100+(a-100)*femk(y));return x>142?200-r:r};
+const fwarp=d=>d.replace(/([MLCQ])([^MLCQZ]*)/g,(m,c,a)=>{const n=a.trim().split(/[\s,]+/).filter(Boolean).map(Number);const o=[];for(let i=0;i<n.length;i+=2)o.push(+femx(n[i],n[i+1]).toFixed(1),n[i+1]);return c+o.join(' ')+' '});
+const BXC={};
+function BX(){const f=figF()==='f'?'f':'m';if(BXC[f])return BXC[f];const W=f==='f'?fwarp:d=>d;const two=d=>d?`<path d="${d}"/><path d="${mir(d)}"/>`:'';const T=ds=>ds.map(d=>two(W(d))).join('');
+ return BXC[f]={sil:T([SILL,HEADL,EARL]),front:BMAP.front.map(([k,ds])=>[k,T(ds)]),back:BMAP.back.map(([k,ds])=>[k,T(ds)]),nf:T(BFN),nb:T(BBN),fd:T(f==='f'?[...BFD,BUST]:BFD),bd:T(BBD),
+  hfB:f==='f'?two(HAIRF_BACK):'',hfT:two(f==='f'?HAIRF_TOP:HAIRM_F),hb:two(f==='f'?HAIRF_B:HAIRM_B)}}
 function bodyMap(mus,scale,o){const X=BX();mus=mus||{};const mx=scale||Math.max(1,...Object.values(mus));const cf=o&&o.col;
- const fig=(dx,parts,deco,h1,h2)=>`<g transform="translate(${dx} 0)"><g class="hair">${h1||''}</g><g fill="var(--body)">${X.SIL}</g><g class="hair">${h2||''}</g>${parts.map(([k,ds])=>{const v=mus[k]||0;const l=Math.min(1,v/mx);const ps=ds.flatMap(d=>[d,mir(d)]).map(d=>`<path d="${d}"/>`).join('');
-  const cc=cf&&cf(k,v);return `<g class="mu${v?' on':''}"><title>${cc?cc.t:MUS[k]+(v?': '+fmtN(v)+' series':'')}</title><g fill="${cc?cc.c:v?'var(--acc)':'var(--body2)'}" fill-opacity="${cc?cc.a:v?(.32+.68*l).toFixed(2):1}">${ps}</g><g class="sh" fill="url(#bmsh)">${ps}</g></g>`}).join('')}<g class="dl">${deco.flatMap(d=>[d,mir(d)]).map(d=>`<path d="${d}"/>`).join('')}</g>${dx?`<g class="hair">${X.hb}</g>`:''}</g>`;
- return `<div class="bm"><svg viewBox="0 0 400 396" role="img" aria-label="Mapa de músculos trabajados, vista frontal y trasera"><defs><linearGradient id="bmsh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient></defs>${fig(0,X.front,X.fd,X.hf,X.hf2)}${fig(200,X.back,X.bd)}</svg><div class="bml"><span>Frente</span><span>Espalda</span></div>${o&&o.legend!=null?o.legend:'<div class="bmk">Menos <i style="opacity:.3"></i><i style="opacity:.55"></i><i style="opacity:.8"></i><i></i> Más</div>'}</div>`}
+ const fig=(dx,bk)=>`<g transform="translate(${dx} 0)">${bk?'':`<g class="hair">${X.hfB}</g>`}<g class="sil">${X.sil}</g><g class="mn">${bk?X.nb:X.nf}</g>${(bk?X.back:X.front).map(([k,ps])=>{const v=mus[k]||0;const l=Math.min(1,v/mx);
+  const cc=cf&&cf(k,v);return `<g class="mu${v?' on':''}"><title>${cc?cc.t:MUS[k]+(v?': '+fmtN(v)+' series':'')}</title><g fill="${cc?cc.c:v?'var(--acc)':'var(--body2)'}" fill-opacity="${cc?cc.a:v?(.32+.68*l).toFixed(2):1}">${ps}</g><g class="sh" fill="url(#bmsh)">${ps}</g></g>`}).join('')}<g class="dl">${bk?X.bd:X.fd}</g><g class="hair">${bk?X.hb:X.hfT}</g></g>`;
+ return `<div class="bm"><svg viewBox="0 0 400 396" role="img" aria-label="Mapa de músculos trabajados, vista frontal y trasera"><defs><radialGradient id="bmsh" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".16"/></radialGradient></defs>${fig(0)}${fig(200,1)}</svg><div class="bml"><span>Frente</span><span>Espalda</span></div>${o&&o.legend!=null?o.legend:'<div class="bmk">Menos <i style="opacity:.3"></i><i style="opacity:.55"></i><i style="opacity:.8"></i><i></i> Más</div>'}</div>`}
 function activeMus(){const a=S.active;let ex=a.exercises.map(e=>({...e,sets:e.sets.filter(s=>s.done)}));if(!ex.some(e=>e.sets.length))ex=a.exercises.map(e=>({...e,sets:e.sets.map(s=>({...s,done:true}))}));return wStats({start:a.start,end:a.start,exercises:ex}).mus}
 /* ============ render ============ */
 let rq=0;function scheduleRender(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;render()})}
@@ -827,6 +949,11 @@ function busy(el){const a=document.activeElement;return a&&el.contains(a)&&a.mat
 /* ============ animación ============ */
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPR='cubic-bezier(.32,.72,0,1)',BNC='cubic-bezier(.34,1.56,.64,1)',OUT='cubic-bezier(.4,0,1,1)';
+function confetti(){if(RM)return;try{const c=document.createElement('canvas');c.className='cft';const d=Math.min(2,devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*d;c.height=H*d;document.body.appendChild(c);const x=c.getContext('2d');x.scale(d,d);
+ const pr=document.createElement('i');document.body.appendChild(pr);const col=['--gym','--run','--gym2','--drop'].map(v=>{pr.style.color=`var(${v})`;return getComputedStyle(pr).color});col.push('#FFCC00','#FF9500');pr.remove();
+ const P=[];for(let i=0;i<110;i++){const L=i%2,a=(L?-60:-120)+(Math.random()-.5)*50;const v=9+Math.random()*9;P.push({x:L?W*.1:W*.9,y:H*.72,vx:Math.cos(a*Math.PI/180)*v*(L?1:1),vy:Math.sin(a*Math.PI/180)*v,r:Math.random()*6,s:5+Math.random()*5,w:Math.random()*.3+.1,c:col[i%col.length],sh:i%3})}
+ const t0=performance.now();const f=now=>{const t=(now-t0)/1000;x.clearRect(0,0,W,H);for(const p of P){p.vy+=.32;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.w;x.save();x.globalAlpha=Math.max(0,1-Math.max(0,t-1.4)/.8);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;if(p.sh)x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2*Math.abs(Math.cos(p.r*2))+1);else{x.beginPath();x.arc(0,0,p.s/2.6,0,7);x.fill()}x.restore()}
+  if(t<2.2)requestAnimationFrame(f);else c.remove()};requestAnimationFrame(f)}catch(e){}}
 function anim(el,kf,o){if(RM||!el||!el.animate)return Promise.resolve();try{return el.animate(kf,{duration:420,easing:SPR,...o}).finished.catch(()=>{})}catch(e){return Promise.resolve()}}
 let freshMain=true;
 function countUp(el){const v=+el.dataset.count;if(RM||!v)return;const t0=performance.now();const f=now=>{const p=Math.min(1,(now-t0)/750);el.textContent=Math.round(v*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)};el.textContent='0';requestAnimationFrame(f)}
@@ -834,6 +961,9 @@ function enterFx(root,stagger){if(RM||!root)return;
  if(stagger)[...root.children].slice(0,9).forEach((c,i)=>anim(c,[{opacity:0,transform:'translateY(18px) scale(.97)'},{opacity:1,transform:'none'}],{duration:560,delay:i*45,fill:'backwards'}));
  root.querySelectorAll('.bars div').forEach((b,i)=>anim(b,[{transform:'scaleY(0)'},{transform:'scaleY(1)'}],{duration:650,delay:150+i*30,easing:BNC,fill:'backwards'}));
  root.querySelectorAll('.hb .tr i').forEach((b,i)=>anim(b,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:700,delay:150+i*35,fill:'backwards'}));
+ root.querySelectorAll('.prog i').forEach((b,i)=>anim(b,[{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:900,delay:200+i*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'}));
+ root.querySelectorAll('.mcal .g7 i.g,.mcal .g7 i.r,.mcal .g7 i.gr').forEach((b,i)=>anim(b,[{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:180+i*28,easing:BNC,fill:'backwards'}));
+ root.querySelectorAll('.bm g.mu.on').forEach((b,i)=>anim(b,[{opacity:0},{opacity:1}],{duration:500,delay:120+Math.min(i,24)*22,fill:'backwards'}));
  root.querySelectorAll('.bm g.mu.on').forEach((b,i)=>anim(b,[{opacity:0,transform:'scale(.5)'},{opacity:1,transform:'none'}],{duration:600,delay:200+i*40,easing:BNC,fill:'backwards'}));
  root.querySelectorAll('.week i.on,.heat i.l1,.heat i.l2').forEach((b,i)=>anim(b,[{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:500,delay:200+i*40,easing:BNC,fill:'backwards'}));
  root.querySelectorAll('.trophy svg').forEach((b,i)=>anim(b,[{transform:'scale(0) rotate(-30deg)'},{transform:'none'}],{duration:650,delay:300+i*90,easing:BNC,fill:'backwards'}));
@@ -1189,9 +1319,9 @@ function monthGain(){const now=new Date();const m0=new Date(now.getFullYear(),no
 function monthCal(G){const now=new Date();const y=now.getFullYear(),m=now.getMonth();const td=day(now);const ran=new Set(S.runs.map(r=>day(r.start)));
  const lead=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();const cells=[];let ng=0,nr=0;for(let i=0;i<lead;i++)cells.push('<i class="x"></i>');
  for(let d=1;d<=n;d++){const k=day(new Date(y,m,d));const g=G.trained.has(k),r=ran.has(k);if(g)ng++;if(r)nr++;
-  cells.push(`<i class="${g&&r?'gr':g?'g':r?'r':''} ${k===td?'td':''} ${k>td?'fu':''}">${d}${k===td&&G.streak?`<b class="fire">🔥${G.streak}</b>`:''}</i>`)}
+  cells.push(`<i class="${g&&r?'gr':g?'g':r?'r':''} ${k===td?'td':''} ${k>td?'fu':''}">${d}${k===td&&G.streak?`<b class="fire"><em class="flm">🔥</em>${G.streak}</b>`:''}</i>`)}
  const mg=monthGain();const pc=mg?(mg.p>=0?'+':'−')+fmtN(Math.abs(mg.p),1)+' %':'—';
- return `<div class="card mcal"><div class="row"><div class="sp"><div class="lab">${(t=>t[0].toUpperCase()+t.slice(1))(now.toLocaleDateString('es-ES',{month:'long'}))} ${y}</div><b style="font-size:19px">${ng} ${ng===1?'día':'días'} de gym</b><div class="mute sm">${nr} ${nr===1?'día':'días'} corriendo</div></div>${G.streak?`<div class="stk">🔥 <b>${G.streak}</b><span>${G.streak===1?'semana':'semanas'}</span></div>`:''}</div>
+ return `<div class="card mcal"><div class="row"><div class="sp"><div class="lab">${(t=>t[0].toUpperCase()+t.slice(1))(now.toLocaleDateString('es-ES',{month:'long'}))} ${y}</div><b style="font-size:19px">${ng} ${ng===1?'día':'días'} de gym</b><div class="mute sm">${nr} ${nr===1?'día':'días'} corriendo</div></div>${G.streak?`<div class="stk"><em class="flm">🔥</em> <b>${G.streak}</b><span>${G.streak===1?'semana':'semanas'}</span></div>`:''}</div>
  <div class="g7 hd">${'LMXJVSD'.split('').map(c=>`<span>${c}</span>`).join('')}</div><div class="g7">${cells.join('')}</div>
  <div class="mg"><div class="sp"><b class="${mg?mg.p>=0?'up':'dn':''}">${pc}</b><div class="xs mute">${mg?`${mg.p>=0?'Peso medio mejorado desde el día 1':'Peso medio respecto al día 1'} · ${mg.n} ${mg.n===1?'ejercicio':'ejercicios'} (1RM estimado)`:'Peso medio mejorado este mes: aún no hay datos para comparar'}</div></div></div></div>`}
 function gymWeek(){const mon=monday(new Date());const td=day(new Date());
@@ -1383,7 +1513,7 @@ function saveWorkout(){const a=S.active;
   exercises:a.exercises.map(e=>({exId:e.exId,name:exById(e.exId,e.name).name,rest:e.rest??null,notes:e.notes||'',ss:e.ss??null,sets:e.sets.filter(s=>s.done||a.editing).map(s=>{const o={type:s.type,done:true};for(const k of ['kg','reps','rpe','secs','km'])if(s[k]!=null)o[k]=s[k];return o})})).filter(e=>e.sets.length)};
  if(a.durMin&&!a.editing)w.end=new Date(new Date(w.start).getTime()+a.durMin*60000).toISOString();
  const ed=!!a.editing;put('workouts',w,true);S.active=null;S.wkOpen=false;S.rest=null;saveActive();S.ov=[];
- if(ed){toast('Entreno actualizado');render()}else{S.tab='home';push({k:'summary',id:w.id})}}
+ if(ed){toast('Entreno actualizado');render()}else{S.tab='home';push({k:'summary',id:w.id});setTimeout(confetti,260)}}
 
 /* ============ overlays ============ */
 const back=`<button class="ib" data-act="back" aria-label="Atrás">${I('back')}</button>`;
@@ -1444,7 +1574,7 @@ exercise(o){const x=exById(o.id,((hist()[o.id]||[])[0]||{e:{}}).e.name);const h=
  const custom=S.exercises.some(e=>e.id===o.id);
  return layerHead(x.name,back,custom?`<button class="btn g s" data-act="editEx" data-a="${esc(o.id)}">Editar</button>`:'')+`<div class="lb"><div class="in">
  <div class="row wrapr"><span class="pill">${MUS[x.muscle]||x.muscle}</span>${x.sec.map(m=>`<span class="chip" style="min-height:26px;font-size:12px">${MUS[m]||m}</span>`).join('')}<span class="xs mute">${EQ[x.equip]||''} · ${TY[t]}</span></div>
- <div class="card exhero">${exFig(x)}<div class="xs mute">Así se hace · en azul, lo que trabaja</div></div>
+ <div class="card exhero">${exFig(x)}<div class="xs mute">Así se hace · en color lo que trabaja, más suave lo que ayuda</div></div>
  <div class="card">${bodyMap(Object.fromEntries([...x.sec.map(m=>[m,.5]),[x.muscle,1]]),1)}</div>
  <div class="seg" style="margin-top:14px">${[['sum','Resumen'],['hist','Historial'],['rec','Récords']].map(([k,l])=>`<button class="${tab===k?'on':''}" data-act="exTab" data-a="${k}">${l}</button>`).join('')}</div>
  ${tab==='sum'?(h.length?`${t==='wr'||t==='wbw'?`<div class="chips" style="margin-top:12px">${[['one','1RM estimado'],['kg','Peso máximo'],['sv','Volumen sesión'],['reps','Mejores reps']].map(([k,l])=>`<button class="chip ${(o.metric||'one')===k?'on':''}" data-act="exMetric" data-a="${k}">${l}</button>`).join('')}</div>`:''}
@@ -1740,7 +1870,7 @@ runAddInt(){keepScroll(()=>{const d=top().d;const l=d.intervals[d.intervals.leng
 runDelInt(a){keepScroll(()=>{top().d.intervals.splice(+a,1)})},
 saveRun(){const d=top().d;if(!d.secs&&!d.km){toast('Pon al menos la duración o la distancia');return}
  if(d.type!=='series')d.intervals=[];else d.intervals=d.intervals.filter(i=>i.n||i.dist||i.secs);if(d.type!=='descanso')d.activity=null;d.createdBy=d.createdBy||'app';
- const isNew=top().isNew;put('runs',d,true);pop();toast(isNew?'Carrera guardada':'Cambios guardados');if(isNew&&S.tab!=='run'){freshMain=true}},
+ const isNew=top().isNew;put('runs',d,true);pop();toast(isNew?'Carrera guardada':'Cambios guardados');if(isNew)setTimeout(confetti,200);if(isNew&&S.tab!=='run'){freshMain=true}},
 delRun(){const d=top().d;sheet('¿Borrar esta carrera?',[{l:'Borrar carrera',dg:1,f:()=>{del('runs',d.id);S.ov.pop()}}])},
 runMore(){S.runN=(S.runN||12)+12;render()},
 newMeasure(){const l=S.measures[0]||{};push({k:'measure',isNew:true,d:{id:uid(),date:day(new Date()),weight:l.weight??null}})},
