@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ferro</title>
+<title>Forza</title>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-title" content="Ferro">
+<meta name="apple-mobile-web-app-title" content="Forza">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f2f7,#000);--glass:light-dark(rgba(255,255,255,.58),rgba(40,40,44,.5));--glass2:light-dark(rgba(255,255,255,.72),rgba(64,64,70,.55));
@@ -214,7 +214,7 @@ body[data-tab=run] .prog i{background:var(--acc)}
 </style>
 </head>
 <body>
-<div id="app"><main id="main" class="wrap"><h1>Ferro</h1><p class="mute">Cargando tu entreno…</p></main></div>
+<div id="app"><main id="main" class="wrap"><h1>Forza</h1><p class="mute">Cargando tu entreno…</p></main></div>
 <div id="mini"></div>
 <nav id="tabs"></nav>
 <section id="wk" class="layer"></section>
@@ -583,12 +583,12 @@ home(){const nm=S.settings.name;const mon=monday(new Date());const td=day(new Da
  const trained=new Set(S.workouts.map(w=>day(w.start)));const cnt=wk.filter(d=>trained.has(d)).length;
  let streak=0;{let m=new Date(mon);if(!S.workouts.some(w=>weekOf(w.start)===day(m)))m.setDate(m.getDate()-7);const weeks=new Set(S.workouts.map(w=>weekOf(w.start)));while(weeks.has(day(m))){streak++;m.setDate(m.getDate()-7)}}
  const nr=nextRoutine();const ran=new Set(S.runs.map(r=>day(r.start)));const wr=S.runs.filter(r=>day(r.start)>=wk[0]);const wkm=wr.reduce((a,r)=>a+(r.km||0),0);
- return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):'Ferro'}</h1><button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button></div>
+ return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):'Forza'}</h1><button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button></div>
  <div class="hero"><div class="row"><div class="sp"><div class="lab">Esta semana</div><div class="num" style="font-size:44px"><span data-count="${cnt}">${cnt}</span><span style="font-size:24px;opacity:.6"> / ${S.settings.goal}</span></div></div><div style="text-align:right"><div class="lab">Racha</div><div class="num">${streak} ${streak===1?'semana':'semanas'}</div></div></div>
  <div class="week">${wk.map((d,i)=>`<div>${'LMXJVSD'[i]}<i class="${trained.has(d)?'on':''} ${d===td?'td':''}"></i><s class="${ran.has(d)?'':'n'}"></s></div>`).join('')}</div>
  ${nr?`<div class="row" style="margin-top:16px"><div class="sp"><div class="lab">Hoy toca</div><b>${esc(nr.title)}</b></div><button class="btn" data-act="startR" data-a="${esc(nr.id)}">${I('play')} Empezar</button></div>`:`<div class="row" style="margin-top:16px"><button class="btn" data-act="startEmpty">${I('plus')} Empezar entreno</button><button class="btn g" data-act="tab" data-a="train">Ver rutinas</button></div>`}</div>
  <button class="card wkc" data-act="tab" data-a="run"><div class="row"><div class="rt" style="background:#34C759">${I('run')}</div><div class="sp"><div class="lab">Correr esta semana</div><b style="font-size:19px">${fmtN(wkm,1)} km</b><span class="mute sm"> / ${S.settings.runGoal||20} km · ${wr.length} ${wr.length===1?'carrera':'carreras'}</span></div>${I('back').replace('class="i"','class="i" style="transform:scaleX(-1);color:var(--mute)"')}</div><div class="prog"><i style="width:${Math.min(100,wkm/(S.settings.runGoal||20)*100)}%"></i></div></button>
- ${!standalone()&&!S.collapsed.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Ferro en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, con su icono y sin conexión.</p></div>`:''}
+ ${!standalone()&&!S.collapsed.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Forza en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, con su icono y sin conexión.</p></div>`:''}
  <h2 style="margin-top:22px">Tus entrenos</h2>
  ${S.workouts.length?S.workouts.slice(0,S.feedN||15).map(wCard).join('')+(S.workouts.length>(S.feedN||15)?`<button class="btn g w" data-act="more">Ver más</button>`:''):`<div class="card empty"><h3>Aún no hay entrenos</h3><p>Empieza uno vacío o elige un programa en Entrenar.</p><button class="btn" data-act="startEmpty">Empezar entreno vacío</button></div>`}`},
 train(){const folders=[...S.folders].sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name)));
@@ -925,7 +925,7 @@ programs(o){const g=o.g||{g:'hiper',d:'4',e:'gym',f:'equil',notes:''};const prev
  <button class="btn w" style="margin-top:14px" data-act="gen">Generar</button>
 </div>
  <h2 style="margin-top:20px">Listos para usar</h2>${PRESETS.map((p,i)=>`<button class="card wkc" data-act="preset" data-a="${i}"><h3>${esc(p.name)}</h3><p class="sm mute" style="margin:4px 0 0">${esc(p.desc)}</p></button>`).join('')}`}</div></div>`},
-importJ(o){return layerHead('Restaurar copia',back,`<button class="btn s" data-act="doImport">Importar</button>`)+`<div class="lb"><div class="in"><p class="sm mute">Elige el archivo de copia o pega aquí el texto de una copia de Ferro (también la que copias desde la versión antigua). Se añaden o actualizan los elementos; no se borra nada.</p><label class="btn g w" style="margin-bottom:12px">Elegir archivo<input type="file" accept=".json,application/json,text/plain" data-f="impFile" style="display:none"></label><textarea id="impT" class="f" style="min-height:260px" placeholder="{ &quot;workouts&quot;: [ … ] }"></textarea></div></div>`},
+importJ(o){return layerHead('Restaurar copia',back,`<button class="btn s" data-act="doImport">Importar</button>`)+`<div class="lb"><div class="in"><p class="sm mute">Elige el archivo de copia o pega aquí el texto de una copia de Forza (también la que copias desde la versión antigua). Se añaden o actualizan los elementos; no se borra nada.</p><label class="btn g w" style="margin-bottom:12px">Elegir archivo<input type="file" accept=".json,application/json,text/plain" data-f="impFile" style="display:none"></label><textarea id="impT" class="f" style="min-height:260px" placeholder="{ &quot;workouts&quot;: [ … ] }"></textarea></div></div>`},
 copy(o){return layerHead(o.title,back)+`<div class="lb"><div class="in"><p class="sm mute">No se pudo copiar automáticamente. Selecciona el texto y cópialo.</p><textarea class="f" style="min-height:60vh" readonly>${esc(o.text)}</textarea></div></div>`}};
 function setTxt(s,t){if(t==='dur')return clock(s.secs||0);if(t==='cardio')return (s.km?fmtN(s.km,2)+' km · ':'')+clock(s.secs||0);if(t==='bw')return (s.reps??0)+' reps';
  return `${t==='ast'?'−':t==='wbw'&&s.kg?'+':''}${W(s.kg||0)} ${U()} × ${s.reps??0}`}
@@ -1071,8 +1071,8 @@ copyCSV(){const rows=[['fecha','entreno','ejercicio','serie','tipo','kg','reps',
  copyText(rows.map(r=>r.map(v=>/[",\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v).join(',')).join('\n'),'CSV')},
 copyJSON(){const o={app:'ferro',v:1,settings:S.settings};for(const k of COLLS)o[k]=S[k];copyText(JSON.stringify(o),'Copia de seguridad')},
 importJSON(){push({k:'importJ'})},
-shareJSON(){const o={app:'ferro',v:1,at:nowISO(),settings:S.settings};for(const k of COLLS)o[k]=S[k];const txt=JSON.stringify(o);const name='ferro-copia-'+day(new Date())+'.json';
- try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Copia de Ferro'}).catch(()=>{});return}}catch(e){}
+shareJSON(){const o={app:'ferro',v:1,at:nowISO(),settings:S.settings};for(const k of COLLS)o[k]=S[k];const txt=JSON.stringify(o);const name='forza-copia-'+day(new Date())+'.json';
+ try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Copia de Forza'}).catch(()=>{});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()},
 selW(a){S.selW=S.selW===a?null:a;render()},selRW(a){S.selRW=S.selRW===a?null:a;render()},
 hideInstall(){S.collapsed.noInstall=true;LS.set('ferro.ui.v1',S.collapsed);render()},
