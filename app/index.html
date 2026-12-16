@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="Forza">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:light dark;--tb:max(12px,calc(env(safe-area-inset-bottom) - 10px));
 --bg:light-dark(#f2f2f7,#000);--glass:light-dark(rgba(255,255,255,.58),rgba(40,40,44,.5));--glass2:light-dark(rgba(255,255,255,.72),rgba(64,64,70,.55));
 --card:light-dark(rgba(255,255,255,.66),rgba(44,44,48,.55));--edge:light-dark(rgba(255,255,255,.9),rgba(255,255,255,.13));--hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.16));
 --sh:light-dark(rgba(0,0,40,.08),rgba(0,0,0,.5));--field:light-dark(rgba(118,118,128,.12),rgba(118,118,128,.24));
@@ -63,7 +63,7 @@ label.fl{display:block;margin:14px 0 6px;font-size:13px;color:var(--mute);paddin
 #tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;font-size:11px;font-weight:600;color:var(--ink);position:relative;border-radius:26px}
 #tabs button.on{color:var(--acc);background:var(--soft)}
 .dot{position:absolute;top:5px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--fail)}
-#mini{position:fixed;left:0;right:0;bottom:calc(86px + env(safe-area-inset-bottom));z-index:29;display:none;padding:0 16px}
+#mini{position:fixed;left:0;right:0;bottom:calc(var(--tb) + 74px);z-index:29;display:none;padding:0 16px}
 #mini button{display:flex;align-items:center;gap:10px;max-width:560px;margin:0 auto 6px;width:100%;color:var(--ink);border-radius:999px;padding:12px 18px;font-weight:600}
 #mini svg{color:var(--acc)}
 .layer{position:fixed;inset:0;background:var(--wall),var(--bg);display:none;flex-direction:column;z-index:50}
@@ -90,7 +90,7 @@ label.fl{display:block;margin:14px 0 6px;font-size:13px;color:var(--mute);paddin
 .sug{display:flex;gap:8px;align-items:center;font-size:13px;background:var(--soft);border-radius:16px;padding:8px 10px;margin:8px 0}
 .sug svg{color:var(--acc);flex:none}.sug b{color:var(--acc)}
 .note{width:100%;border:0;background:transparent;font-size:14px;color:var(--mute);padding:6px 2px}
-#rest{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;display:none;border-radius:30px;overflow:hidden;max-width:560px;margin:0 auto}
+#rest{position:fixed;left:12px;right:12px;bottom:var(--tb);z-index:55;display:none;border-radius:30px;overflow:hidden;max-width:560px;margin:0 auto}
 #rest .in{padding:10px 10px 10px 18px;display:flex;align-items:center;gap:6px}
 #rest .bar{position:absolute;top:0;bottom:0;left:0;background:var(--soft);z-index:-1}
 #rest .sp{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -103,7 +103,7 @@ label.fl{display:block;margin:14px 0 6px;font-size:13px;color:var(--mute);paddin
 #sh .it{display:flex;width:100%;min-height:52px;align-items:center;padding:0 16px;border-radius:18px;font-size:17px;text-align:left;color:var(--acc)}
 #sh .it:hover{background:var(--field)}#sh .it.dg{color:var(--fail)}#sh .it.cur{font-weight:700}
 #toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);z-index:90;padding:12px 20px;border-radius:999px;font-size:15px;font-weight:500;display:none;max-width:90vw;background:var(--glass2)}
-.dock{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:8px;border-radius:999px;max-width:584px;margin:0 auto}
+.dock{position:fixed;left:12px;right:12px;bottom:var(--tb);padding:8px;border-radius:999px;max-width:584px;margin:0 auto}
 .li{display:flex;align-items:center;gap:12px;width:100%;padding:11px 4px;border-bottom:1px solid var(--line);text-align:left}
 .li:last-child{border-bottom:0}
 .av{width:42px;height:42px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-weight:700;font-size:17px;color:var(--acc);flex:none}
@@ -185,13 +185,13 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .sg.done{transition:background .3s}
 .sg input:focus{box-shadow:0 0 0 2px var(--acc);transition:box-shadow .2s}}
 /* barra liquid glass */
-#tabs{left:16px;right:16px;bottom:calc(8px + env(safe-area-inset-bottom));max-width:440px;padding:5px;border-radius:40px;
+#tabs{left:0;right:0;margin:0 auto;width:min(420px,calc(100% - 32px));max-width:none;bottom:var(--tb);padding:4px;border-radius:40px;
  background:light-dark(rgba(255,255,255,.42),rgba(30,30,34,.42));
  -webkit-backdrop-filter:blur(22px) saturate(220%) brightness(1.06);backdrop-filter:blur(22px) saturate(220%) brightness(1.06);
  border:.5px solid light-dark(rgba(255,255,255,.9),rgba(255,255,255,.16));
  box-shadow:inset 0 1px 1px light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22)),inset 0 -1px 1px light-dark(rgba(0,0,0,.05),rgba(0,0,0,.4)),inset 0 0 18px light-dark(rgba(255,255,255,.45),rgba(255,255,255,.05)),0 12px 40px light-dark(rgba(0,0,40,.16),rgba(0,0,0,.55)),0 1px 3px rgba(0,0,0,.08)}
 #tabs::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,light-dark(rgba(255,255,255,.55),rgba(255,255,255,.10)) 0%,transparent 48%,light-dark(rgba(255,255,255,.18),rgba(255,255,255,.04)) 100%)}
-#tabs button{padding:8px 0 7px;border-radius:34px;font-size:10.5px;letter-spacing:.01em}
+#tabs button{height:56px;padding:0;justify-content:center;gap:2px;border-radius:34px;font-size:10.5px;line-height:1;letter-spacing:.01em}
 #tabs button .i{width:25px;height:25px}
 .lens{border-radius:34px;background:light-dark(rgba(255,255,255,.62),rgba(255,255,255,.12));
  box-shadow:inset 0 1px 1px light-dark(#fff,rgba(255,255,255,.35)),inset 0 -1px 2px light-dark(rgba(0,0,0,.06),rgba(0,0,0,.3)),inset 0 0 10px light-dark(rgba(255,255,255,.7),rgba(255,255,255,.08)),0 4px 14px light-dark(rgba(0,0,40,.12),rgba(0,0,0,.35));
@@ -589,6 +589,7 @@ home(){const nm=S.settings.name;const mon=monday(new Date());const td=day(new Da
  ${nr?`<div class="row" style="margin-top:16px"><div class="sp"><div class="lab">Hoy toca</div><b>${esc(nr.title)}</b></div><button class="btn" data-act="startR" data-a="${esc(nr.id)}">${I('play')} Empezar</button></div>`:`<div class="row" style="margin-top:16px"><button class="btn" data-act="startEmpty">${I('plus')} Empezar entreno</button><button class="btn g" data-act="tab" data-a="train">Ver rutinas</button></div>`}</div>
  <button class="card wkc" data-act="tab" data-a="run"><div class="row"><div class="rt" style="background:#34C759">${I('run')}</div><div class="sp"><div class="lab">Correr esta semana</div><b style="font-size:19px">${fmtN(wkm,1)} km</b><span class="mute sm"> / ${S.settings.runGoal||20} km · ${wr.length} ${wr.length===1?'carrera':'carreras'}</span></div>${I('back').replace('class="i"','class="i" style="transform:scaleX(-1);color:var(--mute)"')}</div><div class="prog"><i style="width:${Math.min(100,wkm/(S.settings.runGoal||20)*100)}%"></i></div></button>
  ${!standalone()&&!S.collapsed.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Forza en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, con su icono y sin conexión.</p></div>`:''}
+ ${standalone()&&!S.collapsed.claudeLinked&&!S.collapsed.noClaude?`<div class="card install"><div class="row"><b class="sp">Conecta Forza con Claude</b><button class="ib" data-act="hideClaude" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 10px">Inicia sesión en Claude para que pueda ver tu progreso cuando se lo pidas. No gasta uso.</p><button class="btn w" data-act="linkClaude">Iniciar sesión en Claude</button></div>`:''}
  <h2 style="margin-top:22px">Tus entrenos</h2>
  ${S.workouts.length?S.workouts.slice(0,S.feedN||15).map(wCard).join('')+(S.workouts.length>(S.feedN||15)?`<button class="btn g w" data-act="more">Ver más</button>`:''):`<div class="card empty"><h3>Aún no hay entrenos</h3><p>Empieza uno vacío o elige un programa en Entrenar.</p><button class="btn" data-act="startEmpty">Empezar entreno vacío</button></div>`}`},
 train(){const folders=[...S.folders].sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name)));
@@ -743,6 +744,9 @@ function meView(){const st=S.settings;const tot=S.workouts.length;let vol=0;for(
  <div class="row" style="margin-top:14px"><label class="sp" for="s-rpe">Mostrar columna RPE</label><input id="s-rpe" type="checkbox" data-f="st:rpe" ${st.rpe?'checked':''} style="width:24px;height:24px"></div>
  <div class="row" style="margin-top:10px"><label class="sp" for="s-snd">Sonido al acabar el descanso</label><input id="s-snd" type="checkbox" data-f="st:sound" ${st.sound?'checked':''} style="width:24px;height:24px"></div></div>
  <div class="card"><h3>Ejercicios</h3><p class="sm mute">${LIB.length} en la biblioteca y ${S.exercises.length} tuyos. Los tuyos se editan cuando quieras.</p><div class="row"><button class="btn g sp" data-act="exList">${I('search')} Ver ejercicios</button><button class="btn g sp" data-act="newEx">${I('plus')} Crear</button></div></div>
+ <div class="card"><div class="row"><div class="rt" style="background:#D97757">${I('spark')}</div><div class="sp"><h3>Claude</h3><div class="xs mute">${S.collapsed.claudeLinked?(S.collapsed.lastSend?'Último envío: '+esc(fmtDate(S.collapsed.lastSend))+' · '+esc(fmtTime(S.collapsed.lastSend)):'Conectado'):'Sin conectar'}</div></div></div>
+ <p class="sm mute" style="margin:10px 0 0">Claude puede ver tu progreso cuando se lo pidas en un chat. Forza solo le envía tus datos cuando tú tocas el botón, y estar conectado no gasta uso de Claude.</p>
+ ${S.collapsed.claudeLinked?`<button class="btn w" style="margin-top:12px" data-act="sendClaude">${I('send')} Enviar a Claude</button><button class="btn g w s" style="margin-top:8px" data-act="linkClaude">Volver a abrir Claude</button>`:`<button class="btn w" style="margin-top:12px" data-act="linkClaude">Iniciar sesión en Claude</button><p class="xs mute" style="margin:8px 0 0">Se abre Claude: inicia sesión con tu cuenta y vuelve aquí.</p>`}</div>
  <div class="card"><h3>Tus datos</h3><p class="sm mute">Todo se guarda en este móvil y funciona sin conexión. Haz una copia de vez en cuando por si cambias de móvil o borras la app.</p>
  <div class="row wrapr"><button class="btn g s" data-act="copyCSV">${I('copy')} Copiar CSV</button><button class="btn g s" data-act="shareJSON">${I('copy')} Guardar copia</button><button class="btn g s" data-act="copyJSON">Copiar copia</button><button class="btn g s" data-act="importJSON">Restaurar</button></div></div>`}
 
@@ -966,6 +970,7 @@ function drawChart(el){const d=CH[el.dataset.chart];if(!d||!d.pts.length)return;
 
 /* ============ acciones ============ */
 const top=()=>S.ov[S.ov.length-1];
+const CLAUDE_URL='https://claude.ai/artifact/CwkocBsP3j5LeqWmN5P92Q';
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const AI=a=>a.split(':').map(Number);
 function openPicker(target,replace){S.pk={q:'',m:'',e:'',sel:[]};push({k:'picker',target,replace})}
@@ -1075,6 +1080,12 @@ shareJSON(){const o={app:'ferro',v:1,at:nowISO(),settings:S.settings};for(const 
  try{const f=new File([txt],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Copia de Forza'}).catch(()=>{});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove()},
 selW(a){S.selW=S.selW===a?null:a;render()},selRW(a){S.selRW=S.selRW===a?null:a;render()},
+linkClaude(){S.collapsed.claudeLinked=true;LS.set('ferro.ui.v1',S.collapsed);window.open(CLAUDE_URL,'_blank');render()},
+sendClaude(){const o={app:'ferro',v:1,at:nowISO(),settings:S.settings};for(const k of COLLS)o[k]=S[k];const txt=JSON.stringify(o);
+ let ok=true;try{navigator.clipboard.writeText(txt).catch(()=>{ok=false})}catch(e){ok=false}
+ S.collapsed.lastSend=nowISO();LS.set('ferro.ui.v1',S.collapsed);window.open(CLAUDE_URL,'_blank');
+ setTimeout(()=>{toast(ok?'Datos copiados: pégalos en Claude y toca Sincronizar':'No se pudieron copiar, prueba otra vez');render()},300)},
+hideClaude(){S.collapsed.noClaude=true;LS.set('ferro.ui.v1',S.collapsed);render()},
 hideInstall(){S.collapsed.noInstall=true;LS.set('ferro.ui.v1',S.collapsed);render()},
 doImport(){try{const o=JSON.parse($('#impT').value);let n=0;for(const k of COLLS)if(Array.isArray(o[k]))for(const it of o[k])if(it&&it.id){put(k,it,true);n++}if(o.settings){S.settings={...DEF,...o.settings};saveSettings()}pop();toast(n+' elementos importados')}catch(e){toast('Ese texto no es una copia válida')}},
 shItem(a){const it=S.sheet.items[+a];S.sheet=null;it.f&&it.f();render()},shClose(){S.sheet=null;render()},
