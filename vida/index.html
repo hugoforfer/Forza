@@ -684,7 +684,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.f
  clearTimeout(salHide);
  if(salPop&&!m.ov){document.body.classList.remove('fzov');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render()},330);return}
  document.body.classList.toggle('fzov',!!m.ov&&(S.tab==='salud'||salPop))});
-const salHead=()=>`<div class="top htop"><h1>Salud</h1>${(()=>{const A=SAL();return A&&A.lvHTML?A.lvHTML():''})()}<span class="sp"></span><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
+const salHead=()=>`<div class="top htop"><h1>Mente</h1>${(()=>{const A=SAL();return A&&A.lvHTML?A.lvHTML():''})()}<span class="sp"></span><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
 function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():null,lw=A?A.lastW():null;
  const age=(()=>{if(!a.birth)return null;const b=parseDay(a.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
  const sseg=(k,arr,dv)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${String(a[k]||dv||'')===v?'on':''}" data-act="salSt" data-a="${k}:${v}" ${A?'':'disabled'}>${l}</button>`).join('')}</div>`;
@@ -792,7 +792,7 @@ const SECS=[['armario','Armario','hanger'],['tareas','Tareas','broom'],['stock',
 const SSECS=[['mente','Mente','brain'],['home','Inicio','home'],['train','Gym y correr','lift'],['prog','Progreso','chart']];
 const ssec=()=>SSECS.some(x=>x[0]===S.ui.ssec)?S.ui.ssec:'home';
 const SECTXT={mente:'Aquí irá todo lo de tu salud mental.',armario:'Aquí irá tu armario: la ropa y lo que tienes en él.'};
-const secHead=(t,x='')=>`<div class="shd"><h2 class="sp">${t}</h2>${x}</div>`;
+const secHead=()=>'';
 const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo">${I(i)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${SECTXT[k]} De momento está en blanco.</p></div>`;
 function tareasView(){const h=H();
  const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas');
@@ -822,7 +822,7 @@ function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.f
  return {food:()=>ov,alert:()=>alertCard(h),nevera:()=>placeCard(h,'nevera'),despensa:()=>placeCard(h,'despensa')}}
 const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[1];
- const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
+ const head=`<div class="top htop"><h1 class="sp">${sec[1]}</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
  return head+(sec[0]==='tareas'?tareasView():sec[0]==='stock'?homeSec('Stock','box','El stock va por hogares: crea uno y apunta la lista de la compra y lo que tienes en la nevera, en la despensa y en casa.',h=>ordSecs('stock',{shop:()=>shopCard(h),cuentas:()=>cuentasCard(h),...alimCards(h),casa:()=>stockCard(h)})+ordBtn('stock')):secBlank(sec))},
 salud(){if(ssec()!=='mente')return '';return salHead()+secBlank(['mente','Mente','brain'])},
 perfil:()=>perfilView(),
@@ -939,15 +939,15 @@ room(o){const h=o.d,r=roomIn(h,o.r);if(!r)return layerHead('Estancia',back);cons
  <p class="xs mute" style="margin:6px 4px 0">Por ejemplo «Habitación de Hugo». Si lo dejas vacío se llama ${RT[r.type][0]}.</p>
  <h3 style="margin:18px 4px 6px">Muebles</h3><div class="card">${(r.furn||[]).map(f=>`<div class="rm"><b class="sp">${esc(cap(f.art+' '+f.name))}</b><button class="ib" data-act="fDel" data-a="${f.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')||'<p class="sm mute">Sin muebles todavía. Añádelos para poder crear tareas como «Ordenar los cajones del baño».</p>'}
  <label class="fl">Sugerencias</label><div class="chips cw">${(FURN[r.type]||[]).filter(f=>!has.has(f[1])).map(f=>`<button class="chip add" data-act="fAdd" data-a="${f[0]}|${esc(f[1])}">+ ${esc(f[1])}</button>`).join('')}<button class="chip add" data-act="fCustom">+ Otro…</button></div></div></div></div>`},
-task(o){const d=o.d,h=homeOf(d.homeId);const r=roomIn(h,d.roomId);
- const C=(f,v,l,dot)=>chip('tSet',f+'|'+v,l,String(d[f]??'')===String(v),dot);
+task(o){const d=o.d,h=homeOf(d.homeId);const r=roomIn(h,d.roomId);tMulti(d);
+ const C=(f,v,l,dot)=>chip('tSet',f+'|'+v,l,String(d[f]??'')===String(v),dot),M=(f,v,l)=>chip('tTog',f+'|'+v,l,d[f].includes(v));const cb=tCombos(d);
  return layerHead(o.edit?'Editar tarea':'Nueva tarea',back,`<button class="btn s" data-act="tSave">Guardar</button>`)+`<div class="lb"><div class="in">
- <div class="tprev"><div class="lab">${esc(h.name)}</div><b>${esc(taskTxt(d,h))}</b><div class="xs">${pill(d.prio)}<span class="mute">${minTxt(d.mins)} · ${FRN(d.freq)}</span></div></div>
+ <div class="tprev"><div class="lab">${esc(h.name)}${cb.length>1?' · Se crean '+cb.length+' tareas':''}</div>${cb.map(x=>`<b style="display:block${cb.length>1?";font-size:17px;line-height:1.3":""}">${esc(taskTxt(x,h))}</b>`).join('')}<div class="xs">${pill(d.prio)}<span class="mute">${minTxt(d.mins)} · ${FRN(d.freq)}</span></div></div>
  ${S.homes.length>1&&!o.edit?`<label class="fl">Hogar</label><div class="chips">${S.homes.map(x=>C('homeId',x.id,x.name)).join('')}</div>`:''}
- <label class="fl">¿Qué hay que hacer?</label><div class="chips cw">${ACTS.map(([v,l])=>C('act',v,l)).join('')}</div>
+ <label class="fl">¿Qué hay que hacer? <span class="xs mute" style="font-weight:400">Puedes elegir varias</span></label><div class="chips cw">${ACTS.map(([v,l])=>M('acts',v,l)).join('')}</div>
  ${d.act==='otra'?`<input class="f" style="margin-top:8px" data-f="t:custom" value="${esc(d.custom||'')}" placeholder="Poner la lavadora, sacar la basura…">`:''}
  <label class="fl">Estancia</label><div class="chips cw">${d.act==='otra'?C('roomId','','Ninguna'):''}${h.rooms.map(x=>C('roomId',x.id,roomName(x))).join('')}</div>
- ${r?`<label class="fl">¿Toda la estancia o un mueble?</label><div class="chips cw">${C('furnId','',(roomPh(r).startsWith('la ')?'Toda ':'Todo ')+roomPh(r))}${(r.furn||[]).map(f=>C('furnId',f.id,cap(f.name))).join('')}<button class="chip add" data-act="tFurn">+ Mueble</button></div>`:''}
+ ${r?`<label class="fl">¿Toda la estancia o un mueble? <span class="xs mute" style="font-weight:400">Puedes elegir varios</span></label><div class="chips cw">${M('furns','',(roomPh(r).startsWith('la ')?'Toda ':'Todo ')+roomPh(r))}${(r.furn||[]).map(f=>M('furns',f.id,cap(f.name))).join('')}<button class="chip add" data-act="tFurn">+ Mueble</button></div>`:''}
  <label class="fl">Importancia</label><div class="chips cw">${PRIO.map(([v,l,c])=>C('prio',v,l,c)).join('')}</div>
  <label class="fl">Tiempo aproximado</label><div class="chips">${DUR.map(v=>C('mins',v,minTxt(v))).join('')}</div>
  <label class="fl">¿Se repite?</label><div class="chips cw">${FREQ.map(([v,l])=>C('freq',v,l)).join('')}</div>
@@ -1091,6 +1091,8 @@ settings(){const st=S.settings;
 restore(){return layerHead('Restaurar copia',back,`<button class="btn s" data-act="bkDo">Restaurar</button>`)+`<div class="lb"><div class="in"><p class="sm mute">Pega aquí el texto de la copia (o elige el archivo).</p><textarea id="bkT" class="f" style="min-height:200px" placeholder='{"v":1,…}'></textarea><label class="btn g w" style="margin-top:10px">${I('upload')} Elegir archivo<input type="file" accept=".json,application/json" data-f="bkFile" style="display:none"></label></div></div>`}};
 
 /* ============ acciones ============ */
+function tMulti(d){if(!Array.isArray(d.acts))d.acts=[d.act||'limpiar'];if(!Array.isArray(d.furns))d.furns=[d.furnId||'']}
+function tCombos(d){tMulti(d);const fs=d.acts[0]==='otra'||!d.roomId?[d.furns[0]||'']:d.furns,out=[];for(const a of d.acts)for(const f of fs){const x=JSON.parse(JSON.stringify(d));delete x.acts;delete x.furns;x.act=a;x.furnId=f;out.push(x)}return out}
 function taskDraft(h){const r=h.rooms[0];return {id:uid(),homeId:h.id,act:'limpiar',custom:'',roomId:r?r.id:'',furnId:'',prio:2,mins:15,freq:7,who:'',notes:''}}
 function furnAsk(room,after){const arts=['el','la','los','las'];S.fArt='el';
  ask('Nuevo mueble · '+roomName(room),'cajones, mueble de la tele…','',v=>{v=v.trim().replace(/^(el|la|los|las)\s+/i,m=>{S.fArt=m.trim().toLowerCase();return ''});if(!v)return;const f={id:uid(),art:S.fArt,name:low1(v)};room.furn=room.furn||[];room.furn.push(f);after&&after(f)},
@@ -1128,11 +1130,14 @@ hSave(){const o=top();const d=o.d;d.name=(d.name||'').trim();if(!d.name){toast('
 hDel(){const d=top().d;sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos',dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);for(const k of ['tasks','log','shop','stock','food','gastos'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}])},
 tNew(){const h=H();if(!h){ACT.hNew();return}push({k:'task',d:taskDraft(h)})},
 tEdit(a){const t=S.tasks.find(x=>x.id===a);if(t)push({k:'task',d:JSON.parse(JSON.stringify(t)),edit:true})},
+tTog(a){const d=top().d;tMulti(d);const [f,v]=a.split('|');let L=d[f];
+ if(f==='acts'&&v==='otra')L=['otra'];else{L=L.filter(x=>x!=='otra');L=L.includes(v)?L.filter(x=>x!==v):[...L,v];if(!L.length)L=[v]}
+ d[f]=L;if(f==='acts'){d.act=L[0];if(d.act!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}}else d.furnId=L[0];render()},
 tSet(a){const d=top().d;const [f,v]=a.split('|');const n=['prio','mins','freq'].includes(f)?+v:v;d[f]=n;
- if(f==='homeId'){const h=homeOf(v);d.roomId=h.rooms[0]?h.rooms[0].id:'';d.furnId='';d.who=''}if(f==='roomId')d.furnId='';if(f==='act'&&v!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}render()},
-tFurn(){const d=top().d;const h=homeOf(d.homeId);const r=roomIn(h,d.roomId);if(!r)return;furnAsk(r,f=>{d.furnId=f.id;save()})},
+ if(f==='homeId'){const h=homeOf(v);d.roomId=h.rooms[0]?h.rooms[0].id:'';d.furnId='';d.who=''}if(f==='roomId'||f==='homeId'){d.furnId='';d.furns=['']}if(f==='act'&&v!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}render()},
+tFurn(){const d=top().d;const h=homeOf(d.homeId);const r=roomIn(h,d.roomId);if(!r)return;furnAsk(r,f=>{tMulti(d);d.furns=[...d.furns.filter(x=>x!==''),f.id];d.furnId=d.furns[0];save()})},
 tSave(){const o=top();const d=o.d;if(d.act==='otra'&&!(d.custom||'').trim()){toast('Escribe qué hay que hacer');return}if(d.act!=='otra'&&!d.roomId){toast('Elige una estancia');return}
- const i=S.tasks.findIndex(t=>t.id===d.id);if(i>=0)S.tasks[i]=d;else{d.created=nowISO();S.tasks.push(d)}save();pop();toast(o.edit?'Tarea guardada':'Tarea creada')},
+ const cb=tCombos(d);cb.forEach((x,k)=>{if(k)x.id=uid();const i=S.tasks.findIndex(t=>t.id===x.id);if(i>=0)S.tasks[i]=x;else{x.created=nowISO();S.tasks.push(x)}});save();pop();toast(cb.length>1?cb.length+' tareas '+(o.edit?'guardadas':'creadas'):o.edit?'Tarea guardada':'Tarea creada')},
 tDel(){const d=top().d;sheet('¿Eliminar la tarea?',[{l:'Eliminar',dg:1,f:()=>{S.tasks=S.tasks.filter(t=>t.id!==d.id);save();pop()}}])},
 tDone(a,el){const b=el;anim(b,[{transform:'scale(.55)'},{transform:'scale(1.18)',offset:.55},{transform:'scale(1)'}],{duration:460,easing:'ease-out'});completeTask(a);render()},
 tUndo(a){if(String(a).startsWith('rota:'))return;undoTask(a);render()},
