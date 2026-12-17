@@ -789,7 +789,7 @@ function stockCard(h){const P=S.stock.filter(p=>p.homeId===h.id);const low=P.fil
  return `${fH('stShut','Stock de casa',`<span class="pill">${P.length}</span>`)}
  ${rv.length?`<button class="warnc" style="width:100%;text-align:left" data-act="review" data-a="${h.id}">${I('alert')}<div class="sp"><b>Toca revisar ${rv.length} ${rv.length===1?'producto':'productos'}</b><div class="xs mute">${esc(rv.slice(0,3).map(p=>p.name).join(', '))}${rv.length>3?'…':''}</div></div></button>`:''}
  ${low.length?low.slice(0,5).map(prodRow).join(''):P.length?`<p class="sm mute" style="margin:10px 0 0">Tienes de todo. 👌</p>`:`<p class="sm mute" style="margin:10px 0 0">Apunta lo que tienes en casa (papel, multiusos, velas…) y te aviso cuando quede poco.</p>`}
- <div class="row" style="margin-top:10px;gap:8px"><button class="btn s" data-act="pNew">${I('plus')} Producto</button><button class="btn g s" data-act="stock">${I('box')} Ver stock</button></div></div>`}
+ <div class="row" style="margin-top:10px;gap:8px"><button class="btn s" data-act="pNew">${I('plus')} Producto</button></div></div>`}
 function prodRow(p){const s=stOf(p);const mx=Math.max(p.min*3||3,p.qty,1);const rt=rateTxt(p);
  return `<button class="pr" data-act="prod" data-a="${p.id}"><div class="sp"><div class="row" style="gap:8px"><b class="sp" style="font-weight:600">${esc(p.name)}</b><span class="pp stt ${s}">${STN[s]}</span></div><div class="lvl stt ${s}"><i style="width:${Math.min(100,p.qty/mx*100)}%"></i></div><div class="xs mute" style="margin-top:4px">${fmtN(p.qty,1)} ${esc(unitTxt(p,p.qty))}${rt?' · gastas '+rt:''}${reviewDue(p)?' · <b style="color:var(--warm)">revisar</b>':''}</div></div></button>`}
 function monthGrid(h,y,m,big){const td=today();const lead=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();const cells=[];for(let i=0;i<lead;i++)cells.push('<i class="x"></i>');
@@ -842,7 +842,9 @@ function alertCard(h){const A=fAlerts(h);if(!A.length)return '';
  return `<div class="card cadc"><div class="row" style="gap:8px">${I('alert')}<h3 class="sp">${A.length===1?'1 alimento caduca pronto':A.length+' alimentos caducan pronto'}</h3></div>${A.slice(0,5).map(p=>fRow(p,h)).join('')}${A.length>5?`<div class="xs mute" style="padding:6px 2px">y ${A.length-5} más…</div>`:''}</div>`}
 function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.filter(p=>['cad','hoy','pronto'].includes(cadSt(p))).length,po=all.filter(p=>!p.tup&&fSt(p)!=='ok').length;
  const ov=`<button class="card fover" data-act="foodL" data-a="todo"><span class="fic big2">${I('box')}</span><div class="sp"><b>Stock de alimentos</b><div class="xs mute">${all.length?`${all.length} ${all.length===1?'alimento':'alimentos'} en casa${pr?' · '+pr+' caducan pronto':''}${po?' · '+po+' queda poco':''}`:'Todo lo que tienes, de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
- return {food:()=>ov,alert:()=>alertCard(h),nevera:()=>placeCard(h,'nevera'),despensa:()=>placeCard(h,'despensa')}}
+ const P=S.stock.filter(p=>p.homeId===h.id),lw=P.filter(p=>stOf(p)!=='ok').length,rv=P.filter(reviewDue).length;
+ const su=`<button class="card fover" data-act="stock"><span class="fic big2">${I('boxes')}</span><div class="sp"><b>Stock de suministros</b><div class="xs mute">${P.length?`${P.length} ${P.length===1?'producto':'productos'} en casa${lw?' · '+lw+' queda poco':''}${rv?' · '+rv+' por revisar':''}`:'Papel, limpieza, velas… de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+ return {food:()=>ov,sumi:()=>su,alert:()=>alertCard(h),nevera:()=>placeCard(h,'nevera'),despensa:()=>placeCard(h,'despensa')}}
 const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[1];
  const head=`<div class="top htop"><h1 class="sp">${sec[1]}</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
@@ -908,8 +910,9 @@ setInterval(()=>{const el=document.getElementById('mkT');if(el&&S.market){const 
 const CLAUDE_URL='https://claude.ai/artifact/CwkocBsP3j5LeqWmN5P92Q';
 /* orden de secciones (como en Salud › Inicio) */
 const SECN={tareas:{warn:'Avisos de caducidad',inst:'Instalar en el iPhone',plan:'Plan de hoy',tasks:'Tareas',ten:'Compañeros de piso',cal:'Calendario de limpieza'},
- stock:{shop:'Lista de la compra',cuentas:'Cuentas del piso',food:'Stock de alimentos',alert:'Alimentos que caducan pronto',nevera:'Nevera',despensa:'Despensa',casa:'Stock de casa'}};
-const secOrder=pg=>{const def=Object.keys(SECN[pg]),o=((S.ui.ord||{})[pg]||[]).filter(k=>def.includes(k));return [...o,...def.filter(k=>!o.includes(k))]};
+ stock:{shop:'Lista de la compra',cuentas:'Cuentas del piso',food:'Stock de alimentos',sumi:'Stock de suministros',alert:'Alimentos que caducan pronto',nevera:'Nevera',despensa:'Despensa',casa:'Stock de casa'}};
+const secOrder=pg=>{const def=Object.keys(SECN[pg]),o=((S.ui.ord||{})[pg]||[]).filter(k=>def.includes(k));if(!o.length)return def;
+ def.forEach((k,i)=>{if(o.includes(k))return;const pi=i?o.indexOf(def[i-1]):-1;o.splice(pi+1,0,k)});return o};
 const ordSecs=(pg,SEC)=>secOrder(pg).map(k=>SEC[k]?SEC[k]():'').join('');
 const ordBtn=pg=>`<div class="ordb"><button class="btn g s" data-act="ordEdit" data-a="${pg}">${I('sort')} Ordenar secciones</button></div>`;
 /* bienvenida (primera vez) y pregunta de cada día */
@@ -1035,7 +1038,7 @@ shop(o){const h=H();const L=S.shop.filter(x=>x.homeId===h.id);const pend=L.filte
  <div class="card">${pend.map(shopRow).join('')||'<div class="empty" style="padding:16px">Nada que comprar</div>'}</div>${buyStats(h)}
  ${dn.length?`<div class="row" style="margin:16px 4px 0"><h3 class="sp">Comprado</h3><button class="btn g s" data-act="shClear">Vaciar</button></div><div class="card">${dn.map(shopRow).join('')}</div><p class="xs mute" style="margin:0 4px">Al marcar como comprado algo del stock, la nevera o la despensa, se suma a lo que tienes en casa.</p>`:''}</div></div>`},
 stock(o){const h=H();const P=S.stock.filter(p=>p.homeId===h.id);const ord={no:0,poco:1,ok:2};P.sort((a,b)=>ord[stOf(a)]-ord[stOf(b)]||a.name.localeCompare(b.name,'es'));const rv=P.filter(reviewDue);
- return layerHead('Stock de casa',back,`<button class="ib" data-act="pNew" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
+ return layerHead('Stock de suministros',back,`<button class="ib" data-act="pNew" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
  ${rv.length?`<button class="warnc" style="width:100%;text-align:left;margin-top:0" data-act="review" data-a="${h.id}">${I('alert')}<div class="sp"><b>Revisar ${rv.length} ${rv.length===1?'producto':'productos'}</b><div class="xs mute">Te pregunto cuánto queda de cada uno</div></div></button>`:''}
  <div class="card">${P.map(prodRow).join('')||'<div class="empty">Aún no hay productos. Toca + para añadir.</div>'}</div></div></div>`},
 pnew(o){const d=o.d,h=homeOf(d.homeId);const C=(f,v,l)=>chip('pSet',f+'|'+v,l,String(d[f]??'')===String(v));
