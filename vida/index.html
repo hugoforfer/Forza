@@ -309,10 +309,12 @@ button,a,label,.chip{touch-action:manipulation;-webkit-touch-callout:none;-webki
 .pd .ok .i{width:15px;height:15px}
 .rbar .c.pl{outline:2px dashed var(--acc);outline-offset:-2px}
 /* ===== Vida: añadidos sobre el estilo de Forza ===== */
-:root{--sal:light-dark(#34C759,#30D158);--salS:light-dark(rgba(52,199,89,.14),rgba(48,209,88,.24));--pro:light-dark(#5856D6,#7D7AFF);--proS:light-dark(rgba(88,86,214,.13),rgba(125,122,255,.24));--ges:light-dark(#FF9500,#FF9F0A);--gesS:light-dark(rgba(255,149,0,.14),rgba(255,159,10,.24))}
-body[data-tab=salud],.layer.t-salud{--acc:var(--sal);--soft:var(--salS)}
-body[data-tab=prod],.layer.t-prod{--acc:var(--pro);--soft:var(--proS)}
-body[data-tab=ges],.layer.t-ges{--acc:var(--ges);--soft:var(--gesS)}
+:root{--sal:light-dark(#1FA34A,#30D158);--salS:light-dark(rgba(31,163,74,.13),rgba(48,209,88,.24))}
+body[data-tab=home],.layer.t-home{--acc:light-dark(#E5352B,#FF453A);--soft:light-dark(rgba(229,53,43,.11),rgba(255,69,58,.22));--acc2:#FF9500;--acc3:#FFCC00;--b1:light-dark(rgba(255,59,48,.16),rgba(255,69,58,.22));--b2:light-dark(rgba(255,149,0,.17),rgba(255,159,10,.16));--b3:light-dark(rgba(255,204,0,.24),rgba(255,214,10,.12));--wall:radial-gradient(70% 45% at 0% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 45% at 25% 100%,var(--b3),transparent 70%)}
+body[data-tab=salud],.layer.t-salud{--acc:var(--sal);--soft:var(--salS);--acc2:#8EE07A;--acc3:#8EE07A;--b1:light-dark(rgba(31,163,74,.18),rgba(48,209,88,.26));--b2:light-dark(rgba(142,224,122,.22),rgba(142,224,122,.14));--b3:light-dark(rgba(92,201,79,.16),rgba(48,209,88,.12));--wall:radial-gradient(70% 45% at 0% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 45% at 25% 100%,var(--b3),transparent 70%)}
+body[data-tab=perfil],.layer.t-perfil{--acc:light-dark(#3A3A3C,#D2C7B3);--on:light-dark(#fff,#1C1C1E);--soft:light-dark(rgba(58,58,60,.09),rgba(163,158,147,.2));--acc2:#A39E93;--acc3:#F2E8D5;--b1:light-dark(rgba(58,58,60,.13),rgba(120,120,128,.22));--b2:light-dark(rgba(163,158,147,.24),rgba(163,158,147,.16));--b3:light-dark(rgba(242,226,196,.7),rgba(242,232,213,.08));--wall:radial-gradient(70% 45% at 0% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 45% at 25% 100%,var(--b3),transparent 70%)}
+body[data-tab=prod],.layer.t-prod{--acc:light-dark(#007AFF,#0A84FF);--soft:light-dark(rgba(0,122,255,.12),rgba(10,132,255,.24));--acc2:#5AC8FA;--acc3:#5AC8FA;--b1:light-dark(rgba(0,122,255,.18),rgba(10,132,255,.28));--b2:light-dark(rgba(90,200,250,.22),rgba(100,210,255,.14));--b3:light-dark(rgba(0,122,255,.10),rgba(90,200,250,.10));--wall:radial-gradient(70% 45% at 0% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 45% at 25% 100%,var(--b3),transparent 70%)}
+body[data-tab=ges],.layer.t-ges{--acc:light-dark(#AF52DE,#BF5AF2);--soft:light-dark(rgba(175,82,222,.12),rgba(191,90,242,.26));--acc2:#C8A2FF;--acc3:#FF2D92;--b1:light-dark(rgba(175,82,222,.18),rgba(191,90,242,.28));--b2:light-dark(rgba(200,162,255,.22),rgba(200,162,255,.12));--b3:light-dark(rgba(255,45,146,.13),rgba(255,79,168,.16));--wall:radial-gradient(70% 45% at 0% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 45% at 25% 100%,var(--b3),transparent 70%)}
 .hsw{margin:-4px 0 4px}.hsw .chip{gap:6px}.hsw .chip .i{width:16px;height:16px}
 .tk{display:flex;align-items:center;gap:12px;width:100%;padding:10px 2px;border-bottom:1px solid var(--line);text-align:left}
 .tk:last-child{border-bottom:0}
@@ -392,6 +394,19 @@ body.salon #sbar,body.salon #nav{display:none}
 #salf.pop{background:transparent;z-index:40}
 #tabs{transition:translate .45s cubic-bezier(.2,.8,.2,1),opacity .3s}body.fzov #tabs{translate:0 170%;opacity:0;pointer-events:none}
 #tabs .in{grid-template-columns:repeat(5,minmax(0,1fr))}#tabs .lens{width:20%!important}#tabs button{font-size:9.5px;letter-spacing:-.01em}#tabs button .i{width:24px;height:24px}
+
+.htop .lvtop{position:relative;width:40px;height:40px;display:grid;place-items:center;margin:0 0 0 6px;border-radius:50%;flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.htop .lvtop:active{transform:scale(.88)}.lvtop .lvb{filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
+.lvdot{position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#FF3B30;border:2px solid var(--bg,#fff)}
+.mkb{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:20px;text-align:left;background:var(--acc);color:#fff;box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 35%,transparent)}.mkb .fic{background:rgba(255,255,255,.22);color:#fff}.mkb .xs{opacity:.85}
+.mklive{width:10px;height:10px;border-radius:50%;background:#FF3B30;flex:none;box-shadow:0 0 0 0 rgba(255,59,48,.6);animation:mkp 1.6s infinite}.mkb .mklive{background:#fff}
+@keyframes mkp{0%{box-shadow:0 0 0 0 rgba(255,59,48,.55)}70%{box-shadow:0 0 0 9px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+.mkh .mktot{font-size:44px;font-weight:800;letter-spacing:-1px;margin:8px 0 0;font-variant-numeric:tabular-nums}.mkh #mkT{font-variant-numeric:tabular-nums}
+.mkf{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 40%)}.mkf .btn{width:100%;max-width:560px;margin:0 auto;display:flex}
+.mkq{justify-content:center;gap:22px;margin:4px 0 2px}.mkq b{font-size:30px;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}.mkq .ib{font-size:24px;font-weight:600}
+.chips.mkc{flex-wrap:wrap;overflow:visible;margin-top:8px}.chips.mkc .chip.on{color:#fff}.mki .xs{margin-top:2px}
+.mkdebt{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.mkdebt:last-of-type{border-bottom:0}
+.mkold{opacity:.6}
+body[data-tab=perfil] .chip.on,body[data-tab=perfil] .ck.on{color:var(--on)}
 </style>
 </head>
 <body>
@@ -491,10 +506,10 @@ const DEF={name:'',theme:'auto',pal:'ab'};
 const PALS=[['ab','Azul y verde','#007AFF','#34C759','El de Forza'],['pp','Morado y rosa','#AF52DE','#FF2D92','Alternativo']];
 const KEY='vida.v1';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const S={settings:{...DEF},homes:[],tasks:[],log:[],shop:[],stock:[],food:[],day:null,cur:null,ui:{},
+const S={settings:{...DEF},homes:[],tasks:[],log:[],shop:[],stock:[],food:[],gastos:[],market:null,day:null,cur:null,ui:{},
  tab:'home',ov:[],sheet:null};
-(()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{}}})();
-function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,day:S.day,cur:S.cur,ui:S.ui})}
+(()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null}})();
+function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market})}
 function applyPal(){const r=document.documentElement,st=S.settings;const v=st.pal==='pp'?'pp':'';if((r.dataset.pal||'')!==v){if(v)r.dataset.pal=v;else delete r.dataset.pal}const t=['light','dark'].includes(st.theme)?st.theme:'';if((r.dataset.theme||'')!==t){if(t)r.dataset.theme=t;else delete r.dataset.theme}}
 applyPal();
 
@@ -517,7 +532,7 @@ function nextOf(t){if(!t.freq)return t.done?null:today();if(!t.last)return today
 function score(t,d){d=d||dueInfo(t);if(!d)return -1;return t.prio*10+Math.min(d.over,14)*(t.freq?Math.min(3,7/t.freq):0.5)+(t.freq?0:Math.min(diffDays(day(t.created||nowISO()),today()),10)*.3)}
 function mineIn(h,t){if(!h||!h.student||!h.me)return true;return !t.who||t.who===h.me}
 function pending(h,opt={}){return S.tasks.filter(t=>t.homeId===h.id&&(!opt.mine||mineIn(h,t))).map(t=>({t,d:dueInfo(t)})).filter(x=>x.d).map(x=>({...x,s:score(x.t,x.d)})).sort((a,b)=>b.s-a.s)}
-// turnos del piso de estudiantes
+// turnos del piso compartido
 function rotaOf(h,dateStr){const R=h&&h.student&&h.rota;if(!R||!R.on||!(R.zones||[]).length||!(R.order||[]).length)return null;
  const per=R.period||7;const m0=monday(parseDay(R.start||today()));const md=monday(parseDay(dateStr));const idx=Math.floor(Math.round((md-m0)/864e5)/per);if(idx<0)return null;
  const blockStart=day(new Date(+m0+idx*per*864e5));
@@ -603,7 +618,7 @@ function enterFx(root,stagger){if(RM||!root)return;
  root.querySelectorAll('.mcal .g7 i.c').forEach((b,i)=>anim(b,[{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:180+i*28,easing:BNC,fill:'backwards'}));
  root.querySelectorAll('[data-count]').forEach(countUp)}
 let freshMain=true;
-const TABS=[['home','Hogar','home'],['salud','Salud','heart'],['prod','Productividad','bolt'],['ges','Gestión','brief'],['perfil','Perfil','user']];
+const TABS=[['home','Hogar','home'],['salud','Salud','heart'],['perfil','Perfil','user'],['prod','Productividad','bolt'],['ges','Gestión','brief']];
 let tabsBuilt=false,curTab=null;
 function renderTabs(){const t=$('#tabs');if(!tabsBuilt){t.innerHTML='<div class="in"><span class="lens"></span>'+TABS.map(([k,l,i])=>`<button data-act="tab" data-a="${k}">${I(i)}<span>${l}</span></button>`).join('')+'</div>';tabsBuilt=true;tabDrag(t)}
  const btns=[...t.querySelectorAll('button')];const idx=Math.max(0,TABS.findIndex(x=>x[0]===S.tab));document.body.dataset.tab=S.tab;
@@ -625,7 +640,7 @@ function tabDrag(t){const inn=t.querySelector('.in'),lens=inn.querySelector('.le
   if(!q.moved){return}btns.forEach(b=>b.classList.remove('hov'));lens.classList.remove('drag');
   const {w}=geo(q.r);const i=Math.max(0,Math.min(TABS.length-1,Math.round(q.p/w)));const st=Math.min(.42,Math.abs(q.v)*.045);
   const from=`translateX(${q.p}px) scale(${(1.2+st).toFixed(3)},${(1.12-st*.5).toFixed(3)})`,to=`translateX(${i*100}%)`;curTab=i;const k=TABS[i][0];
-  if(k!==S.tab)ACT.tab(k);else render();lens.style.transform=to;
+  ACT.tab(k);lens.style.transform=to;
   anim(lens,[{transform:from},{transform:to+' scale(.9,1.1)',offset:.45},{transform:to+' scale(1.05,.96)',offset:.75},{transform:to+' scale(1)'}],{duration:620,easing:'cubic-bezier(.25,.8,.25,1)'});
   anim(btns[i].querySelector('svg'),[{transform:'scale(.8)'},{transform:'scale(1.15)',offset:.6},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})};
  inn.addEventListener('pointerup',end);inn.addEventListener('pointercancel',end)}
@@ -659,7 +674,7 @@ function salFrame(){const on=(S.tab==='salud'&&ssec()!=='mente')||salPop;
  if(on||S.tab==='perfil')salMake();
  if(salEl){const was=salEl.classList.contains('on');salEl.classList.toggle('on',on);salEl.classList.toggle('pop',salPop);document.body.classList.toggle('salon',on&&!salPop);if(on&&!was&&!salPop)anim(salEl,[{opacity:0},{opacity:1}],{duration:260});if(!on)document.body.classList.remove('fzov')}}
 function salSync(){const A=SAL();if(!A)return;const a=A.st(),st=S.settings;if(!st.name&&a.name){st.name=a.name;save()}
- for(const k of ['name','theme','pal'])if((a[k]||'')!==(st[k]||''))A.set(k,st[k]||(k==='pal'?'ab':k==='theme'?'auto':''));if(S.tab==='perfil')render()}
+ for(const k of ['name','theme'])if((a[k]||'')!==(st[k]||''))A.set(k,st[k]||(k==='theme'?'auto':''));render()}
 function salSet(k,v){const A=SAL();if(A)A.set(k,v)}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.forza)return;const m=e.data;
  if(m.ready){salSync();if(S.tab==='salud'&&ssec()!=='mente'){const A=SAL();A&&A.tab(ssec())}return}
@@ -669,7 +684,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.f
  clearTimeout(salHide);
  if(salPop&&!m.ov){document.body.classList.remove('fzov');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render()},330);return}
  document.body.classList.toggle('fzov',!!m.ov&&(S.tab==='salud'||salPop))});
-const salHead=()=>`<div class="top htop"><h1 class="sp">Salud</h1><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
+const salHead=()=>`<div class="top htop"><h1>Salud</h1>${(()=>{const A=SAL();return A&&A.lvHTML?A.lvHTML():''})()}<span class="sp"></span><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
 function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():null,lw=A?A.lastW():null;
  const age=(()=>{if(!a.birth)return null;const b=parseDay(a.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
  const sseg=(k,arr,dv)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${String(a[k]||dv||'')===v?'on':''}" data-act="salSt" data-a="${k}:${v}" ${A?'':'disabled'}>${l}</button>`).join('')}</div>`;
@@ -687,7 +702,7 @@ function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():n
  <p class="xs mute" style="margin:6px 4px 0">${lw?'Último registro: '+esc(cap(fmtDL(lw.date)))+'. ':''}Se usa en Salud: al cambiarlo se guarda en tus medidas de hoy.</p></div>
  <div class="card setc"><div class="sh"><span class="si" style="background:linear-gradient(135deg,var(--acc),var(--grn,#34C759))">${I('gear')}</span><h3>Personalización</h3></div>
  <div class="fl">Modo oscuro</div><div class="seg">${[['auto','Predeterminado'],['light','Claro'],['dark','Oscuro']].map(([k,l])=>`<button class="${(st.theme||'auto')===k?'on':''}" data-act="sTheme" data-a="${k}">${l}</button>`).join('')}</div>
- <div class="fl">Colores de la app</div><div class="palc">${PALS.map(([k,l,g,r,sub])=>`<button class="${st.pal===k?'on':''}" data-act="sPal" data-a="${k}"><span class="ps"><i style="background:${g}"></i><i style="background:${r}"></i></span>${l}<small>${sub}</small></button>`).join('')}</div>
+ <p class="xs mute" style="margin:6px 4px 0">Cada sección tiene sus colores: Hogar en rojos, Salud en verdes, Perfil en grafito, Productividad en azules y Gestión en morados.</p>
  <div class="fl">Figura de los muñecos</div>${sseg('fig',[['auto','Según tu sexo'],['m','Masculina'],['f','Femenina']],'auto')}</div>
  <div class="card setc"><div class="sh"><span class="si" style="background:#FF9500">${I('home')}</span><h3>Hogar</h3></div>
  <button class="pr" data-act="homes"><div class="sp"><b style="font-weight:600">Mis hogares</b><div class="xs mute">${hm?hm+' '+(hm===1?'hogar':'hogares')+': '+esc(S.homes.map(h=>h.name).join(', ')):'Aún no tienes ninguno'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
@@ -739,7 +754,7 @@ function shopCard(h){const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);
  ${L.slice(0,5).map(shopRow).join('')}${L.length>5?`<div class="xs mute" style="padding:6px 2px">y ${L.length-5} más…</div>`:''}
  ${!L.length?`<p class="sm mute" style="margin:10px 0 0">La lista está vacía.</p>`:''}
  <div class="qadd"><input class="f" id="qShop" placeholder="Añadir a la lista…" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
- <button class="btn g w s" style="margin-top:10px" data-act="shop">Abrir la lista</button></div>`}
+ <button class="btn g w s" style="margin-top:10px" data-act="shop">Abrir la lista</button>${mkBtn(h)}</div>`+cuentasCard(h)}
 function buyStats(h){if(!h.student||!(h.tenants||[]).length)return '';const mon=today().slice(0,7);const B=S.shop.filter(x=>x.homeId===h.id&&x.done&&x.by&&day(x.at||x.added).slice(0,7)===mon);if(!B.length)return '';
  const T=h.tenants.map(t=>({t,n:B.filter(x=>x.by===t.id).length})).sort((a,b)=>b.n-a.n);const mx=Math.max(1,...T.map(x=>x.n));
  return `<div class="card"><div class="row"><h3 class="sp">¿Quién compra?</h3><span class="xs mute">${cap(new Date().toLocaleDateString('es-ES',{month:'long'}))}</span></div>${T.map(({t,n})=>`<div class="bys"><span class="who"><i style="background:${t.color}"></i>${esc(t.name)}${t.id===h.me?' (yo)':''}</span><div class="lvl sp" style="--pc:${t.color};margin:0"><i style="width:${n/mx*100}%"></i></div><b class="sm">${n}</b></div>`).join('')}</div>`}
@@ -769,7 +784,7 @@ function tenantsCard(h){if(!h.student)return '';const T=h.tenants||[];
  <div class="row" style="margin-top:10px;gap:8px"><button class="btn g s" data-act="hEdit" data-a="${h.id}">${I('users')} Editar</button><button class="btn g s" data-act="rota" data-a="${h.id}">${I('refresh')} Turnos</button></div></div>`}
 
 /* ============ vistas ============ */
-const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1><button class="ib" data-act="tab" data-a="perfil" aria-label="Perfil">${I('user')}</button></div><div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${txt}</p></div>`;
+const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1></div><div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${txt}</p></div>`;
 const SECS=[['armario','Armario','hanger'],['tareas','Tareas','broom'],['stock','Stock','box']];
 const SSECS=[['mente','Mente','brain'],['home','Inicio','home'],['train','Gym','lift'],['run','Correr','run'],['prog','Progreso','chart']];
 const ssec=()=>SSECS.some(x=>x[0]===S.ui.ssec)?S.ui.ssec:'home';
@@ -779,9 +794,9 @@ const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo"
 function tareasView(){const h=H();
  const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas');
  const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Vida en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
- if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso de estudiantes y quién vive en él. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
+ if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso compartido y con quién vives. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
  const fa=fAlerts(h);return head+homeChips(h)+(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="stock">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'')+inst+planCard()+tasksCard(h)+tenantsCard(h)+calCard(h)}
-const homeChips=h=>`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}<button class="chip add" data-act="homes">${I('gear')}Hogares</button></div>`;
+const homeChips=h=>`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}</div>`;
 function homeSec(t,ic,txt,card){const h=H();
  if(!h)return secHead(t)+`<div class="hero"><div class="oblogo">${I(ic)}</div><h2>Primero, tu casa</h2><p class="mute" style="margin:8px 0 16px">${txt}</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
  return secHead(t)+homeChips(h)+card(h)}
@@ -814,16 +829,61 @@ ges:()=>soon('Gestión','brief','Aquí irá la gestión. De momento está en bla
 /* ============ capas ============ */
 function homeDraft(h){return h?JSON.parse(JSON.stringify(h)):{id:uid(),name:S.homes.length?'':'Mi casa',student:false,tenants:[],me:null,rooms:['habitacion','sala','bano','cocina'].map(t=>({id:uid(),type:t,name:'',furn:[]})),rota:null,isNew:true}}
 function roomsOf(h,type){return h.rooms.filter(r=>r.type===type)}
+/* ============ modo supermercado y cuentas del piso ============ */
+const eur=n=>(Math.round((n||0)*100)/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const mkOn=h=>S.market&&h&&S.market.homeId===h.id;
+const mkPend=h=>S.shop.filter(x=>x.homeId===h.id&&!x.done);
+const mkGot=h=>mkPend(h).filter(x=>S.market.got[x.id]);
+const mkTot=h=>mkGot(h).reduce((a,x)=>a+(S.market.got[x.id].p||0),0);
+const tDot=t=>`<span class="who"><i style="background:${t.color}"></i>${esc(t.name)}</span>`;
+function mkBtn(h){if(!h||!h.student)return '';
+ if(mkOn(h)){const g=mkGot(h).length;return `<button class="mkb on" data-act="mkGo"><span class="fic">${I('cart')}</span><div class="sp"><b>Compra en curso</b><div class="xs">${g} ${g===1?'cosa':'cosas'} en el carro · ${eur(mkTot(h))}</div></div><span class="mklive"></span></button>`}
+ return `<button class="btn w s" style="margin-top:8px" data-act="mkStart">${I('cart')} Modo supermercado</button>`}
+function gShare(g){const o={};for(const it of g.items){const n=(it.pay||[]).length;if(!n)continue;for(const t of it.pay)o[t]=(o[t]||0)+(it.p||0)/n}return o}
+function balances(h){const b={};for(const t of h.tenants||[])b[t.id]=0;
+ for(const g of S.gastos.filter(g=>g.homeId===h.id&&!g.settled)){const sh=gShare(g);for(const t in sh){b[t]=(b[t]||0)-sh[t]}b[g.payer]=(b[g.payer]||0)+g.items.reduce((a,it)=>a+((it.pay||[]).length?(it.p||0):0),0)}
+ return b}
+function settle(b){const P=Object.entries(b).filter(([,v])=>v>.005).map(([k,v])=>({k,v})).sort((a,c)=>c.v-a.v),N=Object.entries(b).filter(([,v])=>v<-.005).map(([k,v])=>({k,v:-v})).sort((a,c)=>c.v-a.v);const out=[];
+ let i=0,j=0;while(i<N.length&&j<P.length){const m=Math.min(N[i].v,P[j].v);out.push({from:N[i].k,to:P[j].k,v:m});N[i].v-=m;P[j].v-=m;if(N[i].v<.005)i++;if(P[j].v<.005)j++}return out}
+function cuentasCard(h){if(!h||!h.student)return '';const G=S.gastos.filter(g=>g.homeId===h.id);if(!G.length)return '';
+ const tr=settle(balances(h));const nm=id=>{const t=tenant(h,id);return t?(id===h.me?'Tú':esc(t.name)):'?'};const open=G.filter(g=>!g.settled).length;
+ return `<div class="card"><div class="row"><h3 class="sp">Cuentas del piso</h3><span class="pill">${open} ${open===1?'compra':'compras'} sin saldar</span></div>
+ ${tr.length?tr.map(x=>{const f=tenant(h,x.from),t=tenant(h,x.to);return `<div class="mkdebt"><span class="who"><i style="background:${f?f.color:'#999'}"></i>${nm(x.from)}</span><span class="xs mute">${x.from===h.me?'debes a':'debe a'}</span><span class="who"><i style="background:${t?t.color:'#999'}"></i>${x.to===h.me?'ti':nm(x.to)}</span><b class="sp" style="text-align:right">${eur(x.v)}</b></div>`}).join(''):'<p class="sm mute" style="margin:8px 0 0">Estáis en paz. 👌</p>'}
+ <div class="row" style="gap:8px;margin-top:10px"><button class="btn g s sp" data-act="gastos">Ver compras</button>${tr.length?`<button class="btn g s sp" data-act="gSettle">Marcar saldado</button>`:''}</div>
+ <p class="xs mute" style="margin:8px 2px 0">Solo es la cuenta de quién debe qué: Vida no mueve dinero.</p></div>`}
+setInterval(()=>{const el=document.getElementById('mkT');if(el&&S.market){const s=Math.floor((Date.now()-new Date(S.market.start))/1000);el.textContent=(s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0')}},1000);
 const OV={
+market(o){const h=homeOf(S.market&&S.market.homeId);if(!h)return layerHead('Supermercado',back)+'<div class="lb"><div class="in"><div class="empty">No hay ninguna compra en curso.</div></div></div>';
+ const P=mkPend(h),got=P.filter(x=>S.market.got[x.id]),to=P.filter(x=>!S.market.got[x.id]);const tot=mkTot(h);
+ return layerHead('Supermercado',back,`<button class="btn g s" data-act="mkCancel">Cancelar</button>`)+`<div class="lb"><div class="in">
+ <div class="hero mkh"><div class="row"><span class="mklive"></span><b class="sp">En el súper · ${esc(h.name)}</b><span class="xs mute" id="mkT">0:00</span></div><div class="mktot">${eur(tot)}</div><div class="sm mute">${got.length} de ${P.length} en el carro</div><div class="lvl" style="margin-top:10px"><i style="width:${P.length?got.length/P.length*100:0}%"></i></div></div>
+ <div class="qadd" style="margin-top:12px"><input class="f" id="mkIn" placeholder="Algo que no estaba en la lista…" data-enter="mkAdd" autocomplete="off"><button class="ib" data-act="mkAdd" aria-label="Añadir">${I('plus')}</button></div>
+ <h3 style="margin:16px 4px 6px">Por coger</h3><div class="card">${to.map(x=>`<div class="shi"><button class="ck" data-act="mkTog" data-a="${x.id}" aria-label="Coger">${I('check')}</button><div class="sp"><b>${esc(x.name)}</b></div><span class="xs mute">×${x.qty||1}</span></div>`).join('')||'<div class="empty" style="padding:14px">¡Lo tienes todo!</div>'}</div>
+ ${got.length?`<h3 style="margin:16px 4px 6px">En el carro</h3><div class="card">${got.map(x=>{const g=S.market.got[x.id];return `<div class="shi dn"><button class="ck on" data-act="mkUn" data-a="${x.id}" aria-label="Sacar del carro">${I('check')}</button><button class="sp" style="text-align:left" data-act="mkTog" data-a="${x.id}"><b>${esc(x.name)}</b><div class="xs mute">${g.q} ${g.q===1?'unidad':'unidades'}${g.q>1&&g.p?' · '+eur(g.p/g.q)+' c/u':''}</div></button><b class="sm">${g.p?eur(g.p):'—'}</b></div>`}).join('')}</div>`:''}
+ <div style="height:90px"></div></div></div><div class="mkf"><button class="btn w" data-act="mkFin" ${got.length?'':'disabled'}>Finalizar compra · ${eur(tot)}</button></div>`},
+mksplit(o){const h=homeOf(S.market.homeId);const got=mkGot(h);const T=buyers(h);const d=o.d;
+ const sh=gShare({items:got.map(x=>({p:S.market.got[x.id].p||0,pay:d.pay[x.id]}))});const tot=mkTot(h);
+ const tchip=(act,a,t,on)=>`<button class="chip ${on?'on':''}" data-act="${act}" data-a="${a}" style="${on?`background:${t.color}`:''}"><span class="who"><i style="background:${on?'#fff':t.color}"></i>${esc(t.name)}${t.id===h.me?' (yo)':''}</span></button>`;
+ return layerHead('Repartir la compra',back)+`<div class="lb"><div class="in">
+ <div class="card"><h3>¿Quién ha pagado?</h3><div class="chips mkc">${T.map(t=>tchip('mkPayer',t.id,t,d.payer===t.id)).join('')}</div></div>
+ <h3 style="margin:16px 4px 6px">¿Quién paga cada cosa?</h3>
+ ${got.map(x=>{const g=S.market.got[x.id],P=d.pay[x.id]||[];return `<div class="card mki"><div class="row"><b class="sp">${esc(x.name)} <span class="xs mute">×${g.q}</span></b><b>${eur(g.p)}</b></div><div class="chips mkc">${T.map(t=>tchip('mkPay',x.id+'|'+t.id,t,P.includes(t.id))).join('')}<button class="chip" data-act="mkAll" data-a="${x.id}">Todos</button></div>${P.length?`<div class="xs mute">${P.length===1?'Lo paga una persona':eur(g.p/P.length)+' cada uno'}</div>`:'<div class="xs" style="color:var(--red,#FF3B30)">Elige al menos a una persona</div>'}</div>`}).join('')}
+ <div class="card"><div class="row"><h3 class="sp">A cada uno le toca</h3><b>${eur(tot)}</b></div>${T.filter(t=>sh[t.id]).map(t=>`<div class="mkdebt">${tDot(t)}<span class="sp xs mute">${t.id===d.payer?'ya lo ha pagado':'debe a '+esc((tenant(h,d.payer)||{}).name||'')}</span><b>${eur(sh[t.id])}</b></div>`).join('')}</div>
+ <button class="btn w" style="margin-top:6px" data-act="mkSave" ${got.every(x=>(d.pay[x.id]||[]).length)?'':'disabled'}>Guardar y terminar la compra</button></div></div>`},
+gastos(o){const h=H();const G=S.gastos.filter(g=>g.homeId===h.id);
+ return layerHead('Compras del piso',back)+`<div class="lb"><div class="in">${G.map(g=>{const p=tenant(h,g.payer);const sh=gShare(g);return `<div class="card ${g.settled?'mkold':''}"><div class="row"><div class="sp"><b>${cap(fmtDL(day(g.date)))}</b><div class="xs mute">Pagó ${p?esc(p.name):'?'}${g.settled?' · Saldada':''}</div></div><b>${eur(g.total)}</b><button class="ib" data-act="gDel" data-a="${g.id}" aria-label="Borrar">${I('trash')}</button></div>
+ ${g.items.map(it=>`<div class="mkdebt"><span class="sp sm">${esc(it.name)} <span class="xs mute">×${it.q}</span></span><span class="xs mute">${(it.pay||[]).map(id=>{const t=tenant(h,id);return t?esc(t.name):''}).join(', ')}</span><b class="sm">${eur(it.p)}</b></div>`).join('')}
+ <div class="xs mute" style="margin-top:6px">${Object.entries(sh).map(([id,v])=>{const t=tenant(h,id);return (t?esc(t.name):'?')+': '+eur(v)}).join(' · ')}</div></div>`}).join('')||'<div class="empty">Aún no hay compras.</div>'}</div></div>`},
+
 homes(){return layerHead('Hogares',back,`<button class="ib" data-act="hNew" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
- <div class="card">${S.homes.map(h=>`<button class="rm" data-act="hEdit" data-a="${h.id}"><span class="rbadge">${I(h.student?'users':'home')}</span><div class="sp"><b>${esc(h.name)}</b><div class="xs mute">${h.rooms.length} estancias${h.student?' · Piso de estudiantes · '+(h.tenants||[]).length+' inquilinos':''}</div></div>${h.id===(H()||{}).id?'<span class="pill">Actual</span>':''}</button>`).join('')||'<p class="mute sm">Todavía no hay hogares.</p>'}</div>
+ <div class="card">${S.homes.map(h=>`<button class="rm" data-act="hEdit" data-a="${h.id}"><span class="rbadge">${I(h.student?'users':'home')}</span><div class="sp"><b>${esc(h.name)}</b><div class="xs mute">${h.rooms.length} estancias${h.student?' · Piso compartido · '+(h.tenants||[]).length+' personas':''}</div></div>${h.id===(H()||{}).id?'<span class="pill">Actual</span>':''}</button>`).join('')||'<p class="mute sm">Todavía no hay hogares.</p>'}</div>
  <button class="btn w" data-act="hNew">${I('plus')} Nuevo hogar</button></div></div>`},
 home(o){const d=o.d;const T=d.tenants||[];
  return layerHead(d.isNew?'Nuevo hogar':'Editar hogar',back,`<button class="btn s" data-act="hSave">Guardar</button>`)+`<div class="lb"><div class="in">
  <label class="fl" for="h-n">Nombre</label><input id="h-n" class="f" data-f="d:name" value="${esc(d.name)}" placeholder="Casa de Ourense, Piso de Coruña…">
- <div class="card row" style="margin-top:16px"><div class="sp"><b>Piso de estudiantes</b><div class="xs mute">Inquilinos, tareas por persona y turnos de limpieza</div></div><input type="checkbox" data-f="dc:student" ${d.student?'checked':''} aria-label="Piso de estudiantes"></div>
- ${d.student?`<h3 style="margin:18px 4px 6px">Inquilinos</h3><div class="card">${T.map(t=>`<div class="tn"><span class="av" style="background:${t.color}">${esc(t.name.charAt(0).toUpperCase())}</span><b class="sp">${esc(t.name)}</b><button class="me ${d.me===t.id?'on':''}" data-act="hMe" data-a="${t.id}">${d.me===t.id?'Soy yo':'¿Eres tú?'}</button><button class="ib" data-act="hTDel" data-a="${t.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')}
-  <div class="qadd"><input class="f" id="tnIn" placeholder="Nombre del inquilino" data-enter="hTAdd"><button class="ib" data-act="hTAdd" aria-label="Añadir">${I('plus')}</button></div>
+ <div class="card row" style="margin-top:16px"><div class="sp"><b>Piso compartido</b><div class="xs mute">Compañeros de piso, tareas por persona y turnos de limpieza</div></div><input type="checkbox" data-f="dc:student" ${d.student?'checked':''} aria-label="Piso de estudiantes"></div>
+ ${d.student?`<h3 style="margin:18px 4px 6px">Compañeros de piso</h3><div class="card">${T.map(t=>`<div class="tn"><span class="av" style="background:${t.color}">${esc(t.name.charAt(0).toUpperCase())}</span><b class="sp">${esc(t.name)}</b><button class="me ${d.me===t.id?'on':''}" data-act="hMe" data-a="${t.id}">${d.me===t.id?'Soy yo':'¿Eres tú?'}</button><button class="ib" data-act="hTDel" data-a="${t.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')}
+  <div class="qadd"><input class="f" id="tnIn" placeholder="Nombre del compañero" data-enter="hTAdd"><button class="ib" data-act="hTAdd" aria-label="Añadir">${I('plus')}</button></div>
   ${T.length&&!d.me?`<p class="xs mute" style="margin:8px 2px 0">Marca cuál eres tú para que tu lista diaria solo tenga tus tareas y tus turnos.</p>`:''}</div>`:''}
  <h3 style="margin:18px 4px 6px">Estancias</h3><div class="card">${d.rooms.map(r=>`<div class="rm"><span class="rbadge">${I(RT[r.type][2])}</span><button class="sp" style="text-align:left" data-act="hRoom" data-a="${r.id}"><b>${esc(roomName(r))}</b><div class="xs mute">${(r.furn||[]).length?(r.furn.length+' muebles: '+esc(r.furn.map(f=>f.name).join(', '))):'Toca para añadir muebles'}</div></button><button class="ib" data-act="hRDel" data-a="${r.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')||'<p class="sm mute">Añade las estancias de la casa.</p>'}
  <label class="fl">Añadir estancia</label><div class="chips cw">${Object.entries(RT).map(([k,v])=>`<button class="chip add" data-act="hRAdd" data-a="${k}">+ ${v[0]}</button>`).join('')}</div></div>
@@ -858,7 +918,7 @@ tasks(o){const h=H();const f=o.f||'pend';
  <div class="card" style="padding-top:6px;padding-bottom:6px">${body}</div></div></div>`},
 shop(o){const h=H();const L=S.shop.filter(x=>x.homeId===h.id);const pend=L.filter(x=>!x.done),dn=L.filter(x=>x.done&&!x.arch);
  const low=S.stock.filter(p=>p.homeId===h.id&&stOf(p)!=='ok'&&!pend.some(x=>x.stockId===p.id));const lowF=S.food.filter(p=>p.homeId===h.id&&!p.tup&&fSt(p)!=='ok'&&!pend.some(x=>x.foodId===p.id));
- return layerHead('Lista de la compra',back)+`<div class="lb"><div class="in">
+ return layerHead('Lista de la compra',back)+`<div class="lb"><div class="in">${h.student?mkBtn(h).replace('margin-top:8px','margin:0 0 12px'):''}
  <div class="qadd" style="margin-top:0"><input class="f" id="qShop" placeholder="Añadir producto…" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
  ${lowF.length?`<div class="card"><h3>Alimentos: queda poco</h3>${lowF.map(p=>`<div class="shi"><span class="pp stt ${fSt(p)}">${STN[fSt(p)]}</span><b class="sp">${esc(p.name)}</b><button class="btn g s" data-act="fShop" data-a="${p.id}">Añadir</button></div>`).join('')}</div>`:''}${low.length?`<div class="card"><h3>Del stock: queda poco</h3>${low.map(p=>`<div class="shi"><span class="pp stt ${stOf(p)}">${STN[stOf(p)]}</span><b class="sp">${esc(p.name)}</b><button class="btn g s" data-act="pShop" data-a="${p.id}">Añadir</button></div>`).join('')}</div>`:''}
  <div class="card">${pend.map(shopRow).join('')||'<div class="empty" style="padding:16px">Nada que comprar</div>'}</div>${buyStats(h)}
@@ -952,7 +1012,7 @@ rota(o){const h=homeOf(o.h);const R=o.d;const T=h.tenants||[];const ord=R.order.
  const C=(f,v,l)=>chip('roSet',f+'|'+v,l,String(R[f])===String(v));
  const prev=(()=>{if(!R.on||!R.zones.length||!ord.length)return '';const fake={...h,rota:R};let out='';for(let w=0;w<4;w++){const dd=addDays(day(monday(new Date())),w*7);const X=rotaOf(fake,dd);if(!X)continue;out+=`<div class="plh"><h3 style="font-size:15px">${w===0?'Esta semana':'Semana del '+fmtD(day(monday(parseDay(dd))))}</h3></div>`+X.list.map(x=>{const t=tenant(h,x.who);return `<div class="row" style="padding:3px 0"><span class="who sp"><i style="background:${t.color}"></i>${esc(t.name)}</span><span class="sm">${esc(roomName(roomIn(h,x.roomId)))}</span></div>`}).join('')}return `<h3 style="margin:18px 4px 6px">Así quedan</h3><div class="card">${out}</div>`})();
  return layerHead('Turnos de limpieza',back,`<button class="btn s" data-act="roSave">Guardar</button>`)+`<div class="lb"><div class="in">
- ${T.length<2?`<div class="warnc">${I('alert')}<span class="sm">Añade al menos 2 inquilinos en el hogar para repartir turnos.</span></div>`:''}
+ ${T.length<2?`<div class="warnc">${I('alert')}<span class="sm">Añade al menos 2 personas en el hogar para repartir turnos.</span></div>`:''}
  <div class="card row"><div class="sp"><b>Turnos rotativos</b><div class="xs mute">Cada periodo, cada zona le toca a otra persona</div></div><input type="checkbox" data-f="ro:on" ${R.on?'checked':''} aria-label="Activar turnos"></div>
  <label class="fl">Zonas que se reparten</label><div class="chips cw">${h.rooms.map(r=>chip('roZone',r.id,roomName(r),R.zones.includes(r.id))).join('')}</div>
  <label class="fl">Orden de la rotación</label><div class="card">${ord.map((t,i)=>`<div class="ordr"><span class="ordn">${i+1}</span><span class="who sp"><i style="background:${t.color}"></i>${esc(t.name)}</span><button class="ib" data-act="roMv" data-a="${i}|-1" ${i?'':'disabled'} aria-label="Subir">${I('back')}</button><button class="ib" data-act="roMv" data-a="${i}|1" ${i<ord.length-1?'':'disabled'} aria-label="Bajar">${I('back')}</button></div>`).join('')||'<p class="sm mute">Sin inquilinos.</p>'}</div>
@@ -991,7 +1051,7 @@ function furnAsk(room,after){const arts=['el','la','los','las'];S.fArt='el';
  ask('Nuevo mueble · '+roomName(room),'cajones, mueble de la tele…','',v=>{v=v.trim().replace(/^(el|la|los|las)\s+/i,m=>{S.fArt=m.trim().toLowerCase();return ''});if(!v)return;const f={id:uid(),art:S.fArt,name:low1(v)};room.furn=room.furn||[];room.furn.push(f);after&&after(f)},
   `<div class="seg" style="margin-bottom:10px">${arts.map(a=>`<button class="${a==='el'?'on':''}" data-act="fArt" data-a="${a}">${a}</button>`).join('')}</div>`)}
 const ACT={
-tab(a){if(a!==S.tab)freshMain=true;S.tab=a;S.ov=[];render();scrollTo(0,0)},
+tab(a){if(a!==S.tab)freshMain=true;if(a==='home'&&S.ui.hsec!=='tareas'){S.ui.hsec='tareas';freshMain=true;save()}if(a==='salud'){if(S.ui.ssec!=='home'){S.ui.ssec='home';freshMain=true;save()}const A=SAL();if(A)A.tab('home')}S.tab=a;S.ov=[];render();scrollTo(0,0)},
 back(){pop()},
 fold(a){S.ui[a]=!S.ui[a];save();render()},
 hSec(a){if(S.ui.hsec===a&&a)return;S.ui.hsec=a;save();freshMain=true;render();scrollTo(0,0)},
@@ -1020,7 +1080,7 @@ hSave(){const o=top();const d=o.d;d.name=(d.name||'').trim();if(!d.name){toast('
  if(d.rota)d.rota.zones=d.rota.zones.filter(z=>ids.has(z));if(d.rota)d.rota.order=d.rota.order.filter(id=>d.tenants.some(t=>t.id===id));
  if(isNew)S.cur=d.id;save();freshMain=true;pop();toast(isNew?'Hogar creado':'Guardado');
  if(isNew&&S.homes.length===1)setTimeout(()=>sheet('¿Metemos ya las primeras tareas?',[{l:'Crear una tarea',f:()=>ACT.tNew()},{l:'Luego'}]),500)},
-hDel(){const d=top().d;sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos',dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);for(const k of ['tasks','log','shop','stock','food'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}])},
+hDel(){const d=top().d;sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos',dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);for(const k of ['tasks','log','shop','stock','food','gastos'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}])},
 tNew(){const h=H();if(!h){ACT.hNew();return}push({k:'task',d:taskDraft(h)})},
 tEdit(a){const t=S.tasks.find(x=>x.id===a);if(t)push({k:'task',d:JSON.parse(JSON.stringify(t)),edit:true})},
 tSet(a){const d=top().d;const [f,v]=a.split('|');const n=['prio','mins','freq'].includes(f)?+v:v;d[f]=n;
@@ -1052,6 +1112,31 @@ shBy(a){const x=S.shop.find(s=>s.id===a);const h=homeOf(x.homeId);sheet('¿Quié
 
 shQty(a){const x=S.shop.find(s=>s.id===a);sheet(x.name,[...[1,2,3,4,5,6,8,10,12].map(n=>({l:'× '+n,cur:(x.qty||1)===n,f:()=>{x.qty=n;save()}})),{l:'Quitar de la lista',dg:1,f:()=>{S.shop=S.shop.filter(s=>s.id!==a);save()}}])},
 shop(){push({k:'shop'})},
+mkStart(){const h=H();if(!h)return;S.market={homeId:h.id,start:nowISO(),got:{}};save();push({k:'market'})},
+mkGo(){push({k:'market'})},
+mkCancel(){sheet('¿Cancelar la compra?',[{l:'Sí, cancelar',dg:1,f:()=>{S.market=null;S.ov=[];save();toast('Compra cancelada')}},{l:'Seguir comprando',f:()=>{}}])},
+mkTog(a){const x=S.shop.find(s=>s.id===a);if(!x||!S.market)return;const g=S.market.got[a]||{q:x.qty||1,p:null};S.mkCur={id:a,q:g.q};
+ S.sheet={title:x.name,items:[],html:`<div style="padding:4px 8px 6px"><div class="fl">¿Cuántas unidades coges?</div><div class="row mkq"><button class="ib" data-act="mkQ" data-a="-1" aria-label="Menos">−</button><b id="mkQv">${g.q}</b><button class="ib" data-act="mkQ" data-a="1" aria-label="Más">${I('plus')}</button></div>
+ <label class="fl" for="mkP">Precio de lo que coges (€)</label><input id="mkP" class="f" inputmode="decimal" enterkeyhint="done" placeholder="Ej. 3,45" value="${g.p!=null?String(g.p).replace('.',','):''}" data-enter="mkOk">
+ <button class="btn w" data-act="mkOk" style="margin-top:12px">${I('cart')} Al carro</button></div>`};render();setTimeout(()=>{const i=$('#mkP');i&&i.focus()},350)},
+mkQ(a){if(!S.mkCur)return;S.mkCur.q=Math.max(1,S.mkCur.q+ +a);const e=$('#mkQv');if(e)e.textContent=S.mkCur.q},
+mkOk(){const c=S.mkCur;if(!c||!S.market)return;const p=num($('#mkP')&&$('#mkP').value);if(p!=null&&(p<0||p>10000)){toast('Ese precio no parece correcto');return}
+ S.market.got[c.id]={q:c.q,p:p||0};S.mkCur=null;S.sheet=null;save();render()},
+mkUn(a){if(S.market){delete S.market.got[a];save();render()}},
+mkAdd(){const i=$('#mkIn');const v=i&&i.value.trim();if(!v)return;const h=homeOf(S.market.homeId);addShop(h,cap(v),1);i.value='';save();render();const nx=S.shop.find(s=>s.homeId===h.id&&!s.done&&s.name.toLowerCase()===v.toLowerCase());if(nx&&!S.market.got[nx.id])ACT.mkTog(nx.id)},
+mkFin(){const h=homeOf(S.market.homeId);const all=(h.tenants||[]).map(t=>t.id);const pay={};for(const x of mkGot(h))pay[x.id]=[...all];push({k:'mksplit',d:{payer:h.me||all[0],pay}})},
+mkPayer(a){top().d.payer=a;render()},
+mkPay(a){const [id,t]=a.split('|');const P=top().d.pay[id]=top().d.pay[id]||[];const i=P.indexOf(t);if(i>=0)P.splice(i,1);else P.push(t);render()},
+mkAll(a){const h=homeOf(S.market.homeId);top().d.pay[a]=(h.tenants||[]).map(t=>t.id);render()},
+mkSave(){const d=top().d;const h=homeOf(S.market.homeId);const got=mkGot(h);if(!got.every(x=>(d.pay[x.id]||[]).length))return;
+ const g={id:uid(),homeId:h.id,date:nowISO(),payer:d.payer,items:got.map(x=>({name:x.name,q:S.market.got[x.id].q,p:S.market.got[x.id].p||0,pay:[...d.pay[x.id]]})),total:mkTot(h)};
+ for(const x of got){x.qty=S.market.got[x.id].q;x.price=S.market.got[x.id].p||0;shDone(x,d.payer,true)}
+ S.gastos.unshift(g);S.market=null;S.ov=[];save();render();toast('Compra guardada · '+eur(g.total))},
+gastos(){push({k:'gastos'})},
+gSettle(){const h=H();sheet('¿Marcar las cuentas como saldadas?',[{l:'Sí, ya estamos en paz',f:()=>{for(const g of S.gastos)if(g.homeId===h.id)g.settled=true;save();toast('Cuentas saldadas')}}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">Solo lo apunta: cada uno paga por su cuenta</div>`)},
+gDel(a){sheet('¿Borrar esta compra?',[{l:'Borrar',dg:1,f:()=>{S.gastos=S.gastos.filter(g=>g.id!==a);save()}}])},
+salLv(){ACT.salOpen('levels')},
+
 shClear(){const h=H();const old=addDays(today(),-120);for(const x of S.shop)if(x.homeId===h.id&&x.done)x.arch=true;S.shop=S.shop.filter(x=>!x.arch||day(x.at||x.added)>=old);save();render()},
 stock(){push({k:'stock'})},
 pNew(){const h=H();if(!h)return;push({k:'pnew',d:{id:uid(),homeId:h.id,name:'',unit:'uds',qty:2,min:1,mode:'dias',every:14,roomId:'',auto:true}})},
@@ -1104,22 +1189,22 @@ dNext(){const o=top();if(o.step<2){o.step++;render();const l=liveLayers().pop();
  S.day={date:today(),mins:o.mins,plan:Object.fromEntries(o.sel.map(id=>[id,o.plans[id]||buildPlan(homeOf(id),o.mins[id])]))};if(o.sel.length===1)S.cur=o.sel[0];S.tab='home';S.ui.hsec='tareas';save();freshMain=true;S.ov=S.ov.filter(x=>x!==o);render();scrollTo(0,0);toast('¡Lista lista! 💪')},
 dSkip(){const o=top();if(o.step===0&&(!S.day||S.day.date!==today())){S.day={date:today(),skip:true,plan:{},mins:{}};save()}S.ov=S.ov.filter(x=>x!==o);freshMain=true;render()},
 sTheme(a){S.settings.theme=a;save();salSet('theme',a);render()},sPal(a){S.settings.pal=a;save();salSet('pal',a);render()},
-bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food});
+bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos});
  try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(e){}
  try{const f=new File([txt],'vida-copia-'+today()+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='vida-copia-'+today()+'.json';a.click();toast('Copia guardada y copiada')},
 bkIn(){push({k:'restore'})},
-bkDo(){try{const o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.homes))throw 0;for(const k of ['homes','tasks','log','shop','stock','food'])S[k]=Array.isArray(o[k])?o[k]:[];if(o.settings)S.settings={...DEF,...o.settings};S.cur=S.homes[0]?S.homes[0].id:null;S.day=null;save();S.ov=[];freshMain=true;render();toast('Copia restaurada')}catch(e){toast('Ese texto no es una copia válida')}},
-wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food'])S[k]=[];S.day=null;S.cur=null;save();S.ov=[];freshMain=true}}])},
+bkDo(){try{const o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.homes))throw 0;for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=Array.isArray(o[k])?o[k]:[];if(o.settings)S.settings={...DEF,...o.settings};S.cur=S.homes[0]?S.homes[0].id:null;S.day=null;save();S.ov=[];freshMain=true;render();toast('Copia restaurada')}catch(e){toast('Ese texto no es una copia válida')}},
+wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=[];S.day=null;S.cur=null;S.market=null;save();S.ov=[];freshMain=true}}])},
 shItem(a){const it=S.sheet.items[+a];S.sheet=null;it.f&&it.f();render()},shClose(){S.sheet=null;render()},
 shOk(){const v=$('#shIn').value;const cb=S.sheet.cb;S.sheet=null;cb&&cb(v);render()}};
-function shDone(x,by){x.done=!x.done;x.by=x.done?by:null;const p=x.stockId&&S.stock.find(s=>s.id===x.stockId);
+function shDone(x,by,quiet){x.done=!x.done;x.by=x.done?by:null;const p=x.stockId&&S.stock.find(s=>s.id===x.stockId);
  if(p){if(x.done){p.qty+=x.qty||1;(p.ev=p.ev||[]).push({d:nowISO(),t:'c',q:x.qty||1,sh:x.id});toast('+'+(x.qty||1)+' '+p.unit+' de '+p.name+' al stock')}else{p.qty=Math.max(0,p.qty-(x.qty||1));p.ev=(p.ev||[]).filter(e=>e.sh!==x.id)}}
  const fp=x.foodId&&S.food.find(s=>s.id===x.foodId);
  if(fp){if(x.done){const q=x.qty||1;const lot={id:uid(),q,cad:fp.life?addDays(today(),fp.life):null,sh:x.id};(fp.lots=fp.lots||[]).push(lot);toast('+'+q+' '+fUnit(fp,q)+' de '+fp.name.toLowerCase()+' a la '+PLN[fp.place].toLowerCase());
-   if(!fp.life){x.at=nowISO();save();cadSheet('¿Cuándo caduca '+fp.name.toLowerCase()+'?',null,v=>{lot.cad=v;save()});return}}
+   if(!fp.life&&!quiet){x.at=nowISO();save();cadSheet('¿Cuándo caduca '+fp.name.toLowerCase()+'?',null,v=>{lot.cad=v;save()});return}}
   else fp.lots=(fp.lots||[]).filter(l=>l.sh!==x.id)}
- x.at=x.done?nowISO():null;save();render()}
+ x.at=x.done?nowISO():null;if(!quiet){save();render()}}
 const buyers=h=>[...(h.tenants||[])].sort((a,b)=>(b.id===h.me)-(a.id===h.me));
 function reviewProd(p,v){p.qty=v;(p.ev=p.ev||[]).push({d:nowISO(),t:'r',q:v});p.pend=false;if(p.mode==='dias')p.next=addDays(today(),p.every||7);
  if(stOf(p)!=='ok'&&p.auto!==false)return addShop(homeOf(p.homeId),p.name,needQty(p),p.id);return false}
@@ -1144,7 +1229,7 @@ document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!
  if(f==='bkFile'&&t.files&&t.files[0]){t.files[0].text().then(x=>{$('#bkT').value=x;ACT.bkDo()})}});
 
 /* ============ arranque ============ */
-if(!SECS.some(x=>x[0]===S.ui.hsec))S.ui.hsec=['sumi','alim'].includes(S.ui.hsec)?'stock':'tareas';
+S.ui.hsec='tareas';S.ui.ssec='home';
 if(S.cur&&!homeOf(S.cur))S.cur=S.homes[0]?S.homes[0].id:null;
 render();
 if(needDay())setTimeout(()=>{if(needDay()&&!S.ov.length)ACT.dayOpen()},600);

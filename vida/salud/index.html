@@ -98,6 +98,7 @@
 .oblogo{width:64px;height:64px;border-radius:20px;background:var(--acc);color:#fff;display:grid;place-items:center;margin-bottom:18px;box-shadow:0 10px 30px color-mix(in srgb,var(--acc) 40%,transparent)}.oblogo .i{width:34px;height:34px}.oblogo.cl{background:#D97757;box-shadow:0 10px 30px rgba(217,119,87,.35)}
 .obsx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.obc{border-radius:22px;background:var(--card);border:2px solid transparent;padding:12px 10px 14px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .25s,transform .25s}.obc svg{width:100%;height:150px}.obc b{font-size:17px}.obc.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}.obc:active{transform:scale(.97)}
 .obf{padding-top:16px}.onb input.f{font-size:18px;min-height:52px}
+:root[data-pal=sal]{--gym:light-dark(#1FA34A,#30D158);--gymS:light-dark(rgba(31,163,74,.13),rgba(48,209,88,.24));--gym2:#8EE07A;--run:light-dark(#5CC94F,#8EE07A);--runS:light-dark(rgba(92,201,79,.15),rgba(142,224,122,.22));--drop:light-dark(#0E7A35,#5BD17A);--b1:light-dark(rgba(31,163,74,.18),rgba(48,209,88,.26));--b2:light-dark(rgba(142,224,122,.22),rgba(142,224,122,.14));--b3:light-dark(rgba(92,201,79,.16),rgba(48,209,88,.12))}
 :root[data-pal=pp]{--gym:light-dark(#AF52DE,#BF5AF2);--gymS:light-dark(rgba(175,82,222,.13),rgba(191,90,242,.26));--gym2:#E08CFF;--run:light-dark(#FF2D92,#FF4FA8);--runS:light-dark(rgba(255,45,146,.12),rgba(255,79,168,.24));--drop:light-dark(#5856D6,#7D7AFF);--b1:light-dark(rgba(175,82,222,.2),rgba(191,90,242,.3));--b2:light-dark(rgba(255,45,146,.13),rgba(255,79,168,.2));--b3:light-dark(rgba(224,140,255,.2),rgba(224,140,255,.12))}
 .palc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.palc button{border-radius:18px;background:var(--field);border:2px solid transparent;padding:12px 10px;display:flex;flex-direction:column;align-items:center;gap:8px;font-weight:600;font-size:14px;transition:border-color .25s,transform .25s}.palc button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))}.palc button:active{transform:scale(.97)}.palc .ps{display:flex}.palc .ps i{width:30px;height:30px;border-radius:50%;border:2px solid var(--card)}.palc .ps i+i{margin-left:-9px}.palc small{font-weight:400;color:var(--mute);font-size:12px}
 .setc .sh{display:flex;align-items:center;gap:10px;margin-bottom:2px}.setc .sh h3{margin:0}.setc .si{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#fff;flex:none}.setc .si .i{width:18px;height:18px}
@@ -369,6 +370,7 @@ button,a,label,.chip{touch-action:manipulation;-webkit-touch-callout:none;-webki
 .rbar .c.pl{outline:2px dashed var(--acc);outline-offset:-2px}
 html.emb #tabs{display:none!important}
 html.pop,html.pop body{background:transparent!important}html.pop #main,html.pop #nav,html.pop #mini{visibility:hidden!important}
+.htop .lvtop{margin:0 0 0 6px;flex:none}
 .htop h1{font-size:30px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hsec{display:flex;gap:4px;flex:none}.hsec .ib{position:relative}
 .top .hsec .ib{width:37px;height:37px}.hsec .ib .i{width:19px;height:19px}
@@ -557,7 +559,7 @@ const COLS={wr:['kg','reps'],wbw:['kg','reps'],ast:['kg','reps'],bw:['reps'],dur
 /* ============ estado ============ */
 const DEF={name:'',unit:'kg',rest:90,goal:4,runGoal:20,bar:20,plates:[25,20,15,10,5,2.5,1.25],inc:2.5,rpe:false,sound:true,pal:'ab',dist:'km',len:'cm',theme:'auto',fig:'auto',birth:''};
 const PALS=[['ab','Azul y verde','#007AFF','#34C759','El clásico'],['pp','Morado y rosa','#AF52DE','#FF2D92','Nuevo']];
-function applyPal(){const r=document.documentElement,st=S.settings||{};const v=st.pal==='pp'?'pp':'';if((r.dataset.pal||'')!==v){if(v)r.dataset.pal=v;else delete r.dataset.pal}const t=['light','dark'].includes(st.theme)?st.theme:'';if((r.dataset.theme||'')!==t){if(t)r.dataset.theme=t;else delete r.dataset.theme}}
+function applyPal(){const r=document.documentElement,st=S.settings||{};const v=EMB?'sal':st.pal==='pp'?'pp':'';if((r.dataset.pal||'')!==v){if(v)r.dataset.pal=v;else delete r.dataset.pal}const t=['light','dark'].includes(st.theme)?st.theme:'';if((r.dataset.theme||'')!==t){if(t)r.dataset.theme=t;else delete r.dataset.theme}}
 function palPick(cur,act){return `<div class="palc">${PALS.map(([k,l,g,r,sub])=>`<button class="${cur===k?'on':''}" data-act="${act}" data-a="${k}" aria-pressed="${cur===k}"><span class="ps"><i style="background:${g}"></i><i style="background:${r}"></i></span>${l}<small>${sub}</small></button>`).join('')}</div>`}
 const COLLS=['workouts','routines','folders','exercises','measures','runs'];
 const S={settings:{...DEF},workouts:[],routines:[],folders:[],exercises:[],measures:[],runs:[],
@@ -1434,7 +1436,7 @@ function render(){applyPal();if(chN>400){chN=0;for(const k in CH)delete CH[k]}XA
  renderRest();drawCharts();navTitle();hydratePhotos(document);
  if(EMB)embPost();
 }
-function embHead(){return `<div class="top htop"><h1 class="sp">Salud</h1><div class="hsec"><button class="ib" data-act="embGo" data-a="mente" aria-label="Mente">${I('brain')}</button>${TABS.map(([k,l,i])=>`<button class="ib ${k===S.tab?'on':''}" data-act="tab" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`}
+function embHead(){return `<div class="top htop"><h1>Salud</h1>${lvTop()}<span class="sp"></span><div class="hsec"><button class="ib" data-act="embGo" data-a="mente" aria-label="Mente">${I('brain')}</button>${TABS.map(([k,l,i])=>`<button class="ib ${k===S.tab?'on':''}" data-act="tab" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`}
 let embLast='';function embGo(a,x){try{parent.postMessage({forza:1,go:a,...(x||{})},location.origin)}catch(e){}}
 function embPost(){const ov=!!(S.ov.length||S.sheet||(S.active&&S.wkOpen));if(!ov)document.documentElement.classList.remove('pop');const st=JSON.stringify({forza:1,ov,tab:S.tab});if(st!==embLast){embLast=st;try{parent.postMessage(JSON.parse(st),location.origin)}catch(e){}}}
 function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);n.firstChild.textContent=S.tab==='me'?'Perfil':S.settings.name&&S.tab==='home'?'Hola, '+S.settings.name:t[1]}
@@ -1529,7 +1531,7 @@ const VIEWS={
 home(){const nm=S.settings.name;const G=gymWeek();const {wk,td,cnt,gps,nr}=G;const goal=S.settings.goal||4;
  const wr=S.runs.filter(r=>day(r.start)>=wk[0]);const wkm=wr.reduce((a,r)=>a+(r.km||0),0);
  const rps=S.plan&&S.plan.sessions.find(x=>x.date===td&&x.type!=='descanso'&&!planDone(x));
- return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):EMB?'Inicio':'Forza'}</h1>${lvTop()}<button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button></div>
+ return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):EMB?'Inicio':'Forza'}</h1>${EMB?'':lvTop()+`<button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button>`}</div>
  ${wrBanner()}
  ${!standalone()&&!S.collapsed.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Forza en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, con su icono y sin conexión.</p></div>`:''}
  ${standalone()&&!S.collapsed.claudeLinked&&!S.collapsed.noClaude?`<div class="card install"><div class="row"><b class="sp">Conecta Forza con Claude</b><button class="ib" data-act="hideClaude" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 10px">Inicia sesión en Claude para que pueda ver tu progreso cuando se lo pidas. No gasta uso.</p><button class="btn w" data-act="linkClaude">Iniciar sesión en Claude</button></div>`:''}
@@ -2508,7 +2510,7 @@ if(EMB){window.SAL={st:()=>S.settings,
  lastW(){const lw=S.measures.filter(m=>m.weight).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];return lw?{v:W(lw.weight),date:lw.date,u:U()}:null},
  stats:()=>({wk:S.workouts.length,runs:S.runs.length,km:S.runs.reduce((a,r)=>a+(+r.km||0),0),rout:S.routines.length,du:DU()}),
  tab(k){if(TABS.some(x=>x[0]===k)&&(k!==S.tab||S.ov.length)){S.ov=[];S.sheet=null;freshMain=true;S.tab=k;render();scrollTo(0,0)}},
- open(k){document.documentElement.classList.add('pop');S.sheet=null;S.ov=[];push({k})}};
+ open(k){document.documentElement.classList.add('pop');S.sheet=null;S.ov=[];if(k==='levels'){ACT.levels();return}push({k})},lvHTML:()=>lvTop().replace('data-act="levels"','data-act="salLv"')};
  try{parent.postMessage({forza:1,ready:1},location.origin)}catch(e){}}
 render();
 initCloud();
