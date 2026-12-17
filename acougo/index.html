@@ -427,6 +427,20 @@ body.haslive #main{padding-bottom:calc(170px + var(--lv,0) * 56px)}
 #sh{background:transparent!important}#sh::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0;transition:opacity .28s}#sh.dim::before{opacity:1;transition-duration:.3s}#sh .p{position:relative}
 #ov .layer{box-shadow:-20px 0 50px rgba(0,0,0,.18)}#ov .layer::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:999;transition:opacity .38s}#ov .layer.under::after{opacity:.2;transition-duration:.52s}
 .lvl i,.prog i{transform-origin:left center}
+.glogo{width:20px;height:20px;flex:none}
+.btn.gbtn{gap:10px}
+.btn.gbtn:not(.g){background:#fff;color:#1f1f1f;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.06)}
+:root[data-theme=dark] .btn.gbtn:not(.g){background:#131314;color:#e3e3e3;box-shadow:0 0 0 1px #8e918f}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.gbtn:not(.g){background:#131314;color:#e3e3e3;box-shadow:0 0 0 1px #8e918f}}
+.si.gsi{background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08)}.si.gsi .glogo{width:16px;height:16px}
+.gwarn{color:#FF9500;font-weight:600}
+.gacc{display:flex;align-items:center;gap:12px;margin-top:12px}
+.gav{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;overflow:hidden;background:#4285F4;color:#fff;font-weight:700;font-size:18px}
+.gav img{width:100%;height:100%;object-fit:cover}
+.obor{display:flex;align-items:center;gap:10px;margin:26px 4px 12px;color:var(--mute,#8e8e93);font-size:13px}
+.obor::before,.obor::after{content:"";flex:1;height:1px;background:currentColor;opacity:.3}
+#gveil{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg,#f2f2f7);opacity:0;transition:opacity .25s}
+#gveil.on{opacity:1}
+#gveil div{text-align:center}#gveil .glogo{width:44px;height:44px}#gveil p{margin:14px 0 0;font-size:15px;font-weight:600;opacity:.7}
 </style>
 </head>
 <body>
@@ -532,7 +546,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const S={settings:{...DEF},homes:[],tasks:[],log:[],shop:[],stock:[],food:[],gastos:[],market:null,day:null,cur:null,ui:{},durs:{},run:null,
  tab:'home',ov:[],sheet:null};
 (()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null;S.durs=c.durs||{};S.run=c.run||null}})();
-function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run})}
+function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run});gTouchV&&gTouchV()}
 function applyPal(){const r=document.documentElement,st=S.settings;const v=st.pal==='pp'?'pp':'';if((r.dataset.pal||'')!==v){if(v)r.dataset.pal=v;else delete r.dataset.pal}const t=['light','dark'].includes(st.theme)?st.theme:'';if((r.dataset.theme||'')!==t){if(t)r.dataset.theme=t;else delete r.dataset.theme}}
 applyPal();
 
@@ -760,7 +774,8 @@ function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():n
 ${(()=>{if(!A)return '';const c=A.claude();return `<div class="card setc"><div class="sh"><span class="si" style="background:#D97757">${I('spark')}</span><h3 class="sp">Claude</h3><span class="xs mute">${c.linked?(c.last?'Último envío: '+esc(cap(fmtDL(day(c.last)))):'Conectado'):'Sin conectar'}</span></div>
  <p class="sm mute" style="margin:8px 0 0">Claude puede ver tu progreso cuando se lo pidas en un chat. Solo le llegan tus datos cuando tocas el botón, y estar conectado no gasta uso.</p>
  ${c.linked?`<button class="btn w" style="margin-top:12px" data-act="clSend">${I('spark')} Enviar a Claude</button><button class="btn g w s" style="margin-top:8px" data-act="clLink">Volver a abrir Claude</button>`:`<button class="btn w" style="margin-top:12px" data-act="clLink">Iniciar sesión en Claude</button>`}</div>`})()}
- <div class="card"><h3>Tus datos</h3><p class="sm mute">Todo se guarda solo en este móvil. Haz copias de vez en cuando. La copia de Acougo guarda Hogar; la de Salud está en Entrenamiento.</p>
+ ${gCard()}
+ <div class="card"><h3>Tus datos</h3><p class="sm mute">${gIn()?'Se guarda en tu Google Drive. También puedes guardar una copia en un archivo.':'Todo se guarda solo en este móvil. Haz copias de vez en cuando.'} La copia de Acougo guarda Hogar; la de Salud está en Entrenamiento.</p>
  <div class="row" style="gap:8px"><button class="btn g s sp" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g s sp" data-act="bkIn">${I('upload')} Restaurar</button></div></div>
  <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo lo de Hogar</button>
  <p class="xs mute" style="text-align:center;margin-top:18px">Acougo</p>`}
@@ -955,7 +970,7 @@ onb(o){const st=o.s,d=o.d;const dots=`<div class="obdots">${Array.from({length:O
  const sg=(k,arr)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${(d[k]||'')===v?'on':''}" data-act="obSet" data-a="${k}:${v}">${l}</button>`).join('')}</div>`;
  const cl=(A=>A&&A.claude().linked)(SAL())||(S.settings.pend||{}).claude;let body='',next='Siguiente',ok=true;
  if(st===0){body=`<img class="obico" src="icons/icon-180.png" alt=""><div class="obh"><h1>Bienvenido a Acougo</h1><p>Tu casa, tu salud y tu día, en un solo sitio. Antes de nada, unas preguntas rápidas.</p></div>
-  <label class="fl" for="ob-n">¿Cómo te llamas?</label><input id="ob-n" class="f" data-f="ob:name" value="${esc(d.name)}" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next">`;ok=!!d.name.trim()}
+  <label class="fl" for="ob-n">¿Cómo te llamas?</label><input id="ob-n" class="f" data-f="ob:name" value="${esc(d.name)}" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next">${gCid()?`<div class="obor"><span>¿Ya usabas Acougo?</span></div><button class="btn g w gbtn" data-act="obGoogle">${GLOGO} Continuar con Google</button><p class="xs mute" style="margin:8px 4px 0;text-align:center">Recupera todo lo que tengas guardado en tu cuenta.</p>`:''}`;ok=!!d.name.trim()}
  if(st===1)body=`<div class="obh"><h1>¿Cuándo naciste?</h1><p>Para calcular tu edad y ajustar lo de Salud.</p></div>
   <label class="fl" for="ob-b">Fecha de nacimiento</label><input id="ob-b" type="date" class="f" data-f="ob:birth" value="${esc(d.birth||'')}" max="${today()}"><p class="sm mute" style="margin:10px 4px 0">${age!=null&&age>=0?age+' años':'Puedes dejarlo para luego.'}</p>`;
  if(st===2){body=`<div class="obh"><h1>Sexo</h1><p>Se usa en Salud para el mapa muscular y las figuras de los ejercicios.</p></div>
@@ -1410,12 +1425,95 @@ document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!
  if(f==='obFile'&&t.files&&t.files[0]){t.files[0].text().then(x=>{const o=top();if(o&&o.k==='onb'){o.d.imp=x;render()}});return}
  if(f==='bkFile'&&t.files&&t.files[0]){t.files[0].text().then(x=>{$('#bkT').value=x;ACT.bkDo()})}});
 
+/* ============ Google Drive: copia automática ============ */
+// Inicio de sesión con Google (flujo de redirección, sin librerías). Los datos se guardan en la carpeta
+// oculta de la app en el Drive del usuario (appDataFolder): Acougo solo ve sus propios archivos.
+var gTouchV;const G_CID_DEF='';const GK='acg.g';const GFILE='acougo.json';const GSCOPE='https://www.googleapis.com/auth/drive.appdata openid email profile';
+const GLOGO='<svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+let G=(()=>{try{return JSON.parse(localStorage.getItem(GK))||{}}catch(e){return {}}})();
+const gSave=()=>{try{localStorage.setItem(GK,JSON.stringify(G))}catch(e){}};
+const gCid=()=>G_CID_DEF||G.cid||'';
+const gRedir=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+const gTok=()=>G.tok&&G.exp>Date.now()+60000?G.tok:null;
+const gIn=()=>!!G.email;
+function gLs(){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(vida|ferro)\./.test(k)&&k!=='vida.forceOnb')ks.push(k)}ks.sort();const o={};for(const k of ks)o[k]=localStorage.getItem(k);return o}
+function gHash(o){const s=JSON.stringify(o);let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length.toString(36)}
+const gDirty=()=>gHash(gLs())!==G.h;
+function gHasData(){if(S.homes.length||S.tasks.length||S.log.length||S.stock.length||S.food.length)return true;try{const c=JSON.parse(localStorage.getItem('vida.salud.cache.v1')||'{}');return ['workouts','runs','measures'].some(k=>Array.isArray(c[k])&&c[k].length)}catch(e){return false}}
+function gVeil(t){let v=$('#gveil');if(!t){if(v){v.classList.remove('on');setTimeout(()=>v.remove(),300)}return}if(!v){v=document.createElement('div');v.id='gveil';document.body.appendChild(v)}v.innerHTML=`<div>${GLOGO}<p>${esc(t)}</p></div>`;void v.offsetWidth;v.classList.add('on')}
+function gAuth(silent){const cid=gCid();if(!cid){toast('Falta configurar Google');return}const st=Math.random().toString(36).slice(2)+Date.now().toString(36);
+ G.st=st;G.silent=!!silent;G.bounce=Date.now();gSave();
+ const q=new URLSearchParams({client_id:cid,redirect_uri:gRedir(),response_type:'token',scope:GSCOPE,include_granted_scopes:'true',state:st});
+ if(G.email)q.set('login_hint',G.email);if(silent)q.set('prompt','none');else if(!G.email)q.set('prompt','select_account');
+ gVeil(silent?'Conectando con Google…':'Abriendo Google…');setTimeout(()=>{location.href='https://accounts.google.com/o/oauth2/v2/auth?'+q},silent?60:180)}
+// Vuelta de Google: el token llega en el #hash. Devuelve 'ok', 'err' o '' si no venimos de Google.
+function gReturn(){const h=location.hash;if(!/(access_token|error)=/.test(h))return '';const p=new URLSearchParams(h.slice(1));
+ history.replaceState(null,'',location.pathname+location.search);if(!G.st||p.get('state')!==G.st)return '';const silent=G.silent;G.st=null;G.silent=false;
+ if(p.get('error')||!p.get('access_token')){if(silent)G.need=true;gSave();return silent?'need':'err'}
+ G.tok=p.get('access_token');G.exp=Date.now()+(+p.get('expires_in')||3600)*1000;G.need=false;gSave();return 'ok'}
+async function gApi(url,opt={}){const t=gTok();if(!t)throw new Error('notok');const r=await fetch(url,{...opt,headers:{...(opt.headers||{}),Authorization:'Bearer '+t}});
+ if(r.status===401){G.tok=null;gSave();throw new Error('notok')}if(!r.ok){const e=new Error('http '+r.status);e.st=r.status;throw e}return r}
+const gMp=(m,b)=>`--acgb\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(m)}\r\n--acgb\r\nContent-Type: application/json\r\n\r\n${b}\r\n--acgb--`;
+async function gFind(){const q=encodeURIComponent(`name='${GFILE}' and trashed=false`);const r=await gApi(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&orderBy=modifiedTime%20desc&fields=files(id,modifiedTime,appProperties)`);const j=await r.json();return (j.files||[])[0]||null}
+async function gPush(){const ls=gLs(),h=gHash(ls);const body=JSON.stringify({app:'acougo-sync',v:1,at:nowISO(),ls});const meta={appProperties:{h}};const H={'Content-Type':'multipart/related; boundary=acgb'};let r;
+ if(G.fid){try{r=await gApi(`https://www.googleapis.com/upload/drive/v3/files/${G.fid}?uploadType=multipart&fields=id,modifiedTime`,{method:'PATCH',headers:H,body:gMp(meta,body)})}catch(e){if(e.st!==404)throw e;G.fid=null}}
+ if(!G.fid){r=await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,modifiedTime',{method:'POST',headers:H,body:gMp({...meta,name:GFILE,parents:['appDataFolder']},body)})}
+ const f=await r.json();G.fid=f.id;G.h=h;G.at=Date.now();G.rt=f.modifiedTime||nowISO();gSave()}
+async function gPull(f){const r=await gApi(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`);const o=await r.json();if(!o||o.app!=='acougo-sync'||!o.ls)throw new Error('bad');
+ const cur=gLs();if(gHash(o.ls)===gHash(cur)){G.fid=f.id;G.h=gHash(cur);G.at=Date.now();G.rt=f.modifiedTime;gSave();return false}
+ try{localStorage.setItem('acg.prev',JSON.stringify({at:nowISO(),ls:cur}))}catch(e){}
+ const sf=$('#salf');if(sf)sf.remove();for(const k in cur)if(!(k in o.ls))localStorage.removeItem(k);for(const k in o.ls)localStorage.setItem(k,o.ls[k]);
+ G.fid=f.id;G.h=gHash(gLs());G.at=Date.now();G.rt=f.modifiedTime;gSave();gVeil('Cargando tus datos…');setTimeout(()=>location.reload(),350);return true}
+function gConflict(f){const when=f.modifiedTime?new Date(f.modifiedTime).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
+ sheet('Hay datos en tu cuenta de Google',[{l:'Usar los de Google',f:()=>gGo(()=>gPull(f))},{l:'Quedarme con los de este móvil',f:()=>gGo(gPush)}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tu cuenta tiene una copia de Acougo${when?' guardada el '+esc(when):''} distinta de lo que hay en este móvil. La que elijas sustituye a la otra.</p>`)}
+async function gGo(fn){G.state='sync';gUi();try{await fn();G.state='ok';G.err=''}catch(e){gFail(e)}gUi()}
+function gFail(e){if(e&&e.message==='notok'){G.state='';gSave();return}G.state='err';G.err=navigator.onLine===false?'Sin conexión':'No se pudo guardar';gSave()}
+const gUi=()=>{if(S.tab==='perfil'||S.sheet)render()};
+// Sincroniza: mira la copia de Google y sube o baja según quién haya cambiado. Devuelve 'pulled', 'none', 'pushed', 'conflict' u otro.
+async function gSync(){if(gSync.busy||!gTok())return '';gSync.busy=true;G.state='sync';gUi();let out='';
+ try{if(!G.email){const u=await (await gApi('https://www.googleapis.com/oauth2/v3/userinfo')).json();G.email=u.email||'tu cuenta';G.name=u.name||'';G.pic=u.picture||'';gSave()}
+  const f=await gFind();const lh=gHash(gLs());
+  if(f){G.fid=f.id;const rh=(f.appProperties||{}).h||'?';
+   if(rh===lh){G.h=lh;G.at=Date.now();out='same'}
+   else if(rh!==G.h){const localChanged=G.h?lh!==G.h:gHasData();
+    if(!localChanged)out=(await gPull(f))?'pulled':'same';else{out='conflict';gConflict(f)}}
+   else{await gPush();out='pushed'}}
+  else if(S.settings.onb){await gPush();out='pushed'}else out='none';
+  G.state=out==='conflict'?'':'ok';G.err=''}catch(e){gFail(e);out='err'}
+ gSync.busy=false;gSave();gUi();return out}
+let gT=0;gTouchV=gTouch;function gTouch(){if(!gIn())return;clearTimeout(gT);gT=setTimeout(()=>{if(gTok())gSync()},2500)}
+// ¿Merece la pena pedir un token nuevo ahora (al abrir la app)? Solo si hay cambios sin subir o hace rato que no se mira Google.
+const gWantBounce=()=>gIn()&&gCid()&&!G.need&&!gTok()&&Date.now()-(G.bounce||0)>180000&&navigator.onLine!==false&&(gDirty()||Date.now()-(G.at||0)>6*3600e3);
+function gSince(t){if(!t)return '';const m=Math.round((Date.now()-t)/60000);if(m<1)return 'ahora mismo';if(m<60)return 'hace '+m+' min';const h=Math.round(m/60);if(h<24)return 'hace '+h+' h';return new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}
+function gCard(){const cid=gCid();let st='Sin conectar',body='';
+ if(!cid){body=`<p class="sm mute" style="margin:8px 0 0">Guarda Hogar y Salud en tu Google Drive automáticamente. Falta un paso de configuración: pega el ID de cliente de Google.</p><button class="btn g w" style="margin-top:12px" data-act="gCid">Configurar Google</button>`}
+ else if(!gIn()){body=`<p class="sm mute" style="margin:8px 0 0">Inicia sesión y todo (Hogar y Salud) se guarda solo en tu Google Drive. Si cambias de móvil, entras con Google y lo tienes todo.</p><button class="btn w gbtn" style="margin-top:12px" data-act="gLogin">${GLOGO} Continuar con Google</button>`}
+ else{const sy=G.state==='sync';st=sy?'Guardando…':G.need?'Hay que reconectar':G.state==='err'?G.err||'Error':gDirty()?(gTok()?'Guardando…':'Cambios sin subir'):G.at?'Guardado '+gSince(G.at):'Conectado';
+  body=`<div class="gacc"><span class="gav">${G.pic?`<img src="${esc(G.pic)}" alt="" referrerpolicy="no-referrer">`:esc((G.name||G.email||'?').charAt(0).toUpperCase())}</span><div class="sp"><b>${esc(G.name||'Tu cuenta')}</b><div class="xs mute">${esc(G.email)}</div></div></div>
+  <p class="xs mute" style="margin:10px 2px 0">Se guarda solo cada vez que cambias algo. Las fotos de los entrenos se quedan en el móvil.</p>
+  ${G.need?`<button class="btn w gbtn" style="margin-top:12px" data-act="gLogin">${GLOGO} Reconectar con Google</button>`:`<button class="btn g w s" style="margin-top:12px" data-act="gNow" ${sy?'disabled':''}>${I('refresh')} Sincronizar ahora</button>`}
+  <button class="btn g w s" style="margin-top:8px" data-act="gOut">${I('out')} Cerrar sesión</button>`}
+ return `<div class="card setc"><div class="sh"><span class="si gsi">${GLOGO}</span><h3 class="sp">Google</h3><span class="xs ${G.need||G.state==='err'?'gwarn':'mute'}">${esc(st)}</span></div>${body}</div>`}
+Object.assign(ACT,{
+ gLogin(){gAuth(false)},
+ gNow(){if(gTok())gSync();else gAuth(false)},
+ gCid(){ask('ID de cliente de Google','…apps.googleusercontent.com',G.cid||'',v=>{v=v.trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){toast('Ese ID no parece válido');return}G.cid=v;gSave();toast('Google configurado')},`<p class="sm mute" style="margin:0 2px 10px">Lo creas una vez en Google Cloud (Credenciales › ID de cliente de OAuth › Aplicación web).</p>`)},
+ gOut(){sheet('¿Cerrar sesión de Google?',[{l:'Cerrar sesión',dg:1,f:()=>{const t=G.tok;if(t)fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t),{method:'POST',mode:'no-cors'}).catch(()=>{});G={cid:G.cid};gSave();toast('Sesión cerrada')}}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tus datos siguen en este móvil y la copia sigue en tu Google Drive.</p>`)},
+ obGoogle(){gAuth(false)}
+});
+window.addEventListener('storage',e=>{if(e.key&&/^(vida|ferro)\./.test(e.key))gTouch()});
+
 /* ============ arranque ============ */
 S.ui.hsec='tareas';S.ui.ssec='home';
 if(S.cur&&!homeOf(S.cur))S.cur=S.homes[0]?S.homes[0].id:null;
+const gR=gReturn();
 render();
-if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('vida.forceOnb')))setTimeout(onbStart,300);else if(needDay())setTimeout(dayAsk,600);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){render();dayAsk()}});
+const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('vida.forceOnb')))setTimeout(onbStart,300);else if(needDay())setTimeout(dayAsk,600)};
+if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
+else if(S.settings.onb&&gWantBounce())gAuth(true);
+else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
+let hidAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync()}});
 setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:3000}),2500);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!S.ov.length)location.reload();had=true})}).catch(()=>{})}
 if(navigator.webdriver)window.__ev=s=>eval(s);
