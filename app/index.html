@@ -67,6 +67,12 @@
 .hoyb{display:flex;align-items:center;gap:12px;margin-top:10px}.hoyb b{font-size:19px}.hoyx{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px}
 .hoyd{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(52,199,89,.12)}.hoyd>.i{color:#34C759}
 .hoyp{display:flex;gap:5px;margin-top:12px}.hoyp i{flex:1;height:5px;border-radius:3px;background:var(--line)}.hoyp i.on{background:var(--acc)}
+.ordb{display:flex;justify-content:center;margin:22px 0 6px}.ordb .btn{gap:6px}
+.mphotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mph{position:relative;aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--field)}.mph .ph{margin:0;width:100%;height:100%;max-height:none;border-radius:0}
+.mph .ib{position:absolute;top:5px;right:5px;width:28px;height:28px;background:rgba(0,0,0,.5);color:#fff}.mph .ib .i{width:15px;height:15px}
+.madd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px dashed var(--line);color:var(--acc);font-weight:600;font-size:13px;background:transparent}
+.mthumbs{display:flex;gap:5px;margin-top:6px}.mthumbs .ph{width:34px;height:44px;margin:0;border-radius:8px;max-height:none}.mthumbs span{font-size:12px;color:var(--mute);align-self:center}
+.phz{position:fixed;inset:0;z-index:9998;background:rgba(0,0,0,.92);display:grid;place-items:center;opacity:0;transition:opacity .25s}.phz.on{opacity:1}.phz img{max-width:100%;max-height:100%;object-fit:contain;transform:scale(.94);transition:transform .35s cubic-bezier(.32,.72,0,1)}.phz.on img{transform:none}
 .hfold{margin-top:22px}.hfold h2{margin:0}
 .lvtop{position:relative;width:40px;height:40px;display:grid;place-items:center;margin-right:6px;border-radius:50%;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.lvtop:active{transform:scale(.88)}.lvtop .lvb{filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
 .lvdot{position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#FF3B30;border:2px solid var(--bg,#fff)}
@@ -1510,11 +1516,11 @@ const VIEWS={
 home(){const nm=S.settings.name;const G=gymWeek();const {wk,td,cnt,gps,nr}=G;const goal=S.settings.goal||4;
  const wr=S.runs.filter(r=>day(r.start)>=wk[0]);const wkm=wr.reduce((a,r)=>a+(r.km||0),0);
  const rps=S.plan&&S.plan.sessions.find(x=>x.date===td&&x.type!=='descanso'&&!planDone(x));
- return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):'Forza'}</h1>${lvTop()}<button class="ib" data-act="ordEdit" data-a="home" aria-label="Ordenar secciones">${I('sort')}</button><button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button></div>
+ return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):'Forza'}</h1>${lvTop()}<button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button></div>
  ${wrBanner()}
  ${!standalone()&&!S.collapsed.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Forza en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, con su icono y sin conexión.</p></div>`:''}
  ${standalone()&&!S.collapsed.claudeLinked&&!S.collapsed.noClaude?`<div class="card install"><div class="row"><b class="sp">Conecta Forza con Claude</b><button class="ib" data-act="hideClaude" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 10px">Inicia sesión en Claude para que pueda ver tu progreso cuando se lo pidas. No gasta uso.</p><button class="btn w" data-act="linkClaude">Iniciar sesión en Claude</button></div>`:''}
- ${ordSecs('home',{hoy:()=>hoyCard(G),cal:()=>monthCal(G),rec:()=>recCard(),feed:feedSec})}`},
+ ${ordSecs('home',{hoy:()=>hoyCard(G),cal:()=>monthCal(G),rec:()=>recCard(),feed:feedSec})}<div class="ordb"><button class="btn g s" data-act="ordEdit" data-a="home">${I('sort')} Ordenar secciones</button></div>`},
 train(){const folders=[...S.folders].sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name)));
  const rCard=r=>`<div class="card"><div class="row"><button class="sp wkc" data-act="editR" data-a="${esc(r.id)}"><h3>${esc(r.title)}</h3><div class="xs mute" style="margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${(r.exercises||[]).map(e=>esc(exById(e.exId,e.name).name)).join(', ')||'Sin ejercicios'}</div></button><button class="ib" data-act="rMenu" data-a="${esc(r.id)}" aria-label="Opciones">${I('dots')}</button></div>
   <button class="btn w" style="margin-top:12px" data-act="startR" data-a="${esc(r.id)}">Empezar rutina</button></div>`;
@@ -1576,9 +1582,9 @@ function progView(){const days=RANGES[S.range][1];const cut=Date.now()-days*864e
   pr:()=>`<div class="card"><button class="fold ${S.collapsed.prShut?'':'open'}" data-act="fold" data-a="prShut"><h3 class="sp">Récords recientes</h3><span class="xs mute">${prs.length?Math.min(8,prs.length)+(prs.length===1?' récord':' récords'):''}</span>${I('down')}</button>${S.collapsed.prShut?'':(prs.length?prs.slice(0,8).map(p=>`<div class="trophy">${I('trophy')}<div class="sp"><b>${esc(p.ex)}</b><div class="xs mute">${esc(p.k)} · ${esc(fmtDate(p.at))}</div></div><b>${esc(p.v)}</b></div>`).join(''):'<p class="mute sm">Cuando superes una marca aparecerá aquí.</p>')}</div>`,
   meas:()=>`<div class="card"><div class="row"><h3 class="sp">Medidas corporales</h3><button class="btn s" data-act="newMeasure">${I('plus')} Añadir</button></div>
  ${bwPts.length>1?`<svg class="chart" data-chart="${bwKey}"></svg>`:''}
- ${S.measures.slice(0,6).map(m=>`<button class="li" data-act="editMeasure" data-a="${esc(m.id)}"><div class="sp"><b>${esc(parseDay(m.date).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}))}</b><div class="xs mute">${['waist:Cintura','chest:Pecho','arm:Brazo','thigh:Muslo','hip:Cadera','bodyfat:Grasa'].map(p=>{const [k,l]=p.split(':');return m[k]?l+' '+(k==='bodyfat'?fmtN(m[k])+' %':fmtN(Lc(m[k]))+' '+LU()):''}).filter(Boolean).join(' · ')||'Solo peso'}</div></div><b>${m.weight?W(m.weight)+' '+U():''}</b></button>`).join('')||'<p class="mute sm">Registra peso, % de grasa y perímetros para ver su evolución.</p>'}</div>`,
+ ${S.measures.slice(0,6).map(m=>`<button class="li" data-act="editMeasure" data-a="${esc(m.id)}"><div class="sp"><b>${esc(parseDay(m.date).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}))}</b><div class="xs mute">${['waist:Cintura','chest:Pecho','arm:Brazo','thigh:Muslo','hip:Cadera','bodyfat:Grasa'].map(p=>{const [k,l]=p.split(':');return m[k]?l+' '+(k==='bodyfat'?fmtN(m[k])+' %':fmtN(Lc(m[k]))+' '+LU()):''}).filter(Boolean).join(' · ')||'Solo peso'}</div>${(m.photos||[]).length?`<div class="mthumbs">${m.photos.slice(0,4).map(phImg).join('')}${m.photos.length>4?`<span>+${m.photos.length-4}</span>`:''}</div>`:''}</div><b>${m.weight?W(m.weight)+' '+U():''}</b></button>`).join('')||'<p class="mute sm">Registra peso, % de grasa y perímetros para ver su evolución.</p>'}</div>`,
   tools:()=>`<div class="card"><h3>Herramientas</h3><div class="row wrapr" style="margin-top:10px"><button class="btn g s" data-act="tools" data-a="plates">${I('calc')} Discos</button><button class="btn g s" data-act="tools" data-a="warm">Calentamiento</button><button class="btn g s" data-act="tools" data-a="rm">1RM</button><button class="btn g s" data-act="exList">${I('search')} Ejercicios</button></div></div>`};
- return `<div class="top"><h1 class="sp">Progreso</h1><button class="btn g s" data-act="ordEdit" data-a="prog">Ordenar</button></div>${ordSecs('prog',SEC)}`}
+ return `<div class="top"><h1 class="sp">Progreso</h1></div>${ordSecs('prog',SEC)}<div class="ordb"><button class="btn g s" data-act="ordEdit" data-a="prog">${I('sort')} Ordenar secciones</button></div>`}
 
 function yearCal(cnt,rset){const now=new Date();const cy=now.getFullYear();
  const ys=[...S.workouts.map(w=>new Date(w.start).getFullYear()),...S.runs.map(r=>new Date(r.start).getFullYear())].filter(y=>y>2000&&y<=cy);const y0=Math.min(cy,...ys);
@@ -2142,6 +2148,8 @@ measure(o){const d=o.d;const fld=(k,l,u)=>`<div><label class="fl" for="m-${k}">$
  return layerHead(o.isNew?'Nueva medida':'Editar medida',back,`<button class="btn s" data-act="saveM">Guardar</button>`)+`<div class="lb"><div class="in">
  <label class="fl" for="m-date">Fecha</label><input id="m-date" type="date" class="f" data-f="m:date" value="${esc(d.date)}">
  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px">${fld('weight','Peso',U())}${fld('bodyfat','Grasa corporal','%')}${fld('waist','Cintura',LU())}${fld('chest','Pecho',LU())}${fld('arm','Brazo',LU())}${fld('thigh','Muslo',LU())}${fld('hip','Cadera',LU())}</div>
+ <label class="fl">Fotos de progreso</label><div class="mphotos">${(d.photos||[]).map((id,i)=>`<div class="mph">${phImg(id).replace('<img','<img data-zoom="1"')}<button class="ib" data-act="rmPhoto" data-a="m:${i}" aria-label="Quitar foto">${I('x')}</button></div>`).join('')}${(d.photos||[]).length<6?`<label class="mph madd">${I('camera')}<span>Añadir</span><input type="file" accept="image/*" multiple data-f="photo:m" style="display:none"></label>`:''}</div>
+ <p class="xs mute" style="margin:6px 2px 0">De frente, de lado y de espaldas, con la misma luz: así se nota mejor el cambio. Las fotos se quedan solo en este iPhone.</p>
  <label class="fl" for="m-n">Notas</label><textarea id="m-n" class="f" data-f="m:notes">${esc(d.notes||'')}</textarea>
  ${!o.isNew?`<button class="btn d w" style="margin-top:16px" data-act="delM">Borrar</button>`:''}</div></div>`},
 tools(o){const t=o.t||'plates';return layerHead('Calculadoras',back)+`<div class="lb"><div class="in">
@@ -2255,6 +2263,8 @@ const PH={d:null,open(){return this.d||(this.d=new Promise((res,rej)=>{const r=i
  put(id,b){return this.tx('readwrite',s=>s.put(b,id))},get(id){return this.tx('readonly',s=>s.get(id))},del(id){return this.tx('readwrite',s=>s.delete(id))}};
 const PHU={};
 async function phUrl(id){if(PHU[id])return PHU[id];try{const b=await PH.get(id);if(!b)return null;return PHU[id]=URL.createObjectURL(b)}catch(e){return null}}
+function phZoom(src){const o=document.createElement('div');o.className='phz';o.innerHTML=`<img src="${src}" alt="Foto">`;document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));o.addEventListener('click',()=>{o.classList.remove('on');setTimeout(()=>o.remove(),300)})}
+document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img.ph[src]');if(im&&!e.target.closest('.li')){e.stopPropagation();phZoom(im.src)}},true);
 function hydratePhotos(root){root.querySelectorAll('img[data-ph]:not([src])').forEach(async im=>{const u=await phUrl(im.dataset.ph);if(u)im.src=u;else{const w=im.closest('.phw');(w||im).remove()}})}
 function shrinkImg(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>{const M=1440;let w=im.naturalWidth,h=im.naturalHeight;const k=Math.min(1,M/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);
  const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('foto')),'image/jpeg',.82)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('foto'))};im.src=u})}
@@ -2405,7 +2415,7 @@ sendClaude(){const o={app:'ferro',v:1,at:nowISO(),settings:S.settings};for(const
  S.collapsed.lastSend=nowISO();LS.set('ferro.ui.v1',S.collapsed);window.open(CLAUDE_URL,'_blank');
  setTimeout(()=>{toast(ok?'Datos copiados: pégalos en Claude y toca Sincronizar':'No se pudieron copiar, prueba otra vez');render()},300)},
 hideClaude(){S.collapsed.noClaude=true;LS.set('ferro.ui.v1',S.collapsed);render()},
-rmPhoto(a){if(a==='wk'&&S.active){S.active.photo=null;saveActive()}else if(a==='run'&&top()&&top().d)top().d.photo=null;render()},
+rmPhoto(a){if(a.startsWith('m:')){const o=top();if(o&&o.d&&o.d.photos){o.d.photos=o.d.photos.filter((_,i)=>i!==+a.slice(2));render()}return}if(a==='wk'&&S.active){S.active.photo=null;saveActive()}else if(a==='run'&&top()&&top().d)top().d.photo=null;render()},
 calY(a){S.calY=+a;render()},
 gNew(){push({k:'gplanQ',step:1})},
 gStep(a){keepScroll(()=>{top().step=+a})},
@@ -2462,7 +2472,9 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
  if(p[0]==='rn'){const d=top().d;const k=p[1];if(k==='start'){if(v)d.start=new Date(v).toISOString()}else if(k==='secs')d.secs=parseDur(v);else if(k==='km')d.km=toKm(num(v));else if(['elev','hr','hrMax','rpe'].includes(k))d[k]=num(v);else d[k]=v;
   if(k==='secs'||k==='km'){const e=$('#rpace');if(e)e.innerHTML=paceBox(d)}if(k==='rpe'){const e=$('#rrpe');if(e)e.textContent=rpeTxt(d.rpe)}return}
  if(p[0]==='ri'){const it=top().d.intervals[+p[1]];const k=p[2];it[k]=k==='secs'||k==='rest'?parseTime(v):num(v);const e=$('#ri'+p[1]);if(e)e.textContent=intPace(it);const t2=$('#rtot');if(t2)t2.textContent=intTot(top().d);return}});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f==='pq:gym'){S.planQ.gym=t.checked;LS.set('ferro.planq.v1',S.planQ);return}if(t.dataset.f==='gq:base'||t.dataset.f==='gq:run'){S.gplanQ[t.dataset.f.slice(3)]=t.checked;LS.set('ferro.gplanq.v1',S.gplanQ);return}if(t.dataset.f&&t.dataset.f.startsWith('photo:')&&t.files&&t.files[0]){const tg=t.dataset.f.slice(6);const f=t.files[0];toast('Guardando foto…');
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.f==='pq:gym'){S.planQ.gym=t.checked;LS.set('ferro.planq.v1',S.planQ);return}if(t.dataset.f==='gq:base'||t.dataset.f==='gq:run'){S.gplanQ[t.dataset.f.slice(3)]=t.checked;LS.set('ferro.gplanq.v1',S.gplanQ);return}if(t.dataset.f==='photo:m'&&t.files&&t.files.length){const o=top();if(!o||!o.d)return;const fs=[...t.files].slice(0,6-(o.d.photos||[]).length);toast(fs.length>1?'Guardando fotos…':'Guardando foto…');
+  (async()=>{for(const f of fs){try{const b=await shrinkImg(f);const id='ph_'+uid();await PH.put(id,b);o.d.photos=[...(o.d.photos||[]),id]}catch(e){toast('No se pudo guardar una foto')}}render()})();return}
+ if(t.dataset.f&&t.dataset.f.startsWith('photo:')&&t.files&&t.files[0]){const tg=t.dataset.f.slice(6);const f=t.files[0];toast('Guardando foto…');
   shrinkImg(f).then(async b=>{const id='ph_'+uid();await PH.put(id,b);if(tg==='wk'&&S.active){S.active.photo=id;saveActive()}else if(tg==='run'&&top()&&top().d)top().d.photo=id;render()}).catch(()=>toast('No se pudo guardar la foto'));return}
  if(t.dataset.f==='onbFile'&&t.files[0]){t.files[0].text().then(x=>{const o=top();if(o&&o.k==='onb'){o.d.imp=x;render()}});return}
  if(t.dataset.f==='impFile'&&t.files[0]){t.files[0].text().then(x=>{$('#impT').value=x;ACT.doImport()});return}const f=t.dataset.f;if(f==='st:weight'){saveWeightNow(t.value);return}if(!f||!f.startsWith('st:'))return;const k=f.slice(3);let v=t.type==='checkbox'?t.checked:t.value;
