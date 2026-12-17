@@ -9,5 +9,5 @@ Los datos se guardan solo en el móvil de cada persona; aquí solo está el cód
 
 ## Acougo
 
-Segunda app (antes «Vida»), con la misma estética: `vida/` → https://hugoforfer.github.io/Forza/vida/
+Segunda app (antes «Vida»), con la misma estética: `acougo/` → https://hugoforfer.github.io/Forza/acougo/ (la antigua `vida/` es solo una página de mudanza)
 Secciones: Hogar (tareas, plan diario, compra, stock, calendario y turnos de piso de estudiantes), Salud, Productividad y Gestión (estas tres en blanco por ahora).
