@@ -650,7 +650,7 @@ function render(){applyPal();
 let salEl=null;
 function salFrame(){const on=S.tab==='salud';
  if(on&&!salEl){const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(pr);const cs=getComputedStyle(pr);const st=Math.round(parseFloat(cs.paddingTop)||0),sb=Math.round(parseFloat(cs.paddingBottom)||0);pr.remove();
-  salEl=document.createElement('iframe');salEl.id='salf';salEl.title='Salud';salEl.src='../app/?embed=1&st='+st+'&sb='+sb;document.body.insertBefore(salEl,$('#tabs'))}
+  salEl=document.createElement('iframe');salEl.id='salf';salEl.title='Salud';salEl.src='salud/?embed=1&st='+st+'&sb='+sb;document.body.insertBefore(salEl,$('#tabs'))}
  if(salEl){const was=salEl.classList.contains('on');salEl.classList.toggle('on',on);if(on&&!was)anim(salEl,[{opacity:0},{opacity:1}],{duration:260});else document.body.classList.remove('fzov')}}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.forza)return;document.body.classList.toggle('fzov',!!e.data.ov&&S.tab==='salud')});
 function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'&&(SECS.find(x=>x[0]===S.ui.hsec)||SECS[2]);n.firstChild.textContent=t[1]+(sc?' · '+sc[1]:'')}
