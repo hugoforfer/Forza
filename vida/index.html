@@ -387,6 +387,9 @@ input.f.dt{width:auto;flex:none;min-width:0;max-width:150px;padding:8px 10px}
 .fsum button.pronto .i{color:#FF9500}.fsum button.poco .i{color:#FF3B30}.fsum button.all .i,.fsum button.tup .i{color:var(--acc)}
 .fsum button.on{background:var(--soft)}.fsum button.on span{color:var(--acc)}
 .fover{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.fover .chev{color:var(--mute);width:18px;height:18px}.fic.big2{width:42px;height:42px;border-radius:13px}.fic.big2 .i{width:22px;height:22px}
+#salf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;display:none;background:var(--bg)}#salf.on{display:block}
+body[data-tab=salud] #sbar,body[data-tab=salud] #nav{display:none}
+#tabs{transition:translate .45s cubic-bezier(.2,.8,.2,1),opacity .3s}body.fzov #tabs{translate:0 170%;opacity:0;pointer-events:none}
 </style>
 </head>
 <body>
@@ -636,7 +639,7 @@ let shLast=null;
 function render(){applyPal();
  const main=$('#main');const cov=!freshMain&&S.ov.length&&liveLayers().length;
  if(!cov&&!busy(main)){main.innerHTML=VIEWS[S.tab]();if(freshMain){enterFx(main,true);freshMain=false}}
- renderTabs();renderOvs();
+ renderTabs();salFrame();renderOvs();
  const sh=$('#sh');if(S.sheet!==shLast){const was=!!shLast;shLast=S.sheet;
   if(S.sheet){sh.innerHTML=`<div class="p" role="dialog">${S.sheet.title?`<h3>${esc(S.sheet.title)}</h3>`:''}${S.sheet.html||''}${(S.sheet.items||[]).map((it,i)=>`<button class="it ${it.dg?'dg':''} ${it.cur?'cur':''}" data-act="shItem" data-a="${i}">${esc(it.l)}</button>`).join('')}<button class="it" data-act="shClose" style="justify-content:center;color:var(--mute)">Cancelar</button></div>`;sh.classList.add('open');
    if(!was){anim(sh,[{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:'rgba(0,0,0,.28)'}],{duration:300});anim(sh.firstChild,[{transform:'translateY(110%)'},{transform:'none'}],{duration:520})}
@@ -644,6 +647,12 @@ function render(){applyPal();
    const fi=sh.querySelector('#shIn');if(fi)setTimeout(()=>fi.focus(),350)}
   else{const p=sh.firstChild;anim(sh,[{backgroundColor:'rgba(0,0,0,.28)'},{backgroundColor:'rgba(0,0,0,0)'}],{duration:280});anim(p,[{transform:'none'},{transform:'translateY(110%)'}],{duration:300,easing:OUT}).then(()=>{if(!S.sheet){sh.classList.remove('open');sh.innerHTML=''}})}}
  navTitle()}
+let salEl=null;
+function salFrame(){const on=S.tab==='salud';
+ if(on&&!salEl){const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(pr);const cs=getComputedStyle(pr);const st=Math.round(parseFloat(cs.paddingTop)||0),sb=Math.round(parseFloat(cs.paddingBottom)||0);pr.remove();
+  salEl=document.createElement('iframe');salEl.id='salf';salEl.title='Salud';salEl.src='../app/?embed=1&st='+st+'&sb='+sb;document.body.insertBefore(salEl,$('#tabs'))}
+ if(salEl){const was=salEl.classList.contains('on');salEl.classList.toggle('on',on);if(on&&!was)anim(salEl,[{opacity:0},{opacity:1}],{duration:260});else document.body.classList.remove('fzov')}}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.forza)return;document.body.classList.toggle('fzov',!!e.data.ov&&S.tab==='salud')});
 function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'&&(SECS.find(x=>x[0]===S.ui.hsec)||SECS[2]);n.firstChild.textContent=t[1]+(sc?' · '+sc[1]:'')}
 addEventListener('scroll',()=>{$('#nav').classList.toggle('show',scrollY>44)},{passive:true});
 function layerHead(title,left,right){return `<div class="lh"><div class="in">${left}<h3>${esc(title)}</h3>${right||''}</div></div>`}
@@ -750,7 +759,7 @@ const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[2];
  const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='alim'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
  return head+(sec[0]==='tareas'?tareasView():sec[0]==='mente'?homeSec('Mente','brain','La lista de la compra va por hogares: crea uno y empieza a apuntar lo que hace falta.',shopCard):sec[0]==='alim'?homeSec('Alimentos','apple','La nevera y la despensa van por hogares: crea uno y apunta lo que tienes con su caducidad.',alimCards):sec[0]==='sumi'?homeSec('Suministros','bulb','El stock va por hogares: crea uno y apunta los productos que tienes en casa.',stockCard):secBlank(sec))},
-salud:()=>soon('Salud','heart','Aquí irá todo lo de tu salud. De momento está en blanco.'),
+salud:()=>'',
 prod:()=>soon('Productividad','bolt','Aquí irá tu productividad. De momento está en blanco.'),
 ges:()=>soon('Gestión','brief','Aquí irá la gestión. De momento está en blanco.')};
 
