@@ -670,7 +670,6 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.f
  if(salPop&&!m.ov){document.body.classList.remove('fzov');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render()},330);return}
  document.body.classList.toggle('fzov',!!m.ov&&(S.tab==='salud'||salPop))});
 const salHead=()=>`<div class="top htop"><h1 class="sp">Salud</h1><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
-const shopLink=h=>{const n=S.shop.filter(x=>x.homeId===h.id&&!x.done).length;return `<button class="card fover" data-act="shop"><span class="fic big2">${I('cart')}</span><div class="sp"><b>Lista de la compra</b><div class="xs mute">${n?n+' '+(n===1?'cosa':'cosas')+' por comprar':'No falta nada'} · Salud › Mente</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`};
 function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():null,lw=A?A.lastW():null;
  const age=(()=>{if(!a.birth)return null;const b=parseDay(a.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
  const sseg=(k,arr,dv)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${String(a[k]||dv||'')===v?'on':''}" data-act="salSt" data-a="${k}:${v}" ${A?'':'disabled'}>${l}</button>`).join('')}</div>`;
@@ -774,7 +773,7 @@ const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1><button class="
 const SECS=[['armario','Armario','hanger'],['tareas','Tareas','broom'],['stock','Stock','box']];
 const SSECS=[['mente','Mente','brain'],['home','Inicio','home'],['train','Gym','lift'],['run','Correr','run'],['prog','Progreso','chart']];
 const ssec=()=>SSECS.some(x=>x[0]===S.ui.ssec)?S.ui.ssec:'home';
-const SECTXT={armario:'Aquí irá tu armario: la ropa y lo que tienes en él.'};
+const SECTXT={mente:'Aquí irá todo lo de tu salud mental.',armario:'Aquí irá tu armario: la ropa y lo que tienes en él.'};
 const secHead=(t,x='')=>`<div class="shd"><h2 class="sp">${t}</h2>${x}</div>`;
 const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo">${I(i)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${SECTXT[k]} De momento está en blanco.</p></div>`;
 function tareasView(){const h=H();
@@ -806,8 +805,8 @@ function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.f
 const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[1];
  const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
- return head+(sec[0]==='tareas'?tareasView():sec[0]==='stock'?homeSec('Stock','box','El stock va por hogares: crea uno y apunta lo que tienes en la nevera, en la despensa y en casa.',h=>shopLink(h)+alimCards(h)+stockCard(h)):secBlank(sec))},
-salud(){if(ssec()!=='mente')return '';return salHead()+homeSec('Mente','brain','La lista de la compra va por hogares: crea uno y empieza a apuntar lo que hace falta.',shopCard)},
+ return head+(sec[0]==='tareas'?tareasView():sec[0]==='stock'?homeSec('Stock','box','El stock va por hogares: crea uno y apunta la lista de la compra y lo que tienes en la nevera, en la despensa y en casa.',h=>shopCard(h)+alimCards(h)+stockCard(h)):secBlank(sec))},
+salud(){if(ssec()!=='mente')return '';return salHead()+secBlank(['mente','Mente','brain'])},
 perfil:()=>perfilView(),
 prod:()=>soon('Productividad','bolt','Aquí irá tu productividad. De momento está en blanco.'),
 ges:()=>soon('Gestión','brief','Aquí irá la gestión. De momento está en blanco.')};
