@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vida</title>
+<title>Acougo</title>
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="apple-mobile-web-app-title" content="Vida">
+<meta name="apple-mobile-web-app-title" content="Acougo">
 <style>
 :root{color-scheme:light dark;--tb:max(12px,calc(env(safe-area-inset-bottom) - 10px));
 --bg:light-dark(#f2f2f7,#000);--glass:light-dark(rgba(255,255,255,.58),rgba(40,40,44,.5));--glass2:light-dark(rgba(255,255,255,.72),rgba(64,64,70,.55));
@@ -308,7 +308,7 @@ button,a,label,.chip{touch-action:manipulation;-webkit-touch-callout:none;-webki
 .pd .ok{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--field);color:var(--mute)}.pd .ok.on{background:var(--acc);color:#fff}
 .pd .ok .i{width:15px;height:15px}
 .rbar .c.pl{outline:2px dashed var(--acc);outline-offset:-2px}
-/* ===== Vida: añadidos sobre el estilo de Forza ===== */
+/* ===== Acougo: añadidos sobre el estilo de Forza ===== */
 :root{--sal:light-dark(#1FA34A,#30D158);--salS:light-dark(rgba(31,163,74,.13),rgba(48,209,88,.24))}
 body[data-tab=home],.layer.t-home{--acc:light-dark(#E5352B,#FF453A);--soft:light-dark(rgba(229,53,43,.11),rgba(255,69,58,.22));--acc2:#FF9500;--acc3:#FFCC00;--b1:light-dark(rgba(255,59,48,.16),rgba(255,69,58,.22));--b2:light-dark(rgba(255,149,0,.17),rgba(255,159,10,.16));--b3:light-dark(rgba(255,204,0,.24),rgba(255,214,10,.12));--wall:radial-gradient(70% 45% at 0% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 45% at 25% 100%,var(--b3),transparent 70%)}
 body[data-tab=salud],.layer.t-salud{--acc:var(--sal);--soft:var(--salS);--acc2:#8EE07A;--acc3:#8EE07A;--b1:light-dark(rgba(31,163,74,.18),rgba(48,209,88,.26));--b2:light-dark(rgba(142,224,122,.22),rgba(142,224,122,.14));--b3:light-dark(rgba(92,201,79,.16),rgba(48,209,88,.12));--wall:radial-gradient(70% 45% at 0% 0%,var(--b1),transparent 70%),radial-gradient(55% 40% at 100% 35%,var(--b2),transparent 70%),radial-gradient(70% 45% at 25% 100%,var(--b3),transparent 70%)}
@@ -407,10 +407,11 @@ body.salon #sbar,body.salon #nav{display:none}
 .mkdebt{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}.mkdebt:last-of-type{border-bottom:0}
 .mkold{opacity:.6}
 body[data-tab=perfil] .chip.on,body[data-tab=perfil] .ck.on{color:var(--on)}
+.obico{width:76px;height:76px;border-radius:18px;display:block;margin-bottom:18px;box-shadow:0 10px 30px rgba(60,120,140,.25)}
 </style>
 </head>
 <body>
-<div id="app"><main id="main" class="wrap"><h1>Vida</h1><p class="mute">Cargando…</p></main></div>
+<div id="app"><main id="main" class="wrap"><h1>Acougo</h1><p class="mute">Cargando…</p></main></div>
 <nav id="tabs"></nav>
 <div id="ov"></div>
 <div id="sbar"></div>
@@ -712,10 +713,10 @@ function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():n
 ${(()=>{if(!A)return '';const c=A.claude();return `<div class="card setc"><div class="sh"><span class="si" style="background:#D97757">${I('spark')}</span><h3 class="sp">Claude</h3><span class="xs mute">${c.linked?(c.last?'Último envío: '+esc(cap(fmtDL(day(c.last)))):'Conectado'):'Sin conectar'}</span></div>
  <p class="sm mute" style="margin:8px 0 0">Claude puede ver tu progreso cuando se lo pidas en un chat. Solo le llegan tus datos cuando tocas el botón, y estar conectado no gasta uso.</p>
  ${c.linked?`<button class="btn w" style="margin-top:12px" data-act="clSend">${I('spark')} Enviar a Claude</button><button class="btn g w s" style="margin-top:8px" data-act="clLink">Volver a abrir Claude</button>`:`<button class="btn w" style="margin-top:12px" data-act="clLink">Iniciar sesión en Claude</button>`}</div>`})()}
- <div class="card"><h3>Tus datos</h3><p class="sm mute">Todo se guarda solo en este móvil. Haz copias de vez en cuando. La copia de Vida guarda Hogar; la de Salud está en Entrenamiento.</p>
+ <div class="card"><h3>Tus datos</h3><p class="sm mute">Todo se guarda solo en este móvil. Haz copias de vez en cuando. La copia de Acougo guarda Hogar; la de Salud está en Entrenamiento.</p>
  <div class="row" style="gap:8px"><button class="btn g s sp" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g s sp" data-act="bkIn">${I('upload')} Restaurar</button></div></div>
  <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo lo de Hogar</button>
- <p class="xs mute" style="text-align:center;margin-top:18px">Vida</p>`}
+ <p class="xs mute" style="text-align:center;margin-top:18px">Acougo</p>`}
 function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'?(SECS.find(x=>x[0]===S.ui.hsec)||SECS[1]):S.tab==='salud'&&SSECS.find(x=>x[0]===ssec());n.firstChild.textContent=t[1]+(sc?' · '+sc[1]:'')}
 addEventListener('scroll',()=>{$('#nav').classList.toggle('show',scrollY>44)},{passive:true});
 function layerHead(title,left,right){return `<div class="lh"><div class="in">${left}<h3>${esc(title)}</h3>${right||''}</div></div>`}
@@ -796,7 +797,7 @@ const secHead=()=>'';
 const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo">${I(i)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${SECTXT[k]} De momento está en blanco.</p></div>`;
 function tareasView(){const h=H();
  const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas');
- const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Vida en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
+ const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Acougo en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
  if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso compartido y con quién vives. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
  const fa=fAlerts(h);const warn=()=>(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="stock">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'');return head+homeChips(h)+ordSecs('tareas',{warn,inst:()=>inst,plan:planCard,tasks:()=>tasksCard(h),ten:()=>tenantsCard(h),cal:()=>calCard(h)})+ordBtn('tareas')}
 const homeChips=h=>`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}</div>`;
@@ -853,7 +854,7 @@ function cuentasCard(h){if(!h||!h.student)return '';const G=S.gastos.filter(g=>g
  return `<div class="card"><div class="row"><h3 class="sp">Cuentas del piso</h3><span class="pill">${open} ${open===1?'compra':'compras'} sin saldar</span></div>
  ${tr.length?tr.map(x=>{const f=tenant(h,x.from),t=tenant(h,x.to);return `<div class="mkdebt"><span class="who"><i style="background:${f?f.color:'#999'}"></i>${nm(x.from)}</span><span class="xs mute">${x.from===h.me?'debes a':'debe a'}</span><span class="who"><i style="background:${t?t.color:'#999'}"></i>${x.to===h.me?'ti':nm(x.to)}</span><b class="sp" style="text-align:right">${eur(x.v)}</b></div>`}).join(''):'<p class="sm mute" style="margin:8px 0 0">Estáis en paz. 👌</p>'}
  <div class="row" style="gap:8px;margin-top:10px"><button class="btn g s sp" data-act="gastos">Ver compras</button>${tr.length?`<button class="btn g s sp" data-act="gSettle">Marcar saldado</button>`:''}</div>
- <p class="xs mute" style="margin:8px 2px 0">Solo es la cuenta de quién debe qué: Vida no mueve dinero.</p></div>`}
+ <p class="xs mute" style="margin:8px 2px 0">Solo es la cuenta de quién debe qué: Acougo no mueve dinero.</p></div>`}
 setInterval(()=>{const el=document.getElementById('mkT');if(el&&S.market){const s=Math.floor((Date.now()-new Date(S.market.start))/1000);el.textContent=(s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0')}},1000);
 const CLAUDE_URL='https://claude.ai/artifact/CwkocBsP3j5LeqWmN5P92Q';
 /* orden de secciones (como en Salud › Inicio) */
@@ -875,7 +876,7 @@ onb(o){const st=o.s,d=o.d;const dots=`<div class="obdots">${Array.from({length:O
  const age=(()=>{if(!d.birth)return null;const b=parseDay(d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
  const sg=(k,arr)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${(d[k]||'')===v?'on':''}" data-act="obSet" data-a="${k}:${v}">${l}</button>`).join('')}</div>`;
  const cl=(A=>A&&A.claude().linked)(SAL())||(S.settings.pend||{}).claude;let body='',next='Siguiente',ok=true;
- if(st===0){body=`<div class="oblogo">${I('heart')}</div><div class="obh"><h1>Bienvenido a Vida</h1><p>Tu casa, tu salud y tu día, en un solo sitio. Antes de nada, unas preguntas rápidas.</p></div>
+ if(st===0){body=`<img class="obico" src="icons/icon-180.png" alt=""><div class="obh"><h1>Bienvenido a Acougo</h1><p>Tu casa, tu salud y tu día, en un solo sitio. Antes de nada, unas preguntas rápidas.</p></div>
   <label class="fl" for="ob-n">¿Cómo te llamas?</label><input id="ob-n" class="f" data-f="ob:name" value="${esc(d.name)}" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next">`;ok=!!d.name.trim()}
  if(st===1)body=`<div class="obh"><h1>¿Cuándo naciste?</h1><p>Para calcular tu edad y ajustar lo de Salud.</p></div>
   <label class="fl" for="ob-b">Fecha de nacimiento</label><input id="ob-b" type="date" class="f" data-f="ob:birth" value="${esc(d.birth||'')}" max="${today()}"><p class="sm mute" style="margin:10px 4px 0">${age!=null&&age>=0?age+' años':'Puedes dejarlo para luego.'}</p>`;
@@ -887,7 +888,7 @@ onb(o){const st=o.s,d=o.d;const dots=`<div class="obdots">${Array.from({length:O
   <button class="btn ${S.homes.length?'g ':''}w" data-act="hNew">${I('plus')} ${S.homes.length?'Añadir otro hogar':'Crear mi primer hogar'}</button>`;
  if(st===4)body=`<div class="oblogo" style="background:#D97757">${I('spark')}</div><div class="obh"><h1>Conecta con Claude</h1><p>Así Claude puede ver tu progreso cuando se lo pidas en un chat. Solo le llegan tus datos cuando tú los envías, y no gasta uso.</p></div>
   ${cl?`<div class="card row"><span class="ck on" style="margin:0">${I('check')}</span><b class="sp">Conectado</b></div>`:`<button class="btn w" data-act="obClaude">Iniciar sesión en Claude</button>`}<p class="xs mute" style="margin:10px 4px 0">Puedes hacerlo más tarde desde Perfil.</p>`;
- if(st===5){body=`<div class="obh"><h1>¿Tienes datos de antes?</h1><p>Pega aquí la copia de Forza o de Vida (o elige el archivo) y lo recupero todo.</p></div>
+ if(st===5){body=`<div class="obh"><h1>¿Tienes datos de antes?</h1><p>Pega aquí la copia de Forza o de Acougo (o elige el archivo) y lo recupero todo.</p></div>
   <textarea class="f" data-f="ob:imp" style="min-height:130px;font-size:15px" placeholder='{"app":"ferro",…}'>${esc(d.imp||'')}</textarea>
   <label class="btn g w" style="margin-top:10px">${I('upload')} Elegir archivo<input type="file" accept=".json,application/json,text/plain" data-f="obFile" style="display:none"></label>`;next=d.imp.trim()?'Importar y empezar':'Empezar'}
  return `<div class="lb onb" style="margin-top:0;padding-top:0"><div class="in"><div class="obtop">${st?`<button class="ib" data-act="obBack" aria-label="Atrás">${I('back')}</button>`:'<span style="width:44px"></span>'}${dots}${st>=1&&st<OBN-1?`<button class="btn g s" data-act="obNext">Saltar</button>`:'<span style="width:44px"></span>'}</div>
@@ -1087,7 +1088,7 @@ settings(){const st=S.settings;
  <h3 style="margin:22px 4px 6px">Tus datos</h3><div class="card"><p class="sm mute" style="margin:0 0 12px">Todo se guarda solo en este móvil. Haz copias de vez en cuando.</p>
  <button class="btn g w" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g w" style="margin-top:8px" data-act="bkIn">${I('upload')} Restaurar copia</button></div>
  <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo</button>
- <p class="xs mute" style="text-align:center;margin-top:18px">Vida · hermana de Forza</p></div></div>`},
+ <p class="xs mute" style="text-align:center;margin-top:18px">Acougo · hermana de Forza</p></div></div>`},
 restore(){return layerHead('Restaurar copia',back,`<button class="btn s" data-act="bkDo">Restaurar</button>`)+`<div class="lb"><div class="in"><p class="sm mute">Pega aquí el texto de la copia (o elige el archivo).</p><textarea id="bkT" class="f" style="min-height:200px" placeholder='{"v":1,…}'></textarea><label class="btn g w" style="margin-top:10px">${I('upload')} Elegir archivo<input type="file" accept=".json,application/json" data-f="bkFile" style="display:none"></label></div></div>`}};
 
 /* ============ acciones ============ */
@@ -1168,7 +1169,7 @@ obNext(){const o=top();if(o.s===0&&!o.d.name.trim())return;if(o.s<OBN-1){o.s++;r
 obClaude(){window.open(CLAUDE_URL,'_blank');const A=SAL();if(A)A.claudeLink();else{S.settings.pend={...(S.settings.pend||{}),claude:true};save()}render()},
 obDone(){const d=top().d;let t=(d.imp||'').trim(),o=null;if(t){try{o=JSON.parse(t)}catch(e){o=null}}
  if(t&&o&&Array.isArray(o.homes)&&(o.app==='vida'||!o.workouts)){vidaRestore(o);t=''}
- else if(t&&!(o&&(o.app==='ferro'||Array.isArray(o.workouts)))&&!/^FORZA:/.test(t)){toast('Ese texto no es una copia de Forza ni de Vida');return}
+ else if(t&&!(o&&(o.app==='ferro'||Array.isArray(o.workouts)))&&!/^FORZA:/.test(t)){toast('Ese texto no es una copia de Forza ni de Acougo');return}
  S.settings.name=d.name.trim();S.settings.onb=true;S.settings.pend={...(S.settings.pend||{}),birth:d.birth||'',sex:d.sex||'',fig:d.fig||'auto',...(t?{imp:t}:{})};
  S.ov=[];S.ui.hsec='tareas';S.tab='home';save();salPend();salSync();freshMain=true;render();scrollTo(0,0);toast('¡Listo, '+S.settings.name+'!');setTimeout(dayAsk,900)},
 clLink(){window.open(CLAUDE_URL,'_blank');const A=SAL();if(A){A.claudeLink();render()}},
@@ -1256,8 +1257,8 @@ dSkip(){const o=top();if(o.step===0&&(!S.day||S.day.date!==today())){S.day={date
 sTheme(a){S.settings.theme=a;save();salSet('theme',a);render()},sPal(a){S.settings.pal=a;save();salSet('pal',a);render()},
 bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos});
  try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(e){}
- try{const f=new File([txt],'vida-copia-'+today()+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='vida-copia-'+today()+'.json';a.click();toast('Copia guardada y copiada')},
+ try{const f=new File([txt],'acougo-copia-'+today()+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='acougo-copia-'+today()+'.json';a.click();toast('Copia guardada y copiada')},
 bkIn(){push({k:'restore'})},
 bkDo(){try{const o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.homes))throw 0;vidaRestore(o);if(o.settings)S.settings={...DEF,...o.settings,onb:true};save();S.ov=[];freshMain=true;render();toast('Copia restaurada')}catch(e){toast('Ese texto no es una copia válida')}},
 wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=[];S.day=null;S.cur=null;S.market=null;save();S.ov=[];freshMain=true}}])},
