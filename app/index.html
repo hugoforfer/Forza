@@ -1075,7 +1075,7 @@ const routOf=w=>w.routineId||((S.routines.find(r=>r.title===w.title)||{}).id);
 const raceEst=(r,d)=>!r.km||!r.secs||r.km<d*.97?null:r.secs*Math.pow(d/r.km,1.06);
 function gProg(g){const w=gWin(g),ws=S.workouts.filter(x=>inWin(w,x.start)),rs=S.runs.filter(x=>inWin(w,x.start));let cur=0,lo=false,fmt;const tgt=+g.target||0;
  if(g.kind==='dias'){cur=new Set(ws.map(x=>day(x.start))).size;fmt=v=>v+(v===1?' día':' días')}
- else if(g.kind==='vol'){for(const x of ws)if(!g.ref||routOf(x)===g.ref)cur+=wStats(x).vol;fmt=v=>volTxt(v)}
+ else if(g.kind==='vol'){for(const x of ws)if(!g.ref||routOf(x)===g.ref)cur=Math.max(cur,wStats(x).vol);fmt=v=>volTxt(v)}
  else if(g.kind==='peso'){for(const x of (g.per==='fecha'?S.workouts:ws))for(const e of x.exercises||[])if(e.exId===g.ref)for(const s of e.sets||[])if(s.type!=='warmup'&&s.done!==false&&s.kg)cur=Math.max(cur,s.kg);fmt=v=>W(v)+' '+U()}
  else if(g.kind==='km'){cur=rs.reduce((a,r)=>a+(r.km||0),0);fmt=v=>dTxt(v)}
  else if(g.kind==='tiempo'){cur=rs.reduce((a,r)=>a+(r.secs||0),0);fmt=v=>durTxt(v*1000)}
@@ -1083,7 +1083,7 @@ function gProg(g){const w=gWin(g),ws=S.workouts.filter(x=>inWin(w,x.start)),rs=S
  const done=lo?cur>0&&cur<=tgt:tgt>0&&cur>=tgt;const pct=lo?(cur?Math.min(1,tgt/cur):0):tgt?Math.min(1,cur/tgt):0;return {cur,tgt,pct,done,fmt,lo}}
 function gTitle(g){const t=+g.target||0;
  if(g.kind==='dias')return t+(t===1?' día de gym':' días de gym');
- if(g.kind==='vol'){const r=g.ref&&S.routines.find(x=>x.id===g.ref);return volTxt(t)+' de volumen'+(g.ref?' en '+(r?r.title:'una rutina borrada'):'')}
+ if(g.kind==='vol'){const r=g.ref&&S.routines.find(x=>x.id===g.ref);return volTxt(t)+' en un entreno'+(g.ref?' de '+(r?r.title:'una rutina borrada'):'')}
  if(g.kind==='peso')return W(t)+' '+U()+' en '+exById(g.ref).name;
  if(g.kind==='km')return dTxt(t,t<10?1:0)+' corriendo';
  if(g.kind==='tiempo')return durTxt(t*1000)+' corriendo';
@@ -1091,7 +1091,7 @@ function gTitle(g){const t=+g.target||0;
 function gSub(g){if(g.per!=='fecha')return GPER[g.per];const dl=Math.ceil((new Date(g.date+'T23:59')-Date.now())/864e5);
  return (g.kind==='marca'?(g.name?g.name+' · ':'')+'Prueba el ':'Hasta el ')+new Date(g.date+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'})+(dl>1?` · faltan ${dl} días`:dl===1?' · ¡es mañana!':dl===0?' · ¡es hoy!':' · terminado')}
 function gCard(g,mini){const p=gProg(g);const ic={vol:'lift',peso:'trophy',dias:'check',km:'run',tiempo:'clock',marca:'target'}[g.kind];
- const now=p.lo?(p.cur?'Ahora: '+p.fmt(p.cur)+' (estimado)':'Aún sin carreras de esa distancia'):p.fmt(p.cur)+' de '+p.fmt(p.tgt);
+ const now=p.lo?(p.cur?'Ahora: '+p.fmt(p.cur)+' (estimado)':'Aún sin carreras de esa distancia'):(g.kind==='vol'?(p.cur?'Mejor entreno: ':'Aún sin entrenos en este periodo · '):'')+p.fmt(p.cur)+' de '+p.fmt(p.tgt);
  return `<div class="card gcard ${p.done?'ok':''}"><div class="row"><div class="gic">${I(ic)}</div><div class="sp"><b>${esc(gTitle(g))}</b><div class="xs mute">${esc(gSub(g))}</div></div>${mini?'':`<button class="ib" data-act="gMenu" data-a="${esc(g.id)}" aria-label="Opciones">${I('dots')}</button>`}</div>
  <div class="prog"><i style="width:${Math.round(p.pct*100)}%"></i></div><div class="row xs"><span class="sp mute">${esc(now)}</span><b>${p.done?'¡Conseguido! 🎉':Math.round(p.pct*100)+' %'}</b></div></div>`}
 function goalsStrip(sp){const l=goalsOf(sp);return l.length?`<div class="gstrip">${l.map(g=>`<button class="gsb" data-act="goals" data-a="${sp}">${gCard(g,1)}</button>`).join('')}</div>`:''}
@@ -1109,7 +1109,7 @@ function goalForm(o){const d=o.d,run=d.sp==='run',k=d.kind;const chip=(f,v,l)=>`
  :`<label class="fl" for="gn-t">Objetivo (${unit})</label><input id="gn-t" class="f" data-f="gn:target" inputmode="decimal" value="${esc(d.target)}" placeholder="${k==='vol'?'20000':k==='peso'?'100':k==='dias'?'4':k==='km'?'100':'300'}">`}
  <label class="fl">${k==='marca'?'¿Para cuándo?':'Periodo'}</label><div class="chips">${GPERL.map(([v,l])=>chip('per',v,l)).join('')}</div>
  ${d.per==='fecha'?`<label class="fl" for="gn-d">${k==='marca'?'Fecha de la prueba':'Fecha límite'}</label><input id="gn-d" type="date" class="f" data-f="gn:date" value="${esc(d.date)}" min="${day(new Date())}">`:''}
- <p class="xs mute" style="margin-top:14px">${k==='marca'?'Forza estima tu marca con tus carreras de esa distancia o más largas (fórmula de Riegel). Con fecha mira los últimos 4 meses; con periodo, solo ese periodo.':k==='peso'?'Cuenta tu mejor serie (sin calentamiento). Con fecha vale cualquier serie desde siempre; con periodo, solo las de ese periodo.':k==='vol'?'Suma kilos × repeticiones de las series hechas en el periodo'+(d.ref?' en esa rutina.':'.'):k==='dias'?'Dos entrenos el mismo día valen uno.':'Suma todas tus carreras del periodo.'}</p>
+ <p class="xs mute" style="margin-top:14px">${k==='marca'?'Forza estima tu marca con tus carreras de esa distancia o más largas (fórmula de Riegel). Con fecha mira los últimos 4 meses; con periodo, solo ese periodo.':k==='peso'?'Cuenta tu mejor serie (sin calentamiento). Con fecha vale cualquier serie desde siempre; con periodo, solo las de ese periodo.':k==='vol'?'Se cumple si en un solo entreno'+(d.ref?' de esa rutina':'')+' llegas a ese volumen (kilos × repeticiones). No se suman entrenos: cuenta tu mejor sesión del periodo.':k==='dias'?'Dos entrenos el mismo día valen uno.':'Suma todas tus carreras del periodo.'}</p>
  </div></div>`}
 
 /* ============ recuperación muscular ============ */
@@ -1133,6 +1133,8 @@ function recCard(){if(!S.workouts.length&&!S.runs.length)return '';const R=recov
 
 /* ============ Forza Wrapped ============ */
 const wrYears=()=>[...new Set([...S.workouts,...S.runs].map(x=>new Date(x.start).getFullYear()))].sort((a,b)=>b-a);
+const wrWinYear=()=>{const n=new Date(),m=n.getMonth(),d=n.getDate();return m===11&&d>=25?n.getFullYear():m===0&&d<=7?n.getFullYear()-1:null};
+function wrBanner(){const y=wrWinYear();if(y==null||!wrYears().includes(y))return '';return `<button class="wrban" style="margin:0 0 14px" data-act="wrapped" data-a="${y}"><span>Ya está aquí</span><b>Tu Forza Wrapped ${y} 🎉</b><span>Tu año de gym y carrera, sin filtros. Solo hasta el 7 de enero.</span></button>`}
 const wrDefYear=()=>{const n=new Date();return n.getMonth()===0&&n.getDate()<=31&&wrYears().includes(n.getFullYear()-1)&&S.workouts.filter(w=>new Date(w.start).getFullYear()===n.getFullYear()).length<4?n.getFullYear()-1:n.getFullYear()};
 function wrapData(y){const ws=S.workouts.filter(w=>new Date(w.start).getFullYear()===y),rs=S.runs.filter(r=>new Date(r.start).getFullYear()===y);
  let vol=0,sets=0,reps=0,ms=0,heavy={kg:0};const exN={},exS={},mus={},mon=Array(12).fill(0),wd=Array(7).fill(0),hr=Array(24).fill(0);
@@ -1303,9 +1305,9 @@ home(){const nm=S.settings.name;const G=gymWeek();const {wk,td,cnt,gps,nr}=G;con
  const wr=S.runs.filter(r=>day(r.start)>=wk[0]);const wkm=wr.reduce((a,r)=>a+(r.km||0),0);
  const rps=S.plan&&S.plan.sessions.find(x=>x.date===td&&x.type!=='descanso'&&!planDone(x));
  return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):'Forza'}</h1><button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button></div>
+ ${wrBanner()}
  ${monthCal(G)}
  ${recCard()}
- ${(m=>(m===11||m===0)&&wrYears().length?`<button class="wrban" data-act="wrapped"><span>Ya está aquí</span><b>Tu Forza Wrapped ${wrDefYear()} 🎉</b><span>Tu año de gym y carrera, sin filtros.</span></button>`:'')(new Date().getMonth())}
  ${!standalone()&&!S.collapsed.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Forza en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, con su icono y sin conexión.</p></div>`:''}
  ${standalone()&&!S.collapsed.claudeLinked&&!S.collapsed.noClaude?`<div class="card install"><div class="row"><b class="sp">Conecta Forza con Claude</b><button class="ib" data-act="hideClaude" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 10px">Inicia sesión en Claude para que pueda ver tu progreso cuando se lo pidas. No gasta uso.</p><button class="btn w" data-act="linkClaude">Iniciar sesión en Claude</button></div>`:''}
  <h2 style="margin-top:22px">Tus entrenos</h2>
@@ -1959,14 +1961,14 @@ goals(o){const st=S.settings;const run=o.t==='run';const v=run?Dk(st.runGoal||20
  const mon=monday(new Date());const val=i=>{const a=new Date(mon);a.setDate(a.getDate()-7*i);const b=new Date(a);b.setDate(b.getDate()+7);const inR=x=>{const t=new Date(x.start);return t>=a&&t<b};
   return run?S.runs.filter(inR).reduce((x,r)=>x+(r.km||0),0):new Set(S.workouts.filter(inR).map(w=>day(w.start))).size};
  const now=val(0),avg=[1,2,3,4].reduce((x,i)=>x+val(i),0)/4;const f=x=>run?dTxt(x):fmtN(x,1)+(Math.abs(x-1)<.05?' día':' días');const rv=Math.round(v*10)/10;
- return layerHead(run?'Objetivo de correr':'Objetivo de gym',back)+`<div class="lb"><div class="in">
- <div class="card goal"><div class="lab">${run?(DU()==='mi'?'Millas':'Kilómetros')+' a la semana':'Días de entreno a la semana'}</div>
+ return layerHead(run?'Objetivos de correr':'Objetivos de gym',back)+`<div class="lb"><div class="in">
+ <button class="btn w" style="margin-bottom:12px" data-act="goalNew" data-a="${o.t}">${I('plus')} Añadir objetivo</button>
+ <div class="card goal gcard"><div class="row"><div class="gic">${I(run?'run':'check')}</div><div class="sp"><b>${run?(DU()==='mi'?'Millas':'Kilómetros')+' a la semana':'Días de entreno a la semana'}</b><div class="xs mute">Objetivo fijo · se renueva cada lunes</div></div></div>
  <div class="gst"><button class="ib" data-act="goalStep" data-a="-1" aria-label="Bajar">${I('minus')}</button><div><b>${fmtN(rv,1)}</b><span>${run?(DU()==='mi'?'millas':'km')+' / semana':(rv===1?'día':'días')+' / semana'}</span></div><button class="ib" data-act="goalStep" data-a="1" aria-label="Subir">${I('plus')}</button></div>
- <div class="chips">${opts.map(n=>`<button class="chip ${Math.abs(v-n)<.05?'on':''}" data-act="goalSet" data-a="${n}">${n}</button>`).join('')}</div></div>
- <div class="card"><div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="lab">Esta semana</div><div class="num" style="font-size:22px">${f(now)}</div></div><div><div class="lab">Media últimas 4</div><div class="num" style="font-size:22px">${f(avg)}</div></div></div>
+ <div class="chips">${opts.map(n=>`<button class="chip ${Math.abs(v-n)<.05?'on':''}" data-act="goalSet" data-a="${n}">${n}</button>`).join('')}</div>
+ <div class="prog" style="margin:14px 0 12px"><i style="width:${Math.min(100,(run?Dk(now):now)/v*100)}%"></i></div><div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div><div class="lab">Esta semana</div><div class="num" style="font-size:22px">${f(now)}</div></div><div><div class="lab">Media últimas 4</div><div class="num" style="font-size:22px">${f(avg)}</div></div></div>
  <p class="xs mute" style="margin:12px 0 0">${run?'La barra de Correr se llena con lo que sumas de lunes a domingo.':'Cuenta los días que entrenas: dos entrenos el mismo día valen uno.'} ${avg>0?(run?(Dk(avg)>v*1.15?'Vas por encima de tu objetivo: quizá toca subirlo.':Dk(avg)<v*.6?'Tu media está bastante por debajo: un objetivo más cercano motiva más.':'Tu objetivo encaja con lo que vienes haciendo.'):(avg>v+.5?'Vas por encima de tu objetivo: quizá toca subirlo.':avg<v-1.5?'Tu media está bastante por debajo: un objetivo más cercano motiva más.':'Tu objetivo encaja con lo que vienes haciendo.')):''}</p></div>
- <h2 style="margin-top:22px">Más objetivos</h2>${goalsOf(o.t).map(g=>gCard(g)).join('')||`<p class="sm mute">${run?'Ponte una marca para tu próxima carrera (con su fecha) o un objetivo de kilómetros o de tiempo diario, semanal, mensual o anual.':'Ponte un objetivo de volumen (de todo o de una rutina) o de peso en un ejercicio, para una fecha o diario, semanal, mensual o anual.'}</p>`}
- <button class="btn w" style="margin-top:10px" data-act="goalNew" data-a="${o.t}">${I('plus')} Añadir objetivo</button></div></div>`},
+ ${goalsOf(o.t).map(g=>gCard(g)).join('')||`<p class="sm mute" style="margin:4px 2px">${run?'Ponte una marca para tu próxima carrera (con su fecha) o un objetivo de kilómetros o de tiempo diario, semanal, mensual o anual.':'Ponte un objetivo de volumen (de todo o de una rutina) o de peso en un ejercicio, para una fecha o diario, semanal, mensual o anual.'}</p>`}</div></div>`},
 goalNew(o){return goalForm(o)},
 wrapped(o){return wrHtml(o)},
 copy(o){return layerHead(o.title,back)+`<div class="lb"><div class="in"><p class="sm mute">No se pudo copiar automáticamente. Selecciona el texto y cópialo.</p><textarea class="f" style="min-height:60vh" readonly>${esc(o.text)}</textarea></div></div>`}};
