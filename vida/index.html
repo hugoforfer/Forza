@@ -673,7 +673,7 @@ function salMake(){if(salEl)return;const pr=document.createElement('div');pr.sty
 function salFrame(){const on=(S.tab==='salud'&&ssec()!=='mente')||salPop;
  if(on||S.tab==='perfil')salMake();
  if(salEl){const was=salEl.classList.contains('on');salEl.classList.toggle('on',on);salEl.classList.toggle('pop',salPop);document.body.classList.toggle('salon',on&&!salPop);if(on&&!was&&!salPop)anim(salEl,[{opacity:0},{opacity:1}],{duration:260});if(!on)document.body.classList.remove('fzov')}}
-function salSync(){const A=SAL();if(!A)return;const a=A.st(),st=S.settings;if(!st.name&&a.name){st.name=a.name;save()}
+function salSync(){const A=SAL();if(!A)return;salPend();const a=A.st(),st=S.settings;if(!st.name&&a.name){st.name=a.name;save()}
  for(const k of ['name','theme'])if((a[k]||'')!==(st[k]||''))A.set(k,st[k]||(k==='theme'?'auto':''));render()}
 function salSet(k,v){const A=SAL();if(A)A.set(k,v)}
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.forza)return;const m=e.data;
@@ -708,7 +708,10 @@ function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():n
  <button class="pr" data-act="homes"><div class="sp"><b style="font-weight:600">Mis hogares</b><div class="xs mute">${hm?hm+' '+(hm===1?'hogar':'hogares')+': '+esc(S.homes.map(h=>h.name).join(', ')):'Aún no tienes ninguno'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
  <div class="fl">Avisarme antes de que caduque algo</div><div class="seg">${[1,2,3,5].map(n=>`<button class="${cadAv()===n?'on':''}" data-act="fAv" data-a="${n}">${n} ${n===1?'día':'días'}</button>`).join('')}</div></div>
  <div class="card setc"><div class="sh"><span class="si" style="background:#FF3B30">${I('heart')}</span><h3>Salud</h3></div>
- <button class="pr" data-act="salOpen" data-a="prof" ${A?'':'disabled'}><div class="sp"><b style="font-weight:600">Entrenamiento</b><div class="xs mute">Desarrollo muscular, unidades, descansos, discos, ejercicios, Claude y copias de Salud</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <button class="pr" data-act="salOpen" data-a="prof" ${A?'':'disabled'}><div class="sp"><b style="font-weight:600">Entrenamiento</b><div class="xs mute">Desarrollo muscular, unidades, descansos, discos, ejercicios y copias de Salud</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+${(()=>{if(!A)return '';const c=A.claude();return `<div class="card setc"><div class="sh"><span class="si" style="background:#D97757">${I('spark')}</span><h3 class="sp">Claude</h3><span class="xs mute">${c.linked?(c.last?'Último envío: '+esc(cap(fmtDL(day(c.last)))):'Conectado'):'Sin conectar'}</span></div>
+ <p class="sm mute" style="margin:8px 0 0">Claude puede ver tu progreso cuando se lo pidas en un chat. Solo le llegan tus datos cuando tocas el botón, y estar conectado no gasta uso.</p>
+ ${c.linked?`<button class="btn w" style="margin-top:12px" data-act="clSend">${I('spark')} Enviar a Claude</button><button class="btn g w s" style="margin-top:8px" data-act="clLink">Volver a abrir Claude</button>`:`<button class="btn w" style="margin-top:12px" data-act="clLink">Iniciar sesión en Claude</button>`}</div>`})()}
  <div class="card"><h3>Tus datos</h3><p class="sm mute">Todo se guarda solo en este móvil. Haz copias de vez en cuando. La copia de Vida guarda Hogar; la de Salud está en Entrenamiento.</p>
  <div class="row" style="gap:8px"><button class="btn g s sp" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g s sp" data-act="bkIn">${I('upload')} Restaurar</button></div></div>
  <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo lo de Hogar</button>
@@ -754,7 +757,7 @@ function shopCard(h){const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);
  ${L.slice(0,5).map(shopRow).join('')}${L.length>5?`<div class="xs mute" style="padding:6px 2px">y ${L.length-5} más…</div>`:''}
  ${!L.length?`<p class="sm mute" style="margin:10px 0 0">La lista está vacía.</p>`:''}
  <div class="qadd"><input class="f" id="qShop" placeholder="Añadir a la lista…" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
- <button class="btn g w s" style="margin-top:10px" data-act="shop">Abrir la lista</button>${mkBtn(h)}</div>`+cuentasCard(h)}
+ <button class="btn g w s" style="margin-top:10px" data-act="shop">Abrir la lista</button>${mkBtn(h)}</div>`}
 function buyStats(h){if(!h.student||!(h.tenants||[]).length)return '';const mon=today().slice(0,7);const B=S.shop.filter(x=>x.homeId===h.id&&x.done&&x.by&&day(x.at||x.added).slice(0,7)===mon);if(!B.length)return '';
  const T=h.tenants.map(t=>({t,n:B.filter(x=>x.by===t.id).length})).sort((a,b)=>b.n-a.n);const mx=Math.max(1,...T.map(x=>x.n));
  return `<div class="card"><div class="row"><h3 class="sp">¿Quién compra?</h3><span class="xs mute">${cap(new Date().toLocaleDateString('es-ES',{month:'long'}))}</span></div>${T.map(({t,n})=>`<div class="bys"><span class="who"><i style="background:${t.color}"></i>${esc(t.name)}${t.id===h.me?' (yo)':''}</span><div class="lvl sp" style="--pc:${t.color};margin:0"><i style="width:${n/mx*100}%"></i></div><b class="sm">${n}</b></div>`).join('')}</div>`}
@@ -786,7 +789,7 @@ function tenantsCard(h){if(!h.student)return '';const T=h.tenants||[];
 /* ============ vistas ============ */
 const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1></div><div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${txt}</p></div>`;
 const SECS=[['armario','Armario','hanger'],['tareas','Tareas','broom'],['stock','Stock','box']];
-const SSECS=[['mente','Mente','brain'],['home','Inicio','home'],['train','Gym','lift'],['run','Correr','run'],['prog','Progreso','chart']];
+const SSECS=[['mente','Mente','brain'],['home','Inicio','home'],['train','Gym y correr','lift'],['prog','Progreso','chart']];
 const ssec=()=>SSECS.some(x=>x[0]===S.ui.ssec)?S.ui.ssec:'home';
 const SECTXT={mente:'Aquí irá todo lo de tu salud mental.',armario:'Aquí irá tu armario: la ropa y lo que tienes en él.'};
 const secHead=(t,x='')=>`<div class="shd"><h2 class="sp">${t}</h2>${x}</div>`;
@@ -795,7 +798,7 @@ function tareasView(){const h=H();
  const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas');
  const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Vida en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
  if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso compartido y con quién vives. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
- const fa=fAlerts(h);return head+homeChips(h)+(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="stock">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'')+inst+planCard()+tasksCard(h)+tenantsCard(h)+calCard(h)}
+ const fa=fAlerts(h);const warn=()=>(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="stock">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'');return head+homeChips(h)+ordSecs('tareas',{warn,inst:()=>inst,plan:planCard,tasks:()=>tasksCard(h),ten:()=>tenantsCard(h),cal:()=>calCard(h)})+ordBtn('tareas')}
 const homeChips=h=>`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}</div>`;
 function homeSec(t,ic,txt,card){const h=H();
  if(!h)return secHead(t)+`<div class="hero"><div class="oblogo">${I(ic)}</div><h2>Primero, tu casa</h2><p class="mute" style="margin:8px 0 16px">${txt}</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
@@ -816,11 +819,11 @@ function alertCard(h){const A=fAlerts(h);if(!A.length)return '';
  return `<div class="card cadc"><div class="row" style="gap:8px">${I('alert')}<h3 class="sp">${A.length===1?'1 alimento caduca pronto':A.length+' alimentos caducan pronto'}</h3></div>${A.slice(0,5).map(p=>fRow(p,h)).join('')}${A.length>5?`<div class="xs mute" style="padding:6px 2px">y ${A.length-5} más…</div>`:''}</div>`}
 function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.filter(p=>['cad','hoy','pronto'].includes(cadSt(p))).length,po=all.filter(p=>!p.tup&&fSt(p)!=='ok').length;
  const ov=`<button class="card fover" data-act="foodL" data-a="todo"><span class="fic big2">${I('box')}</span><div class="sp"><b>Stock de alimentos</b><div class="xs mute">${all.length?`${all.length} ${all.length===1?'alimento':'alimentos'} en casa${pr?' · '+pr+' caducan pronto':''}${po?' · '+po+' queda poco':''}`:'Todo lo que tienes, de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
- return ov+alertCard(h)+placeCard(h,'nevera')+placeCard(h,'despensa')}
+ return {food:()=>ov,alert:()=>alertCard(h),nevera:()=>placeCard(h,'nevera'),despensa:()=>placeCard(h,'despensa')}}
 const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[1];
  const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
- return head+(sec[0]==='tareas'?tareasView():sec[0]==='stock'?homeSec('Stock','box','El stock va por hogares: crea uno y apunta la lista de la compra y lo que tienes en la nevera, en la despensa y en casa.',h=>shopCard(h)+alimCards(h)+stockCard(h)):secBlank(sec))},
+ return head+(sec[0]==='tareas'?tareasView():sec[0]==='stock'?homeSec('Stock','box','El stock va por hogares: crea uno y apunta la lista de la compra y lo que tienes en la nevera, en la despensa y en casa.',h=>ordSecs('stock',{shop:()=>shopCard(h),cuentas:()=>cuentasCard(h),...alimCards(h),casa:()=>stockCard(h)})+ordBtn('stock')):secBlank(sec))},
 salud(){if(ssec()!=='mente')return '';return salHead()+secBlank(['mente','Mente','brain'])},
 perfil:()=>perfilView(),
 prod:()=>soon('Productividad','bolt','Aquí irá tu productividad. De momento está en blanco.'),
@@ -852,7 +855,49 @@ function cuentasCard(h){if(!h||!h.student)return '';const G=S.gastos.filter(g=>g
  <div class="row" style="gap:8px;margin-top:10px"><button class="btn g s sp" data-act="gastos">Ver compras</button>${tr.length?`<button class="btn g s sp" data-act="gSettle">Marcar saldado</button>`:''}</div>
  <p class="xs mute" style="margin:8px 2px 0">Solo es la cuenta de quién debe qué: Vida no mueve dinero.</p></div>`}
 setInterval(()=>{const el=document.getElementById('mkT');if(el&&S.market){const s=Math.floor((Date.now()-new Date(S.market.start))/1000);el.textContent=(s>=3600?Math.floor(s/3600)+':'+String(Math.floor(s/60)%60).padStart(2,'0'):Math.floor(s/60))+':'+String(s%60).padStart(2,'0')}},1000);
+const CLAUDE_URL='https://claude.ai/artifact/CwkocBsP3j5LeqWmN5P92Q';
+/* orden de secciones (como en Salud › Inicio) */
+const SECN={tareas:{warn:'Avisos de caducidad',inst:'Instalar en el iPhone',plan:'Plan de hoy',tasks:'Tareas',ten:'Compañeros de piso',cal:'Calendario de limpieza'},
+ stock:{shop:'Lista de la compra',cuentas:'Cuentas del piso',food:'Stock de alimentos',alert:'Alimentos que caducan pronto',nevera:'Nevera',despensa:'Despensa',casa:'Stock de casa'}};
+const secOrder=pg=>{const def=Object.keys(SECN[pg]),o=((S.ui.ord||{})[pg]||[]).filter(k=>def.includes(k));return [...o,...def.filter(k=>!o.includes(k))]};
+const ordSecs=(pg,SEC)=>secOrder(pg).map(k=>SEC[k]?SEC[k]():'').join('');
+const ordBtn=pg=>`<div class="ordb"><button class="btn g s" data-act="ordEdit" data-a="${pg}">${I('sort')} Ordenar secciones</button></div>`;
+/* bienvenida (primera vez) y pregunta de cada día */
+function dayAsk(){if(!needDay()||S.ov.length||S.sheet||!S.settings.onb&&!navigator.webdriver)return;
+ if(new Date().getHours()<4){if(S.ui.nsk===today())return;sheet('¿Ya has dormido?',[{l:'Sí, ya he dormido',f:()=>ACT.dayOpen()},{l:'No, todavía no',f:()=>{S.ui.nsk=today();save()}}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">Si aún no has dormido, seguimos con el día de ayer y no te pregunto nada.</div>`);return}
+ ACT.dayOpen()}
+function onbStart(){salMake();const A=SAL(),a=A?A.st():{},p=S.settings.pend||{};push({k:'onb',s:0,d:{name:S.settings.name||'',birth:p.birth||a.birth||'',sex:p.sex||a.sex||'',fig:p.fig||a.fig||'auto',imp:''}})}
+function salPend(){const A=SAL(),p=S.settings.pend;if(!A||!p)return;for(const k of ['birth','sex','fig'])if(p[k])A.set(k,p[k]);if(p.claude)A.claudeLink();if(p.imp){const n=A.imp(p.imp);if(n>=0)toast(n+' elementos de Salud importados')}delete S.settings.pend;save()}
+function vidaRestore(o){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=Array.isArray(o[k])?o[k]:[];S.cur=S.homes[0]?S.homes[0].id:null;S.day=null}
+const OBN=6;
 const OV={
+onb(o){const st=o.s,d=o.d;const dots=`<div class="obdots">${Array.from({length:OBN},(_,i)=>`<i class="${i===st?'on':i<st?'ok':''}"></i>`).join('')}</div>`;
+ const age=(()=>{if(!d.birth)return null;const b=parseDay(d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
+ const sg=(k,arr)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${(d[k]||'')===v?'on':''}" data-act="obSet" data-a="${k}:${v}">${l}</button>`).join('')}</div>`;
+ const cl=(A=>A&&A.claude().linked)(SAL())||(S.settings.pend||{}).claude;let body='',next='Siguiente',ok=true;
+ if(st===0){body=`<div class="oblogo">${I('heart')}</div><div class="obh"><h1>Bienvenido a Vida</h1><p>Tu casa, tu salud y tu día, en un solo sitio. Antes de nada, unas preguntas rápidas.</p></div>
+  <label class="fl" for="ob-n">¿Cómo te llamas?</label><input id="ob-n" class="f" data-f="ob:name" value="${esc(d.name)}" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next">`;ok=!!d.name.trim()}
+ if(st===1)body=`<div class="obh"><h1>¿Cuándo naciste?</h1><p>Para calcular tu edad y ajustar lo de Salud.</p></div>
+  <label class="fl" for="ob-b">Fecha de nacimiento</label><input id="ob-b" type="date" class="f" data-f="ob:birth" value="${esc(d.birth||'')}" max="${today()}"><p class="sm mute" style="margin:10px 4px 0">${age!=null&&age>=0?age+' años':'Puedes dejarlo para luego.'}</p>`;
+ if(st===2){body=`<div class="obh"><h1>Sexo</h1><p>Se usa en Salud para el mapa muscular y las figuras de los ejercicios.</p></div>
+  <div class="fl">Sexo</div>${sg('sex',[['m','Hombre'],['f','Mujer']])}
+  <div class="fl" style="margin-top:18px">Figura de los muñecos</div>${sg('fig',[['auto','Según tu sexo'],['m','Masculina'],['f','Femenina']])}`}
+ if(st===3)body=`<div class="obh"><h1>Tus hogares</h1><p>Crea las casas en las que vives: sus estancias y, si es un piso compartido, con quién vives.</p></div>
+  ${S.homes.length?`<div class="card">${S.homes.map(h=>`<div class="rm" style="padding:8px 0"><span class="rbadge">${I(h.student?'users':'home')}</span><div class="sp"><b>${esc(h.name)}</b><div class="xs mute">${h.rooms.length} estancias${h.student?' · Piso compartido':''}</div></div>${I('check')}</div>`).join('')}</div>`:''}
+  <button class="btn ${S.homes.length?'g ':''}w" data-act="hNew">${I('plus')} ${S.homes.length?'Añadir otro hogar':'Crear mi primer hogar'}</button>`;
+ if(st===4)body=`<div class="oblogo" style="background:#D97757">${I('spark')}</div><div class="obh"><h1>Conecta con Claude</h1><p>Así Claude puede ver tu progreso cuando se lo pidas en un chat. Solo le llegan tus datos cuando tú los envías, y no gasta uso.</p></div>
+  ${cl?`<div class="card row"><span class="ck on" style="margin:0">${I('check')}</span><b class="sp">Conectado</b></div>`:`<button class="btn w" data-act="obClaude">Iniciar sesión en Claude</button>`}<p class="xs mute" style="margin:10px 4px 0">Puedes hacerlo más tarde desde Perfil.</p>`;
+ if(st===5){body=`<div class="obh"><h1>¿Tienes datos de antes?</h1><p>Pega aquí la copia de Forza o de Vida (o elige el archivo) y lo recupero todo.</p></div>
+  <textarea class="f" data-f="ob:imp" style="min-height:130px;font-size:15px" placeholder='{"app":"ferro",…}'>${esc(d.imp||'')}</textarea>
+  <label class="btn g w" style="margin-top:10px">${I('upload')} Elegir archivo<input type="file" accept=".json,application/json,text/plain" data-f="obFile" style="display:none"></label>`;next=d.imp.trim()?'Importar y empezar':'Empezar'}
+ return `<div class="lb onb" style="margin-top:0;padding-top:0"><div class="in"><div class="obtop">${st?`<button class="ib" data-act="obBack" aria-label="Atrás">${I('back')}</button>`:'<span style="width:44px"></span>'}${dots}${st>=1&&st<OBN-1?`<button class="btn g s" data-act="obNext">Saltar</button>`:'<span style="width:44px"></span>'}</div>
+ <div class="obp" style="padding-top:3vh">${body}</div>
+ <div class="obf"><button class="btn w" data-act="obNext" ${ok?'':'disabled'}>${next}</button></div></div></div>`},
+ord(o){const pg=o.pg,l=secOrder(pg);
+ return layerHead('Ordenar secciones',back)+`<div class="lb"><div class="in"><p class="sm mute" style="margin:0 4px 12px">Cambia el orden en el que aparecen en ${pg==='tareas'?'Tareas':'Stock'}. Se guarda al momento.</p>
+ <div class="card ordl">${l.map((k,i)=>`<div class="ordr"><span class="ordn">${i+1}</span><b class="sp">${SECN[pg][k]}</b><button class="ib" data-act="ordMv" data-a="${pg}:${k}:-1" aria-label="Subir" ${i?'':'disabled'}>${I('back')}</button><button class="ib" data-act="ordMv" data-a="${pg}:${k}:1" aria-label="Bajar" ${i<l.length-1?'':'disabled'}>${I('back')}</button></div>`).join('')}</div>
+ <button class="btn g w" data-act="ordReset" data-a="${pg}">Restablecer orden</button></div></div>`},
+
 market(o){const h=homeOf(S.market&&S.market.homeId);if(!h)return layerHead('Supermercado',back)+'<div class="lb"><div class="in"><div class="empty">No hay ninguna compra en curso.</div></div></div>';
  const P=mkPend(h),got=P.filter(x=>S.market.got[x.id]),to=P.filter(x=>!S.market.got[x.id]);const tot=mkTot(h);
  return layerHead('Supermercado',back,`<button class="btn g s" data-act="mkCancel">Cancelar</button>`)+`<div class="lb"><div class="in">
@@ -1026,7 +1071,7 @@ day(o){const td=today();const st=o.step||0;const sel=o.sel;
  if(st===0)body=`<div class="obh"><h1>Buenos días${S.settings.name?', '+esc(S.settings.name):''} ☀️</h1><p>${cap(fmtDL(td))}. ¿En qué casa vas a estar hoy?</p></div>
   <div class="dayh">${S.homes.map(h=>`<button class="card rm" style="margin:6px 0;padding:14px;${sel.includes(h.id)?'border:2px solid var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--card))':''}" data-act="dSel" data-a="${h.id}"><span class="rbadge">${I(h.student?'users':'home')}</span><div class="sp"><b>${esc(h.name)}</b><div class="xs mute">${pending(h,{mine:true}).length+rotaTasks(h).length} tareas pendientes</div></div><span class="ck ${sel.includes(h.id)?'on':''}" style="margin:0">${I('check')}</span></button>`).join('')}</div>
   ${S.homes.length>1?`<p class="xs mute" style="margin:6px 4px">Puedes marcar varias si vas a estar en más de una.</p>`:''}`;
- if(st===1)body=`<div class="obh"><h1>¿Cuánto tiempo tienes?</h1><p>Para las tareas de casa${sel.length>1?', en cada casa':''}.</p></div>`+sel.map(id=>{const h=homeOf(id);const v=o.mins[id];return `<div class="card"><h3 style="display:flex;gap:8px;align-items:center">${I(h.student?'users':'home')}${esc(h.name)}</h3><div class="chips cw" style="margin-top:10px">${[15,30,45,60,90,120,180].map(m=>chip('dMin',id+'|'+m,minTxt(m),v===m)).join('')}</div></div>`}).join('');
+ if(st===1)body=`<div class="obh"><h1>¿Cuánto tiempo tienes hoy?</h1><p>Para hacer tareas de casa${sel.length>1?', en cada casa':''}.</p></div>`+sel.map(id=>{const h=homeOf(id);const v=o.mins[id];return `<div class="card"><h3 style="display:flex;gap:8px;align-items:center">${I(h.student?'users':'home')}${esc(h.name)}</h3><div class="chips cw" style="margin-top:10px">${[15,30,45,60,90,120,180].map(m=>chip('dMin',id+'|'+m,minTxt(m),v===m)).join('')}</div></div>`}).join('');
  if(st===2){body=`<div class="obh"><h1>Tu lista de hoy</h1><p>Ordenada por importancia y por lo que lleva más tiempo esperando.</p></div>`+sel.map(id=>{const h=homeOf(id);const P=buildPlan(h,o.mins[id]);o.plans[id]=P;const rt=rotaTasks(h);
   return `<div class="card"><div class="plh" style="margin-top:0"><h3>${esc(h.name)}</h3><span class="ptime">${minTxt(o.mins[id])}</span></div>${P.ids.map(tid=>{const t=S.tasks.find(x=>x.id===tid)||rt.find(x=>x.id===tid);return `<div class="tk"><span class="pp" style="--pc:${PRC[t.prio]}">${PRN[t.prio]}</span><div class="tt"><b>${esc(t.txt||taskTxt(t,h))}</b></div><span class="ptime">${minTxt(t.mins||15)}</span></div>`}).join('')||'<p class="sm mute">Nada pendiente que quepa.</p>'}
   <div class="xs mute" style="margin-top:8px">${P.left>0&&P.ids.length?'Te sobran '+minTxt(P.left)+'. ':''}${P.out?P.out+' '+(P.out===1?'tarea no cabe':'tareas no caben')+' hoy.':''}</div></div>`}).join('')}
@@ -1079,7 +1124,7 @@ hSave(){const o=top();const d=o.d;d.name=(d.name||'').trim();if(!d.name){toast('
  const ids=new Set(d.rooms.map(r=>r.id));S.tasks=S.tasks.filter(t=>t.homeId!==d.id||!t.roomId||ids.has(t.roomId));for(const t of S.tasks)if(t.homeId===d.id&&t.furnId&&!furnIn(roomIn(d,t.roomId),t.furnId))t.furnId='';
  if(d.rota)d.rota.zones=d.rota.zones.filter(z=>ids.has(z));if(d.rota)d.rota.order=d.rota.order.filter(id=>d.tenants.some(t=>t.id===id));
  if(isNew)S.cur=d.id;save();freshMain=true;pop();toast(isNew?'Hogar creado':'Guardado');
- if(isNew&&S.homes.length===1)setTimeout(()=>sheet('¿Metemos ya las primeras tareas?',[{l:'Crear una tarea',f:()=>ACT.tNew()},{l:'Luego'}]),500)},
+ if(isNew&&S.homes.length===1&&!S.ov.some(o=>o.k==='onb'))setTimeout(()=>sheet('¿Metemos ya las primeras tareas?',[{l:'Crear una tarea',f:()=>ACT.tNew()},{l:'Luego'}]),500)},
 hDel(){const d=top().d;sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos',dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);for(const k of ['tasks','log','shop','stock','food','gastos'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}])},
 tNew(){const h=H();if(!h){ACT.hNew();return}push({k:'task',d:taskDraft(h)})},
 tEdit(a){const t=S.tasks.find(x=>x.id===a);if(t)push({k:'task',d:JSON.parse(JSON.stringify(t)),edit:true})},
@@ -1112,6 +1157,21 @@ shBy(a){const x=S.shop.find(s=>s.id===a);const h=homeOf(x.homeId);sheet('¿Quié
 
 shQty(a){const x=S.shop.find(s=>s.id===a);sheet(x.name,[...[1,2,3,4,5,6,8,10,12].map(n=>({l:'× '+n,cur:(x.qty||1)===n,f:()=>{x.qty=n;save()}})),{l:'Quitar de la lista',dg:1,f:()=>{S.shop=S.shop.filter(s=>s.id!==a);save()}}])},
 shop(){push({k:'shop'})},
+obSet(a){const i=a.indexOf(':');top().d[a.slice(0,i)]=a.slice(i+1);render()},
+obBack(){const o=top();o.s=Math.max(0,o.s-1);render()},
+obNext(){const o=top();if(o.s===0&&!o.d.name.trim())return;if(o.s<OBN-1){o.s++;render();return}ACT.obDone()},
+obClaude(){window.open(CLAUDE_URL,'_blank');const A=SAL();if(A)A.claudeLink();else{S.settings.pend={...(S.settings.pend||{}),claude:true};save()}render()},
+obDone(){const d=top().d;let t=(d.imp||'').trim(),o=null;if(t){try{o=JSON.parse(t)}catch(e){o=null}}
+ if(t&&o&&Array.isArray(o.homes)&&(o.app==='vida'||!o.workouts)){vidaRestore(o);t=''}
+ else if(t&&!(o&&(o.app==='ferro'||Array.isArray(o.workouts)))&&!/^FORZA:/.test(t)){toast('Ese texto no es una copia de Forza ni de Vida');return}
+ S.settings.name=d.name.trim();S.settings.onb=true;S.settings.pend={...(S.settings.pend||{}),birth:d.birth||'',sex:d.sex||'',fig:d.fig||'auto',...(t?{imp:t}:{})};
+ S.ov=[];S.ui.hsec='tareas';S.tab='home';save();salPend();salSync();freshMain=true;render();scrollTo(0,0);toast('¡Listo, '+S.settings.name+'!');setTimeout(dayAsk,900)},
+clLink(){window.open(CLAUDE_URL,'_blank');const A=SAL();if(A){A.claudeLink();render()}},
+clSend(){const A=SAL();if(!A)return;const txt=A.claudeTxt();let ok=true;try{navigator.clipboard.writeText(txt).catch(()=>{ok=false})}catch(e){ok=false}window.open(A.claude().url,'_blank');setTimeout(()=>{toast(ok?'Copiado: pégalo en la página de Claude y toca Sincronizar':'No se pudo copiar');render()},300)},
+ordEdit(a){push({k:'ord',pg:a})},
+ordMv(a){const [pg,k,d]=a.split(':');const l=secOrder(pg);const i=l.indexOf(k),j=i+ +d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];S.ui.ord={...(S.ui.ord||{}),[pg]:l};save();render()},
+ordReset(a){if(S.ui.ord)delete S.ui.ord[a];save();render()},
+
 mkStart(){const h=H();if(!h)return;S.market={homeId:h.id,start:nowISO(),got:{}};save();push({k:'market'})},
 mkGo(){push({k:'market'})},
 mkCancel(){sheet('¿Cancelar la compra?',[{l:'Sí, cancelar',dg:1,f:()=>{S.market=null;S.ov=[];save();toast('Compra cancelada')}},{l:'Seguir comprando',f:()=>{}}])},
@@ -1181,7 +1241,7 @@ cadOk(){const v=$('#shDt').value;if(!v){toast('Elige una fecha');return}const cb
 review(a){push({k:'review',h:a})},
 rvStep(a){const o=top();const [id,s]=a.split('|');const p=S.stock.find(x=>x.id===id);o.v[id]=Math.max(0,(o.v[id]??p.qty)+ +s);render()},
 rvSave(){const o=top();const h=homeOf(o.h);let n=0;for(const p of S.stock.filter(p=>p.homeId===h.id&&reviewDue(p)))if(reviewProd(p,o.v[p.id]??p.qty))n++;save();pop();toast(n?n+' '+(n===1?'producto añadido':'productos añadidos')+' a la compra':'Stock revisado')},
-dayOpen(){if(!S.homes.length){ACT.hNew();return}const c=H();push({k:'day',step:0,sel:S.homes.length===1?[S.homes[0].id]:c?[c.id]:[],mins:{},plans:{}})},
+dayOpen(){if(!S.homes.length){ACT.hNew();return}const c=H();push({k:'day',step:S.homes.length===1?1:0,sel:S.homes.length===1?[S.homes[0].id]:c?[c.id]:[],mins:{},plans:{}})},
 dSel(a){const o=top();o.sel=o.sel.includes(a)?o.sel.filter(x=>x!==a):[...o.sel,a];render()},
 dMin(a){const [id,m]=a.split('|');top().mins[id]=+m;render()},
 dBack(){top().step--;render()},
@@ -1194,7 +1254,7 @@ bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings
  try{const f=new File([txt],'vida-copia-'+today()+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='vida-copia-'+today()+'.json';a.click();toast('Copia guardada y copiada')},
 bkIn(){push({k:'restore'})},
-bkDo(){try{const o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.homes))throw 0;for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=Array.isArray(o[k])?o[k]:[];if(o.settings)S.settings={...DEF,...o.settings};S.cur=S.homes[0]?S.homes[0].id:null;S.day=null;save();S.ov=[];freshMain=true;render();toast('Copia restaurada')}catch(e){toast('Ese texto no es una copia válida')}},
+bkDo(){try{const o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.homes))throw 0;vidaRestore(o);if(o.settings)S.settings={...DEF,...o.settings,onb:true};save();S.ov=[];freshMain=true;render();toast('Copia restaurada')}catch(e){toast('Ese texto no es una copia válida')}},
 wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=[];S.day=null;S.cur=null;S.market=null;save();S.ov=[];freshMain=true}}])},
 shItem(a){const it=S.sheet.items[+a];S.sheet=null;it.f&&it.f();render()},shClose(){S.sheet=null;render()},
 shOk(){const v=$('#shIn').value;const cb=S.sheet.cb;S.sheet=null;cb&&cb(v);render()}};
@@ -1218,6 +1278,7 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
  if(f.startsWith('t:')){o.d[f.slice(2)]=v;const pv=document.querySelector('.layer:last-child .tprev b');if(pv)pv.textContent=taskTxt(o.d,homeOf(o.d.homeId));return}
  if(f==='p:name'){o.d.name=v;return}
  if(f==='f:name'){o.d.name=v;const b=document.querySelector('.layer:last-child .tprev b');if(b)b.textContent=v||'Tupper';return}
+ if(f.startsWith('ob:')){top().d[f.slice(3)]=v;if(f==='ob:birth'){const o=top(),el=document.querySelector('.layer:last-child .obp p.sm');if(el&&o.d.birth){const b=parseDay(o.d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;el.textContent=y>=0?y+' años':''}}if(f==='ob:name'){const b=document.querySelector('.layer:last-child .obf .btn');if(b)b.disabled=!v.trim()}return}
  if(f==='s:name'){S.settings.name=v.trim();save();clearTimeout(salNT);salNT=setTimeout(()=>salSet('name',S.settings.name),300);return}});let salNT=0;
 document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!f)return;const o=top();
  if(f==='dc:student'){o.d.student=t.checked;render();return}
@@ -1226,14 +1287,15 @@ document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!
  if(f==='fc:auto'){o.d.auto=t.checked;return}
  if(f.startsWith('fd:')){const k=f.slice(3);const v=t.value;if(k==='made'&&(!v||v>today()))return;o.d[k]=v||null;t.blur();render();return}
  if(f.startsWith('sal:')){salSet(f.slice(4),t.value);if(f!=='sal:weight')render();else{toast('Peso guardado');setTimeout(render,50)}return}
+ if(f==='obFile'&&t.files&&t.files[0]){t.files[0].text().then(x=>{const o=top();if(o&&o.k==='onb'){o.d.imp=x;render()}});return}
  if(f==='bkFile'&&t.files&&t.files[0]){t.files[0].text().then(x=>{$('#bkT').value=x;ACT.bkDo()})}});
 
 /* ============ arranque ============ */
 S.ui.hsec='tareas';S.ui.ssec='home';
 if(S.cur&&!homeOf(S.cur))S.cur=S.homes[0]?S.homes[0].id:null;
 render();
-if(needDay())setTimeout(()=>{if(needDay()&&!S.ov.length)ACT.dayOpen()},600);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){freshMain=true;render();if(needDay()&&!S.ov.length)ACT.dayOpen()}});
+if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('vida.forceOnb')))setTimeout(onbStart,300);else if(needDay())setTimeout(dayAsk,600);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){freshMain=true;render();dayAsk()}});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').then(reg=>{reg.update();let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!S.ov.length)location.reload();had=true})}).catch(()=>{})}
 }
 </script>
