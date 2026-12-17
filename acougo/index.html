@@ -444,6 +444,9 @@ body.haslive #main{padding-bottom:calc(170px + var(--lv,0) * 56px)}
 /* pisos compartidos */
 .shc{margin-top:12px}.shc .shi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#FFCC00))}.shc .shi .i{width:20px;height:20px}
 .shinv{display:flex;gap:10px;align-items:center;padding:12px 14px;margin:0 0 14px;background:color-mix(in srgb,var(--acc) 12%,var(--card))}.shinv>.i{color:var(--acc);flex:none}
+/* Salud, Productividad y Gestión no tienen scroll propio: sin esto iOS arrastra la página entera (y la barra) al deslizar */
+html[data-tab=salud],html[data-tab=prod],html[data-tab=ges]{overscroll-behavior:none;overflow:hidden;height:100%}
+html[data-tab=salud] body,html[data-tab=prod] body,html[data-tab=ges] body{overscroll-behavior:none;overflow:hidden;height:100%}
 </style>
 </head>
 <body>
@@ -684,7 +687,7 @@ let freshMain=true;
 const TABS=[['home','Hogar','home'],['salud','Salud','heart'],['perfil','Perfil','user'],['prod','Productividad','bolt'],['ges','Gestión','brief']];
 let tabsBuilt=false,curTab=null;
 function renderTabs(){const t=$('#tabs');if(!tabsBuilt){t.innerHTML='<div class="in"><span class="lens"></span>'+TABS.map(([k,l,i])=>`<button data-act="tab" data-a="${k}">${I(i)}<span>${l}</span></button>`).join('')+'</div>';tabsBuilt=true;tabDrag(t)}
- const btns=[...t.querySelectorAll('button')];const idx=Math.max(0,TABS.findIndex(x=>x[0]===S.tab));document.body.dataset.tab=S.tab;
+ const btns=[...t.querySelectorAll('button')];const idx=Math.max(0,TABS.findIndex(x=>x[0]===S.tab));document.body.dataset.tab=S.tab;document.documentElement.dataset.tab=S.tab;
  btns.forEach((b,i)=>b.classList.toggle('on',i===idx));
  const lens=t.querySelector('.lens');const to=`translateX(${idx*100}%)`;
  if(curTab!==null&&curTab!==idx){const dir=idx>curTab?1:-1,far=Math.min(1,Math.abs(idx-curTab)/3);lens.classList.add('fly');setTimeout(()=>lens.classList.remove('fly'),520);anim(lens,[{transform:`translateX(${curTab*100}%) scale(1)`},{transform:`translateX(${curTab*100+dir*12}%) scale(1.12,1.06)`,offset:.12},{transform:`translateX(${(curTab+idx)*50}%) scale(${1.3+.15*far},${.84-.06*far})`,offset:.45},{transform:`translateX(${idx*100+dir*4}%) scale(.9,1.1)`,offset:.72},{transform:to+' scale(1.04,.97)',offset:.86},{transform:to+' scale(1)'}],{duration:680,easing:'cubic-bezier(.3,.7,.2,1)'});
