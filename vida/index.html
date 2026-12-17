@@ -365,6 +365,12 @@ body[data-tab=ges],.layer.t-ges{--acc:var(--ges);--soft:var(--gesS)}
 .warnc{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:18px;background:rgba(255,149,0,.13);margin:12px 0}.warnc .i{color:var(--warm);flex:none}
 .hero .prog i{background:linear-gradient(90deg,var(--gym2),var(--acc))}
 .ordr .who{font-size:15px;font-weight:600}.ordr .who i{width:10px;height:10px}
+.htop h1{font-size:30px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hsec{display:flex;gap:4px;flex:none}
+.top .hsec .ib{width:37px;height:37px}.hsec .ib .i{width:19px;height:19px}
+.top .hsec .ib.on{background:var(--acc);color:#fff;border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 40%,transparent)}
+.shd{display:flex;align-items:center;gap:8px;margin:2px 0 12px;min-height:40px}.shd h2{font-size:24px;letter-spacing:-.3px}
+.shd .ib{width:40px;height:40px;background:var(--glass2);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi)}
 </style>
 </head>
 <body>
@@ -405,7 +411,7 @@ brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 
 cart:'<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
 box:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
 cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
-broom:'<path d="M14 4l6 6M17 7l-6.5 6.5"/><path d="M10.5 13.5L4 20M10.5 13.5c-2.5-.5-4.5.5-6 2.5l4 4c2-1.5 3-3.5 2.5-6z"/>',
+broom:'<path d="M20 4l-6.3 6.3"/><path d="M11.2 9.2l3.6 3.6c-.3 2.6-1.8 5.3-4.3 7.2L4 13.5c1.9-2.5 4.6-4 7.2-4.3z"/><path d="M7 16.5l2.2-2.2M9.6 19l1.6-1.6"/>',
 users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/>',
 gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
 sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -426,6 +432,10 @@ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',dots:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
 check:'<path d="M5 12.5l4.5 4.5L19 7"/>',back:'<path d="M15 5l-7 7 7 7"/>',down:'<path d="M6 9l6 6 6-6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',
 clock:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/>',sort:'<path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5"/>',
+brain:'<path d="M12 5.2a3.3 3.3 0 0 0-6.2 1.2A3.4 3.4 0 0 0 4 12.3a3.3 3.3 0 0 0 2.8 5.4A3 3 0 0 0 12 19.3a3 3 0 0 0 5.2-1.6 3.3 3.3 0 0 0 2.8-5.4 3.4 3.4 0 0 0-1.8-5.9A3.3 3.3 0 0 0 12 5.2z"/><path d="M12 5.2v14.1M8.2 9.3c1 .2 1.8.9 2 1.9M15.8 9.3c-1 .2-1.8.9-2 1.9M8 15c.8-.6 1.8-.7 2.6-.3M16 15c-.8-.6-1.8-.7-2.6-.3"/>',
+hanger:'<path d="M10 6a2 2 0 1 1 2 2v1.5M12 9.5l-8.6 6.4A1.2 1.2 0 0 0 4.1 18h15.8a1.2 1.2 0 0 0 .7-2.1z"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/>',
+apple:'<path d="M12 7.5c-1.6-1.2-4.6-1.6-6.4.3C3.5 10 3.8 14.6 6.3 18c1.3 1.8 2.8 2.7 4.2 2.2.9-.3 2.1-.3 3 0 1.4.5 2.9-.4 4.2-2.2 2.5-3.4 2.8-8 .7-10.2-1.8-1.9-4.8-1.5-6.4-.3z"/><path d="M12 7.5c0-2 .8-3.6 2.8-4.5"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',spark:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>'};
 
 /* ============ catálogo del hogar ============ */
@@ -590,7 +600,7 @@ function render(){applyPal();
    const fi=sh.querySelector('#shIn');if(fi)setTimeout(()=>fi.focus(),350)}
   else{const p=sh.firstChild;anim(sh,[{backgroundColor:'rgba(0,0,0,.28)'},{backgroundColor:'rgba(0,0,0,0)'}],{duration:280});anim(p,[{transform:'none'},{transform:'translateY(110%)'}],{duration:300,easing:OUT}).then(()=>{if(!S.sheet){sh.classList.remove('open');sh.innerHTML=''}})}}
  navTitle()}
-function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);n.firstChild.textContent=t[1]}
+function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'&&(SECS.find(x=>x[0]===S.ui.hsec)||SECS[2]);n.firstChild.textContent=t[1]+(sc?' · '+sc[1]:'')}
 addEventListener('scroll',()=>{$('#nav').classList.toggle('show',scrollY>44)},{passive:true});
 function layerHead(title,left,right){return `<div class="lh"><div class="in">${left}<h3>${esc(title)}</h3>${right||''}</div></div>`}
 function sheet(title,items,html){S.sheet={title,items,html};render()}
@@ -659,13 +669,20 @@ function tenantsCard(h){if(!h.student)return '';const T=h.tenants||[];
 
 /* ============ vistas ============ */
 const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1><button class="ib" data-act="settings" aria-label="Ajustes">${I('user')}</button></div><div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${txt}</p></div>`;
-const VIEWS={
-home(){const h=H();
- const head=`<div class="top"><h1 class="sp">${S.settings.name?'Hola, '+esc(S.settings.name):'Hogar'}</h1><button class="ib" data-act="cal" aria-label="Calendario">${I('cal')}</button><button class="ib" data-act="tNew" aria-label="Nueva tarea">${I('plus')}</button><button class="ib" data-act="settings" aria-label="Ajustes">${I('user')}</button></div>`;
+const SECS=[['mente','Mente','brain'],['armario','Armario','hanger'],['tareas','Tareas','broom'],['sumi','Suministros','bulb'],['alim','Alimentos','apple'],['perfil','Perfil','user']];
+const SECTXT={mente:'Aquí irá todo lo de Mente.',armario:'Aquí irá tu armario: la ropa y lo que tienes en él.',sumi:'Aquí irán los suministros de casa.',alim:'Aquí irán los alimentos que tienes en casa.',perfil:'Aquí irá tu perfil.'};
+const secHead=(t,x='')=>`<div class="shd"><h2 class="sp">${t}</h2>${x}</div>`;
+const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo">${I(i)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${SECTXT[k]} De momento está en blanco.</p>${k==='perfil'?`<button class="btn g" data-act="settings" style="margin-top:18px">${I('gear')} Ajustes de la app</button>`:''}</div>`;
+function tareasView(){const h=H();
+ const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas',`<button class="ib" data-act="cal" aria-label="Calendario">${I('cal')}</button><button class="ib" data-act="tNew" aria-label="Nueva tarea">${I('plus')}</button>`);
  const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Vida en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
  if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso de estudiantes y quién vive en él. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
  return head+`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}<button class="chip add" data-act="homes">${I('gear')}Hogares</button></div>`
- +inst+planCard()+tasksCard(h)+tenantsCard(h)+shopCard(h)+stockCard(h)+calCard(h)},
+ +inst+planCard()+tasksCard(h)+tenantsCard(h)+shopCard(h)+stockCard(h)+calCard(h)}
+const VIEWS={
+home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[2];
+ const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
+ return head+(sec[0]==='tareas'?tareasView():secBlank(sec))},
 salud:()=>soon('Salud','heart','Aquí irá todo lo de tu salud. De momento está en blanco.'),
 prod:()=>soon('Productividad','bolt','Aquí irá tu productividad. De momento está en blanco.'),
 ges:()=>soon('Gestión','brief','Aquí irá la gestión. De momento está en blanco.')};
@@ -804,6 +821,7 @@ const ACT={
 tab(a){if(a!==S.tab)freshMain=true;S.tab=a;S.ov=[];render();scrollTo(0,0)},
 back(){pop()},
 fold(a){S.ui[a]=!S.ui[a];save();render()},
+hSec(a){if(S.ui.hsec===a&&a)return;S.ui.hsec=a;save();freshMain=true;render();scrollTo(0,0)},
 hideInstall(){S.ui.noInstall=true;save();render()},
 settings(){push({k:'settings'})},
 hSel(a){S.cur=a;save();freshMain=true;render()},
@@ -880,7 +898,7 @@ dSel(a){const o=top();o.sel=o.sel.includes(a)?o.sel.filter(x=>x!==a):[...o.sel,a
 dMin(a){const [id,m]=a.split('|');top().mins[id]=+m;render()},
 dBack(){top().step--;render()},
 dNext(){const o=top();if(o.step<2){o.step++;render();const l=liveLayers().pop();const p=l&&l.querySelector('.obp');anim(p,[{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:420});return}
- S.day={date:today(),mins:o.mins,plan:Object.fromEntries(o.sel.map(id=>[id,o.plans[id]||buildPlan(homeOf(id),o.mins[id])]))};if(o.sel.length===1)S.cur=o.sel[0];save();freshMain=true;S.ov=S.ov.filter(x=>x!==o);render();scrollTo(0,0);toast('¡Lista lista! 💪')},
+ S.day={date:today(),mins:o.mins,plan:Object.fromEntries(o.sel.map(id=>[id,o.plans[id]||buildPlan(homeOf(id),o.mins[id])]))};if(o.sel.length===1)S.cur=o.sel[0];S.tab='home';S.ui.hsec='tareas';save();freshMain=true;S.ov=S.ov.filter(x=>x!==o);render();scrollTo(0,0);toast('¡Lista lista! 💪')},
 dSkip(){const o=top();if(o.step===0&&(!S.day||S.day.date!==today())){S.day={date:today(),skip:true,plan:{},mins:{}};save()}S.ov=S.ov.filter(x=>x!==o);freshMain=true;render()},
 sTheme(a){S.settings.theme=a;save();render()},sPal(a){S.settings.pal=a;save();render()},
 bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock});
