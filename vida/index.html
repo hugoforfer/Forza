@@ -388,8 +388,10 @@ input.f.dt{width:auto;flex:none;min-width:0;max-width:150px;padding:8px 10px}
 .fsum button.on{background:var(--soft)}.fsum button.on span{color:var(--acc)}
 .fover{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.fover .chev{color:var(--mute);width:18px;height:18px}.fic.big2{width:42px;height:42px;border-radius:13px}.fic.big2 .i{width:22px;height:22px}
 #salf{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:20;display:none;background:var(--bg)}#salf.on{display:block}
-body[data-tab=salud] #sbar,body[data-tab=salud] #nav{display:none}
+body.salon #sbar,body.salon #nav{display:none}
+#salf.pop{background:transparent;z-index:40}
 #tabs{transition:translate .45s cubic-bezier(.2,.8,.2,1),opacity .3s}body.fzov #tabs{translate:0 170%;opacity:0;pointer-events:none}
+#tabs .in{grid-template-columns:repeat(5,minmax(0,1fr))}#tabs .lens{width:20%!important}#tabs button{font-size:9.5px;letter-spacing:-.01em}#tabs button .i{width:24px;height:24px}
 </style>
 </head>
 <body>
@@ -423,6 +425,9 @@ const minTxt=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min'
 const agoTxt=n=>n==null?'Nunca':n<=0?'Hoy':n===1?'Ayer':'Hace '+n+' días';
 const I=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
 const IC={
+lift:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
+run:'<circle cx="15" cy="4" r="2"/><path d="M13 8l-2 6M13 9l-4 1-2 3M13 9l3 3h3M11 14l3 3-1 4M11 14l-3 3H4"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
 heart:'<path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.7 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.5 0 5.8 3.4 4.5 6.8C19.5 15.4 12 20 12 20z"/>',
 bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
@@ -598,7 +603,7 @@ function enterFx(root,stagger){if(RM||!root)return;
  root.querySelectorAll('.mcal .g7 i.c').forEach((b,i)=>anim(b,[{transform:'scale(.3)',opacity:0},{transform:'none',opacity:1}],{duration:520,delay:180+i*28,easing:BNC,fill:'backwards'}));
  root.querySelectorAll('[data-count]').forEach(countUp)}
 let freshMain=true;
-const TABS=[['home','Hogar','home'],['salud','Salud','heart'],['prod','Productividad','bolt'],['ges','Gestión','brief']];
+const TABS=[['home','Hogar','home'],['salud','Salud','heart'],['prod','Productividad','bolt'],['ges','Gestión','brief'],['perfil','Perfil','user']];
 let tabsBuilt=false,curTab=null;
 function renderTabs(){const t=$('#tabs');if(!tabsBuilt){t.innerHTML='<div class="in"><span class="lens"></span>'+TABS.map(([k,l,i])=>`<button data-act="tab" data-a="${k}">${I(i)}<span>${l}</span></button>`).join('')+'</div>';tabsBuilt=true;tabDrag(t)}
  const btns=[...t.querySelectorAll('button')];const idx=Math.max(0,TABS.findIndex(x=>x[0]===S.tab));document.body.dataset.tab=S.tab;
@@ -647,13 +652,54 @@ function render(){applyPal();
    const fi=sh.querySelector('#shIn');if(fi)setTimeout(()=>fi.focus(),350)}
   else{const p=sh.firstChild;anim(sh,[{backgroundColor:'rgba(0,0,0,.28)'},{backgroundColor:'rgba(0,0,0,0)'}],{duration:280});anim(p,[{transform:'none'},{transform:'translateY(110%)'}],{duration:300,easing:OUT}).then(()=>{if(!S.sheet){sh.classList.remove('open');sh.innerHTML=''}})}}
  navTitle()}
-let salEl=null;
-function salFrame(){const on=S.tab==='salud';
- if(on&&!salEl){const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(pr);const cs=getComputedStyle(pr);const st=Math.round(parseFloat(cs.paddingTop)||0),sb=Math.round(parseFloat(cs.paddingBottom)||0);pr.remove();
-  salEl=document.createElement('iframe');salEl.id='salf';salEl.title='Salud';salEl.src='salud/?embed=1&st='+st+'&sb='+sb;document.body.insertBefore(salEl,$('#tabs'))}
- if(salEl){const was=salEl.classList.contains('on');salEl.classList.toggle('on',on);if(on&&!was)anim(salEl,[{opacity:0},{opacity:1}],{duration:260});else document.body.classList.remove('fzov')}}
-addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.forza)return;document.body.classList.toggle('fzov',!!e.data.ov&&S.tab==='salud')});
-function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'&&(SECS.find(x=>x[0]===S.ui.hsec)||SECS[2]);n.firstChild.textContent=t[1]+(sc?' · '+sc[1]:'')}
+let salEl=null,salPop=false,salHide=0;const SAL=()=>{try{return salEl&&salEl.contentWindow&&salEl.contentWindow.SAL||null}catch(e){return null}};
+function salMake(){if(salEl)return;const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(pr);const cs=getComputedStyle(pr);const st=Math.round(parseFloat(cs.paddingTop)||0),sb=Math.round(parseFloat(cs.paddingBottom)||0);pr.remove();
+ salEl=document.createElement('iframe');salEl.id='salf';salEl.title='Salud';salEl.src='salud/?embed=1&st='+st+'&sb='+sb;document.body.insertBefore(salEl,$('#tabs'))}
+function salFrame(){const on=(S.tab==='salud'&&ssec()!=='mente')||salPop;
+ if(on||S.tab==='perfil')salMake();
+ if(salEl){const was=salEl.classList.contains('on');salEl.classList.toggle('on',on);salEl.classList.toggle('pop',salPop);document.body.classList.toggle('salon',on&&!salPop);if(on&&!was&&!salPop)anim(salEl,[{opacity:0},{opacity:1}],{duration:260});if(!on)document.body.classList.remove('fzov')}}
+function salSync(){const A=SAL();if(!A)return;const a=A.st(),st=S.settings;if(!st.name&&a.name){st.name=a.name;save()}
+ for(const k of ['name','theme','pal'])if((a[k]||'')!==(st[k]||''))A.set(k,st[k]||(k==='pal'?'ab':k==='theme'?'auto':''));if(S.tab==='perfil')render()}
+function salSet(k,v){const A=SAL();if(A)A.set(k,v)}
+addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.forza)return;const m=e.data;
+ if(m.ready){salSync();if(S.tab==='salud'&&ssec()!=='mente'){const A=SAL();A&&A.tab(ssec())}return}
+ if(m.go==='mente'){ACT.sSec('mente');return}
+ if(m.go==='perfil'){ACT.tab('perfil');return}
+ if(m.tab&&S.tab==='salud'&&!salPop&&SSECS.some(x=>x[0]===m.tab)&&m.tab!==S.ui.ssec){S.ui.ssec=m.tab;save();navTitle()}
+ clearTimeout(salHide);
+ if(salPop&&!m.ov){document.body.classList.remove('fzov');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render()},330);return}
+ document.body.classList.toggle('fzov',!!m.ov&&(S.tab==='salud'||salPop))});
+const salHead=()=>`<div class="top htop"><h1 class="sp">Salud</h1><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
+const shopLink=h=>{const n=S.shop.filter(x=>x.homeId===h.id&&!x.done).length;return `<button class="card fover" data-act="shop"><span class="fic big2">${I('cart')}</span><div class="sp"><b>Lista de la compra</b><div class="xs mute">${n?n+' '+(n===1?'cosa':'cosas')+' por comprar':'No falta nada'} · Salud › Mente</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`};
+function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():null,lw=A?A.lastW():null;
+ const age=(()=>{if(!a.birth)return null;const b=parseDay(a.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
+ const sseg=(k,arr,dv)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${String(a[k]||dv||'')===v?'on':''}" data-act="salSt" data-a="${k}:${v}" ${A?'':'disabled'}>${l}</button>`).join('')}</div>`;
+ const done=S.log.length,hm=S.homes.length;
+ const stat=(l,v)=>`<div><div class="lab">${l}</div><div class="num">${v}</div></div>`;
+ return `<div class="top"><h1 class="sp">Perfil</h1></div>
+ <div class="hero"><div class="row"><div class="av" style="width:56px;height:56px;font-size:24px;color:var(--acc)">${esc((st.name||'V').charAt(0).toUpperCase())}</div><div class="sp"><h2>${esc(st.name||'Tu perfil')}</h2><div class="lab">${age!=null?age+' años · ':''}Guardado en este iPhone</div></div></div>
+ <div class="stats" style="margin-top:14px">${stat('Tareas hechas',done)}${stat('Entrenos',ss?ss.wk:'–')}${stat(ss&&ss.du==='mi'?'Millas':'Km corridos',ss?fmtN(ss.du==='mi'?ss.km/1.609344:ss.km,1):'–')}</div></div>
+ <h2 style="margin:24px 0 10px">Ajustes</h2>
+ <div class="card setc"><div class="sh"><span class="si" style="background:var(--acc)">${I('user')}</span><h3>Datos personales</h3></div>
+ <label class="fl" for="s-n">Nombre</label><input id="s-n" class="f" data-f="s:name" value="${esc(st.name)}" placeholder="Tu nombre" autocomplete="given-name">
+ <div class="fl">Sexo</div>${sseg('sex',[['m','Hombre'],['f','Mujer']])}
+ <label class="fl" for="s-b">Fecha de nacimiento${age!=null?' · '+age+' años':''}</label><input id="s-b" type="date" class="f" data-f="sal:birth" value="${esc(a.birth||'')}" max="${today()}" ${A?'':'disabled'}>
+ <label class="fl" for="s-w">Peso (${lw?lw.u:'kg'})</label><input id="s-w" class="f" data-f="sal:weight" inputmode="decimal" enterkeyhint="done" value="${lw?esc(lw.v):''}" placeholder="Ej. 72,5" ${A?'':'disabled'}>
+ <p class="xs mute" style="margin:6px 4px 0">${lw?'Último registro: '+esc(cap(fmtDL(lw.date)))+'. ':''}Se usa en Salud: al cambiarlo se guarda en tus medidas de hoy.</p></div>
+ <div class="card setc"><div class="sh"><span class="si" style="background:linear-gradient(135deg,var(--acc),var(--grn,#34C759))">${I('gear')}</span><h3>Personalización</h3></div>
+ <div class="fl">Modo oscuro</div><div class="seg">${[['auto','Predeterminado'],['light','Claro'],['dark','Oscuro']].map(([k,l])=>`<button class="${(st.theme||'auto')===k?'on':''}" data-act="sTheme" data-a="${k}">${l}</button>`).join('')}</div>
+ <div class="fl">Colores de la app</div><div class="palc">${PALS.map(([k,l,g,r,sub])=>`<button class="${st.pal===k?'on':''}" data-act="sPal" data-a="${k}"><span class="ps"><i style="background:${g}"></i><i style="background:${r}"></i></span>${l}<small>${sub}</small></button>`).join('')}</div>
+ <div class="fl">Figura de los muñecos</div>${sseg('fig',[['auto','Según tu sexo'],['m','Masculina'],['f','Femenina']],'auto')}</div>
+ <div class="card setc"><div class="sh"><span class="si" style="background:#FF9500">${I('home')}</span><h3>Hogar</h3></div>
+ <button class="pr" data-act="homes"><div class="sp"><b style="font-weight:600">Mis hogares</b><div class="xs mute">${hm?hm+' '+(hm===1?'hogar':'hogares')+': '+esc(S.homes.map(h=>h.name).join(', ')):'Aún no tienes ninguno'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+ <div class="fl">Avisarme antes de que caduque algo</div><div class="seg">${[1,2,3,5].map(n=>`<button class="${cadAv()===n?'on':''}" data-act="fAv" data-a="${n}">${n} ${n===1?'día':'días'}</button>`).join('')}</div></div>
+ <div class="card setc"><div class="sh"><span class="si" style="background:#FF3B30">${I('heart')}</span><h3>Salud</h3></div>
+ <button class="pr" data-act="salOpen" data-a="prof" ${A?'':'disabled'}><div class="sp"><b style="font-weight:600">Entrenamiento</b><div class="xs mute">Desarrollo muscular, unidades, descansos, discos, ejercicios, Claude y copias de Salud</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="card"><h3>Tus datos</h3><p class="sm mute">Todo se guarda solo en este móvil. Haz copias de vez en cuando. La copia de Vida guarda Hogar; la de Salud está en Entrenamiento.</p>
+ <div class="row" style="gap:8px"><button class="btn g s sp" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g s sp" data-act="bkIn">${I('upload')} Restaurar</button></div></div>
+ <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo lo de Hogar</button>
+ <p class="xs mute" style="text-align:center;margin-top:18px">Vida</p>`}
+function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'?(SECS.find(x=>x[0]===S.ui.hsec)||SECS[1]):S.tab==='salud'&&SSECS.find(x=>x[0]===ssec());n.firstChild.textContent=t[1]+(sc?' · '+sc[1]:'')}
 addEventListener('scroll',()=>{$('#nav').classList.toggle('show',scrollY>44)},{passive:true});
 function layerHead(title,left,right){return `<div class="lh"><div class="in">${left}<h3>${esc(title)}</h3>${right||''}</div></div>`}
 function sheet(title,items,html){S.sheet={title,items,html};render()}
@@ -724,16 +770,18 @@ function tenantsCard(h){if(!h.student)return '';const T=h.tenants||[];
  <div class="row" style="margin-top:10px;gap:8px"><button class="btn g s" data-act="hEdit" data-a="${h.id}">${I('users')} Editar</button><button class="btn g s" data-act="rota" data-a="${h.id}">${I('refresh')} Turnos</button></div></div>`}
 
 /* ============ vistas ============ */
-const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1><button class="ib" data-act="settings" aria-label="Ajustes">${I('user')}</button></div><div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${txt}</p></div>`;
-const SECS=[['mente','Mente','brain'],['armario','Armario','hanger'],['tareas','Tareas','broom'],['sumi','Suministros','bulb'],['alim','Alimentos','apple'],['perfil','Perfil','user']];
-const SECTXT={mente:'Aquí irá todo lo de Mente.',armario:'Aquí irá tu armario: la ropa y lo que tienes en él.',sumi:'Aquí irán los suministros de casa.',perfil:'Aquí irá tu perfil.'};
+const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1><button class="ib" data-act="tab" data-a="perfil" aria-label="Perfil">${I('user')}</button></div><div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${txt}</p></div>`;
+const SECS=[['armario','Armario','hanger'],['tareas','Tareas','broom'],['stock','Stock','box']];
+const SSECS=[['mente','Mente','brain'],['home','Inicio','home'],['train','Gym','lift'],['run','Correr','run'],['prog','Progreso','chart']];
+const ssec=()=>SSECS.some(x=>x[0]===S.ui.ssec)?S.ui.ssec:'home';
+const SECTXT={armario:'Aquí irá tu armario: la ropa y lo que tienes en él.'};
 const secHead=(t,x='')=>`<div class="shd"><h2 class="sp">${t}</h2>${x}</div>`;
-const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo">${I(i)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${SECTXT[k]} De momento está en blanco.</p>${k==='perfil'?`<button class="btn g" data-act="settings" style="margin-top:18px">${I('gear')} Ajustes de la app</button>`:''}</div>`;
+const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo">${I(i)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${SECTXT[k]} De momento está en blanco.</p></div>`;
 function tareasView(){const h=H();
  const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas');
  const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Vida en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
  if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso de estudiantes y quién vive en él. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
- const fa=fAlerts(h);return head+homeChips(h)+(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="alim">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'')+inst+planCard()+tasksCard(h)+tenantsCard(h)+calCard(h)}
+ const fa=fAlerts(h);return head+homeChips(h)+(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="stock">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'')+inst+planCard()+tasksCard(h)+tenantsCard(h)+calCard(h)}
 const homeChips=h=>`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}<button class="chip add" data-act="homes">${I('gear')}Hogares</button></div>`;
 function homeSec(t,ic,txt,card){const h=H();
  if(!h)return secHead(t)+`<div class="hero"><div class="oblogo">${I(ic)}</div><h2>Primero, tu casa</h2><p class="mute" style="margin:8px 0 16px">${txt}</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
@@ -754,12 +802,13 @@ function alertCard(h){const A=fAlerts(h);if(!A.length)return '';
  return `<div class="card cadc"><div class="row" style="gap:8px">${I('alert')}<h3 class="sp">${A.length===1?'1 alimento caduca pronto':A.length+' alimentos caducan pronto'}</h3></div>${A.slice(0,5).map(p=>fRow(p,h)).join('')}${A.length>5?`<div class="xs mute" style="padding:6px 2px">y ${A.length-5} más…</div>`:''}</div>`}
 function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.filter(p=>['cad','hoy','pronto'].includes(cadSt(p))).length,po=all.filter(p=>!p.tup&&fSt(p)!=='ok').length;
  const ov=`<button class="card fover" data-act="foodL" data-a="todo"><span class="fic big2">${I('box')}</span><div class="sp"><b>Stock de alimentos</b><div class="xs mute">${all.length?`${all.length} ${all.length===1?'alimento':'alimentos'} en casa${pr?' · '+pr+' caducan pronto':''}${po?' · '+po+' queda poco':''}`:'Todo lo que tienes, de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
- return ov+alertCard(h)+placeCard(h,'nevera')+placeCard(h,'despensa')+`<div class="card"><b>Avisarme antes de que caduque algo</b><div class="seg" style="margin-top:10px">${[1,2,3,5].map(n=>`<button class="${cadAv()===n?'on':''}" data-act="fAv" data-a="${n}">${n} ${n===1?'día antes':'días antes'}</button>`).join('')}</div></div>`}
+ return ov+alertCard(h)+placeCard(h,'nevera')+placeCard(h,'despensa')}
 const VIEWS={
-home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[2];
- const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='alim'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
- return head+(sec[0]==='tareas'?tareasView():sec[0]==='mente'?homeSec('Mente','brain','La lista de la compra va por hogares: crea uno y empieza a apuntar lo que hace falta.',shopCard):sec[0]==='alim'?homeSec('Alimentos','apple','La nevera y la despensa van por hogares: crea uno y apunta lo que tienes con su caducidad.',alimCards):sec[0]==='sumi'?homeSec('Suministros','bulb','El stock va por hogares: crea uno y apunta los productos que tienes en casa.',stockCard):secBlank(sec))},
-salud:()=>'',
+home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[1];
+ const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
+ return head+(sec[0]==='tareas'?tareasView():sec[0]==='stock'?homeSec('Stock','box','El stock va por hogares: crea uno y apunta lo que tienes en la nevera, en la despensa y en casa.',h=>shopLink(h)+alimCards(h)+stockCard(h)):secBlank(sec))},
+salud(){if(ssec()!=='mente')return '';return salHead()+homeSec('Mente','brain','La lista de la compra va por hogares: crea uno y empieza a apuntar lo que hace falta.',shopCard)},
+perfil:()=>perfilView(),
 prod:()=>soon('Productividad','bolt','Aquí irá tu productividad. De momento está en blanco.'),
 ges:()=>soon('Gestión','brief','Aquí irá la gestión. De momento está en blanco.')};
 
@@ -948,7 +997,10 @@ back(){pop()},
 fold(a){S.ui[a]=!S.ui[a];save();render()},
 hSec(a){if(S.ui.hsec===a&&a)return;S.ui.hsec=a;save();freshMain=true;render();scrollTo(0,0)},
 hideInstall(){S.ui.noInstall=true;save();render()},
-settings(){push({k:'settings'})},
+settings(){ACT.tab('perfil')},
+sSec(a){const k=SSECS.some(x=>x[0]===a)?a:'home';const was=ssec();S.ui.ssec=k;save();if(k!=='mente'){const A=SAL();if(A)A.tab(k)}if(was==='mente'||k==='mente'){freshMain=true;render();scrollTo(0,0)}else render()},
+salSt(a){const i=a.indexOf(':');salSet(a.slice(0,i),a.slice(i+1));render()},
+salOpen(a){const A=SAL();if(!A)return;salPop=true;clearTimeout(salHide);salFrame();A.open(a||'prof');document.body.classList.add('fzov')},
 hSel(a){S.cur=a;save();freshMain=true;render()},
 homes(){push({k:'homes'})},
 hNew(){push({k:'home',d:homeDraft(null)})},
@@ -1052,7 +1104,7 @@ dBack(){top().step--;render()},
 dNext(){const o=top();if(o.step<2){o.step++;render();const l=liveLayers().pop();const p=l&&l.querySelector('.obp');anim(p,[{opacity:0,transform:'translateX(40px)'},{opacity:1,transform:'none'}],{duration:420});return}
  S.day={date:today(),mins:o.mins,plan:Object.fromEntries(o.sel.map(id=>[id,o.plans[id]||buildPlan(homeOf(id),o.mins[id])]))};if(o.sel.length===1)S.cur=o.sel[0];S.tab='home';S.ui.hsec='tareas';save();freshMain=true;S.ov=S.ov.filter(x=>x!==o);render();scrollTo(0,0);toast('¡Lista lista! 💪')},
 dSkip(){const o=top();if(o.step===0&&(!S.day||S.day.date!==today())){S.day={date:today(),skip:true,plan:{},mins:{}};save()}S.ov=S.ov.filter(x=>x!==o);freshMain=true;render()},
-sTheme(a){S.settings.theme=a;save();render()},sPal(a){S.settings.pal=a;save();render()},
+sTheme(a){S.settings.theme=a;save();salSet('theme',a);render()},sPal(a){S.settings.pal=a;save();salSet('pal',a);render()},
 bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food});
  try{navigator.clipboard&&navigator.clipboard.writeText(txt)}catch(e){}
  try{const f=new File([txt],'vida-copia-'+today()+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
@@ -1082,16 +1134,18 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
  if(f.startsWith('t:')){o.d[f.slice(2)]=v;const pv=document.querySelector('.layer:last-child .tprev b');if(pv)pv.textContent=taskTxt(o.d,homeOf(o.d.homeId));return}
  if(f==='p:name'){o.d.name=v;return}
  if(f==='f:name'){o.d.name=v;const b=document.querySelector('.layer:last-child .tprev b');if(b)b.textContent=v||'Tupper';return}
- if(f==='s:name'){S.settings.name=v.trim();save();return}});
+ if(f==='s:name'){S.settings.name=v.trim();save();clearTimeout(salNT);salNT=setTimeout(()=>salSet('name',S.settings.name),300);return}});let salNT=0;
 document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!f)return;const o=top();
  if(f==='dc:student'){o.d.student=t.checked;render();return}
  if(f==='ro:on'){o.d.on=t.checked;render();return}
  if(f==='pc:auto'){o.d.auto=t.checked;return}
  if(f==='fc:auto'){o.d.auto=t.checked;return}
  if(f.startsWith('fd:')){const k=f.slice(3);const v=t.value;if(k==='made'&&(!v||v>today()))return;o.d[k]=v||null;t.blur();render();return}
+ if(f.startsWith('sal:')){salSet(f.slice(4),t.value);if(f!=='sal:weight')render();else{toast('Peso guardado');setTimeout(render,50)}return}
  if(f==='bkFile'&&t.files&&t.files[0]){t.files[0].text().then(x=>{$('#bkT').value=x;ACT.bkDo()})}});
 
 /* ============ arranque ============ */
+if(!SECS.some(x=>x[0]===S.ui.hsec))S.ui.hsec=['sumi','alim'].includes(S.ui.hsec)?'stock':'tareas';
 if(S.cur&&!homeOf(S.cur))S.cur=S.homes[0]?S.homes[0].id:null;
 render();
 if(needDay())setTimeout(()=>{if(needDay()&&!S.ov.length)ACT.dayOpen()},600);

@@ -368,6 +368,7 @@ button,a,label,.chip{touch-action:manipulation;-webkit-touch-callout:none;-webki
 .pd .ok .i{width:15px;height:15px}
 .rbar .c.pl{outline:2px dashed var(--acc);outline-offset:-2px}
 html.emb #tabs{display:none!important}
+html.pop,html.pop body{background:transparent!important}html.pop #main,html.pop #nav,html.pop #mini{visibility:hidden!important}
 .htop h1{font-size:30px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hsec{display:flex;gap:4px;flex:none}.hsec .ib{position:relative}
 .top .hsec .ib{width:37px;height:37px}.hsec .ib .i{width:19px;height:19px}
@@ -411,6 +412,7 @@ const parseTime=v=>{if(v===''||v==null)return null;v=String(v).trim();if(v.inclu
 const I=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
 const IC={
 sort:'<path d="M7 4v16M7 20l-3.5-3.5M7 20l3.5-3.5M17 20V4M17 4l-3.5 3.5M17 4l3.5 3.5"/>',
+brain:'<path d="M12 5.2a3.3 3.3 0 0 0-6.2 1.2A3.4 3.4 0 0 0 4 12.3a3.3 3.3 0 0 0 2.8 5.4A3 3 0 0 0 12 19.3a3 3 0 0 0 5.2-1.6 3.3 3.3 0 0 0 2.8-5.4 3.4 3.4 0 0 0-1.8-5.9A3.3 3.3 0 0 0 12 5.2z"/><path d="M12 5.2v14.1M8.2 9.3c1 .2 1.8.9 2 1.9M15.8 9.3c-1 .2-1.8.9-2 1.9M8 15c.8-.6 1.8-.7 2.6-.3M16 15c-.8-.6-1.8-.7-2.6-.3"/>',
 home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
 camera:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
 check2:'<path d="M5 12l5 5 9-10"/>',
@@ -1432,8 +1434,9 @@ function render(){applyPal();if(chN>400){chN=0;for(const k in CH)delete CH[k]}XA
  renderRest();drawCharts();navTitle();hydratePhotos(document);
  if(EMB)embPost();
 }
-function embHead(){return `<div class="top htop"><h1 class="sp">Salud</h1><div class="hsec">${TABS.map(([k,l,i])=>`<button class="ib ${k===S.tab?'on':''}" data-act="tab" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`}
-let embLast='';function embPost(){const st=JSON.stringify({forza:1,ov:!!(S.ov.length||S.sheet||(S.active&&S.wkOpen)),tab:S.tab});if(st!==embLast){embLast=st;try{parent.postMessage(JSON.parse(st),location.origin)}catch(e){}}}
+function embHead(){return `<div class="top htop"><h1 class="sp">Salud</h1><div class="hsec"><button class="ib" data-act="embGo" data-a="mente" aria-label="Mente">${I('brain')}</button>${TABS.map(([k,l,i])=>`<button class="ib ${k===S.tab?'on':''}" data-act="tab" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`}
+let embLast='';function embGo(a,x){try{parent.postMessage({forza:1,go:a,...(x||{})},location.origin)}catch(e){}}
+function embPost(){const ov=!!(S.ov.length||S.sheet||(S.active&&S.wkOpen));if(!ov)document.documentElement.classList.remove('pop');const st=JSON.stringify({forza:1,ov,tab:S.tab});if(st!==embLast){embLast=st;try{parent.postMessage(JSON.parse(st),location.origin)}catch(e){}}}
 function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);n.firstChild.textContent=S.tab==='me'?'Perfil':S.settings.name&&S.tab==='home'?'Hola, '+S.settings.name:t[1]}
 addEventListener('scroll',()=>{$('#nav').classList.toggle('show',scrollY>44)},{passive:true});
 function layerHead(title,left,right){return `<div class="lh"><div class="in">${left}<h3>${esc(title)}</h3>${right||''}</div></div>`}
@@ -2011,7 +2014,9 @@ function lvUpFx(i){const L=LVL[i];const o=document.createElement('div');o.classN
 
 /* ============ overlays ============ */
 const back=`<button class="ib" data-act="back" aria-label="Atrás">${I('back')}</button>`;
+function profBody(){const d=document.createElement('div');d.innerHTML=meView();for(const el of [...d.children]){const h=el.querySelector&&el.querySelector('h3');if(el.matches('.top,.hero,h2')||(h&&/Datos personales|Personalización/.test(h.textContent)))el.remove()}return d.innerHTML}
 const OV={
+prof(){return layerHead('Entrenamiento',back)+`<div class="lb"><div class="in">${profBody()}</div></div>`},
 finish(o){const a=S.active;const st=wkStats();const mins=Math.round((Date.now()-new Date(a.start))/60000);
  return layerHead('Guardar entreno',back,`<button class="btn s" data-act="saveWk">Guardar</button>`)+`<div class="lb"><div class="in">
  <label class="fl" for="fw-t">Título</label><input id="fw-t" class="f" data-f="wk:title" value="${esc(a.title)}">
@@ -2293,7 +2298,7 @@ async function copyText(t,title){try{await navigator.clipboard.writeText(t);toas
 function moveFolderSheet(r){sheet('Mover a carpeta',[{l:'Sin carpeta',f:()=>{r.folderId=null;put('routines',r)}},...S.folders.map(f=>({l:f.name,cur:r.folderId===f.id,f:()=>{r.folderId=f.id;put('routines',r)}}))])}
 function promptSheet(title,val,cb){S.sheet={title,html:`<div style="padding:0 10px 10px"><input id="shIn" class="f" value="${esc(val||'')}"><button class="btn w" style="margin-top:10px" data-act="shOk">Aceptar</button></div>`,items:[],cb};render();setTimeout(()=>{const i=$('#shIn');if(i){i.focus();i.select()}},50)}
 const ACT={
-tab(a){if(a!==S.tab)freshMain=true;S.tab=a;S.ov=[];render();scrollTo(0,0)},
+tab(a){if(EMB&&a==='me'){embGo('perfil');return}if(a!==S.tab)freshMain=true;S.tab=a;S.ov=[];render();scrollTo(0,0)},
 more(){S.feedN=(S.feedN||15)+15;render()},
 back(){if(top()&&top().k==='picker'&&top().target==='wk'&&S.active&&!S.active.exercises.length){pop();return}pop()},
 startEmpty(){startWorkout(null)},
@@ -2384,7 +2389,7 @@ copyW(a){const w=S.workouts.find(x=>x.id===a);copyText(`${w.title} · ${fmtDate(
 updR(a){const w=S.workouts.find(x=>x.id===a);const r=S.routines.find(x=>x.id===w.routineId);if(!r)return;
  for(const e of r.exercises){const we=w.exercises.find(z=>z.exId===e.exId);if(!we)continue;e.sets.forEach((s,i)=>{const ws=we.sets[i];if(ws&&ws.kg!=null)s.kg=ws.kg})}put('routines',r);toast('Rutina actualizada')},
 exInfo(a){push({k:'exercise',id:a})},exTab(a){top().tab=a;render()},exMetric(a){top().metric=a;render()},
-exList(){push({k:'exlist',q:''})},exBrowse(){openPicker('browse')},
+exList(){push({k:'exlist',q:''})},embGo(a){embGo(a)},exBrowse(){openPicker('browse')},
 newEx(){push({k:'customEx',isNew:true,d:{id:'c_'+uid(),name:(S.pk&&S.pk.q)||'',muscle:'pecho',sec:[],equip:'maquina',type:'wr'}})},
 editEx(a){const x=S.exercises.find(e=>e.id===a);push({k:'customEx',d:JSON.parse(JSON.stringify(x))})},
 ceSec(a){const d=top().d;const i=d.sec.indexOf(a);if(i>=0)d.sec.splice(i,1);else d.sec.push(a);render()},
@@ -2496,7 +2501,15 @@ document.addEventListener('focusin',e=>{if(e.target.matches('.sg input'))e.targe
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(S.dirty&&!document.activeElement.matches('input,textarea,select')){S.dirty=false;render()}},0)});
 
 if(navigator.webdriver)window.__fz={XA,XS,LIB,S,ACT,T:{awSummary,exRecords,awardsSync,hist,VIEWS,lvState,lvUpFx},snap:()=>JSON.stringify(S),restore(j){const o=JSON.parse(j);for(const k of Object.keys(S))if(!(k in o))delete S[k];Object.assign(S,o);S.ov=[];S.sheet=null;S.rest=null;freshMain=true;render()}};
-if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('forza.forceOnb')))S.ov.push({k:'onb',s:0,d:{name:S.settings.name||'',birth:S.settings.birth||'',sex:S.settings.sex||'',pal:S.settings.pal==='pp'?'pp':'ab',kg:'',imp:''}});applyPal();
+if(EMB&&!S.settings.onb){S.settings.onb=true;cacheSave()}
+if(!EMB&&!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('forza.forceOnb')))S.ov.push({k:'onb',s:0,d:{name:S.settings.name||'',birth:S.settings.birth||'',sex:S.settings.sex||'',pal:S.settings.pal==='pp'?'pp':'ab',kg:'',imp:''}});applyPal();
+if(EMB){window.SAL={st:()=>S.settings,
+ set(k,v){if(k==='weight'){saveWeightNow(v);return}if(['goal','rest','inc','bar','runGoal'].includes(k))v=+v;if(k==='plates')v=parsePlates(v);S.settings[k]=v;saveSettings()},
+ lastW(){const lw=S.measures.filter(m=>m.weight).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];return lw?{v:W(lw.weight),date:lw.date,u:U()}:null},
+ stats:()=>({wk:S.workouts.length,runs:S.runs.length,km:S.runs.reduce((a,r)=>a+(+r.km||0),0),rout:S.routines.length,du:DU()}),
+ tab(k){if(TABS.some(x=>x[0]===k)&&(k!==S.tab||S.ov.length)){S.ov=[];S.sheet=null;freshMain=true;S.tab=k;render();scrollTo(0,0)}},
+ open(k){document.documentElement.classList.add('pop');S.sheet=null;S.ov=[];push({k})}};
+ try{parent.postMessage({forza:1,ready:1},location.origin)}catch(e){}}
 render();
 initCloud();
 }
