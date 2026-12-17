@@ -44,6 +44,24 @@
 .mcal .fire{position:absolute;top:-9px;right:-11px;font-size:10px;font-weight:800;line-height:1;padding:3px 5px 3px 3px;border-radius:10px;background:light-dark(#fff,#2c2c30);color:#FF6B00;box-shadow:0 2px 6px rgba(0,0,0,.18);white-space:nowrap}
 .mcal .stk{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:14px;background:rgba(255,149,0,.14);color:#FF7A00;font-size:15px}.mcal .stk b{font-size:18px}.mcal .stk span{font-size:11px;font-weight:600}
 .mcal .mg{display:flex;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mcal .mg b{font-size:22px;font-variant-numeric:tabular-nums}.mcal .mg b.up{color:#34C759}.mcal .mg b.dn{color:#FF3B30}
+.lvfx{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--lc) 55%,#000) 0%,rgba(0,0,0,.88) 62%);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);opacity:0;transition:opacity .35s;overflow:hidden;color:#fff;text-align:center}
+.lvfx.on{opacity:1}.lvfx.out{opacity:0;transition:opacity .4s}
+.lvfx-rays{position:absolute;left:50%;top:42%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--lc) 40%,transparent) 0 6deg,transparent 6deg 18deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 42%);mask:radial-gradient(circle,#000 0,transparent 42%);opacity:0;animation:lvray 14s linear infinite,lvin .8s .5s forwards}
+.lvfx-c{position:relative;transform:translateY(-4%)}.lvfx-b{position:relative;width:150px;height:150px;margin:0 auto}
+.lvfx-b .lvb{position:relative;filter:drop-shadow(0 0 30px var(--lc)) drop-shadow(0 10px 30px rgba(0,0,0,.5));animation:lvspin 1.1s .15s cubic-bezier(.2,1.4,.4,1) both}
+.lvfx-ring{position:absolute;inset:-10px;border-radius:50%;border:3px solid var(--lc);opacity:0;animation:lvring 1.2s .75s ease-out both}
+.lvfx-sh{position:absolute;inset:0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M22 2l17 9.5v21L22 42 5 32.5v-21z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M22 2l17 9.5v21L22 42 5 32.5v-21z'/%3E%3C/svg%3E") center/contain no-repeat;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%) -150px 0/300% 100% no-repeat;animation:lvshine 1.1s 1.2s ease-in-out both}
+.lvfx-k{margin-top:26px;font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85;animation:lvtxt .6s .9s both}
+.lvfx-n{font-size:46px;font-weight:800;letter-spacing:-.02em;margin-top:2px;text-shadow:0 0 28px var(--lc);animation:lvtxt .7s 1.05s cubic-bezier(.34,1.56,.64,1) both}
+.lvfx-d{max-width:280px;margin:8px auto 0;font-size:15px;opacity:.8;animation:lvtxt .6s 1.25s both}.lvfx-t{margin-top:34px;font-size:12px;opacity:0;animation:lvin .6s 2.4s forwards}
+@keyframes lvspin{0%{transform:scale(0) rotate(-200deg);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+@keyframes lvring{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.3);opacity:0}}
+@keyframes lvshine{0%{background-position:-150px 0}100%{background-position:150px 0}}
+@keyframes lvray{to{transform:rotate(360deg)}}@keyframes lvin{to{opacity:.55}}
+@keyframes lvtxt{0%{opacity:0;transform:translateY(16px) scale(.92)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.lvfx *{animation-duration:.01s!important;animation-delay:0s!important}}
+.cx{margin:-8px -8px 0 0;align-self:flex-start;opacity:.55}.aib{color:#D97757!important}
+.hfold{margin-top:22px}.hfold h2{margin:0}
 .lvtop{position:relative;width:40px;height:40px;display:grid;place-items:center;margin-right:6px;border-radius:50%;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.lvtop:active{transform:scale(.88)}.lvtop .lvb{filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
 .lvdot{position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#FF3B30;border:2px solid var(--bg,#fff)}
 .lvc .lvh{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.lvc .lvh>.i:last-child,.lvx>.i:last-child{transform:rotate(180deg);opacity:.35}
@@ -1468,15 +1486,15 @@ home(){const nm=S.settings.name;const G=gymWeek();const {wk,td,cnt,gps,nr}=G;con
  ${recCard()}
  ${!standalone()&&!S.collapsed.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Forza en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, con su icono y sin conexión.</p></div>`:''}
  ${standalone()&&!S.collapsed.claudeLinked&&!S.collapsed.noClaude?`<div class="card install"><div class="row"><b class="sp">Conecta Forza con Claude</b><button class="ib" data-act="hideClaude" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 10px">Inicia sesión en Claude para que pueda ver tu progreso cuando se lo pidas. No gasta uso.</p><button class="btn w" data-act="linkClaude">Iniciar sesión en Claude</button></div>`:''}
- <h2 style="margin-top:22px">Tus entrenos</h2>
- ${S.workouts.length?S.workouts.slice(0,S.feedN||15).map(wCard).join('')+(S.workouts.length>(S.feedN||15)?`<button class="btn g w" data-act="more">Ver más</button>`:''):`<div class="card empty"><h3>Aún no hay entrenos</h3><p>Empieza uno vacío o pídele a Claude un programa en Gym.</p><button class="btn" data-act="startEmpty">Empezar entreno vacío</button></div>`}`},
+ <button class="fold hfold ${S.collapsed.feedShut?'':'open'}" data-act="fold" data-a="feedShut"><h2 class="sp">Tus entrenos</h2><span class="xs mute">${S.workouts.length}</span>${I('down')}</button>
+ ${S.collapsed.feedShut?'':S.workouts.length?S.workouts.slice(0,S.feedN||15).map(wCard).join('')+(S.workouts.length>(S.feedN||15)?`<button class="btn g w" data-act="more">Ver más</button>`:''):`<div class="card empty"><h3>Aún no hay entrenos</h3><p>Empieza uno vacío o pídele a Claude una rutina en Gym.</p><button class="btn" data-act="startEmpty">Empezar entreno vacío</button></div>`}`},
 train(){const folders=[...S.folders].sort((a,b)=>(a.order||0)-(b.order||0)||String(a.name).localeCompare(String(b.name)));
  const rCard=r=>`<div class="card"><div class="row"><button class="sp wkc" data-act="editR" data-a="${esc(r.id)}"><h3>${esc(r.title)}</h3><div class="xs mute" style="margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${(r.exercises||[]).map(e=>esc(exById(e.exId,e.name).name)).join(', ')||'Sin ejercicios'}</div></button><button class="ib" data-act="rMenu" data-a="${esc(r.id)}" aria-label="Opciones">${I('dots')}</button></div>
   <button class="btn w" style="margin-top:12px" data-act="startR" data-a="${esc(r.id)}">Empezar rutina</button></div>`;
  const grp=(f,name)=>{const list=sortedRoutines(f?f.id:null);if(f==null&&!list.length)return '';const k=f?f.id:'_';const col=S.collapsed[k];
   return `<div style="margin-top:18px"><div class="row"><button class="row sp" data-act="fold" data-a="${esc(k)}" style="text-align:left">${I(col?'back':'down')}<b>${esc(name)}</b><span class="mute sm">(${list.length})</span></button>${f?`<button class="ib" data-act="fMenu" data-a="${esc(f.id)}" aria-label="Carpeta">${I('dots')}</button>`:''}</div>${col?'':list.map(rCard).join('')||'<p class="mute sm">Carpeta vacía.</p>'}</div>`};
  const G=gymWeek();const goal=S.settings.goal||4;const ran=new Set(S.runs.map(r=>day(r.start)));
- return `<div class="top"><h1 class="sp">Gym</h1><button class="ib" data-act="goals" data-a="gym" aria-label="Objetivo semanal">${I('target')}</button><button class="ib" data-act="exBrowse" aria-label="Ejercicios">${I('plus')}</button></div>
+ return `<div class="top"><h1 class="sp">Gym</h1><button class="ib" data-act="goals" data-a="gym" aria-label="Objetivo semanal">${I('target')}</button>${S.collapsed.aiGym&&!S.gplan?`<button class="ib aib" data-act="gNew" aria-label="Rutina con Claude">${I('spark')}</button>`:''}<button class="ib" data-act="exBrowse" aria-label="Ejercicios">${I('plus')}</button></div>
  <div class="hero"><div class="row"><div class="sp"><div class="lab">Esta semana</div><div class="num" style="font-size:44px"><span data-count="${G.cnt}">${G.cnt}</span><span style="font-size:22px;opacity:.6"> / ${goal} entrenos</span></div></div><div style="text-align:right"><div class="lab">Racha</div><div class="num"><span data-count="${G.streak}">${G.streak}</span></div><div class="xs mute" style="margin-top:4px">${G.streak===1?'semana':'semanas'}</div></div></div>
  <div class="prog"><i style="width:${Math.min(100,G.cnt/goal*100)}%"></i></div>${goalsStrip('gym')}
  <div class="week">${G.wk.map((d,i)=>`<div>${'LMXJVSD'[i]}<i class="${G.trained.has(d)?'on':''} ${d===G.td?'td':''} ${!G.trained.has(d)&&d>=G.td&&S.gplan&&S.gplan.sessions.some(x=>x.date===d)?'pl':''}"></i><s class="${ran.has(d)?'':'n'}"></s></div>`).join('')}</div>
@@ -1487,7 +1505,7 @@ train(){const folders=[...S.folders].sort((a,b)=>(a.order||0)-(b.order||0)||Stri
  ${gplanCard()}
  ${folders.map(f=>grp(f,f.name)).join('')}${grp(null,folders.length?'Sin carpeta':'Mis rutinas')}
  <button class="card wkc" style="margin-top:22px" data-act="pasteR"><div class="row"><div class="rt" style="background:var(--field);color:var(--acc)">${I('copy')}</div><div class="sp"><b>Pegar rutina</b><div class="xs mute">Añade una rutina o un grupo que te hayan pasado</div></div>${I('back').replace('class="i"','class="i" style="transform:scaleX(-1);color:var(--mute)"')}</div></button>
- ${!S.routines.length?`<div class="card empty"><h3>Sin rutinas todavía</h3><p>Crea una a mano o deja que Claude te diseñe un programa a tu medida.</p><button class="btn" data-act="gNew">${I('spark')} Diseñar con Claude</button></div>`:''}`},
+ ${!S.routines.length?`<div class="card empty"><h3>Sin rutinas todavía</h3><p>Crea una a mano o deja que Claude te diseñe una rutina a tu medida.</p><button class="btn" data-act="gNew">${I('spark')} Diseñar con Claude</button></div>`:''}`},
 run(){return runView()},
 prog(){return progView()},
 me(){return meView()}};
@@ -1649,7 +1667,7 @@ QUÉ NECESITO
 \`\`\`
 Nombres de ejercicio en español, los habituales. "muscle" solo puede ser: ${Object.keys(MUS).filter(k=>k!=='cardio').join(', ')}. "equip": ${Object.keys(EQ).join(', ')}. "reps" puede ser un número o un rango tipo "8-12"; "rest" en segundos. En "sessions" pon una entrada por cada día de gym de todo el bloque.`}
 function importGPlan(txt){let o=jsonBlock(txt);if(!o)return null;if(o.program)o=o.program;if(!Array.isArray(o.routines)||!o.routines.length)return null;
- const folder={id:uid(),name:String(o.name||'Programa de Claude').slice(0,60),order:S.folders.length};const keyMap={};let created=0;const rs=[];
+ const folder={id:uid(),name:String(o.name||'Rutina con Claude').slice(0,60),order:S.folders.length};const keyMap={};let created=0;const rs=[];
  o.routines.forEach((r,ri)=>{const exs=(r.exercises||[]).filter(e=>e&&e.name).map(e=>{let x=matchEx(e.name);
    if(!x){const eq=EQ[e.equip]?e.equip:'otro';x={id:'c_'+uid(),name:String(e.name).slice(0,80),muscle:MUS[e.muscle]?e.muscle:'full',sec:[],equip:eq,type:eq==='peso'?'bw':'wr'};S.exercises.push(x);put('exercises',x,true);created++}
    const m=String(e.reps??'').match(/(\d+)\s*[-–]\s*(\d+)/);const n=Math.max(1,Math.min(10,parseInt(e.sets)||3));
@@ -1664,16 +1682,17 @@ const gDone=x=>S.workouts.some(w=>day(w.start)===x.date);
 function gLine(x,i){const td=x.date===day(new Date());const done=gDone(x);const d=parseDay(x.date);const r=S.routines.find(r=>r.id===x.routineId);
  return `<button class="pd ${td?'td':''}" data-act="gSes" data-a="${i}"><div class="dd">${DOW[planWeekday(x.date)]}<b>${d.getDate()}</b></div><div><b>${esc(r?r.title:x.title)}</b><div class="xs mute">${r?(r.exercises||[]).length+' ejercicios':'Rutina borrada'}${x.notes?' · '+esc(x.notes):''}</div></div><span class="ok ${done?'on':''}">${done?I('check2'):''}</span></button>`}
 function gplanCard(){const p=S.gplan;
- if(!p)return `<div class="card"><div class="row"><div class="rt" style="background:#D97757">${I('spark')}</div><div class="sp"><h3>Programa con Claude</h3><div class="xs mute">A tu objetivo y a tu calendario</div></div></div>
+ if(!p&&S.collapsed.aiGym)return '';
+ if(!p)return `<div class="card"><div class="row"><div class="rt" style="background:#D97757">${I('spark')}</div><div class="sp"><h3>Rutina con Claude</h3><div class="xs mute">A tu objetivo y a tu calendario</div></div><button class="ib cx" data-act="hideAI" data-a="gym" aria-label="Quitar">${I('x')}</button></div>
  <p class="sm mute" style="margin:10px 0 0">Cuéntale tu objetivo y Claude te diseña las rutinas y te reparte los días de gym según tu Google Calendar (si lo tienes conectado). Se abre un chat con Claude, así que gasta uso.</p>
- <button class="btn w" style="margin-top:12px" data-act="gNew">Diseñar mi programa</button></div>`;
+ <button class="btn w" style="margin-top:12px" data-act="gNew">Diseñar mi rutina</button></div>`;
  const td=day(new Date());const mon=day(monday(new Date()));const sun=new Date(monday(new Date()));sun.setDate(sun.getDate()+6);const sk=day(sun);
  const idx=p.sessions.map((x,i)=>[x,i]);const week=idx.filter(([x])=>x.date>=mon&&x.date<=sk);const next=idx.find(([x])=>x.date>=td&&!gDone(x));
  const done=p.sessions.filter(x=>x.date<=td&&gDone(x)).length;const end=p.sessions.length?p.sessions[p.sessions.length-1].date:td;
  return `<div class="card"><div class="row"><div class="rt" style="background:#D97757">${I('spark')}</div><div class="sp"><h3>${esc(p.name)}</h3><div class="xs mute">${p.sessions.length} sesiones · hasta el ${esc(parseDay(end).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</div></div><button class="ib" data-act="gMenu" aria-label="Opciones">${I('dots')}</button></div>
  ${p.sessions.length?`<div class="prog"><i style="width:${Math.round(done/p.sessions.length*100)}%"></i></div><div class="xs mute" style="margin-top:6px">${done} de ${p.sessions.length} hechas</div>`:''}
- ${week.length?`<div style="margin-top:8px">${week.map(([x,i])=>gLine(x,i)).join('')}</div>`:next?`<div class="lab" style="margin-top:12px">Próxima sesión</div>${gLine(next[0],next[1])}`:p.sessions.length?'<p class="sm mute" style="margin:10px 0 0">Bloque terminado. Puedes pedirle a Claude el siguiente.</p>':'<p class="sm mute" style="margin:10px 0 0">Las rutinas están en tu carpeta del programa.</p>'}
- ${p.sessions.length?`<button class="btn g w s" style="margin-top:10px" data-act="gAll">Ver calendario del programa</button>`:''}</div>`}
+ ${week.length?`<div style="margin-top:8px">${week.map(([x,i])=>gLine(x,i)).join('')}</div>`:next?`<div class="lab" style="margin-top:12px">Próxima sesión</div>${gLine(next[0],next[1])}`:p.sessions.length?'<p class="sm mute" style="margin:10px 0 0">Bloque terminado. Puedes pedirle a Claude el siguiente.</p>':'<p class="sm mute" style="margin:10px 0 0">Las rutinas están en su carpeta de Mis rutinas.</p>'}
+ ${p.sessions.length?`<button class="btn g w s" style="margin-top:10px" data-act="gAll">Ver calendario de la rutina</button>`:''}</div>`}
 /* ----- plan de carrera ----- */
 const LEVELS={inicio:'Estoy empezando',ocasional:'Corro de vez en cuando',habitual:'Corro habitualmente',avanzado:'Compito / entreno en serio'};
 const GOALS={forma:'Ponerme en forma',['5k']:'5K',['10k']:'10K',media:'Media maratón',maraton:'Maratón',trail:'Trail / montaña'};
@@ -1715,7 +1734,8 @@ function parsePlan(txt){let t=String(txt||'');const m=t.match(/```(?:json)?\s*([
 function sesLine(x,i){const [l,c]=RT[x.type]||RT.rodaje;const td=x.date===day(new Date());const done=planDone(x);const d=parseDay(x.date);
  return `<button class="pd ${td?'td':''}" data-act="planSes" data-a="${i}"><div class="dd">${DOW[planWeekday(x.date)]}<b>${d.getDate()}</b></div><div><b style="display:flex;align-items:center;gap:6px"><i style="width:9px;height:9px;border-radius:50%;background:${c};flex:none"></i>${esc(x.title)}</b><div class="xs mute">${esc(l)}${x.km?' · '+dTxt(x.km):''}${x.mins?' · '+x.mins+' min':''}</div></div><span class="ok ${done?'on':''}">${done?I('check2'):''}</span></button>`}
 function planCard(){const p=S.plan;
- if(!p)return `<div class="card"><div class="row"><div class="rt" style="background:#D97757">${I('spark')}</div><div class="sp"><h3>Plan con Claude</h3><div class="xs mute">Personalizado a tu nivel y a tu calendario</div></div></div>
+ if(!p&&S.collapsed.aiRun)return '';
+ if(!p)return `<div class="card"><div class="row"><div class="rt" style="background:#D97757">${I('spark')}</div><div class="sp"><h3>Plan con Claude</h3><div class="xs mute">Personalizado a tu nivel y a tu calendario</div></div><button class="ib cx" data-act="hideAI" data-a="run" aria-label="Quitar">${I('x')}</button></div>
  <p class="sm mute" style="margin:10px 0 0">Responde unas preguntas y Claude te prepara un plan: mira tu Google Calendar (si lo tienes conectado), elige los días que puedes entrenar y te dice qué hacer en cada sesión. Se abre un chat con Claude, así que esto sí gasta uso.</p>
  <button class="btn w" style="margin-top:12px" data-act="planNew">Crear mi plan</button></div>`;
  const td=day(new Date());const mon=day(monday(new Date()));const sun=new Date(monday(new Date()));sun.setDate(sun.getDate()+6);const sk=day(sun);
@@ -1785,7 +1805,7 @@ function runView(){const R=S.runs;const goal=S.settings.runGoal||20;const mon=mo
  const sh={};for(const r of R){if(!r.shoes)continue;const k=r.shoes.trim();sh[k]=sh[k]||{k:0,n:0,last:r.start};sh[k].k+=r.km||0;sh[k].n++}
  const shL=Object.entries(sh).sort((a,b)=>String(b[1].last).localeCompare(String(a[1].last)));
  const N=S.runN||12;
- return `<div class="top"><h1 class="sp">Correr</h1><button class="ib" data-act="goals" data-a="run" aria-label="Objetivo semanal">${I('target')}</button></div>
+ return `<div class="top"><h1 class="sp">Correr</h1><button class="ib" data-act="goals" data-a="run" aria-label="Objetivo semanal">${I('target')}</button>${S.collapsed.aiRun&&!S.plan?`<button class="ib aib" data-act="planNew" aria-label="Plan con Claude">${I('spark')}</button>`:''}</div>
  <div class="hero"><div class="row"><div class="sp"><div class="lab">Esta semana</div><div class="num" style="font-size:44px">${fmtN(Dk(wkm),1)}<span style="font-size:22px;opacity:.6"> / ${fmtN(Dk(goal),0)} ${DU()}</span></div></div><div style="text-align:right"><div class="lab">Carreras</div><div class="num" data-count="${wr.length}">${wr.length}</div><div class="xs mute" style="margin-top:4px">${wsec?durTxt(wsec*1000):''}</div></div></div>
  <div class="prog"><i style="width:${Math.min(100,wkm/goal*100)}%"></i></div>${goalsStrip('run')}
  <div class="rbar">${wk.map((d,i)=>{const l=byDay[d]||[];const pl=S.plan&&!l.length&&S.plan.sessions.some(x=>x.date===d);return `<div><div class="c ${d===td?'td':''} ${pl?'pl':''}">${l.map(r=>`<b style="height:${Math.max(6,(r.km||0)/dmx*100)}%;background:${rtOf(r)[1]}"></b>`).join('')}</div>${'LMXJVSD'[i]}</div>`}).join('')}</div>
@@ -1938,8 +1958,14 @@ function saveWorkout(){const a=S.active;
  const w={id:a.editing||a.id,title:(a.title||'Entreno').trim(),notes:a.notes||'',photo:a.photo||null,start:a.start,end:a.editing?a.end:nowISO(),routineId:a.routineId||null,createdBy:a.createdBy||'app',
   exercises:a.exercises.map(e=>({exId:e.exId,name:exById(e.exId,e.name).name,rest:e.rest??null,notes:e.notes||'',ss:e.ss??null,sets:e.sets.filter(s=>s.done||a.editing).map(s=>{const o={type:s.type,done:true};for(const k of ['kg','reps','rpe','secs','km'])if(s[k]!=null)o[k]=s[k];return o})})).filter(e=>e.sets.length)};
  if(a.durMin&&!a.editing)w.end=new Date(new Date(w.start).getTime()+a.durMin*60000).toISOString();
- const ed=!!a.editing;put('workouts',w,true);S.active=null;S.wkOpen=false;S.rest=null;saveActive();S.ov=[];
- if(ed){toast('Entreno actualizado');render()}else{S.tab='home';push({k:'summary',id:w.id});setTimeout(confetti,260)}}
+ const ed=!!a.editing;const lv0=lvState().lv;put('workouts',w,true);const lv1=lvState().lv;S.active=null;S.wkOpen=false;S.rest=null;saveActive();S.ov=[];
+ if(ed){toast('Entreno actualizado');render()}else{S.tab='home';push({k:'summary',id:w.id});if(lv1>lv0)setTimeout(()=>lvUpFx(lv1),450);else setTimeout(confetti,260)}}
+// Pantalla de subida de nivel: rayos, la insignia entra girando, destello y confeti
+function lvUpFx(i){const L=LVL[i];const o=document.createElement('div');o.className='lvfx';o.style.setProperty('--lc',L.c);
+ o.innerHTML=`<div class="lvfx-rays"></div><div class="lvfx-c"><div class="lvfx-b"><div class="lvfx-ring"></div>${lvBadge(i,150)}<div class="lvfx-sh"></div></div><div class="lvfx-k">¡Subes de nivel!</div><div class="lvfx-n">${L.n}</div><div class="lvfx-d">${L.d}</div><div class="lvfx-t">Toca para seguir</div></div>`;
+ document.body.appendChild(o);requestAnimationFrame(()=>o.classList.add('on'));
+ try{navigator.vibrate&&navigator.vibrate([40,60,40,60,120])}catch(e){}prChime();setTimeout(confetti,700);
+ let gone=false;const close=()=>{if(gone)return;gone=true;o.classList.add('out');setTimeout(()=>o.remove(),450)};o.addEventListener('click',close);setTimeout(close,5200)}
 
 /* ============ overlays ============ */
 const back=`<button class="ib" data-act="back" aria-label="Atrás">${I('back')}</button>`;
@@ -2022,10 +2048,10 @@ customEx(o){const d=o.d;return layerHead(o.isNew?'Crear ejercicio':'Editar ejerc
  <label class="fl" for="ce-t">Cómo se registra</label><select id="ce-t" class="f" data-f="ce:type">${Object.entries(TY).map(([k,l])=>`<option value="${k}" ${d.type===k?'selected':''}>${l}</option>`).join('')}</select>
  ${!o.isNew?`<button class="btn d w" style="margin-top:20px" data-act="delEx">Borrar ejercicio</button><p class="xs mute">Tus entrenos antiguos con este ejercicio se conservan.</p>`:''}</div></div>`},
 gplanQ(o){const q=S.gplanQ;const sel=(k,obj)=>Object.entries(obj).map(([v,l])=>`<option value="${v}" ${String(q[k])===String(v)?'selected':''}>${l}</option>`).join('');
- return layerHead('Programa con Claude',back)+`<div class="lb"><div class="in">
- ${o.step===2?`<div class="card"><h3>Pega aquí la respuesta de Claude</h3><p class="sm mute" style="margin:4px 0 0">Cuando Claude te dé el programa, copia su respuesta (o solo el bloque de código) y pégala aquí. Se crean las rutinas en una carpeta nueva y los días en tu calendario.</p>
+ return layerHead('Rutina con Claude',back)+`<div class="lb"><div class="in">
+ ${o.step===2?`<div class="card"><h3>Pega aquí la respuesta de Claude</h3><p class="sm mute" style="margin:4px 0 0">Cuando Claude te dé la rutina, copia su respuesta (o solo el bloque de código) y pégala aquí. Se crean las rutinas en una carpeta nueva y los días en tu calendario.</p>
   <textarea id="gplanT" class="f" style="min-height:200px;margin-top:10px;font-family:ui-monospace,Menlo,monospace;font-size:16px" placeholder="Pega la respuesta de Claude…"></textarea>
-  <button class="btn w" style="margin-top:10px" data-act="gSave">Guardar programa</button><button class="btn g w s" style="margin-top:8px" data-act="gAsk">Volver a abrir Claude</button></div>
+  <button class="btn w" style="margin-top:10px" data-act="gSave">Guardar rutina</button><button class="btn g w s" style="margin-top:8px" data-act="gAsk">Volver a abrir Claude</button></div>
   <button class="btn g w s" data-act="gStep" data-a="1">Cambiar mis respuestas</button>`:`
  <p class="sm mute" style="margin-top:0">Solo sobre tu objetivo, nada de datos físicos. Claude te preguntará lo que le falte.</p>
  <label class="fl" for="gq-g">Objetivo principal</label><select id="gq-g" class="f" data-f="gq:goal">${sel('goal',GGOALS)}</select>
@@ -2040,7 +2066,7 @@ gplanQ(o){const q=S.gplanQ;const sel=(k,obj)=>Object.entries(obj).map(([v,l])=>`
  <div class="row" style="margin-top:10px"><label class="sp" for="gq-r">Tener en cuenta que corro</label><input id="gq-r" type="checkbox" data-f="gq:run" ${q.run?'checked':''} style="width:24px;height:24px"></div>
  <button class="btn w" style="margin-top:18px" data-act="gAsk">${I('spark')} Diseñar con Claude</button>
  <p class="xs mute" style="margin:8px 2px 0">Se abre un chat nuevo con Claude con tus respuestas. Si tienes Google Calendar conectado en Claude, lo usará para repartir tus días de gym.</p>`}</div></div>`},
-gplanV(o){const p=S.gplan;if(!p)return layerHead('Programa',back);const wk={};p.sessions.forEach((x,i)=>{const k=weekOf(x.date+'T12:00:00');(wk[k]=wk[k]||[]).push([x,i])});
+gplanV(o){const p=S.gplan;if(!p)return layerHead('Rutina con Claude',back);const wk={};p.sessions.forEach((x,i)=>{const k=weekOf(x.date+'T12:00:00');(wk[k]=wk[k]||[]).push([x,i])});
  return layerHead(p.name,back,`<button class="ib" data-act="gMenu" aria-label="Opciones">${I('dots')}</button>`)+`<div class="lb"><div class="in">
  ${p.notes?`<div class="card sm" style="white-space:pre-wrap">${esc(p.notes)}</div>`:''}
  ${Object.entries(wk).map(([k,l],n)=>`<div class="card"><h3>Semana ${n+1} <span class="xs mute" style="font-weight:500">· del ${esc(parseDay(k).toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</span></h3>${l.map(([x,i])=>gLine(x,i)).join('')}</div>`).join('')}</div></div>`},
@@ -2119,7 +2145,7 @@ onb(o){const d=o.d,st=o.s,N=7;const dots=Array.from({length:N},(_,i)=>`<i class=
    <div class="card" style="margin-top:16px"><div class="row" style="gap:10px"><span class="pill" style="background:var(--gymS);color:var(--gym)">${I('lift')} Gym</span><span class="pill" style="background:var(--runS);color:var(--run)">${I('run')} Correr</span></div><div class="prog gy" style="margin-top:14px"><i style="width:68%;background:linear-gradient(90deg,var(--gym2),var(--gym))"></i></div><div class="prog" style="margin-top:8px"><i style="width:44%;background:var(--run)"></i></div></div>`,
   `<div class="obh"><h1>¿Cuánto pesas?</h1><p>Opcional. Lo guardamos en tus medidas para que veas cómo evoluciona y para calcular mejor algunos ejercicios.</p></div>
    <label class="fl" for="ob-kg">Peso (${U()})</label><input id="ob-kg" class="f" data-f="onb:kg" inputmode="decimal" value="${esc(d.kg||'')}" placeholder="Ej. 72,5">`,
-  `<div class="obh"><div class="oblogo cl">${I('spark')}</div><h1>Conecta con Claude</h1><p>Opcional. Con tu cuenta de Claude puedes pedirle un <b>plan de correr</b> o un <b>programa de gym</b> según tu objetivo y tu Google Calendar, y enviarle tu progreso para que lo analice.</p><p class="xs mute">Forza no gasta tu uso de Claude por tener la sesión iniciada: solo cuando abres un chat.</p></div>
+  `<div class="obh"><div class="oblogo cl">${I('spark')}</div><h1>Conecta con Claude</h1><p>Opcional. Con tu cuenta de Claude puedes pedirle un <b>plan de correr</b> o una <b>rutina de gym</b> según tu objetivo y tu Google Calendar, y enviarle tu progreso para que lo analice.</p><p class="xs mute">Forza no gasta tu uso de Claude por tener la sesión iniciada: solo cuando abres un chat.</p></div>
    <button class="btn w" data-act="onbClaude">${S.collapsed.claudeLinked?I('check')+' Sesión iniciada · abrir otra vez':'Iniciar sesión en Claude'}</button>`,
   `<div class="obh"><div class="oblogo hv">${I('down')}</div><h1>¿Tienes datos en Hevy?</h1><p>Opcional. Pídele a Claude el archivo con tus entrenos, rutinas y carpetas de Hevy y pégalo aquí: Forza lo importa todo.</p></div>
    <div class="obst"><p><b>1</b><span>Toca el botón: se copia el mensaje y se abre Claude (necesita tener Hevy conectado).</span></p><p><b>2</b><span>Pega el mensaje en el chat y envíalo.</span></p><p><b>3</b><span>Copia lo que te devuelva y pégalo abajo, o elige el archivo.</span></p></div>
@@ -2361,7 +2387,7 @@ gqPrio(a){keepScroll(()=>{const q=S.gplanQ;q.prio=q.prio.includes(a)?q.prio.filt
 gAsk(){openClaude(gplanPrompt());const o=top();if(o&&o.k==='gplanQ')o.step=2},
 gSave(){const r=importGPlan(($('#gplanT')||{}).value);if(!r){toast('No encuentro el programa: pega el bloque de código que te dio Claude');return}S.ov=[];S.tab='train';freshMain=true;render();scrollTo(0,0);toast(`${r.routines} rutinas y ${r.sessions} días guardados`)},
 gAll(){push({k:'gplanV'})},
-gMenu(){sheet(S.gplan.name,[{l:'Pedir un programa nuevo a Claude',f:()=>{S.ov=[{k:'gplanQ',step:1}]}},{l:'Pegar otra respuesta de Claude',f:()=>{S.ov=[{k:'gplanQ',step:2}]}},{l:'Quitar el calendario del programa',dg:1,f:()=>{S.gplan=null;saveGPlan();S.ov=[]}}],'<p class="xs mute" style="padding:0 8px 8px">Quitar el calendario no borra las rutinas: siguen en su carpeta.</p>')},
+gMenu(){sheet(S.gplan.name,[{l:'Pedir una rutina nueva a Claude',f:()=>{S.ov=[{k:'gplanQ',step:1}]}},{l:'Pegar otra respuesta de Claude',f:()=>{S.ov=[{k:'gplanQ',step:2}]}},{l:'Quitar el calendario de la rutina',dg:1,f:()=>{S.gplan=null;saveGPlan();S.ov=[]}}],'<p class="xs mute" style="padding:0 8px 8px">Quitar el calendario no borra las rutinas: siguen en su carpeta.</p>')},
 gSes(a){const x=S.gplan.sessions[+a];const r=S.routines.find(r=>r.id===x.routineId);const w=S.workouts.find(w=>day(w.start)===x.date);
  const items=[];if(w)items.push({l:'Ver el entreno de ese día',f:()=>{S.ov.push({k:'view',id:w.id})}});if(r)items.push({l:w?'Empezar esta rutina otra vez':'Empezar esta rutina',f:()=>{S.ov=[];startWorkout(r)}},{l:'Ver o editar la rutina',f:()=>ACT.editR(r.id)});
  sheet(r?r.title:x.title,items,`<div style="padding:0 8px 8px"><div class="xs mute">${esc(parseDay(x.date).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))}</div>${r?`<p class="sm" style="margin:8px 0 0">${(r.exercises||[]).map(e=>esc(exById(e.exId,e.name).name)+' · '+e.sets.length+'×'+(e.sets[0]&&e.sets[0].min?e.sets[0].min+'-'+e.sets[0].max:e.sets[0]&&e.sets[0].reps||'')).join('<br>')}</p>`:''}${x.notes?`<p class="sm mute" style="margin:8px 0 0">${esc(x.notes)}</p>`:''}</div>`)},
@@ -2376,6 +2402,7 @@ planSes(a){const x=S.plan.sessions[+a];const [l]=RT[x.type]||RT.rodaje;const don
  sheet(x.title,[{l:done?'Ver lo que registraste':'Registrar esta sesión',f:()=>{if(done){const r=S.runs.find(r=>day(r.start)===x.date);if(r)ACT.editRun(r.id)}else planRun(x)}}],
  `<div style="padding:0 8px 8px"><div class="xs mute">${esc(parseDay(x.date).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))} · ${esc(l)}${x.km?' · '+dTxt(x.km):''}${x.mins?' · '+x.mins+' min':''}</div>${x.desc?`<p class="sm" style="margin:8px 0 0;white-space:pre-wrap">${esc(x.desc)}</p>`:''}</div>`)},
 levels(){const d=lvDown();if(d){S.collapsed.lvAck=d.wk;LS.set('ferro.ui.v1',S.collapsed)}push({k:'levels',down:d})},
+hideAI(a){S.collapsed[a==='gym'?'aiGym':'aiRun']=true;LS.set('ferro.ui.v1',S.collapsed);toast('Lo tienes arriba, junto a objetivos');render()},
 hideInstall(){S.collapsed.noInstall=true;LS.set('ferro.ui.v1',S.collapsed);render()},
 doImport(){try{const o=parseImport($('#impT').value);if(!o)throw 0;const n=importData(o);if(o.settings){S.settings={...DEF,...o.settings};saveSettings()}if(o.plan&&Array.isArray(o.plan.sessions)){S.plan=o.plan;savePlan()}if(o.gplan&&Array.isArray(o.gplan.sessions)){S.gplan=o.gplan;saveGPlan()}pop();toast(n+' elementos importados')}catch(e){toast('Ese texto no es una copia válida')}},
 shItem(a){const it=S.sheet.items[+a];S.sheet=null;it.f&&it.f();render()},shClose(){S.sheet=null;render()},
@@ -2414,7 +2441,7 @@ document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.m
 document.addEventListener('focusin',e=>{if(e.target.matches('.sg input'))e.target.select&&e.target.select()});
 document.addEventListener('focusout',()=>{setTimeout(()=>{if(S.dirty&&!document.activeElement.matches('input,textarea,select')){S.dirty=false;render()}},0)});
 
-if(navigator.webdriver)window.__fz={XA,XS,LIB,S,ACT,T:{awSummary,exRecords,awardsSync,hist,VIEWS,lvState},snap:()=>JSON.stringify(S),restore(j){const o=JSON.parse(j);for(const k of Object.keys(S))if(!(k in o))delete S[k];Object.assign(S,o);S.ov=[];S.sheet=null;S.rest=null;freshMain=true;render()}};
+if(navigator.webdriver)window.__fz={XA,XS,LIB,S,ACT,T:{awSummary,exRecords,awardsSync,hist,VIEWS,lvState,lvUpFx},snap:()=>JSON.stringify(S),restore(j){const o=JSON.parse(j);for(const k of Object.keys(S))if(!(k in o))delete S[k];Object.assign(S,o);S.ov=[];S.sheet=null;S.rest=null;freshMain=true;render()}};
 if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('forza.forceOnb')))S.ov.push({k:'onb',s:0,d:{name:S.settings.name||'',birth:S.settings.birth||'',sex:S.settings.sex||'',pal:S.settings.pal==='pp'?'pp':'ab',kg:'',imp:''}});applyPal();
 render();
 initCloud();
