@@ -408,10 +408,27 @@ body.salon #sbar,body.salon #nav{display:none}
 .mkold{opacity:.6}
 body[data-tab=perfil] .chip.on,body[data-tab=perfil] .ck.on{color:var(--on)}
 .obico{width:76px;height:76px;border-radius:18px;display:block;margin-bottom:18px;box-shadow:0 10px 30px rgba(60,120,140,.25)}
+/* actividades en vivo encima de la barra */
+#mini{z-index:31}
+#mini button{padding:11px 16px}
+#mini .mt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-align:left}
+#mini .mc{font-variant-numeric:tabular-nums;color:var(--acc);flex:none}
+body.haslive #main{padding-bottom:calc(170px + var(--lv,0) * 56px)}
+/* hogar: plantas y estancias */
+.flh{display:flex;align-items:center;gap:6px;margin:14px 6px 6px;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}.flh .i{width:16px;height:16px}
+.flab{flex-basis:100%;font-size:12px;font-weight:600;color:var(--mute);margin:6px 2px -2px}.flab:first-child{margin-top:0}
+.fin{min-height:40px;padding:8px 12px;font-size:16px;margin:0}
+.hrr{align-items:center;gap:8px}.rin{min-height:38px;padding:6px 10px;font-size:16px;font-weight:600;margin:0;background:transparent;border-color:transparent}.rin:focus{background:var(--field)}
+.rmf{display:block;text-align:left;padding:2px 10px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hra{display:flex;gap:2px;flex:none}.hra .ib{width:34px;height:34px}.hra .ib:nth-child(1) .i{transform:rotate(90deg)}.hra .ib:nth-child(2) .i{transform:rotate(-90deg)}.hra .ib[disabled]{opacity:.25}
+.rec{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:12px 14px;border-radius:16px;background:var(--soft);color:var(--ink);font-size:14px}.rec .i{color:var(--acc);flex:none;margin-top:1px}.rec .xs{color:var(--mute);margin-top:2px}
+.rnh .rnt{font-size:20px;font-weight:700;margin-top:10px;line-height:1.25}
+.rnl i{background:var(--acc);transition:width 1s linear}.rnl.over i{background:var(--fail)}
 </style>
 </head>
 <body>
 <div id="app"><main id="main" class="wrap"><h1>Acougo</h1><p class="mute">Cargando…</p></main></div>
+<div id="mini"></div>
 <nav id="tabs"></nav>
 <div id="ov"></div>
 <div id="sbar"></div>
@@ -440,7 +457,8 @@ const fmtDL=s=>parseDay(s).toLocaleDateString('es-ES',{weekday:'long',day:'numer
 const minTxt=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min';
 const agoTxt=n=>n==null?'Nunca':n<=0?'Hoy':n===1?'Ayer':'Hace '+n+' días';
 const I=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
-const IC={
+const IC={play:'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/>',stairs:'<path d="M3 20h5v-5h5v-5h5V5h3M3 20h18"/>',
+
 lift:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
 run:'<circle cx="15" cy="4" r="2"/><path d="M13 8l-2 6M13 9l-4 1-2 3M13 9l3 3h3M11 14l3 3-1 4M11 14l-3 3H4"/>',
 chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
@@ -483,11 +501,12 @@ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',edit:'<pat
 const ACTS=[['ordenar','Ordenar'],['limpiar','Limpiar'],['aspirar','Aspirar'],['fregar','Fregar'],['otra','Otra tarea']];
 const ACTN=Object.fromEntries(ACTS);
 // tipo de estancia: [nombre, artículo, icono]
-const RT={habitacion:['Habitación','la','bed'],sala:['Sala','la','sofa'],bano:['Baño','el','bath'],cocina:['Cocina','la','pot'],lavanderia:['Lavandería','la','wash'],trastero:['Trastero','el','boxes'],pasillo:['Pasillo','el','hall'],hall:['Hall','el','door']};
+const RT={habitacion:['Habitación','la','bed'],sala:['Sala','la','sofa'],bano:['Baño','el','bath'],cocina:['Cocina','la','pot'],lavanderia:['Lavandería','la','wash'],trastero:['Trastero','el','boxes'],pasillo:['Pasillo','el','hall'],hall:['Hall','el','door'],escaleras:['Escaleras','las','stairs']};
 const FURN={habitacion:[['la','cama'],['el','armario'],['el','escritorio'],['la','mesita de noche'],['los','cajones'],['la','estantería'],['la','ventana']],
  sala:[['el','sofá'],['el','mueble del salón'],['la','mesa'],['la','mesa baja'],['la','estantería'],['la','televisión'],['la','alfombra']],
  bano:[['el','lavabo'],['el','inodoro'],['la','ducha'],['la','bañera'],['el','espejo'],['los','cajones'],['el','armario']],
  cocina:[['la','encimera'],['la','vitrocerámica'],['el','horno'],['el','microondas'],['la','nevera'],['el','fregadero'],['los','armarios'],['la','mesa'],['el','lavavajillas']],
+ escaleras:[['la','barandilla'],['los','peldaños'],['el','rellano'],['el','pasamanos']],
  lavanderia:[['la','lavadora'],['la','secadora'],['el','tendedero'],['el','armario']],
  trastero:[['las','estanterías'],['las','cajas'],['el','suelo']],
  pasillo:[['el','zapatero'],['el','mueble'],['los','cuadros']],
@@ -507,10 +526,10 @@ const DEF={name:'',theme:'auto',pal:'ab'};
 const PALS=[['ab','Azul y verde','#007AFF','#34C759','El de Forza'],['pp','Morado y rosa','#AF52DE','#FF2D92','Alternativo']];
 const KEY='vida.v1';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const S={settings:{...DEF},homes:[],tasks:[],log:[],shop:[],stock:[],food:[],gastos:[],market:null,day:null,cur:null,ui:{},
+const S={settings:{...DEF},homes:[],tasks:[],log:[],shop:[],stock:[],food:[],gastos:[],market:null,day:null,cur:null,ui:{},durs:{},run:null,
  tab:'home',ov:[],sheet:null};
-(()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null}})();
-function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market})}
+(()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null;S.durs=c.durs||{};S.run=c.run||null}})();
+function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run})}
 function applyPal(){const r=document.documentElement,st=S.settings;const v=st.pal==='pp'?'pp':'';if((r.dataset.pal||'')!==v){if(v)r.dataset.pal=v;else delete r.dataset.pal}const t=['light','dark'].includes(st.theme)?st.theme:'';if((r.dataset.theme||'')!==t){if(t)r.dataset.theme=t;else delete r.dataset.theme}}
 applyPal();
 
@@ -521,6 +540,7 @@ const roomIn=(h,id)=>h&&h.rooms.find(r=>r.id===id);
 const furnIn=(r,id)=>r&&(r.furn||[]).find(f=>f.id===id);
 const roomName=r=>r?(r.name||RT[r.type][0]):'';
 function roomPh(r){const [tn,art]=RT[r.type]||['Estancia','la'];let n=r.name||tn;if(n.toLowerCase().startsWith(tn.toLowerCase()))n=low1(n);return art+' '+n}
+const todoPh=ph=>(ph.startsWith('las ')?'Todas ':ph.startsWith('los ')?'Todos ':ph.startsWith('la ')?'Toda ':'Todo ')+ph;
 const deP=ph=>ph.startsWith('el ')?'del '+ph.slice(3):'de '+ph;
 function taskTxt(t,h){h=h||homeOf(t.homeId);const r=roomIn(h,t.roomId);
  if(t.act==='otra'){const c=(t.custom||'').trim()||'Tarea';return r?c+' · '+roomName(r):c}
@@ -667,7 +687,7 @@ function render(){applyPal();
    else anim(sh.firstChild,[{transform:'scale(.94)',opacity:.4},{transform:'none',opacity:1}],{duration:380,easing:BNC});
    const fi=sh.querySelector('#shIn');if(fi)setTimeout(()=>fi.focus(),350)}
   else{const p=sh.firstChild;anim(sh,[{backgroundColor:'rgba(0,0,0,.28)'},{backgroundColor:'rgba(0,0,0,0)'}],{duration:280});anim(p,[{transform:'none'},{transform:'translateY(110%)'}],{duration:300,easing:OUT}).then(()=>{if(!S.sheet){sh.classList.remove('open');sh.innerHTML=''}})}}
- navTitle()}
+ navTitle();renderMini()}
 let salEl=null,salPop=false,salHide=0;const SAL=()=>{try{return salEl&&salEl.contentWindow&&salEl.contentWindow.SAL||null}catch(e){return null}};
 function salMake(){if(salEl)return;const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(pr);const cs=getComputedStyle(pr);const st=Math.round(parseFloat(cs.paddingTop)||0),sb=Math.round(parseFloat(cs.paddingBottom)||0);pr.remove();
  salEl=document.createElement('iframe');salEl.id='salf';salEl.title='Salud';salEl.src='salud/?embed=1&st='+st+'&sb='+sb;document.body.insertBefore(salEl,$('#tabs'))}
@@ -677,14 +697,16 @@ function salFrame(){const on=(S.tab==='salud'&&ssec()!=='mente')||salPop;
 function salSync(){const A=SAL();if(!A)return;salPend();const a=A.st(),st=S.settings;if(!st.name&&a.name){st.name=a.name;save()}
  for(const k of ['name','theme'])if((a[k]||'')!==(st[k]||''))A.set(k,st[k]||(k==='theme'?'auto':''));render()}
 function salSet(k,v){const A=SAL();if(A)A.set(k,v)}
+let salWantWk=false;
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.forza)return;const m=e.data;
- if(m.ready){salSync();if(S.tab==='salud'&&ssec()!=='mente'){const A=SAL();A&&A.tab(ssec())}return}
+ if('wk' in m){const n=JSON.stringify(m.wk);if(n!==JSON.stringify(salWk)){salWk=m.wk;setTimeout(renderMini,0)}}
+ if(m.ready){salSync();if(salWantWk){salWantWk=false;const A=SAL();if(A){ACT.tab('salud');S.ui.ssec='train';A.tab('train');A.openWk&&A.openWk();render()}}if(S.tab==='salud'&&ssec()!=='mente'){const A=SAL();A&&A.tab(ssec())}return}
  if(m.go==='mente'){ACT.sSec('mente');return}
  if(m.go==='perfil'){ACT.tab('perfil');return}
  if(m.tab&&S.tab==='salud'&&!salPop&&SSECS.some(x=>x[0]===m.tab)&&m.tab!==S.ui.ssec){S.ui.ssec=m.tab;save();navTitle()}
  clearTimeout(salHide);
- if(salPop&&!m.ov){document.body.classList.remove('fzov');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render()},330);return}
- document.body.classList.toggle('fzov',!!m.ov&&(S.tab==='salud'||salPop))});
+ if(salPop&&!m.ov){document.body.classList.remove('fzov');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render();renderMini()},330);return}
+ document.body.classList.toggle('fzov',!!m.ov&&(S.tab==='salud'||salPop));renderMini()});
 const salHead=()=>`<div class="top htop"><h1>Mente</h1>${(()=>{const A=SAL();return A&&A.lvHTML?A.lvHTML():''})()}<span class="sp"></span><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
 function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():null,lw=A?A.lastW():null;
  const age=(()=>{if(!a.birth)return null;const b=parseDay(a.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
@@ -752,7 +774,7 @@ function planCard(){const td=today();if(!S.homes.length)return '';
 function tasksCard(h){const P=pending(h);const rt=rotaTasks(h);const list=[...rt.map(t=>({t})),...P].slice(0,6);
  return `${fH('tkShut','Tareas pendientes',`<span class="pill">${P.length+rt.length}</span>`)}
  ${list.length?`<div style="margin-top:6px">${list.map(x=>taskRow(x.t,h)).join('')}</div>`:`<p class="sm mute" style="margin:10px 0 4px">${S.tasks.some(t=>t.homeId===h.id)?'Todo al día. ¡Bien!':'Aún no has metido tareas en esta casa.'}</p>`}
- <div class="row" style="margin-top:10px;gap:8px"><button class="btn s" data-act="tNew">${I('plus')} Nueva tarea</button><button class="btn g s" data-act="tasks">${I('list')} Ver todas</button></div></div>`}
+ <div class="row" style="margin-top:10px;gap:8px"><button class="btn s" data-act="tNew">${I('plus')} Nueva tarea</button><button class="btn g s" data-act="tasks">${I('list')} Ver todas</button></div>${S.run&&runTask()?`<button class="mkb on" data-act="runOpen"><span class="fic">${I('timer')}</span><div class="sp"><b>${esc(runTask().txt||taskTxt(runTask()))}</b><div class="xs">Tarea en vivo · <span data-clock="${S.run.start}">${clk((Date.now()-new Date(S.run.start))/1000)}</span></div></div><span class="mklive"></span></button>`:list.length?`<button class="mkb" data-act="runPick"><span class="fic">${I('play')}</span><div class="sp"><b>Hacer una tarea en vivo</b><div class="xs">Cronometro lo que tardas y la próxima vez te recomiendo ese tiempo</div></div></button>`:''}</div>`}
 function shopCard(h){const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);
  return `${fH('shShut','Lista de la compra',`<span class="pill">${L.length}</span>`)}
  ${L.slice(0,5).map(shopRow).join('')}${L.length>5?`<div class="xs mute" style="padding:6px 2px">y ${L.length-5} más…</div>`:''}
@@ -800,7 +822,7 @@ function tareasView(){const h=H();
  const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Acougo en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
  if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso compartido y con quién vives. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
  const fa=fAlerts(h);const warn=()=>(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="stock">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'');return head+homeChips(h)+ordSecs('tareas',{warn,inst:()=>inst,plan:planCard,tasks:()=>tasksCard(h),ten:()=>tenantsCard(h),cal:()=>calCard(h)})+ordBtn('tareas')}
-const homeChips=h=>`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}</div>`;
+const homeChips=h=>S.homes.length<2?'':`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}</div>`;
 function homeSec(t,ic,txt,card){const h=H();
  if(!h)return secHead(t)+`<div class="hero"><div class="oblogo">${I(ic)}</div><h2>Primero, tu casa</h2><p class="mute" style="margin:8px 0 16px">${txt}</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
  return secHead(t)+homeChips(h)+card(h)}
@@ -831,7 +853,34 @@ prod:()=>soon('Productividad','bolt','Aquí irá tu productividad. De momento es
 ges:()=>soon('Gestión','brief','Aquí irá la gestión. De momento está en blanco.')};
 
 /* ============ capas ============ */
-function homeDraft(h){return h?JSON.parse(JSON.stringify(h)):{id:uid(),name:S.homes.length?'':'Mi casa',student:false,tenants:[],me:null,rooms:['habitacion','sala','bano','cocina'].map(t=>({id:uid(),type:t,name:'',furn:[]})),rota:null,isNew:true}}
+const FLN=['Planta baja','Primera planta','Segunda planta','Tercera planta','Cuarta planta','Quinta planta','Sexta planta'];
+function hFloors(d){if(!Array.isArray(d.floors)||!d.floors.length)d.floors=[{id:uid(),name:FLN[0]}];for(const r of d.rooms)if(!d.floors.some(f=>f.id===r.fl))r.fl=d.floors[0].id;return d.floors}
+function hSort(d){hFloors(d);const ix=f=>d.floors.findIndex(x=>x.id===f);d.rooms=d.rooms.map((r,i)=>[r,i]).sort((a,b)=>ix(a[0].fl)-ix(b[0].fl)||a[1]-b[1]).map(x=>x[0])}
+const multiFl=h=>h&&Array.isArray(h.floors)&&h.floors.length>1;
+function roomGroups(h,fn){if(!multiFl(h))return h.rooms.map(fn).join('');return h.floors.map(f=>{const R=h.rooms.filter(r=>r.fl===f.id);return R.length?`<div class="flab">${esc(f.name)}</div>`+R.map(fn).join(''):''}).join('')}
+/* tiempos reales de las tareas */
+function durKeys(t,h){h=h||homeOf(t.homeId);const r=roomIn(h,t.roomId),f=r&&furnIn(r,t.furnId);if(t.act==='otra'){const c=(t.custom||'').trim().toLowerCase();return ['otra|'+c+'|'+(t.roomId||'')]}
+ return [t.act+'|'+(t.roomId||'')+'|'+(t.furnId||''),t.act+'|'+(r?r.type:'')+'|'+(f?f.name:'')]}
+function durLast(t,h){S.durs=S.durs||{};for(const k of durKeys(t,h)){const L=S.durs[k];if(L&&L.length)return L[L.length-1]}return null}
+const nearDur=sec=>Math.max(1,Math.round(sec/60));
+const durTxt=sec=>{const m=Math.round(sec/60);return m<1?'menos de 1 min':m>=60?Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':''):m+' min'};
+const clk=sec=>{sec=Math.max(0,Math.floor(sec));return (sec>=3600?Math.floor(sec/3600)+':'+String(Math.floor(sec/60)%60).padStart(2,'0'):Math.floor(sec/60))+':'+String(sec%60).padStart(2,'0')};
+function runTask(){if(!S.run)return null;let t=S.tasks.find(x=>x.id===S.run.id);if(!t&&String(S.run.id).startsWith('rota:')){const h=homeOf(S.run.homeId);t=h&&rotaTasks(h).find(x=>x.id===S.run.id)}return t||null}
+/* actividades en vivo, encima de la barra de abajo */
+let salWk;function wkLive(){if(salWk!==undefined)return salWk;const a=LS.get('vida.salud.active.v1',null);return a?{t:a.title,s:a.start,e:!!a.editing,o:false}:null}
+function liveItems(){const L=[],ovk=S.ov.map(o=>o.k);const w=wkLive();
+ if(w&&!w.o)L.push({ic:'lift',t:w.t||'Entreno en curso',s:w.e?null:w.s,x:w.e?'Editando':'',a:'liveWk'});
+ if(S.market&&!ovk.includes('market')&&!ovk.includes('mksplit')){const h=homeOf(S.market.homeId);if(h){const g=mkGot(h).length;L.push({ic:'cart',t:'Súper · '+g+' '+(g===1?'cosa':'cosas')+' · '+eur(mkTot(h)),s:S.market.start,a:'mkGo'})}else S.market=null}
+ if(S.run&&!ovk.includes('run')){const t=runTask();if(t)L.push({ic:'timer',t:t.txt||taskTxt(t),s:S.run.start,a:'runOpen'});else S.run=null}
+ return L}
+let miniN=0;function renderMini(){const m=$('#mini');if(!m)return;const L=liveItems();const hide=!L.length||S.sheet||S.ov.length||document.body.classList.contains('fzov')||salPop;
+ m.style.display=hide?'none':'block';document.body.style.setProperty('--lv',hide?0:L.length);document.body.classList.toggle('haslive',!hide);
+ try{const fd=$('#salf')&&$('#salf').contentDocument;if(fd)fd.documentElement.style.setProperty('--lv',hide?0:L.length)}catch(e){}
+ if(hide){miniN=0;return}
+ m.innerHTML=L.map(x=>`<button data-act="${x.a}">${I(x.ic)}<span class="sp mt">${esc(x.t)}</span><span class="mc" ${x.s?`data-clock="${x.s}"`:''}>${x.s?clk((Date.now()-new Date(x.s))/1000):x.x}</span></button>`).join('');
+ if(L.length>miniN)[...m.children].slice(miniN).forEach(b=>anim(b,[{transform:'translateY(30px) scale(.9)',opacity:0},{transform:'none',opacity:1}],{duration:480,easing:BNC}));miniN=L.length}
+setInterval(()=>{document.querySelectorAll('[data-clock]').forEach(el=>{el.textContent=clk((Date.now()-new Date(el.dataset.clock))/1000)});const b=document.getElementById('rnB');if(b&&S.run){const e=(Date.now()-new Date(S.run.start))/1000;b.style.width=Math.min(100,e/(+b.dataset.est||1)*100)+'%';b.parentNode.classList.toggle('over',e>(+b.dataset.est||1e9))}},1000);
+function homeDraft(h){if(h){const d=JSON.parse(JSON.stringify(h));hFloors(d);return d}const d0={id:uid(),name:S.homes.length?'':'Mi casa',student:false,tenants:[],me:null,rooms:['habitacion','sala','bano','cocina'].map(t=>({id:uid(),type:t,name:'',furn:[]})),rota:null,isNew:true};hFloors(d0);return d0}
 function roomsOf(h,type){return h.rooms.filter(r=>r.type===type)}
 /* ============ modo supermercado y cuentas del piso ============ */
 const eur=n=>(Math.round((n||0)*100)/100).toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
@@ -895,6 +944,14 @@ onb(o){const st=o.s,d=o.d;const dots=`<div class="obdots">${Array.from({length:O
  return `<div class="lb onb" style="margin-top:0;padding-top:0"><div class="in"><div class="obtop">${st?`<button class="ib" data-act="obBack" aria-label="Atrás">${I('back')}</button>`:'<span style="width:44px"></span>'}${dots}${st>=1&&st<OBN-1?`<button class="btn g s" data-act="obNext">Saltar</button>`:'<span style="width:44px"></span>'}</div>
  <div class="obp" style="padding-top:3vh">${body}</div>
  <div class="obf"><button class="btn w" data-act="obNext" ${ok?'':'disabled'}>${next}</button></div></div></div>`},
+run(o){const t=runTask();if(!t)return layerHead('Tarea en vivo',back)+'<div class="lb"><div class="in"><div class="empty">No hay ninguna tarea en marcha.</div></div></div>';
+ const h=homeOf(S.run.homeId),ls=durLast(t,h),est=ls||(t.mins||15)*60;
+ return layerHead('Tarea en vivo',back,`<button class="btn g s" data-act="runCancel">Cancelar</button>`)+`<div class="lb"><div class="in">
+ <div class="hero mkh rnh"><div class="row"><span class="mklive"></span><b class="sp">${esc(h?h.name:'')}</b></div><div class="rnt">${esc(t.txt||taskTxt(t,h))}</div><div class="mktot" data-clock="${S.run.start}">${clk((Date.now()-new Date(S.run.start))/1000)}</div>
+ <div class="sm mute">${ls?'La última vez tardaste '+durTxt(ls):'Calculado: '+minTxt(t.mins||15)+' · aún no la has cronometrado'}</div><div class="lvl rnl" style="margin-top:10px"><i id="rnB" data-est="${est}" style="width:0"></i></div></div>
+ <button class="btn w" style="margin-top:16px" data-act="runEnd">${I('check')} He terminado</button>
+ <button class="btn g w" style="margin-top:8px" data-act="back">Reducir y seguir con la app</button>
+ <p class="xs mute" style="margin:12px 4px 0;text-align:center">El cronómetro sigue aunque cierres la app o cambies de sección.</p></div></div>`},
 ord(o){const pg=o.pg,l=secOrder(pg);
  return layerHead('Ordenar secciones',back)+`<div class="lb"><div class="in"><p class="sm mute" style="margin:0 4px 12px">Cambia el orden en el que aparecen en ${pg==='tareas'?'Tareas':'Stock'}. Se guarda al momento.</p>
  <div class="card ordl">${l.map((k,i)=>`<div class="ordr"><span class="ordn">${i+1}</span><b class="sp">${SECN[pg][k]}</b><button class="ib" data-act="ordMv" data-a="${pg}:${k}:-1" aria-label="Subir" ${i?'':'disabled'}>${I('back')}</button><button class="ib" data-act="ordMv" data-a="${pg}:${k}:1" aria-label="Bajar" ${i<l.length-1?'':'disabled'}>${I('back')}</button></div>`).join('')}</div>
@@ -932,26 +989,33 @@ home(o){const d=o.d;const T=d.tenants||[];
  ${d.student?`<h3 style="margin:18px 4px 6px">Compañeros de piso</h3><div class="card">${T.map(t=>`<div class="tn"><span class="av" style="background:${t.color}">${esc(t.name.charAt(0).toUpperCase())}</span><b class="sp">${esc(t.name)}</b><button class="me ${d.me===t.id?'on':''}" data-act="hMe" data-a="${t.id}">${d.me===t.id?'Soy yo':'¿Eres tú?'}</button><button class="ib" data-act="hTDel" data-a="${t.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')}
   <div class="qadd"><input class="f" id="tnIn" placeholder="Nombre del compañero" data-enter="hTAdd"><button class="ib" data-act="hTAdd" aria-label="Añadir">${I('plus')}</button></div>
   ${T.length&&!d.me?`<p class="xs mute" style="margin:8px 2px 0">Marca cuál eres tú para que tu lista diaria solo tenga tus tareas y tus turnos.</p>`:''}</div>`:''}
- <h3 style="margin:18px 4px 6px">Estancias</h3><div class="card">${d.rooms.map(r=>`<div class="rm"><span class="rbadge">${I(RT[r.type][2])}</span><button class="sp" style="text-align:left" data-act="hRoom" data-a="${r.id}"><b>${esc(roomName(r))}</b><div class="xs mute">${(r.furn||[]).length?(r.furn.length+' muebles: '+esc(r.furn.map(f=>f.name).join(', '))):'Toca para añadir muebles'}</div></button><button class="ib" data-act="hRDel" data-a="${r.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')||'<p class="sm mute">Añade las estancias de la casa.</p>'}
- <label class="fl">Añadir estancia</label><div class="chips cw">${Object.entries(RT).map(([k,v])=>`<button class="chip add" data-act="hRAdd" data-a="${k}">+ ${v[0]}</button>`).join('')}</div></div>
+ <h3 style="margin:18px 4px 6px">Plantas</h3><div class="card">${hFloors(d).map((f,i)=>`<div class="rm"><span class="ordn">${i+1}</span><input class="f fin sp" data-f="fl:${f.id}" value="${esc(f.name)}" aria-label="Nombre de la planta">${d.floors.length>1?`<button class="ib" data-act="hFlDel" data-a="${f.id}" aria-label="Quitar planta">${I('x')}</button>`:''}</div>`).join('')}
+ <div class="chips cw" style="margin-top:8px"><button class="chip add" data-act="hFlAdd" data-a="up">+ Planta arriba</button><button class="chip add" data-act="hFlAdd" data-a="down">+ Sótano</button></div>
+ ${d.floors.length>1?'<p class="xs mute" style="margin:8px 2px 0">Cambia una estancia de planta con las flechas o desde la propia estancia.</p>':''}</div>
+ <h3 style="margin:18px 4px 6px">Estancias</h3><p class="xs mute" style="margin:-2px 4px 8px">Toca el nombre para cambiarlo y usa las flechas para ordenarlas.</p>${(()=>{hSort(d);const all=d.rooms;const row=r=>{const k=all.indexOf(r),fi=d.floors.findIndex(f=>f.id===r.fl);const up=k>0||fi>0,dn=k<all.length-1||fi<d.floors.length-1;
+  return `<div class="rm hrr"><span class="rbadge">${I(RT[r.type][2])}</span><div class="sp" style="min-width:0"><input class="f rin" data-f="rn:${r.id}" value="${esc(r.name)}" placeholder="${RT[r.type][0]}" aria-label="Nombre de la estancia"><button class="xs mute rmf" data-act="hRoom" data-a="${r.id}">${(r.furn||[]).length?(r.furn.length+' muebles: '+esc(r.furn.map(f=>f.name).join(', '))):'Añadir muebles'} ›</button></div><span class="hra"><button class="ib" data-act="hRMv" data-a="${r.id}:-1" aria-label="Subir" ${up?'':'disabled'}>${I('back')}</button><button class="ib" data-act="hRMv" data-a="${r.id}:1" aria-label="Bajar" ${dn?'':'disabled'}>${I('back')}</button></span><button class="ib" data-act="hRDel" data-a="${r.id}" aria-label="Quitar">${I('x')}</button></div>`};
+  const grp=d.floors.length>1?d.floors.map(f=>`<div class="flh">${I('stairs')} ${esc(f.name)}</div><div class="card">${all.filter(r=>r.fl===f.id).map(row).join('')||'<p class="sm mute">Sin estancias en esta planta.</p>'}</div>`).join(''):`<div class="card">${all.map(row).join('')||'<p class="sm mute">Añade las estancias de la casa.</p>'}</div>`;
+  const af=d.floors.find(f=>f.id===o.af)||d.floors[0];
+  return grp+`<div class="card"><label class="fl" style="margin-top:0">Añadir estancia</label>${d.floors.length>1?`<div class="chips cw" style="margin-bottom:8px">${d.floors.map(f=>chip('hAF',f.id,f.name,f.id===af.id)).join('')}</div>`:''}<div class="chips cw">${Object.entries(RT).map(([k,v])=>`<button class="chip add" data-act="hRAdd" data-a="${k}">+ ${v[0]}</button>`).join('')}</div>`})()}</div></div>
  ${d.isNew?'':`<button class="btn d w" style="margin-top:14px" data-act="hDel">${I('trash')} Eliminar hogar</button>`}</div></div>`},
 room(o){const h=o.d,r=roomIn(h,o.r);if(!r)return layerHead('Estancia',back);const has=new Set((r.furn||[]).map(f=>f.name));
  return layerHead(roomName(r),back)+`<div class="lb"><div class="in">
  <label class="fl" for="r-n">Nombre de la estancia</label><input id="r-n" class="f" data-f="room:name" value="${esc(r.name)}" placeholder="${RT[r.type][0]}">
  <p class="xs mute" style="margin:6px 4px 0">Por ejemplo «Habitación de Hugo». Si lo dejas vacío se llama ${RT[r.type][0]}.</p>
+ ${multiFl(h)?`<label class="fl">Planta</label><div class="chips cw">${h.floors.map(f=>chip('hRFl',f.id,f.name,r.fl===f.id)).join('')}</div>`:''}
  <h3 style="margin:18px 4px 6px">Muebles</h3><div class="card">${(r.furn||[]).map(f=>`<div class="rm"><b class="sp">${esc(cap(f.art+' '+f.name))}</b><button class="ib" data-act="fDel" data-a="${f.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')||'<p class="sm mute">Sin muebles todavía. Añádelos para poder crear tareas como «Ordenar los cajones del baño».</p>'}
  <label class="fl">Sugerencias</label><div class="chips cw">${(FURN[r.type]||[]).filter(f=>!has.has(f[1])).map(f=>`<button class="chip add" data-act="fAdd" data-a="${f[0]}|${esc(f[1])}">+ ${esc(f[1])}</button>`).join('')}<button class="chip add" data-act="fCustom">+ Otro…</button></div></div></div></div>`},
 task(o){const d=o.d,h=homeOf(d.homeId);const r=roomIn(h,d.roomId);tMulti(d);
- const C=(f,v,l,dot)=>chip('tSet',f+'|'+v,l,String(d[f]??'')===String(v),dot),M=(f,v,l)=>chip('tTog',f+'|'+v,l,d[f].includes(v));const cb=tCombos(d);
+ const C=(f,v,l,dot)=>chip('tSet',f+'|'+v,l,String(d[f]??'')===String(v),dot),M=(f,v,l)=>chip('tTog',f+'|'+v,l,d[f].includes(v));const cb=tCombos(d);if(!d._mt){const ls=durLast(cb[0],h);if(ls)d.mins=nearDur(ls)}
  return layerHead(o.edit?'Editar tarea':'Nueva tarea',back,`<button class="btn s" data-act="tSave">Guardar</button>`)+`<div class="lb"><div class="in">
  <div class="tprev"><div class="lab">${esc(h.name)}${cb.length>1?' · Se crean '+cb.length+' tareas':''}</div>${cb.map(x=>`<b style="display:block${cb.length>1?";font-size:17px;line-height:1.3":""}">${esc(taskTxt(x,h))}</b>`).join('')}<div class="xs">${pill(d.prio)}<span class="mute">${minTxt(d.mins)} · ${FRN(d.freq)}</span></div></div>
  ${S.homes.length>1&&!o.edit?`<label class="fl">Hogar</label><div class="chips">${S.homes.map(x=>C('homeId',x.id,x.name)).join('')}</div>`:''}
  <label class="fl">¿Qué hay que hacer? <span class="xs mute" style="font-weight:400">Puedes elegir varias</span></label><div class="chips cw">${ACTS.map(([v,l])=>M('acts',v,l)).join('')}</div>
  ${d.act==='otra'?`<input class="f" style="margin-top:8px" data-f="t:custom" value="${esc(d.custom||'')}" placeholder="Poner la lavadora, sacar la basura…">`:''}
- <label class="fl">Estancia</label><div class="chips cw">${d.act==='otra'?C('roomId','','Ninguna'):''}${h.rooms.map(x=>C('roomId',x.id,roomName(x))).join('')}</div>
- ${r?`<label class="fl">¿Toda la estancia o un mueble? <span class="xs mute" style="font-weight:400">Puedes elegir varios</span></label><div class="chips cw">${M('furns','',(roomPh(r).startsWith('la ')?'Toda ':'Todo ')+roomPh(r))}${(r.furn||[]).map(f=>M('furns',f.id,cap(f.name))).join('')}<button class="chip add" data-act="tFurn">+ Mueble</button></div>`:''}
+ <label class="fl">Estancia</label><div class="chips cw">${d.act==='otra'?C('roomId','','Ninguna'):''}${roomGroups(h,x=>C('roomId',x.id,roomName(x)))}</div>
+ ${r?`<label class="fl">¿Toda la estancia o un mueble? <span class="xs mute" style="font-weight:400">Puedes elegir varios</span></label><div class="chips cw">${M('furns','',todoPh(roomPh(r)))}${(r.furn||[]).map(f=>M('furns',f.id,cap(f.name))).join('')}<button class="chip add" data-act="tFurn">+ Mueble</button></div>`:''}
  <label class="fl">Importancia</label><div class="chips cw">${PRIO.map(([v,l,c])=>C('prio',v,l,c)).join('')}</div>
- <label class="fl">Tiempo aproximado</label><div class="chips">${DUR.map(v=>C('mins',v,minTxt(v))).join('')}</div>
+ <label class="fl">Tiempo aproximado</label><div class="chips">${[...new Set([...DUR,+d.mins||15])].sort((a,b)=>a-b).map(v=>C('mins',v,minTxt(v))).join('')}</div>${(()=>{const L=cb.map(x=>[x,durLast(x,h)]).filter(x=>x[1]);if(!L.length)return '';return `<div class="rec">${I('timer')}<div class="sp">${L.length===1&&cb.length===1?`La última vez tardaste <b>${durTxt(L[0][1])}</b>.`:L.map(([x,sec])=>`${esc(taskTxt(x,h))}: <b>${durTxt(sec)}</b>`).join('<br>')}${d._mt?'':'<div class="xs">Te he puesto ese tiempo.</div>'}</div></div>`})()}
  <label class="fl">¿Se repite?</label><div class="chips cw">${FREQ.map(([v,l])=>C('freq',v,l)).join('')}</div>
  ${h.student&&(h.tenants||[]).length?`<label class="fl">¿Quién la hace?</label><div class="chips cw">${C('who','','Cualquiera')}${h.tenants.map(t=>C('who',t.id,t.name+(h.me===t.id?' (yo)':''),t.color)).join('')}</div>`:''}
  <label class="fl" for="t-no">Notas</label><textarea id="t-no" class="f" data-f="t:notes" placeholder="Opcional">${esc(d.notes||'')}</textarea>
@@ -1094,7 +1158,7 @@ restore(){return layerHead('Restaurar copia',back,`<button class="btn s" data-ac
 
 /* ============ acciones ============ */
 function tMulti(d){if(!Array.isArray(d.acts))d.acts=[d.act||'limpiar'];if(!Array.isArray(d.furns))d.furns=[d.furnId||'']}
-function tCombos(d){tMulti(d);const fs=d.acts[0]==='otra'||!d.roomId?[d.furns[0]||'']:d.furns,out=[];for(const a of d.acts)for(const f of fs){const x=JSON.parse(JSON.stringify(d));delete x.acts;delete x.furns;x.act=a;x.furnId=f;out.push(x)}return out}
+function tCombos(d){tMulti(d);const fs=d.acts[0]==='otra'||!d.roomId?[d.furns[0]||'']:d.furns,out=[];for(const a of d.acts)for(const f of fs){const x=JSON.parse(JSON.stringify(d));delete x.acts;delete x.furns;delete x._mt;x.act=a;x.furnId=f;if(!d._mt){const ls=durLast(x);if(ls)x.mins=nearDur(ls)}out.push(x)}return out}
 function taskDraft(h){const r=h.rooms[0];return {id:uid(),homeId:h.id,act:'limpiar',custom:'',roomId:r?r.id:'',furnId:'',prio:2,mins:15,freq:7,who:'',notes:''}}
 function furnAsk(room,after){const arts=['el','la','los','las'];S.fArt='el';
  ask('Nuevo mueble · '+roomName(room),'cajones, mueble de la tele…','',v=>{v=v.trim().replace(/^(el|la|los|las)\s+/i,m=>{S.fArt=m.trim().toLowerCase();return ''});if(!v)return;const f={id:uid(),art:S.fArt,name:low1(v)};room.furn=room.furn||[];room.furn.push(f);after&&after(f)},
@@ -1116,14 +1180,21 @@ hEdit(a){const h=homeOf(a);if(h)push({k:'home',d:homeDraft(h)})},
 hMe(a){const d=top().d;d.me=d.me===a?null:a;render()},
 hTAdd(){const i=inTop('#tnIn');const v=i&&i.value.trim();if(!v)return;const d=top().d;d.tenants=d.tenants||[];const c=TCOL.find(c=>!d.tenants.some(t=>t.color===c))||TCOL[d.tenants.length%TCOL.length];d.tenants.push({id:uid(),name:v,color:c});i.value='';i.blur();render();setTimeout(()=>{const n=$('#tnIn');n&&n.focus()},50)},
 hTDel(a){const d=top().d;d.tenants=d.tenants.filter(t=>t.id!==a);if(d.me===a)d.me=null;render()},
-hRAdd(a){const d=top().d;const n=roomsOf(d,a).length;d.rooms.push({id:uid(),type:a,name:n?RT[a][0]+' '+(n+1):'',furn:[]});render()},
+hRAdd(a){const o=top(),d=o.d;hFloors(d);const n=roomsOf(d,a).length;const af=(d.floors.find(f=>f.id===o.af)||d.floors[0]).id;d.rooms.push({id:uid(),type:a,name:n?RT[a][0]+' '+(n+1):'',furn:[],fl:af});hSort(d);render()},
+hAF(a){top().af=a;render()},
+hRFl(a){const o=top();const r=roomIn(o.d,o.r);if(!r)return;r.fl=a;const d=o.d;d.rooms=d.rooms.filter(x=>x!==r);d.rooms.push(r);hSort(d);render()},
+hRMv(a){const d=top().d;const [id,dd]=a.split(':');hSort(d);const L=d.rooms,i=L.findIndex(r=>r.id===id);if(i<0)return;const r=L[i],fi=d.floors.findIndex(f=>f.id===r.fl),j=i+ +dd;
+ if(L[j]&&L[j].fl===r.fl){[L[i],L[j]]=[L[j],L[i]]}else{const nf=d.floors[fi+ +dd];if(!nf)return;r.fl=nf.id;toast('A '+nf.name.toLowerCase())}hSort(d);render()},
+hFlAdd(a){const d=top().d;hFloors(d);if(a==='down'){const n=d.floors.filter(f=>/^sótano/i.test(f.name)).length;d.floors.unshift({id:uid(),name:n?'Sótano '+(n+1):'Sótano'})}else{const up=d.floors.filter(f=>!/^sótano/i.test(f.name)).length;d.floors.push({id:uid(),name:FLN[up]||(up+'ª planta')})}render()},
+hFlDel(a){const d=top().d;const f=d.floors.find(x=>x.id===a);if(!f||d.floors.length<2)return;const R=d.rooms.filter(r=>r.fl===a);const go=()=>{d.floors=d.floors.filter(x=>x.id!==a);hFloors(d);hSort(d);render()};
+ if(!R.length){go();return}sheet('¿Quitar «'+f.name+'»?',[{l:'Quitar y pasar sus '+R.length+' estancias a «'+d.floors.find(x=>x.id!==a).name+'»',dg:1,f:go}])},
 hRDel(a){const d=top().d;const r=roomIn(d,a);sheet('¿Quitar '+roomName(r)+'?',[{l:'Quitar (y sus tareas al guardar)',dg:1,f:()=>{d.rooms=d.rooms.filter(x=>x.id!==a)}}])},
 hRoom(a){push({k:'room',d:top().d,r:a})},
 fAdd(a){const o=top();const r=roomIn(o.d,o.r);const [art,name]=a.split('|');r.furn=r.furn||[];r.furn.push({id:uid(),art,name});render()},
 fCustom(){const o=top();furnAsk(roomIn(o.d,o.r))},
 fArt(a,el){S.fArt=a;el.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===el))},
 fDel(a){const o=top();const r=roomIn(o.d,o.r);r.furn=r.furn.filter(f=>f.id!==a);render()},
-hSave(){const o=top();const d=o.d;d.name=(d.name||'').trim();if(!d.name){toast('Ponle un nombre al hogar');return}if(!d.rooms.length){toast('Añade al menos una estancia');return}
+hSave(){const o=top();const d=o.d;hSort(d);d.name=(d.name||'').trim();if(!d.name){toast('Ponle un nombre al hogar');return}if(!d.rooms.length){toast('Añade al menos una estancia');return}
  const isNew=d.isNew;delete d.isNew;const i=S.homes.findIndex(h=>h.id===d.id);if(i>=0)S.homes[i]=d;else S.homes.push(d);
  const ids=new Set(d.rooms.map(r=>r.id));S.tasks=S.tasks.filter(t=>t.homeId!==d.id||!t.roomId||ids.has(t.roomId));for(const t of S.tasks)if(t.homeId===d.id&&t.furnId&&!furnIn(roomIn(d,t.roomId),t.furnId))t.furnId='';
  if(d.rota)d.rota.zones=d.rota.zones.filter(z=>ids.has(z));if(d.rota)d.rota.order=d.rota.order.filter(id=>d.tenants.some(t=>t.id===id));
@@ -1135,7 +1206,7 @@ tEdit(a){const t=S.tasks.find(x=>x.id===a);if(t)push({k:'task',d:JSON.parse(JSON
 tTog(a){const d=top().d;tMulti(d);const [f,v]=a.split('|');let L=d[f];
  if(f==='acts'&&v==='otra')L=['otra'];else{L=L.filter(x=>x!=='otra');L=L.includes(v)?L.filter(x=>x!==v):[...L,v];if(!L.length)L=[v]}
  d[f]=L;if(f==='acts'){d.act=L[0];if(d.act!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}}else d.furnId=L[0];render()},
-tSet(a){const d=top().d;const [f,v]=a.split('|');const n=['prio','mins','freq'].includes(f)?+v:v;d[f]=n;
+tSet(a){const d=top().d;const [f,v]=a.split('|');const n=['prio','mins','freq'].includes(f)?+v:v;d[f]=n;if(f==='mins')d._mt=true;
  if(f==='homeId'){const h=homeOf(v);d.roomId=h.rooms[0]?h.rooms[0].id:'';d.furnId='';d.who=''}if(f==='roomId'||f==='homeId'){d.furnId='';d.furns=['']}if(f==='act'&&v!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}render()},
 tFurn(){const d=top().d;const h=homeOf(d.homeId);const r=roomIn(h,d.roomId);if(!r)return;furnAsk(r,f=>{tMulti(d);d.furns=[...d.furns.filter(x=>x!==''),f.id];d.furnId=d.furns[0];save()})},
 tSave(){const o=top();const d=o.d;if(d.act==='otra'&&!(d.custom||'').trim()){toast('Escribe qué hay que hacer');return}if(d.act!=='otra'&&!d.roomId){toast('Elige una estancia');return}
@@ -1176,6 +1247,18 @@ obDone(){const d=top().d;if(moveRestore((d.imp||'').trim()))return;let t=(d.imp|
 clLink(){window.open(CLAUDE_URL,'_blank');const A=SAL();if(A){A.claudeLink();render()}},
 clSend(){const A=SAL();if(!A)return;const txt=A.claudeTxt();let ok=true;try{navigator.clipboard.writeText(txt).catch(()=>{ok=false})}catch(e){ok=false}window.open(A.claude().url,'_blank');setTimeout(()=>{toast(ok?'Copiado: pégalo en la página de Claude y toca Sincronizar':'No se pudo copiar');render()},300)},
 ordEdit(a){push({k:'ord',pg:a})},
+runPick(){const h=H();if(!h)return;const L=[...rotaTasks(h).map(t=>({t})),...pending(h)].filter(x=>!isDoneToday(x.t));if(!L.length){toast('No hay tareas pendientes');return}
+ sheet('¿Qué tarea vas a hacer?',L.slice(0,12).map(x=>{const ls=durLast(x.t,h);return {l:(x.t.txt||taskTxt(x.t,h))+(ls?' · '+durTxt(ls):''),f:()=>ACT.tGo(x.t.id)}}))},
+tGo(a){const h=H();const go=()=>{S.run={id:a,start:nowISO(),homeId:h.id};save();setTimeout(()=>{push({k:'run'});render()},S.sheet?320:0)};
+ if(S.run&&S.run.id!==a&&runTask()){sheet('Ya tienes una tarea en marcha',[{l:'Seguir con «'+(runTask().txt||taskTxt(runTask()))+'»',f:()=>ACT.runOpen()},{l:'Dejarla sin guardar y empezar esta',dg:1,f:go}]);return}
+ if(S.run&&S.run.id===a){ACT.runOpen();return}go()},
+runOpen(){if(!S.run)return;if(top()&&top().k==='run')return;push({k:'run'})},
+runCancel(){sheet('¿Parar sin guardar el tiempo?',[{l:'Sí, parar',dg:1,f:()=>{S.run=null;S.ov=S.ov.filter(o=>o.k!=='run');save()}},{l:'Seguir'}])},
+runEnd(){const t=runTask();if(!t){S.run=null;S.ov=S.ov.filter(o=>o.k!=='run');save();render();return}const h=homeOf(S.run.homeId),sec=Math.round((Date.now()-new Date(S.run.start))/1000);const prev=durLast(t,h);
+ if(sec>=20){S.durs=S.durs||{};for(const k of durKeys(t,h)){const L=S.durs[k]=S.durs[k]||[];L.push(sec);if(L.length>8)L.shift()}if(!t.rota){t.mins=nearDur(sec)}}
+ S.run=null;S.ov=S.ov.filter(o=>o.k!=='run');completeTask(t.id);save();freshMain=true;render();
+ const msg='¡Hecha en '+durTxt(sec)+'!'+(sec<20?'':prev?(sec<prev-30?' Más rápido que la última vez.':sec>prev+30?' Hoy te costó un poco más.':' Igual que la última vez.'):' La próxima vez te lo recomiendo.');if(!S.sheet)setTimeout(()=>toast(msg),60)},
+liveWk(){const A=SAL();ACT.tab('salud');S.ui.ssec='train';save();render();if(A){A.tab('train');A.openWk&&A.openWk()}else salWantWk=true},
 ordMv(a){const [pg,k,d]=a.split(':');const l=secOrder(pg);const i=l.indexOf(k),j=i+ +d;if(j<0||j>=l.length)return;[l[i],l[j]]=[l[j],l[i]];S.ui.ord={...(S.ui.ord||{}),[pg]:l};save();render()},
 ordReset(a){if(S.ui.ord)delete S.ui.ord[a];save();render()},
 
@@ -1281,6 +1364,8 @@ $('#sh').addEventListener('click',e=>{if(e.target.id==='sh'){S.sheet=null;render
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.dataset&&t.dataset.enter){e.preventDefault();ACT[t.dataset.enter]()}});
 document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f||t.type==='checkbox'||t.type==='file')return;const v=t.value;const o=top();
  if(f==='d:name'){o.d.name=v;return}
+ if(f.startsWith('rn:')){const r=roomIn(o.d,f.slice(3));if(r)r.name=v.trim();return}
+ if(f.startsWith('fl:')){const x=(o.d.floors||[]).find(q=>q.id===f.slice(3));if(x)x.name=v.trim()||x.name;return}
  if(f==='room:name'){const r=roomIn(o.d,o.r);r.name=v.trim();return}
  if(f.startsWith('t:')){o.d[f.slice(2)]=v;const pv=document.querySelector('.layer:last-child .tprev b');if(pv)pv.textContent=taskTxt(o.d,homeOf(o.d.homeId));return}
  if(f==='p:name'){o.d.name=v;return}

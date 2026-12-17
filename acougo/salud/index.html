@@ -368,7 +368,7 @@ button,a,label,.chip{touch-action:manipulation;-webkit-touch-callout:none;-webki
 .pd .ok{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--field);color:var(--mute)}.pd .ok.on{background:var(--acc);color:#fff}
 .pd .ok .i{width:15px;height:15px}
 .rbar .c.pl{outline:2px dashed var(--acc);outline-offset:-2px}
-html.emb #tabs{display:none!important}
+html.emb #tabs,html.emb #mini{display:none!important}html.emb .wrap{padding-bottom:calc(170px + var(--lv,0) * 56px)}
 html.pop,html.pop body{background:transparent!important}html.pop #main,html.pop #nav,html.pop #mini{visibility:hidden!important}
 .gsw{display:flex;align-items:center;gap:4px;min-width:0;text-align:left}.gsw h1{margin:0}.gsw .i{width:20px;height:20px;color:var(--acc);flex:none;margin-top:3px}
 .htop .lvtop{margin:0 0 0 6px;flex:none}
@@ -1440,7 +1440,7 @@ function render(){applyPal();if(chN>400){chN=0;for(const k in CH)delete CH[k]}XA
 function embHead(){return `<div class="top htop">${S.tab==="train"||S.tab==="run"?gymSw(S.tab):`<h1>${(TABS.find(x=>x[0]===S.tab)||[0,"Salud"])[1]}</h1>`}${lvTop()}<span class="sp"></span><div class="hsec"><button class="ib" data-act="embGo" data-a="mente" aria-label="Mente">${I('brain')}</button>${TABS.filter(x=>x[0]!=='run').map(([k,l,i])=>`<button class="ib ${k===S.tab||(k==='train'&&S.tab==='run')?'on':''}" data-act="tab" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`}
 const gymSw=k=>`<button class="gsw" data-act="gymSw" aria-label="Cambiar entre Gym y Correr"><h1>${k==='run'?'Correr':'Gym'}</h1>${I('down')}</button>`;
 let embLast='';function embGo(a,x){try{parent.postMessage({forza:1,go:a,...(x||{})},location.origin)}catch(e){}}
-function embPost(){const ov=!!(S.ov.length||S.sheet||(S.active&&S.wkOpen));if(!ov)document.documentElement.classList.remove('pop');const st=JSON.stringify({forza:1,ov,tab:S.tab});if(st!==embLast){embLast=st;try{parent.postMessage(JSON.parse(st),location.origin)}catch(e){}}}
+function embPost(){const ov=!!(S.ov.length||S.sheet||(S.active&&S.wkOpen));if(!ov)document.documentElement.classList.remove('pop');const a=S.active,st=JSON.stringify({forza:1,ov,tab:S.tab,wk:a?{t:a.title||'Entreno en curso',s:a.start,e:!!a.editing,o:!!S.wkOpen}:null});if(st!==embLast){embLast=st;try{parent.postMessage(JSON.parse(st),location.origin)}catch(e){}}}
 function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);n.firstChild.textContent=S.tab==='me'?'Perfil':S.settings.name&&S.tab==='home'?'Hola, '+S.settings.name:t[1]}
 addEventListener('scroll',()=>{$('#nav').classList.toggle('show',scrollY>44)},{passive:true});
 function layerHead(title,left,right){return `<div class="lh"><div class="in">${left}<h3>${esc(title)}</h3>${right||''}</div></div>`}
@@ -2507,7 +2507,7 @@ document.addEventListener('focusout',()=>{setTimeout(()=>{if(S.dirty&&!document.
 if(navigator.webdriver)window.__fz={XA,XS,LIB,S,ACT,T:{awSummary,exRecords,awardsSync,hist,VIEWS,lvState,lvUpFx},snap:()=>JSON.stringify(S),restore(j){const o=JSON.parse(j);for(const k of Object.keys(S))if(!(k in o))delete S[k];Object.assign(S,o);S.ov=[];S.sheet=null;S.rest=null;freshMain=true;render()}};
 if(EMB&&!S.settings.onb){S.settings.onb=true;cacheSave()}
 if(!EMB&&!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('forza.forceOnb')))S.ov.push({k:'onb',s:0,d:{name:S.settings.name||'',birth:S.settings.birth||'',sex:S.settings.sex||'',pal:S.settings.pal==='pp'?'pp':'ab',kg:'',imp:''}});applyPal();
-if(EMB){window.SAL={st:()=>S.settings,
+if(EMB){window.SAL={openWk(){if(S.active){S.wkOpen=true;render()}},st:()=>S.settings,
  set(k,v){if(k==='weight'){saveWeightNow(v);return}if(['goal','rest','inc','bar','runGoal'].includes(k))v=+v;if(k==='plates')v=parsePlates(v);S.settings[k]=v;saveSettings()},
  lastW(){const lw=S.measures.filter(m=>m.weight).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];return lw?{v:W(lw.weight),date:lw.date,u:U()}:null},
  stats:()=>({wk:S.workouts.length,runs:S.runs.length,km:S.runs.reduce((a,r)=>a+(+r.km||0),0),rout:S.routines.length,du:DU()}),
