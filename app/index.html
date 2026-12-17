@@ -44,6 +44,11 @@
 .mcal .fire{position:absolute;top:-9px;right:-11px;font-size:10px;font-weight:800;line-height:1;padding:3px 5px 3px 3px;border-radius:10px;background:light-dark(#fff,#2c2c30);color:#FF6B00;box-shadow:0 2px 6px rgba(0,0,0,.18);white-space:nowrap}
 .mcal .stk{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:14px;background:rgba(255,149,0,.14);color:#FF7A00;font-size:15px}.mcal .stk b{font-size:18px}.mcal .stk span{font-size:11px;font-weight:600}
 .mcal .mg{display:flex;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mcal .mg b{font-size:22px;font-variant-numeric:tabular-nums}.mcal .mg b.up{color:#34C759}.mcal .mg b.dn{color:#FF3B30}
+.mcal .mg.fold{text-align:left;align-items:center}.mcal .acc{color:var(--acc);margin-top:3px;font-weight:600}
+.mgl{margin-top:10px;animation:wup .4s cubic-bezier(.32,.72,0,1)}.mgr{display:grid;grid-template-columns:86px minmax(0,1fr) 62px 30px;gap:8px;align-items:center;font-size:14px;margin:8px 0}
+.mgr .tr{height:8px;border-radius:5px;background:var(--line);overflow:hidden}.mgr .tr i{display:block;height:100%;border-radius:5px;background:#34C759;transition:width .5s}.mgr .tr.neg i{background:#FF3B30}
+.mgr b{text-align:right;font-variant-numeric:tabular-nums}.mgr b.up,.wg b.up{color:#34C759}.mgr b.dn,.wg b.dn{color:#FF3B30}.mgr em{font-style:normal;text-align:right}
+.wg>.fold>.sp>b{font-size:30px;font-variant-numeric:tabular-nums;display:block;margin:2px 0}.wgr{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}.wgr>b{font-variant-numeric:tabular-nums}
 .devl{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-top:12px}.devl div{display:grid;grid-template-columns:30px 1fr;column-gap:8px;align-items:center}.devl .sw{grid-row:span 2;width:30px;height:14px;border-radius:5px}.devl b{font-size:13px}.devl small{font-size:11px;color:var(--mute)}
 .devr{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.devr .row{gap:6px}.devr .dot{position:static;width:10px;height:10px;border-radius:50%;flex:none}.devr .xs.mute{display:none}
 .bm .hair{fill:light-dark(#b9b9c2,#4a4a52)}
@@ -1666,16 +1671,28 @@ function planCard(){const p=S.plan;
  <button class="btn g w s" style="margin-top:10px" data-act="planAll">Ver plan completo</button></div>`}
 function monthGain(){const now=new Date();const m0=new Date(now.getFullYear(),now.getMonth(),1);const h=hist();const out=[];
  for(const id in h){const x=exById(id,(h[id][0]||{e:{}}).e.name);if(x.type!=='wr')continue;const l=h[id].map(q=>({t:new Date(q.w.start),one:bestOf(q.e,'wr').one})).filter(q=>q.one>0).sort((a,b)=>a.t-b.t);
-  const inM=l.filter(q=>q.t>=m0);if(!inM.length)continue;const pre=l.filter(q=>q.t<m0);if(!pre.length&&inM.length<2)continue;const base=pre.length?pre[pre.length-1].one:inM[0].one;out.push(inM[inM.length-1].one/base-1)}
- return out.length?{p:out.reduce((a,b)=>a+b,0)/out.length*100,n:out.length}:null}
+  const inM=l.filter(q=>q.t>=m0);if(!inM.length)continue;const pre=l.filter(q=>q.t<m0);if(!pre.length&&inM.length<2)continue;const base=pre.length?pre[pre.length-1].one:inM[0].one;out.push({g:x.muscle,v:inM[inM.length-1].one/base-1})}
+ if(!out.length)return null;const avg=a=>a.reduce((s,q)=>s+q.v,0)/a.length*100;const by={};for(const q of out)(by[q.g]=by[q.g]||[]).push(q);
+ return {p:avg(out),n:out.length,by:Object.entries(by).map(([g,a])=>({g,p:avg(a),n:a.length})).sort((a,b)=>b.p-a.p)}}
+const pcTxt=p=>Math.abs(p)<.05?'0 %':(p>=0?'+':'−')+fmtN(Math.abs(p),1)+' %',pcC=p=>Math.abs(p)<.05?'':p>0?'up':'dn';
+// Mejora de un entreno: cada ejercicio contra la última vez que lo hiciste (1RM estimado, o reps/tiempo si no lleva peso)
+function wkGain(w){const out=[];for(const e of w.exercises||[]){const x=exById(e.exId,e.name);if(x.type==='cardio')continue;
+  const prev=(hist()[e.exId]||[]).filter(h=>h.w.id!==w.id&&String(h.w.start)<String(w.start)).sort((a,b)=>String(b.w.start).localeCompare(String(a.w.start)))[0];if(!prev)continue;
+  const m=q=>{const b=bestOf({sets:(q.sets||[]).filter(s=>s.done!==false)},x.type);return b.one>0?[b.one,'kg']:b.reps>0?[b.reps,'reps']:b.secs>0?[b.secs,'s']:[0]};
+  const [a,u]=m(e),[b,u0]=m(prev.e);if(!a||!b||u!==u0)continue;out.push({ex:x.name||e.name,v:a/b-1,a,b,u,d:prev.w.start})}
+ return out.length?{p:out.reduce((s,q)=>s+q.v,0)/out.length*100,n:out.length,L:out}:null}
+function wkGainCard(w,open){const g=wkGain(w);if(!g)return '';const u=(v,k)=>k==='kg'?WE(v)+' '+U():k==='s'?durTxt(v*1000):Math.round(v)+' reps';
+ return `<div class="card wg"><button class="fold ${open?'open':''}" data-act="fold" data-a="wgShut"><div class="sp"><div class="lab">Respecto a la última vez</div><b class="${pcC(g.p)}">${pcTxt(g.p)}</b><div class="xs mute">${g.p>=0.5?'Has mejorado':g.p<=-0.5?'Hoy has rendido algo menos':'Te has mantenido'} · media de ${g.n} ${g.n===1?'ejercicio':'ejercicios'}</div></div>${I('down')}</button>
+ ${open?g.L.map(q=>`<div class="wgr"><div class="sp"><b>${esc(q.ex)}</b><div class="xs mute">${u(q.b,q.u)} → ${u(q.a,q.u)}${q.u==='kg'?' (1RM est.)':''}</div></div><b class="${pcC(q.v*100)}">${pcTxt(q.v*100)}</b></div>`).join(''):''}</div>`}
 function monthCal(G){const now=new Date();const y=now.getFullYear(),m=now.getMonth();const td=day(now);const ran=new Set(S.runs.map(r=>day(r.start)));
  const lead=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();const cells=[];let ng=0,nr=0;for(let i=0;i<lead;i++)cells.push('<i class="x"></i>');
  for(let d=1;d<=n;d++){const k=day(new Date(y,m,d));const g=G.trained.has(k),r=ran.has(k);if(g)ng++;if(r)nr++;
   cells.push(`<i class="${g&&r?'gr':g?'g':r?'r':''} ${k===td?'td':''} ${k>td?'fu':''}">${d}${k===td&&G.streak?`<b class="fire"><em class="flm">🔥</em>${G.streak}</b>`:''}</i>`)}
- const mg=monthGain();const pc=mg?(mg.p>=0?'+':'−')+fmtN(Math.abs(mg.p),1)+' %':'—';
+ const mg=monthGain();const pc=mg?pcTxt(mg.p):'—';const mo=mg&&S.collapsed.mgOpen;
  return `<div class="card mcal"><div class="row"><div class="sp"><div class="lab">${(t=>t[0].toUpperCase()+t.slice(1))(now.toLocaleDateString('es-ES',{month:'long'}))} ${y}</div><b style="font-size:19px">${ng} ${ng===1?'día':'días'} de gym</b><div class="mute sm">${nr} ${nr===1?'día':'días'} corriendo</div></div>${G.streak?`<div class="stk"><em class="flm">🔥</em> <b>${G.streak}</b><span>${G.streak===1?'semana':'semanas'}</span></div>`:''}</div>
  <div class="g7 hd">${'LMXJVSD'.split('').map(c=>`<span>${c}</span>`).join('')}</div><div class="g7">${cells.join('')}</div>
- <div class="mg"><div class="sp"><b class="${mg?mg.p>=0?'up':'dn':''}">${pc}</b><div class="xs mute">${mg?`${mg.p>=0?'Peso medio mejorado desde el día 1':'Peso medio respecto al día 1'} · ${mg.n} ${mg.n===1?'ejercicio':'ejercicios'} (1RM estimado)`:'Peso medio mejorado este mes: aún no hay datos para comparar'}</div></div></div></div>`}
+ <${mg?'button data-act="fold" data-a="mgOpen"':'div'} class="mg ${mg?'fold':''} ${mo?'open':''}"><div class="sp"><b class="${mg?mg.p>=0?'up':'dn':''}">${pc}</b><div class="xs mute">${mg?`${mg.p>=0?'Peso medio mejorado desde el día 1':'Peso medio respecto al día 1'} · ${mg.n} ${mg.n===1?'ejercicio':'ejercicios'} (1RM estimado)`:'Peso medio mejorado este mes: aún no hay datos para comparar'}</div>${mg?`<div class="xs acc">${mo?'Ocultar':'Ver por grupo muscular'}</div>`:''}</div>${mg?I('down'):''}</${mg?'button':'div'}>
+ ${mo?`<div class="mgl">${mg.by.map(q=>{const w=Math.min(100,Math.abs(q.p)/Math.max(1,...mg.by.map(z=>Math.abs(z.p)))*100);return `<div class="mgr"><span>${MUS[q.g]||q.g}</span><div class="tr ${q.p>=0?'':'neg'}"><i style="width:${w}%"></i></div><b class="${pcC(q.p)}">${pcTxt(q.p)}</b><em class="xs mute">${q.n} ej.</em></div>`}).join('')}</div>`:''}</div>`}
 function gymWeek(){const mon=monday(new Date());const td=day(new Date());
  const wk=Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(d.getDate()+i);return day(d)});
  const trained=new Set(S.workouts.map(w=>day(w.start)));const cnt=wk.filter(d=>trained.has(d)).length;
@@ -1884,6 +1901,7 @@ summary(o){const w=S.workouts.find(x=>x.id===o.id);if(!w)return layerHead('Resum
  return layerHead('¡Bien hecho!',`<span style="width:8px"></span>`,`<button class="btn s" data-act="back">Listo</button>`)+`<div class="lb"><div class="in">
  <div class="hero" style="text-align:center"><div class="lab">Entreno número</div><div class="num" style="font-size:72px" data-count="${nth}">${nth}</div><h2>${esc(w.title)}</h2></div>
  <div class="stats card"><div><div class="lab">Duración</div><b>${durTxt(st.dur)}</b></div><div><div class="lab">Volumen</div><b>${volTxt(st.vol)}</b></div><div><div class="lab">Récords</div><b>${prs.length}</b></div></div>
+ ${wkGainCard(w,!S.collapsed.wgShut)}
  ${prs.length?`<div class="card"><h3>Récords personales</h3>${prs.map(p=>`<div class="trophy">${I('trophy')}<div class="sp"><b>${esc(p.ex)}</b><div class="xs mute">${esc(p.k)}</div></div><b>${esc(p.v)}</b></div>`).join('')}</div>`:''}
  <div class="card"><h3>Músculos trabajados</h3>${bodyMap(st.mus)}${ms.map(([k,v])=>`<div class="hb"><span>${MUS[k]||k}</span><div class="tr"><i style="width:${v/mx*100}%"></i></div><b style="text-align:right">${fmtN(v)}</b></div>`).join('')}</div>
  ${r?`<div class="card"><h3>¿Actualizar la rutina?</h3><p class="sm mute">Guarda en “${esc(r.title)}” los pesos de hoy para que la próxima vez aparezcan rellenados.</p><button class="btn g w" data-act="updR" data-a="${esc(w.id)}">Actualizar rutina</button></div>`:''}
@@ -1893,6 +1911,7 @@ view(o){const w=S.workouts.find(x=>x.id===o.id);if(!w)return layerHead('Entreno'
  <p class="mute" style="margin-top:0">${esc(fmtDateL(w.start))} · ${esc(fmtTime(w.start))}</p>
  ${phImg(w.photo)}
  <div class="stats card"><div><div class="lab">Duración</div><b>${durTxt(st.dur)}</b></div><div><div class="lab">Volumen</div><b>${volTxt(st.vol)}</b></div><div><div class="lab">Récords</div><b>${prs.length}</b></div></div>
+ ${wkGainCard(w,!S.collapsed.wgShut)}
  ${w.notes?`<div class="card">${esc(w.notes)}</div>`:''}
  <div class="card"><h3>Músculos trabajados</h3>${bodyMap(st.mus)}</div>
  ${(w.exercises||[]).map(e=>{const x=exById(e.exId,e.name);let n=0;return `<div class="card"><button class="exn" data-act="exInfo" data-a="${esc(e.exId)}">${esc(x.name)}</button>${e.notes?`<div class="sm mute">${esc(e.notes)}</div>`:''}
