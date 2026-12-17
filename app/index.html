@@ -44,6 +44,8 @@
 .mcal .fire{position:absolute;top:-9px;right:-11px;font-size:10px;font-weight:800;line-height:1;padding:3px 5px 3px 3px;border-radius:10px;background:light-dark(#fff,#2c2c30);color:#FF6B00;box-shadow:0 2px 6px rgba(0,0,0,.18);white-space:nowrap}
 .mcal .stk{display:flex;align-items:center;gap:4px;padding:6px 10px;border-radius:14px;background:rgba(255,149,0,.14);color:#FF7A00;font-size:15px}.mcal .stk b{font-size:18px}.mcal .stk span{font-size:11px;font-weight:600}
 .mcal .mg{display:flex;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.mcal .mg b{font-size:22px;font-variant-numeric:tabular-nums}.mcal .mg b.up{color:#34C759}.mcal .mg b.dn{color:#FF3B30}
+.lvtop{position:relative;width:40px;height:40px;display:grid;place-items:center;margin-right:6px;border-radius:50%;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}.lvtop:active{transform:scale(.88)}.lvtop .lvb{filter:drop-shadow(0 3px 8px rgba(0,0,0,.18))}
+.lvdot{position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#FF3B30;border:2px solid var(--bg,#fff)}
 .lvc .lvh{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.lvc .lvh>.i:last-child,.lvx>.i:last-child{transform:rotate(180deg);opacity:.35}
 .lvn{font-size:21px;color:var(--lc)}.lvi{filter:drop-shadow(0 4px 10px color-mix(in srgb,var(--lc) 45%,transparent))}
 .lvp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.lvp .tr{height:7px;border-radius:5px;background:var(--line);overflow:hidden;margin:5px 0 4px}.lvp .tr i{display:block;height:100%;border-radius:5px;background:var(--lc);transition:width .6s cubic-bezier(.32,.72,0,1)}
@@ -1426,41 +1428,42 @@ function lvXp(){const ev=[];const best={};
  for(const r of S.runs)ev.push({t:r.start,id:r.id,xp:50+Math.round(10*Math.min(r.km||0,30))});
  return ev.sort((a,b)=>String(a.t).localeCompare(String(b.t)))}
 let LVC={v:''};
-// Repite toda la historia semana a semana. Saltarse una semana entera siendo Intermedio o más devuelve a Principiante.
+// Repite toda la historia semana a semana. Saltarse una semana entera siendo Intermedio o más devuelve a Novato.
 function lvState(){const cw=weekOf(new Date());const v=HV+'|'+cw;if(LVC.v===v)return LVC.r;
  const ev=lvXp();let lv=0,xp=0,streak=0,peak=0,boost=false;const log=[];const gain={};
  const req=i=>{const L=LVL[i];return boost?{xp:Math.round(L.xp*.5),wk:Math.ceil(L.wk*.5)}:{xp:L.xp,wk:L.wk}};
  if(ev.length){const byW={};for(const e of ev)(byW[weekOf(e.t)]=byW[weekOf(e.t)]||[]).push(e);
   const m=monday(ev[0].t),end=monday(new Date());
   for(;m<=end;m.setDate(m.getDate()+7)){const k=day(m),L=byW[k];
-   if(!L){if(k<cw){streak=0;if(lv>=2){peak=Math.max(peak,lv);const e=new Date(m);e.setDate(e.getDate()+7);log.push({t:day(e),k:'down',from:lv,lv:0,wk:k});lv=0;xp=0;boost=true}}continue}
+   if(!L){if(k<cw){streak=0;if(lv>=2){peak=Math.max(peak,lv);const e=new Date(m);e.setDate(e.getDate()+7);log.push({t:day(e),k:'down',from:lv,lv:1,wk:k});lv=1;xp=LVL[1].xp;boost=true}}continue}
    streak++;
    for(const e of L){const g=e.xp*(boost?2:1);xp+=g;gain[e.id]=g;
     while(lv<LVL.length-1){const q=req(lv+1);if(xp>=q.xp&&streak>=q.wk){lv++;log.push({t:e.t,id:e.id,k:'up',lv});if(lv>=peak)boost=false}else break}}}}
  const nx=lv<LVL.length-1?req(lv+1):null;
  LVC={v,r:{lv,xp,streak,nx,log,gain,cur:req(lv)}};return LVC.r}
-function lvCard(){const L=lvState(),C=LVL[L.lv];const last=L.log.filter(e=>e.k==='down').pop();
- const down=last&&S.collapsed.lvAck!==last.wk&&Date.now()-new Date(last.t)<30*864e5;
+const lvDown=()=>{const L=lvState(),d=L.log.filter(e=>e.k==='down').pop();return d&&S.collapsed.lvAck!==d.wk&&Date.now()-new Date(d.t)<30*864e5?d:null};
+function lvTop(){const L=lvState();return `<button class="lvtop" data-act="levels" aria-label="Nivel: ${LVL[L.lv].n}">${lvBadge(L.lv,36)}${lvDown()?'<i class="lvdot"></i>':''}</button>`}
+function lvCard(down){const L=lvState(),C=LVL[L.lv];const last=down;
  const pX=L.nx?Math.min(1,L.xp/Math.max(1,L.nx.xp)):1,pW=L.nx?Math.min(1,L.streak/Math.max(1,L.nx.wk)):1;
- return `<div class="card lvc" style="--lc:${C.c}">${down?`<div class="lvdn"><div class="sp"><b>${L.lv?'Bajaste a Principiante':'Has vuelto a Principiante'}</b><div class="xs">No entrenaste la semana del ${esc(fmtDate(last.wk))}. Eras ${LVL[last.from].n}: vuelve a sumar semanas seguidas para recuperarlo.</div></div><button class="ib" data-act="lvAck" aria-label="Entendido">${I('x')}</button></div>`:''}
- <button class="lvh" data-act="levels"><span class="lvi">${lvBadge(L.lv)}</span><div class="sp"><div class="lab">Tu nivel</div><b class="lvn">${C.n}</b><div class="xs mute">${L.nx?`Siguiente: ${LVL[L.lv+1].n}`:'Nivel máximo'}</div></div>${I('back')}</button>
+ return `<div class="card lvc" style="--lc:${C.c}">${down?`<div class="lvdn"><div class="sp"><b>Has bajado a Novato</b><div class="xs">No entrenaste la semana del ${esc(fmtDate(last.wk))}. Eras ${LVL[last.from].n}: vuelve a sumar semanas seguidas para recuperarlo.</div></div></div>`:''}
+ <h3>${L.nx?`Para llegar a ${LVL[L.lv+1].n}`:'Has llegado a lo más alto'}</h3>
  ${L.nx?`<div class="lvp"><div><span class="xs mute">Experiencia</span><div class="tr"><i style="width:${pX*100}%"></i></div><span class="xs"><b>${fmtN(Math.min(L.xp,L.nx.xp))}</b> / ${fmtN(L.nx.xp)} XP</span></div><div><span class="xs mute">Semanas seguidas</span><div class="tr"><i style="width:${pW*100}%"></i></div><span class="xs"><b>${Math.min(L.streak,L.nx.wk)}</b> / ${L.nx.wk}</span></div></div>`:`<p class="xs mute" style="margin:10px 0 0">${fmtN(L.xp)} XP · ${L.streak} ${L.streak===1?'semana seguida':'semanas seguidas'}</p>`}</div>`}
 function lvUpCard(w){const L=lvState();const up=L.log.filter(e=>e.k==='up'&&e.id===w.id).pop();const g=L.gain[w.id]||0;
  if(up)return `<div class="card lvup" style="--lc:${LVL[up.lv].c}">${lvBadge(up.lv,64)}<div class="sp"><div class="lab">¡Subes de nivel!</div><b>${LVL[up.lv].n}</b><div class="xs mute">${LVL[up.lv].d}</div></div></div>`;
  return g?`<button class="card lvx" data-act="levels">${lvBadge(L.lv,30)}<div class="sp"><b>+${fmtN(g)} XP</b><div class="xs mute">${LVL[L.lv].n}${L.nx?` · ${fmtN(Math.max(0,L.nx.xp-L.xp))} XP para ${LVL[L.lv+1].n}`:''}</div></div>${I('back')}</button>`:''}
-function lvHtml(){const L=lvState();
+function lvHtml(o){const L=lvState();
  return layerHead('Niveles',back)+`<div class="lb"><div class="in">
- <div class="hero lvhero" style="text-align:center;--lc:${LVL[L.lv].c}">${lvBadge(L.lv,88)}<div class="lab" style="margin-top:10px">Tu nivel</div><h1 style="margin:2px 0">${LVL[L.lv].n}</h1><p class="sm mute" style="margin:4px 0 0">${LVL[L.lv].d}</p><p class="sm" style="margin:10px 0 0"><b>${fmtN(L.xp)} XP</b> · ${L.streak} ${L.streak===1?'semana seguida':'semanas seguidas'}</p></div>
+ <div class="hero lvhero" style="text-align:center;--lc:${LVL[L.lv].c}">${lvBadge(L.lv,88)}<div class="lab" style="margin-top:10px">Tu nivel</div><h1 style="margin:2px 0">${LVL[L.lv].n}</h1><p class="sm mute" style="margin:4px 0 0">${LVL[L.lv].d}</p></div>
+ ${lvCard(o&&o.down)}
  <div class="card">${LVL.map((x,i)=>`<div class="lvr ${i===L.lv?'on':''} ${i<L.lv?'ok':''}" style="--lc:${x.c}">${lvBadge(i,36)}<div class="sp"><b>${x.n}</b>${i===L.lv?' <span class="pill">Tú</span>':''}<div class="xs mute">${x.d}</div>${i===L.lv+1&&L.nx?`<div class="xs" style="margin-top:3px">Necesitas ${fmtN(L.nx.xp)} XP y ${L.nx.wk} ${L.nx.wk===1?'semana seguida':'semanas seguidas'} entrenando</div>`:''}</div>${i<L.lv?I('check'):''}</div>`).join('')}</div>
- <div class="card"><h3>Cómo se sube</h3><p class="sm" style="margin:6px 0">Cada entreno suma experiencia (XP): más series efectivas y récords personales dan más XP. Correr también cuenta, según los km.</p><p class="sm" style="margin:6px 0">Además necesitas <b>constancia</b>: un número de semanas seguidas entrenando (gym o correr).</p><h3 style="margin-top:14px">Ojo</h3><p class="sm" style="margin:6px 0 0">Si eres <b>Intermedio o más</b> y pasas una semana entera (de lunes a domingo) sin entrenar, vuelves a <b>Principiante</b> y la experiencia empieza de cero.</p></div>
+ <div class="card"><h3>Cómo se sube</h3><p class="sm" style="margin:6px 0">Cada entreno suma experiencia (XP): más series efectivas y récords personales dan más XP. Correr también cuenta, según los km.</p><p class="sm" style="margin:6px 0">Además necesitas <b>constancia</b>: un número de semanas seguidas entrenando (gym o correr).</p><h3 style="margin-top:14px">Ojo</h3><p class="sm" style="margin:6px 0 0">Si eres <b>Intermedio o más</b> y pasas una semana entera (de lunes a domingo) sin entrenar, vuelves a <b>Novato</b> y la experiencia vuelve a la de ese nivel.</p></div>
  </div></div>`}
 const VIEWS={
 home(){const nm=S.settings.name;const G=gymWeek();const {wk,td,cnt,gps,nr}=G;const goal=S.settings.goal||4;
  const wr=S.runs.filter(r=>day(r.start)>=wk[0]);const wkm=wr.reduce((a,r)=>a+(r.km||0),0);
  const rps=S.plan&&S.plan.sessions.find(x=>x.date===td&&x.type!=='descanso'&&!planDone(x));
- return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):'Forza'}</h1><button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button></div>
+ return `<div class="top"><h1 class="sp">${nm?'Hola, '+esc(nm):'Forza'}</h1>${lvTop()}<button class="ib" data-act="tab" data-a="me" aria-label="Perfil">${I('user')}</button></div>
  ${wrBanner()}
- ${lvCard()}
  ${monthCal(G)}
  ${recCard()}
  ${!standalone()&&!S.collapsed.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Forza en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>. Se abrirá a pantalla completa, con su icono y sin conexión.</p></div>`:''}
@@ -2143,7 +2146,7 @@ goals(o){const st=S.settings;const run=o.t==='run';const v=run?Dk(st.runGoal||20
 goalNew(o){return goalForm(o)},
 awards(o){return awardsHtml(o)},
 wrapped(o){return wrHtml(o)},
-levels(o){return lvHtml()},
+levels(o){return lvHtml(o)},
 copy(o){return layerHead(o.title,back)+`<div class="lb"><div class="in"><p class="sm mute">No se pudo copiar automáticamente. Selecciona el texto y cópialo.</p><textarea class="f" style="min-height:60vh" readonly>${esc(o.text)}</textarea></div></div>`}};
 function setTxt(s,t){if(t==='dur')return clock(s.secs||0);if(t==='cardio')return (s.km?dTxt(s.km,2)+' · ':'')+clock(s.secs||0);if(t==='bw')return (s.reps??0)+' reps';
  return `${t==='ast'?'−':t==='wbw'&&s.kg?'+':''}${W(s.kg||0)} ${U()} × ${s.reps??0}`}
@@ -2372,7 +2375,7 @@ planMenu(){sheet(S.plan.name,[{l:'Pedir un plan nuevo a Claude',f:()=>{S.ov=[];S
 planSes(a){const x=S.plan.sessions[+a];const [l]=RT[x.type]||RT.rodaje;const done=planDone(x);
  sheet(x.title,[{l:done?'Ver lo que registraste':'Registrar esta sesión',f:()=>{if(done){const r=S.runs.find(r=>day(r.start)===x.date);if(r)ACT.editRun(r.id)}else planRun(x)}}],
  `<div style="padding:0 8px 8px"><div class="xs mute">${esc(parseDay(x.date).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'}))} · ${esc(l)}${x.km?' · '+dTxt(x.km):''}${x.mins?' · '+x.mins+' min':''}</div>${x.desc?`<p class="sm" style="margin:8px 0 0;white-space:pre-wrap">${esc(x.desc)}</p>`:''}</div>`)},
-levels(){push({k:'levels'})},lvAck(){const d=lvState().log.filter(e=>e.k==='down').pop();S.collapsed.lvAck=d&&d.wk;LS.set('ferro.ui.v1',S.collapsed);render()},
+levels(){const d=lvDown();if(d){S.collapsed.lvAck=d.wk;LS.set('ferro.ui.v1',S.collapsed)}push({k:'levels',down:d})},
 hideInstall(){S.collapsed.noInstall=true;LS.set('ferro.ui.v1',S.collapsed);render()},
 doImport(){try{const o=parseImport($('#impT').value);if(!o)throw 0;const n=importData(o);if(o.settings){S.settings={...DEF,...o.settings};saveSettings()}if(o.plan&&Array.isArray(o.plan.sessions)){S.plan=o.plan;savePlan()}if(o.gplan&&Array.isArray(o.gplan.sessions)){S.gplan=o.gplan;saveGPlan()}pop();toast(n+' elementos importados')}catch(e){toast('Ese texto no es una copia válida')}},
 shItem(a){const it=S.sheet.items[+a];S.sheet=null;it.f&&it.f();render()},shClose(){S.sheet=null;render()},
