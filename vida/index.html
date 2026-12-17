@@ -379,6 +379,14 @@ body[data-tab=ges],.layer.t-ges{--acc:var(--ges);--soft:var(--gesS)}
 .lot{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}.lot:last-child{border-bottom:0}.lot .stp .ib{width:36px;height:36px;background:var(--soft);color:var(--acc)}.lot .stp b{min-width:22px;text-align:center}
 input.f.dt{width:auto;flex:none;min-width:0;max-width:150px;padding:8px 10px}
 .tprev.tp{display:flex;gap:14px;align-items:center}.tprev.tp>.i{width:34px;height:34px;color:var(--acc);flex:none}.tprev.tp .xs{margin-top:4px}
+.byc{flex:none;padding:4px 9px;border-radius:999px;background:var(--field)}
+.bys{display:flex;align-items:center;gap:10px;padding:7px 0}.bys .who{width:96px;flex:none;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.bys b{min-width:18px;text-align:right}
+.fsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:6px;padding:8px}
+.fsum button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 2px;border-radius:16px;color:var(--mute);transition:background .2s,color .2s}
+.fsum button .i{width:18px;height:18px}.fsum button b{font-size:20px;color:var(--text,inherit)}.fsum button span{font-size:10.5px;font-weight:600;text-align:center;line-height:1.15}
+.fsum button.pronto .i{color:#FF9500}.fsum button.poco .i{color:#FF3B30}.fsum button.all .i,.fsum button.tup .i{color:var(--acc)}
+.fsum button.on{background:var(--soft)}.fsum button.on span{color:var(--acc)}
+.fover{display:flex;align-items:center;gap:12px;width:100%;text-align:left}.fover .chev{color:var(--mute);width:18px;height:18px}.fic.big2{width:42px;height:42px;border-radius:13px}.fic.big2 .i{width:22px;height:22px}
 </style>
 </head>
 <body>
@@ -678,7 +686,10 @@ function shopCard(h){const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);
  ${!L.length?`<p class="sm mute" style="margin:10px 0 0">La lista está vacía.</p>`:''}
  <div class="qadd"><input class="f" id="qShop" placeholder="Añadir a la lista…" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
  <button class="btn g w s" style="margin-top:10px" data-act="shop">Abrir la lista</button></div>`}
-function shopRow(x){return `<div class="shi ${x.done?'dn':''}"><button class="ck ${x.done?'on':''}" data-act="shTog" data-a="${x.id}" aria-label="Comprado">${I('check')}</button><div class="sp"><b>${esc(x.name)}</b>${x.stockId?'<div class="xs mute">Del stock</div>':x.foodId&&S.food.find(f=>f.id===x.foodId)?'<div class="xs mute">'+PLN[S.food.find(f=>f.id===x.foodId).place]+'</div>':''}</div><button class="qty" data-act="shQty" data-a="${x.id}">×${x.qty||1}</button></div>`}
+function buyStats(h){if(!h.student||!(h.tenants||[]).length)return '';const mon=today().slice(0,7);const B=S.shop.filter(x=>x.homeId===h.id&&x.done&&x.by&&day(x.at||x.added).slice(0,7)===mon);if(!B.length)return '';
+ const T=h.tenants.map(t=>({t,n:B.filter(x=>x.by===t.id).length})).sort((a,b)=>b.n-a.n);const mx=Math.max(1,...T.map(x=>x.n));
+ return `<div class="card"><div class="row"><h3 class="sp">¿Quién compra?</h3><span class="xs mute">${cap(new Date().toLocaleDateString('es-ES',{month:'long'}))}</span></div>${T.map(({t,n})=>`<div class="bys"><span class="who"><i style="background:${t.color}"></i>${esc(t.name)}${t.id===h.me?' (yo)':''}</span><div class="lvl sp" style="--pc:${t.color};margin:0"><i style="width:${n/mx*100}%"></i></div><b class="sm">${n}</b></div>`).join('')}</div>`}
+function shopRow(x){return `<div class="shi ${x.done?'dn':''}"><button class="ck ${x.done?'on':''}" data-act="shTog" data-a="${x.id}" aria-label="Comprado">${I('check')}</button><div class="sp"><b>${esc(x.name)}</b>${x.stockId?'<div class="xs mute">Del stock</div>':x.foodId&&S.food.find(f=>f.id===x.foodId)?'<div class="xs mute">'+PLN[S.food.find(f=>f.id===x.foodId).place]+'</div>':''}</div>${(()=>{if(!x.done)return '';const h=homeOf(x.homeId);const t=h&&h.student&&x.by&&tenant(h,x.by);return t?`<button class="byc" data-act="shBy" data-a="${x.id}" aria-label="Cambiar quién lo compró"><span class="who"><i style="background:${t.color}"></i>${esc(t.name)}</span></button>`:''})()}<button class="qty" data-act="shQty" data-a="${x.id}">×${x.qty||1}</button></div>`}
 function stockCard(h){const P=S.stock.filter(p=>p.homeId===h.id);const low=P.filter(p=>stOf(p)!=='ok');const rv=P.filter(reviewDue);
  return `${fH('stShut','Stock de casa',`<span class="pill">${P.length}</span>`)}
  ${rv.length?`<button class="warnc" style="width:100%;text-align:left" data-act="review" data-a="${h.id}">${I('alert')}<div class="sp"><b>Toca revisar ${rv.length} ${rv.length===1?'producto':'productos'}</b><div class="xs mute">${esc(rv.slice(0,3).map(p=>p.name).join(', '))}${rv.length>3?'…':''}</div></div></button>`:''}
@@ -732,7 +743,9 @@ function placeCard(h,pl){const P=fSort(S.food.filter(p=>p.homeId===h.id&&p.place
  <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn s" data-act="fNew" data-a="${pl}">${I('plus')} Alimento</button>${pl==='nevera'&&h.student?`<button class="btn s g" data-act="tupNew">${I('tup')} Tupper</button>`:''}${P.length?`<button class="btn g s" data-act="foodL" data-a="${pl}">Ver todo</button>`:''}</div></div>`}
 function alertCard(h){const A=fAlerts(h);if(!A.length)return '';
  return `<div class="card cadc"><div class="row" style="gap:8px">${I('alert')}<h3 class="sp">${A.length===1?'1 alimento caduca pronto':A.length+' alimentos caducan pronto'}</h3></div>${A.slice(0,5).map(p=>fRow(p,h)).join('')}${A.length>5?`<div class="xs mute" style="padding:6px 2px">y ${A.length-5} más…</div>`:''}</div>`}
-function alimCards(h){return alertCard(h)+placeCard(h,'nevera')+placeCard(h,'despensa')+`<div class="card"><b>Avisarme antes de que caduque algo</b><div class="seg" style="margin-top:10px">${[1,2,3,5].map(n=>`<button class="${cadAv()===n?'on':''}" data-act="fAv" data-a="${n}">${n} ${n===1?'día antes':'días antes'}</button>`).join('')}</div></div>`}
+function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.filter(p=>['cad','hoy','pronto'].includes(cadSt(p))).length,po=all.filter(p=>!p.tup&&fSt(p)!=='ok').length;
+ const ov=`<button class="card fover" data-act="foodL" data-a="todo"><span class="fic big2">${I('box')}</span><div class="sp"><b>Stock de alimentos</b><div class="xs mute">${all.length?`${all.length} ${all.length===1?'alimento':'alimentos'} en casa${pr?' · '+pr+' caducan pronto':''}${po?' · '+po+' queda poco':''}`:'Todo lo que tienes, de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+ return ov+alertCard(h)+placeCard(h,'nevera')+placeCard(h,'despensa')+`<div class="card"><b>Avisarme antes de que caduque algo</b><div class="seg" style="margin-top:10px">${[1,2,3,5].map(n=>`<button class="${cadAv()===n?'on':''}" data-act="fAv" data-a="${n}">${n} ${n===1?'día antes':'días antes'}</button>`).join('')}</div></div>`}
 const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[2];
  const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='alim'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
@@ -786,12 +799,12 @@ tasks(o){const h=H();const f=o.f||'pend';
  return layerHead('Tareas · '+h.name,back,`<button class="ib" data-act="tNew" aria-label="Nueva">${I('plus')}</button>`)+`<div class="lb"><div class="in">
  <div class="seg">${[['pend','Pendientes'],['room','Por estancia'],['hist','Historial']].map(([k,l])=>`<button class="${f===k?'on':''}" data-act="tkF" data-a="${k}">${l}</button>`).join('')}</div>
  <div class="card" style="padding-top:6px;padding-bottom:6px">${body}</div></div></div>`},
-shop(o){const h=H();const L=S.shop.filter(x=>x.homeId===h.id);const pend=L.filter(x=>!x.done),dn=L.filter(x=>x.done);
+shop(o){const h=H();const L=S.shop.filter(x=>x.homeId===h.id);const pend=L.filter(x=>!x.done),dn=L.filter(x=>x.done&&!x.arch);
  const low=S.stock.filter(p=>p.homeId===h.id&&stOf(p)!=='ok'&&!pend.some(x=>x.stockId===p.id));const lowF=S.food.filter(p=>p.homeId===h.id&&!p.tup&&fSt(p)!=='ok'&&!pend.some(x=>x.foodId===p.id));
  return layerHead('Lista de la compra',back)+`<div class="lb"><div class="in">
  <div class="qadd" style="margin-top:0"><input class="f" id="qShop" placeholder="Añadir producto…" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
  ${lowF.length?`<div class="card"><h3>Alimentos: queda poco</h3>${lowF.map(p=>`<div class="shi"><span class="pp stt ${fSt(p)}">${STN[fSt(p)]}</span><b class="sp">${esc(p.name)}</b><button class="btn g s" data-act="fShop" data-a="${p.id}">Añadir</button></div>`).join('')}</div>`:''}${low.length?`<div class="card"><h3>Del stock: queda poco</h3>${low.map(p=>`<div class="shi"><span class="pp stt ${stOf(p)}">${STN[stOf(p)]}</span><b class="sp">${esc(p.name)}</b><button class="btn g s" data-act="pShop" data-a="${p.id}">Añadir</button></div>`).join('')}</div>`:''}
- <div class="card">${pend.map(shopRow).join('')||'<div class="empty" style="padding:16px">Nada que comprar</div>'}</div>
+ <div class="card">${pend.map(shopRow).join('')||'<div class="empty" style="padding:16px">Nada que comprar</div>'}</div>${buyStats(h)}
  ${dn.length?`<div class="row" style="margin:16px 4px 0"><h3 class="sp">Comprado</h3><button class="btn g s" data-act="shClear">Vaciar</button></div><div class="card">${dn.map(shopRow).join('')}</div><p class="xs mute" style="margin:0 4px">Al marcar como comprado algo del stock, la nevera o la despensa, se suma a lo que tienes en casa.</p>`:''}</div></div>`},
 stock(o){const h=H();const P=S.stock.filter(p=>p.homeId===h.id);const ord={no:0,poco:1,ok:2};P.sort((a,b)=>ord[stOf(a)]-ord[stOf(b)]||a.name.localeCompare(b.name,'es'));const rv=P.filter(reviewDue);
  return layerHead('Stock de casa',back,`<button class="ib" data-act="pNew" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
@@ -859,10 +872,14 @@ food(o){const p=S.food.find(x=>x.id===o.id);if(!p)return layerHead('Alimento',ba
  ${L.length?`<h3 style="margin:18px 4px 6px">Por caducidad</h3><div class="card">${L.map(l=>`<div class="lot"><button class="sp" data-act="lotCad" data-a="${l.id}" style="text-align:left"><b>${cadLbl(l.cad)}</b> ${cadPill(l.cad)}<div class="xs mute">${l.cad?cap(fmtDL(l.cad)):'Toca para poner fecha'}</div></button><div class="stp sm"><button class="ib" data-act="lotQ" data-a="${l.id}|-1">${I('minus')}</button><b>${fmtN(l.q,1)}</b><button class="ib" data-act="lotQ" data-a="${l.id}|1">${I('plus')}</button></div></div>`).join('')}</div>`:''}
  <div class="card"><div class="stats" style="grid-template-columns:1fr 1fr"><div><div class="lab">Suele durar</div><b style="font-size:17px">${p.life?lifeTxt(p.life):'—'}</b></div><div><div class="lab">Queda poco con</div><b style="font-size:17px">${fmtN(p.min,1)} ${esc(fUnit(p,p.min))}</b></div></div>${p.waste?`<div class="mg" style="display:block"><div class="lab">Tirado por caducar</div><b style="font-size:16px">${fmtN(p.waste,1)} ${esc(fUnit(p,p.waste))}</b></div>`:''}</div>
  <button class="btn ${inShop?'g':''} w" data-act="fShop" data-a="${p.id}" ${inShop?'disabled':''}>${I('cart')} ${inShop?'Ya está en la lista':'Añadir a la compra'}</button></div></div>`},
-foodl(o){const h=H();const P=fSort(S.food.filter(p=>p.homeId===h.id&&p.place===o.pl));
- return layerHead(PLN[o.pl],back,`<button class="ib" data-act="fNewAny" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
- <div class="seg" style="margin-bottom:12px">${PLACES.map(([k,l])=>`<button class="${o.pl===k?'on':''}" data-act="fPl" data-a="${k}">${l}</button>`).join('')}</div>
- <div class="card">${P.map(p=>fRow(p,h)).join('')||'<div class="empty">Aquí no hay nada todavía. Toca + para añadir.</div>'}</div></div></div>`},
+foodl(o){const h=H();const all=S.food.filter(p=>p.homeId===h.id);const fl=o.fl||'all';
+ const F={all:()=>true,pronto:p=>['cad','hoy','pronto'].includes(cadSt(p)),poco:p=>!p.tup&&fSt(p)!=='ok',tup:p=>p.tup};
+ const P=fSort(all.filter(p=>(o.pl==='todo'||p.place===o.pl)&&F[fl](p)));const cnt=k=>all.filter(p=>(o.pl==='todo'||p.place===o.pl)&&F[k](p)).length;
+ const grp=o.pl==='todo'?PLACES.map(([k,l])=>{const G=P.filter(p=>p.place===k);return G.length?`<h3 style="margin:16px 4px 6px">${l} <span class="mute sm">${G.length}</span></h3><div class="card">${G.map(p=>fRow(p,h)).join('')}</div>`:''}).join(''):(P.length?`<div class="card">${P.map(p=>fRow(p,h)).join('')}</div>`:'');
+ return layerHead(o.pl==='todo'?'Stock de alimentos':PLN[o.pl],back,`<button class="ib" data-act="fNewAny" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
+ <div class="seg" style="margin-bottom:12px">${[['todo','Todo'],...PLACES].map(([k,l])=>`<button class="${o.pl===k?'on':''}" data-act="fPl" data-a="${k}">${l}</button>`).join('')}</div>
+ <div class="card fsum">${[['all','Alimentos','apple'],['pronto','Caducan pronto','alert'],['poco','Queda poco','cart'],...(h.student?[['tup','Tuppers','tup']]:[])].map(([k,l,i])=>`<button class="${fl===k?'on':''} ${k}" data-act="fFl" data-a="${k}">${I(i)}<b>${cnt(k)}</b><span>${l}</span></button>`).join('')}</div>
+ ${grp||`<div class="card"><div class="empty">${all.length?'Nada con este filtro.':'Aquí no hay nada todavía. Toca + para añadir.'}</div></div>`}</div></div>`},
 review(o){const h=homeOf(o.h);const P=S.stock.filter(p=>p.homeId===h.id&&reviewDue(p));o.v=o.v||{};
  return layerHead('Revisar stock',back,`<button class="btn s" data-act="rvSave">Listo</button>`)+`<div class="lb"><div class="in">
  <p class="sm mute" style="margin:0 4px 10px">Ajusta lo que queda de cada cosa. Si queda poco te lo añado a la compra.</p>
@@ -968,16 +985,14 @@ calDay(a){const h=H();const L=cleanLog(h).filter(l=>day(l.date)===a);const R=rot
  sheet(cap(fmtDL(a)),[...(a<=today()?[{l:'Apuntar limpieza este día',f:()=>calAddOn(a)}]:[]),...L.map(l=>({l:'Borrar: '+roomName(roomIn(h,l.roomId)),dg:1,f:()=>{S.log=S.log.filter(x=>x.id!==l.id);save()}}))],html)},
 calAdd(){calAddOn(today())},
 shopAdd(){const i=inTop('#qShop');const v=i&&i.value.trim();if(!v)return;const h=H();const p=S.stock.find(x=>x.homeId===h.id&&x.name.toLowerCase()===v.toLowerCase());const fp=!p&&S.food.find(x=>x.homeId===h.id&&!x.tup&&x.name.toLowerCase()===v.toLowerCase());if(!addShop(h,v,p?needQty(p):fp?fNeed(fp):1,p?p.id:null,fp?fp.id:null)){toast('Ya está en la lista');return}i.value='';i.blur();save();render();setTimeout(()=>{const n=inTop('#qShop');n&&n.focus()},60)},
-shTog(a){const x=S.shop.find(s=>s.id===a);if(!x)return;x.done=!x.done;const p=x.stockId&&S.stock.find(s=>s.id===x.stockId);
- if(p){if(x.done){p.qty+=x.qty||1;(p.ev=p.ev||[]).push({d:nowISO(),t:'c',q:x.qty||1,sh:x.id});toast('+'+(x.qty||1)+' '+p.unit+' de '+p.name+' al stock')}else{p.qty=Math.max(0,p.qty-(x.qty||1));p.ev=(p.ev||[]).filter(e=>e.sh!==x.id)}}
- const fp=x.foodId&&S.food.find(s=>s.id===x.foodId);
- if(fp){if(x.done){const q=x.qty||1;const lot={id:uid(),q,cad:fp.life?addDays(today(),fp.life):null,sh:x.id};(fp.lots=fp.lots||[]).push(lot);toast('+'+q+' '+fUnit(fp,q)+' de '+fp.name.toLowerCase()+' a la '+PLN[fp.place].toLowerCase());
-   if(!fp.life){x.at=nowISO();save();cadSheet('¿Cuándo caduca '+fp.name.toLowerCase()+'?',null,v=>{lot.cad=v;save()});return}}
-  else fp.lots=(fp.lots||[]).filter(l=>l.sh!==x.id)}
- x.at=x.done?nowISO():null;save();render()},
+shTog(a){const x=S.shop.find(s=>s.id===a);if(!x)return;const h=homeOf(x.homeId);
+ if(!x.done&&h&&h.student&&(h.tenants||[]).length){sheet('¿Quién ha comprado '+low1(x.name)+'?',buyers(h).map(t=>({l:t.name+(t.id===h.me?' (yo)':''),f:()=>shDone(x,t.id)})),`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">Así sabéis quién va comprando cada cosa</div>`);return}
+ shDone(x,null)},
+shBy(a){const x=S.shop.find(s=>s.id===a);const h=homeOf(x.homeId);sheet('¿Quién lo compró?',buyers(h).map(t=>({l:t.name+(t.id===h.me?' (yo)':''),cur:x.by===t.id,f:()=>{x.by=t.id;save()}})))},
+
 shQty(a){const x=S.shop.find(s=>s.id===a);sheet(x.name,[...[1,2,3,4,5,6,8,10,12].map(n=>({l:'× '+n,cur:(x.qty||1)===n,f:()=>{x.qty=n;save()}})),{l:'Quitar de la lista',dg:1,f:()=>{S.shop=S.shop.filter(s=>s.id!==a);save()}}])},
 shop(){push({k:'shop'})},
-shClear(){const h=H();S.shop=S.shop.filter(x=>x.homeId!==h.id||!x.done);save();render()},
+shClear(){const h=H();const old=addDays(today(),-120);for(const x of S.shop)if(x.homeId===h.id&&x.done)x.arch=true;S.shop=S.shop.filter(x=>!x.arch||day(x.at||x.added)>=old);save();render()},
 stock(){push({k:'stock'})},
 pNew(){const h=H();if(!h)return;push({k:'pnew',d:{id:uid(),homeId:h.id,name:'',unit:'uds',qty:2,min:1,mode:'dias',every:14,roomId:'',auto:true}})},
 pEdit(a){const p=S.stock.find(x=>x.id===a);push({k:'pnew',edit:true,d:JSON.parse(JSON.stringify(p))})},
@@ -993,8 +1008,8 @@ prod(a){push({k:'prod',id:a})},
 pv(a){const o=top();const p=S.stock.find(x=>x.id===o.id);o.v=Math.max(0,(o.v??p.qty)+ +a);render()},
 pRev(){const o=top();const p=S.stock.find(x=>x.id===o.id);reviewProd(p,o.v??p.qty);o.v=undefined;save();render()},
 pShop(a){const p=S.stock.find(x=>x.id===a);if(addShop(homeOf(p.homeId),p.name,needQty(p),p.id)){save();toast('Añadido a la compra')}render()},
-fNew(a){const h=H();if(!h)return;push({k:'fnew',d:{id:uid(),homeId:h.id,place:a||'nevera',name:'',unit:'uds',min:1,auto:true,life:'',q:1,cad:null}})},
-fNewAny(){const o=top();const h=H();if(o.pl==='nevera'&&h.student)sheet('¿Qué metes en la nevera?',[{l:'Un alimento',f:()=>ACT.fNew('nevera')},{l:'Un tupper',f:()=>ACT.tupNew()}]);else ACT.fNew(o.pl)},
+fNew(a){const h=H();if(!h)return;push({k:'fnew',d:{id:uid(),homeId:h.id,place:a||'nevera',name:'',unit:'uds',min:0,auto:true,life:'',q:1,cad:null}})},
+fNewAny(){const o=top();const h=H();if(o.pl==='todo'){sheet('¿Qué quieres añadir?',[{l:'Algo a la nevera',f:()=>ACT.fNew('nevera')},{l:'Algo a la despensa',f:()=>ACT.fNew('despensa')},...(h.student?[{l:'Un tupper',f:()=>ACT.tupNew()}]:[])]);return}if(o.pl==='nevera'&&h.student)sheet('¿Qué metes en la nevera?',[{l:'Un alimento',f:()=>ACT.fNew('nevera')},{l:'Un tupper',f:()=>ACT.tupNew()}]);else ACT.fNew(o.pl)},
 tupNew(){const h=H();if(!h)return;push({k:'tup',d:{id:uid(),homeId:h.id,place:'nevera',tup:true,name:'',who:h.me||'',made:today(),days:3,q:2}})},
 fEdit(a){const p=S.food.find(x=>x.id===a);const d=JSON.parse(JSON.stringify(p));if(p.tup){d.q=fQty(p);push({k:'tup',edit:true,d})}else push({k:'fnew',edit:true,d})},
 fName(a){const d=top().d;d.name=a;if(!d.tup){const lc=a.toLowerCase();d.unit=/huevo|yogur/.test(lc)?'uds':/atún|conserva|tomate/.test(lc)?'latas':/leche|zumo|nata/.test(lc)?'bricks':/pollo|carne|pescado/.test(lc)?'bandejas':/aceite|cacao|café|salsa/.test(lc)?'botes':/fruta|verdura/.test(lc)?'kg':'paquetes';
@@ -1008,7 +1023,7 @@ tupSave(){const o=top();const d=o.d;d.name=(d.name||'').trim()||'Tupper';const c
  const i=S.food.findIndex(p=>p.id===d.id);if(i>=0)S.food[i]=d;else S.food.push(d);save();pop();toast('Tupper en la nevera · '+cadLbl(cad).toLowerCase())},
 fDel(){const o=top();const p=S.food.find(x=>x.id===(o.d?o.d.id:o.id))||o.d;sheet(p.tup?'¿Tirar el tupper de '+p.name.toLowerCase()+'?':'¿Eliminar '+p.name+'?',[{l:p.tup?'Tirar':'Eliminar',dg:1,f:()=>{S.food=S.food.filter(x=>x.id!==p.id);S.shop=S.shop.filter(x=>x.foodId!==p.id);save();S.ov=S.ov.filter(o=>!['food','fnew','tup'].includes(o.k))}}])},
 food(a){push({k:'food',id:a})},
-foodL(a){push({k:'foodl',pl:a})},fPl(a){top().pl=a;render()},
+foodL(a){push({k:'foodl',pl:a})},fPl(a){top().pl=a;render()},fFl(a){const o=top();o.fl=o.fl===a?'all':a;render()},
 fAv(a){S.settings.cadAv=+a;save();render()},
 fUse(){const p=S.food.find(x=>x.id===top().id);const l=fLots(p)[0];if(!l)return;l.q=Math.max(0,l.q-1);p.lots=p.lots.filter(x=>x.q>0);if(fLow(p))toast('Queda poco: añadido a la compra');save();render()},
 fAddLot(){const p=S.food.find(x=>x.id===top().id);cadSheet('¿Cuándo caduca lo nuevo?',p.life?addDays(today(),p.life):'',v=>{const ex=p.lots.find(l=>(l.cad||null)===(v||null));if(ex)ex.q++;else p.lots.push({id:uid(),q:1,cad:v});save()})},
@@ -1038,6 +1053,14 @@ bkDo(){try{const o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.homes))th
 wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food'])S[k]=[];S.day=null;S.cur=null;save();S.ov=[];freshMain=true}}])},
 shItem(a){const it=S.sheet.items[+a];S.sheet=null;it.f&&it.f();render()},shClose(){S.sheet=null;render()},
 shOk(){const v=$('#shIn').value;const cb=S.sheet.cb;S.sheet=null;cb&&cb(v);render()}};
+function shDone(x,by){x.done=!x.done;x.by=x.done?by:null;const p=x.stockId&&S.stock.find(s=>s.id===x.stockId);
+ if(p){if(x.done){p.qty+=x.qty||1;(p.ev=p.ev||[]).push({d:nowISO(),t:'c',q:x.qty||1,sh:x.id});toast('+'+(x.qty||1)+' '+p.unit+' de '+p.name+' al stock')}else{p.qty=Math.max(0,p.qty-(x.qty||1));p.ev=(p.ev||[]).filter(e=>e.sh!==x.id)}}
+ const fp=x.foodId&&S.food.find(s=>s.id===x.foodId);
+ if(fp){if(x.done){const q=x.qty||1;const lot={id:uid(),q,cad:fp.life?addDays(today(),fp.life):null,sh:x.id};(fp.lots=fp.lots||[]).push(lot);toast('+'+q+' '+fUnit(fp,q)+' de '+fp.name.toLowerCase()+' a la '+PLN[fp.place].toLowerCase());
+   if(!fp.life){x.at=nowISO();save();cadSheet('¿Cuándo caduca '+fp.name.toLowerCase()+'?',null,v=>{lot.cad=v;save()});return}}
+  else fp.lots=(fp.lots||[]).filter(l=>l.sh!==x.id)}
+ x.at=x.done?nowISO():null;save();render()}
+const buyers=h=>[...(h.tenants||[])].sort((a,b)=>(b.id===h.me)-(a.id===h.me));
 function reviewProd(p,v){p.qty=v;(p.ev=p.ev||[]).push({d:nowISO(),t:'r',q:v});p.pend=false;if(p.mode==='dias')p.next=addDays(today(),p.every||7);
  if(stOf(p)!=='ok'&&p.auto!==false)return addShop(homeOf(p.homeId),p.name,needQty(p),p.id);return false}
 function calAddOn(dt){const h=H();sheet('¿Qué estancia se limpió entera?',h.rooms.map(r=>({l:roomName(r),f:()=>{const l={id:uid(),homeId:h.id,date:dt===today()?nowISO():(()=>{const x=parseDay(dt);x.setHours(12);return x.toISOString()})(),act:'limpiar',roomId:r.id,furnId:null,mins:0,taskId:null,who:h.student?h.me||null:null,txt:'Limpiar '+roomPh(r),full:true,manual:true};S.log.unshift(l);save();toast('Apuntado en el calendario')}})))}
