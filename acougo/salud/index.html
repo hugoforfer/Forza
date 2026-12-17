@@ -378,6 +378,10 @@ html.pop,html.pop body{background:transparent!important}html.pop #main,html.pop 
 .top .hsec .ib.on{background:var(--acc);color:#fff;border-color:transparent;box-shadow:0 4px 12px color-mix(in srgb,var(--acc) 40%,transparent)}
 html.emb #main>.top:not(.htop) h1{font-size:24px;letter-spacing:-.3px}
 html.emb #main>.top:not(.htop){padding-top:0}
+#sh{background:transparent!important}#sh::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);opacity:0;transition:opacity .28s}#sh.dim::before{opacity:1;transition-duration:.3s}#sh .p{position:relative}
+#ov .layer{box-shadow:-20px 0 50px rgba(0,0,0,.18)}#ov .layer::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:999;transition:opacity .38s}#ov .layer.under::after{opacity:.2;transition-duration:.52s}
+html.emb .htop{gap:6px}html.emb .htop h1{font-size:29px;letter-spacing:-.6px}html.emb .htop .hsec{gap:3px}html.emb .htop .hsec .ib{width:35px;height:35px}html.emb .htop .lvtop{margin-left:2px}
+html.emb .gtools{margin:-10px 0 6px;gap:6px;min-height:0;padding-top:0;padding-bottom:0}html.emb .gtools .ib{width:35px;height:35px}html.emb .gtools .ib svg{width:18px;height:18px}
 </style>
 </head>
 <body>
@@ -1412,13 +1416,35 @@ function renderOvs(){const host=$('#ov');const live=liveLayers();let k=0;while(k
   else{el.style.zIndex=300;anim(el,[{transform:'none'},{transform:'translateX(100%)'}],{duration:380}).then(()=>el.remove())}});
  added.forEach((o,i)=>{const el=document.createElement('section');el.className='layer open'+(o.k==='run'||(o.k==='goals'&&o.t==='run')||(o.k==='goalNew'&&o.d.sp==='run')?' green':'');el._o=o;host.appendChild(el);el.innerHTML=OV[o.k](o);enterFx(el.querySelector('.lb .in'),false);if(o.k==='wrapped'){const w=el.querySelector('#wr');if(w)wrShow(w,o,0)}});
  const l2=liveLayers();l2.forEach((el,i)=>el.style.zIndex=60+i);const t=l2[l2.length-1];
- if(added.length){anim(t,[{transform:'translateX(100%)',boxShadow:'0 0 0 rgba(0,0,0,0)'},{transform:'none',boxShadow:'-20px 0 50px rgba(0,0,0,.18)'}],{duration:520});const pv=l2[l2.length-2];if(pv&&!removed.length)anim(pv,[{transform:'none',filter:'brightness(1)'},{transform:'translateX(-28%)',filter:'brightness(.8)'}],{duration:520})}
- else if(t){const wo=t._o;if(wo.k==='wrapped'){if(wo.re){wo.re=0;t.innerHTML=OV.wrapped(wo);const w=t.querySelector('#wr');if(w)wrShow(w,wo,0)}}else if(!busy(t))t.innerHTML=OV[wo.k](wo);else S.dirty=true;if(removed.length)anim(t,[{transform:'translateX(-28%)',filter:'brightness(.8)'},{transform:'none',filter:'brightness(1)'}],{duration:380})}}
+ if(added.length){anim(t,[{transform:'translateX(100%)'},{transform:'none'}],{duration:520});const pv=l2[l2.length-2];if(pv&&!removed.length){pv.classList.add('under');anim(pv,[{transform:'none'},{transform:'translateX(-28%)'}],{duration:520})}}
+ else if(t){const wo=t._o;if(wo.k==='wrapped'){if(wo.re){wo.re=0;t.innerHTML=OV.wrapped(wo);const w=t.querySelector('#wr');if(w)wrShow(w,wo,0)}}else if(!busy(t))morph(t,OV[wo.k](wo));else S.dirty=true;if(removed.length){t.classList.remove('under');anim(t,[{transform:'translateX(-28%)'},{transform:'none'}],{duration:380})}}}
 let wkShown=false,miniShown=false,shLast=null;
+/* ============ morph: actualiza solo lo que cambia (sin reconstruir la pantalla) ============ */
+const mKey=n=>n.nodeType===1?(n.id||n.getAttribute('data-k')||null):null;
+const mSame=(o,n)=>o.nodeType===n.nodeType&&o.nodeName===n.nodeName&&mKey(o)===mKey(n);
+function mPatch(o,n){if(o.nodeType!==1){if(o.nodeValue!==n.nodeValue)o.nodeValue=n.nodeValue;return}
+ const oa=o.attributes,na=n.attributes;for(let i=oa.length-1;i>=0;i--){const a=oa[i];if(!n.hasAttribute(a.name))o.removeAttribute(a.name)}
+ for(let i=0;i<na.length;i++){const a=na[i];if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value)}
+ const tg=o.nodeName;
+ if(tg==='TEXTAREA'){if(o.defaultValue!==n.defaultValue)o.defaultValue=n.defaultValue;if(o!==document.activeElement&&o.value!==n.defaultValue)o.value=n.defaultValue;return}
+ mKids(o,n);
+ if(tg==='INPUT'&&o!==document.activeElement){if(o.type==='checkbox'||o.type==='radio')o.checked=n.hasAttribute('checked');else if(o.type!=='file'){const v=n.getAttribute('value')??'';if(o.value!==v)o.value=v}}
+ else if(tg==='SELECT'&&o!==document.activeElement){const s=n.querySelector('option[selected]');const v=s?s.value:(o.options[0]&&o.options[0].value);if(v!=null&&o.value!==v)o.value=v}}
+function mKids(a,b){let o=a.firstChild,n=b.firstChild;
+ while(n){const nn=n.nextSibling;
+  if(!o){a.appendChild(n)}
+  else if(mSame(o,n)){mPatch(o,n);o=o.nextSibling}
+  else{const on=o.nextSibling;
+   if(on&&mSame(on,n)&&(mKey(on)||mKey(o))){a.removeChild(o);mPatch(on,n);o=on.nextSibling}
+   else if(nn&&mSame(o,nn)&&(mKey(o)||mKey(n))){a.insertBefore(n,o)}
+   else{const x=o.nextSibling;a.replaceChild(n,o);o=x}}
+  n=nn}
+ while(o){const x=o.nextSibling;a.removeChild(o);o=x}}
+function morph(el,html){const tp=document.createElement('template');tp.innerHTML=html;mKids(el,tp.content)}
 function render(){applyPal();if(chN>400){chN=0;for(const k in CH)delete CH[k]}XA.kick();
  const main=$('#main');// tapada por el entreno o por una capa a pantalla completa: no se repinta hasta que vuelva a verse
  const cov=!freshMain&&((S.active&&S.wkOpen&&wkShown)||(S.ov.length&&liveLayers().length));
- if(!cov&&!busy(main)){main.innerHTML=(EMB?embHead():'')+VIEWS[S.tab]();if(freshMain){enterFx(main,true);freshMain=false}}else if(!cov)S.dirty=true;
+ if(!cov&&!busy(main)){{const html=(EMB?embHead():'')+VIEWS[S.tab]();if(freshMain||main._h==null)main.innerHTML=html;else morph(main,html);main._h=html}if(freshMain){enterFx(main,true);freshMain=false}}else if(!cov)S.dirty=true;
  renderTabs();
  const mini=$('#mini');const ms=!!(S.active&&!S.wkOpen);mini.style.display=ms?'block':'none';
  if(ms){mini.innerHTML=`<button data-act="openWk">${I('play')}<span class="sp" style="text-align:left">${esc(S.active.title||'Entreno en curso')}</span><span data-clock>${S.active.editing?'Editando':clock((Date.now()-new Date(S.active.start))/1000)}</span></button>`;if(!miniShown)anim(mini.firstChild,[{opacity:0,transform:'translateY(30px) scale(.85)'},{opacity:1,transform:'none'}],{duration:600,delay:200,easing:BNC,fill:'backwards'})}
@@ -1431,9 +1457,9 @@ function render(){applyPal();if(chN>400){chN=0;for(const k in CH)delete CH[k]}XA
  renderOvs();
  const sh=$('#sh');if(S.sheet!==shLast){const was=!!shLast;shLast=S.sheet;
   if(S.sheet){sh.innerHTML=`<div class="p" role="dialog">${S.sheet.title?`<h3>${esc(S.sheet.title)}</h3>`:''}${S.sheet.html||''}${(S.sheet.items||[]).map((it,i)=>`<button class="it ${it.dg?'dg':''} ${it.cur?'cur':''}" data-act="shItem" data-a="${i}">${esc(it.l)}</button>`).join('')}<button class="it" data-act="shClose" style="justify-content:center;color:var(--mute)">Cancelar</button></div>`;sh.classList.add('open');
-   if(!was){anim(sh,[{backgroundColor:'rgba(0,0,0,0)'},{backgroundColor:'rgba(0,0,0,.28)'}],{duration:300});anim(sh.firstChild,[{transform:'translateY(110%)'},{transform:'none'}],{duration:520});enterFx(sh.firstChild,false)}
+   if(!was){void sh.offsetWidth;sh.classList.add('dim');anim(sh.firstChild,[{transform:'translateY(110%)'},{transform:'none'}],{duration:520});enterFx(sh.firstChild,false)}
    else anim(sh.firstChild,[{transform:'scale(.94)',opacity:.4},{transform:'none',opacity:1}],{duration:380,easing:BNC})}
-  else{const p=sh.firstChild;anim(sh,[{backgroundColor:'rgba(0,0,0,.28)'},{backgroundColor:'rgba(0,0,0,0)'}],{duration:280});anim(p,[{transform:'none'},{transform:'translateY(110%)'}],{duration:300,easing:OUT}).then(()=>{if(!S.sheet){sh.classList.remove('open');sh.innerHTML=''}})}}
+  else{const p=sh.firstChild;sh.classList.remove('dim');anim(p,[{transform:'none'},{transform:'translateY(110%)'}],{duration:300,easing:OUT}).then(()=>{if(!S.sheet){sh.classList.remove('open');sh.innerHTML=''}})}}
  renderRest();drawCharts();navTitle();hydratePhotos(document);
  if(EMB)embPost();
 }
@@ -1544,7 +1570,7 @@ train(){const folders=[...S.folders].sort((a,b)=>(a.order||0)-(b.order||0)||Stri
  const grp=(f,name)=>{const list=sortedRoutines(f?f.id:null);if(f==null&&!list.length)return '';const k=f?f.id:'_';const col=S.collapsed[k];
   return `<div style="margin-top:18px"><div class="row"><button class="row sp" data-act="fold" data-a="${esc(k)}" style="text-align:left">${I(col?'back':'down')}<b>${esc(name)}</b><span class="mute sm">(${list.length})</span>${f&&S.settings.curFolder===f.id?'<span class="pill">Siguiendo</span>':''}</button>${f?`<button class="ib" data-act="fMenu" data-a="${esc(f.id)}" aria-label="Carpeta">${I('dots')}</button>`:''}</div>${col?'':list.map(rCard).join('')||'<p class="mute sm">Carpeta vacía.</p>'}</div>`};
  const G=gymWeek();const goal=S.settings.goal||4;const ran=new Set(S.runs.map(r=>day(r.start)));
- return `<div class="top">${EMB?'<span class="sp"></span>':'<h1 class="sp">Gym</h1>'}<button class="ib" data-act="goals" data-a="gym" aria-label="Objetivo semanal">${I('target')}</button><button class="ib" data-act="exBrowse" aria-label="Ejercicios">${I('plus')}</button>${S.collapsed.aiGym&&!S.gplan?`<button class="ib aib" data-act="gNew" aria-label="Rutina con Claude">${I('spark')}</button>`:''}</div>
+ return `<div class="top${EMB?' gtools':''}">${EMB?'<span class="sp"></span>':'<h1 class="sp">Gym</h1>'}<button class="ib" data-act="goals" data-a="gym" aria-label="Objetivo semanal">${I('target')}</button><button class="ib" data-act="exBrowse" aria-label="Ejercicios">${I('plus')}</button>${S.collapsed.aiGym&&!S.gplan?`<button class="ib aib" data-act="gNew" aria-label="Rutina con Claude">${I('spark')}</button>`:''}</div>
  <div class="hero"><div class="row"><div class="sp"><div class="lab">Esta semana</div><div class="num" style="font-size:44px"><span data-count="${G.cnt}">${G.cnt}</span><span style="font-size:22px;opacity:.6"> / ${goal} entrenos</span></div></div><div style="text-align:right"><div class="lab">Racha</div><div class="num"><span data-count="${G.streak}">${G.streak}</span></div><div class="xs mute" style="margin-top:4px">${G.streak===1?'semana':'semanas'}</div></div></div>
  <div class="prog"><i style="width:${Math.min(100,G.cnt/goal*100)}%"></i></div>${goalsStrip('gym')}
  <div class="week">${G.wk.map((d,i)=>`<div>${'LMXJVSD'[i]}<i class="${G.trained.has(d)?'on':''} ${d===G.td?'td':''} ${!G.trained.has(d)&&d>=G.td&&S.gplan&&S.gplan.sessions.some(x=>x.date===d)?'pl':''}"></i><s class="${ran.has(d)?'':'n'}"></s></div>`).join('')}</div>
@@ -1963,7 +1989,7 @@ function renderWk(){const a=S.active;const st=wkStats();const ed=!!a.editing;
  <button class="btn w" data-act="addEx">${I('plus')} Añadir ejercicio</button>
  <textarea class="f" style="margin-top:12px" data-f="wk:notes" placeholder="Notas del entreno (cómo te sentiste, dolor, sueño…)">${esc(a.notes||'')}</textarea>
  <div class="row" style="margin-top:12px"><button class="btn g sp" data-act="minWk">Minimizar</button><button class="btn d sp" data-act="discardWk">${ed?'Cancelar edición':'Descartar'}</button></div></div></div>`;
- $('#wk').innerHTML=html;renderRest()}
+ morph($('#wk'),html);renderRest()}
 function exBlock(e,ei){const x=exById(e.exId,e.name);const cols=COLS[x.type]||COLS.wr;const rpe=S.settings.rpe&&cols.includes('reps');const a=S.active;
  const prev=prevSession(e.exId,a.start);const ps=prev?prev.e.sets:[];const sg=suggest(e);
  const ssPrev=ei>0&&e.ss!=null&&a.exercises[ei-1].ss===e.ss;
