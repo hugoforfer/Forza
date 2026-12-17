@@ -441,6 +441,9 @@ body.haslive #main{padding-bottom:calc(170px + var(--lv,0) * 56px)}
 #gveil{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg,#f2f2f7);opacity:0;transition:opacity .25s}
 #gveil.on{opacity:1}
 #gveil div{text-align:center}#gveil .glogo{width:44px;height:44px}#gveil p{margin:14px 0 0;font-size:15px;font-weight:600;opacity:.7}
+/* pisos compartidos */
+.shc{margin-top:12px}.shc .shi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#FFCC00))}.shc .shi .i{width:20px;height:20px}
+.shinv{display:flex;gap:10px;align-items:center;padding:12px 14px;margin:0 0 14px;background:color-mix(in srgb,var(--acc) 12%,var(--card))}.shinv>.i{color:var(--acc);flex:none}
 </style>
 </head>
 <body>
@@ -474,7 +477,7 @@ const fmtDL=s=>parseDay(s).toLocaleDateString('es-ES',{weekday:'long',day:'numer
 const minTxt=m=>m>=60?Math.floor(m/60)+' h'+(m%60?' '+(m%60)+' min':''):m+' min';
 const agoTxt=n=>n==null?'Nunca':n<=0?'Hoy':n===1?'Ayer':'Hace '+n+' días';
 const I=n=>`<svg class="i" viewBox="0 0 24 24">${IC[n]||''}</svg>`;
-const IC={play:'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/>',stairs:'<path d="M3 20h5v-5h5v-5h5V5h3M3 20h18"/>',
+const IC={out:'<path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 17l5-5-5-5M21 12H9"/>',share:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',play:'<path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5M12 2.5V5"/>',stairs:'<path d="M3 20h5v-5h5v-5h5V5h3M3 20h18"/>',
 
 lift:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
 run:'<circle cx="15" cy="4" r="2"/><path d="M13 8l-2 6M13 9l-4 1-2 3M13 9l3 3h3M11 14l3 3-1 4M11 14l-3 3H4"/>',
@@ -847,7 +850,8 @@ function calCard(h){const now=new Date();const g=monthGrid(h,now.getFullYear(),n
 function tenantsCard(h){if(!h.student)return '';const T=h.tenants||[];
  return `${fH('tnShut','Compañeros de piso',`<span class="pill">${T.length}</span>`)}
  ${T.map(t=>`<div class="tn"><span class="av" style="background:${t.color}">${esc(t.name.charAt(0).toUpperCase())}</span><b class="sp">${esc(t.name)}</b>${h.me===t.id?'<span class="me on">Tú</span>':''}</div>`).join('')||'<p class="sm mute">Añade a la gente del piso.</p>'}
- <div class="row" style="margin-top:10px;gap:8px"><button class="btn g s" data-act="hEdit" data-a="${h.id}">${I('users')} Editar</button><button class="btn g s" data-act="rota" data-a="${h.id}">${I('refresh')} Turnos</button></div></div>`}
+ <div class="row" style="margin-top:10px;gap:8px"><button class="btn g s" data-act="hEdit" data-a="${h.id}">${I('users')} Editar</button><button class="btn g s" data-act="rota" data-a="${h.id}">${I('refresh')} Turnos</button></div>
+ <button class="btn ${h.sh?'g ':''}s w" style="margin-top:8px" data-act="${h.sh?'shInv':'hEdit'}" data-a="${h.id}">${I('share')} ${h.sh?'Invitar a la app':'Compartir el piso en Acougo'}</button></div>`}
 
 /* ============ vistas ============ */
 const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1></div><div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${txt}</p></div>`;
@@ -969,7 +973,7 @@ onb(o){const st=o.s,d=o.d;const dots=`<div class="obdots">${Array.from({length:O
  const age=(()=>{if(!d.birth)return null;const b=parseDay(d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
  const sg=(k,arr)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${(d[k]||'')===v?'on':''}" data-act="obSet" data-a="${k}:${v}">${l}</button>`).join('')}</div>`;
  const cl=(A=>A&&A.claude().linked)(SAL())||(S.settings.pend||{}).claude;let body='',next='Siguiente',ok=true;
- if(st===0){body=`<img class="obico" src="icons/icon-180.png" alt=""><div class="obh"><h1>Bienvenido a Acougo</h1><p>Tu casa, tu salud y tu día, en un solo sitio. Antes de nada, unas preguntas rápidas.</p></div>
+ if(st===0){body=`<img class="obico" src="icons/icon-180.png" alt=""><div class="obh"><h1>Bienvenido a Acougo</h1><p>Tu casa, tu salud y tu día, en un solo sitio. Antes de nada, unas preguntas rápidas.</p></div>${/^join:/.test(shPend())?`<div class="card shinv">${I('users')}<span class="sp sm">Te han invitado a un piso compartido. Responde estas preguntas y entras al terminar.</span></div>`:''}
   <label class="fl" for="ob-n">¿Cómo te llamas?</label><input id="ob-n" class="f" data-f="ob:name" value="${esc(d.name)}" placeholder="Tu nombre" autocomplete="given-name" enterkeyhint="next">${gCid()?`<div class="obor"><span>¿Ya usabas Acougo?</span></div><button class="btn g w gbtn" data-act="obGoogle">${GLOGO} Continuar con Google</button><p class="xs mute" style="margin:8px 4px 0;text-align:center">Recupera todo lo que tengas guardado en tu cuenta.</p>`:''}`;ok=!!d.name.trim()}
  if(st===1)body=`<div class="obh"><h1>¿Cuándo naciste?</h1><p>Para calcular tu edad y ajustar lo de Salud.</p></div>
   <label class="fl" for="ob-b">Fecha de nacimiento</label><input id="ob-b" type="date" class="f" data-f="ob:birth" value="${esc(d.birth||'')}" max="${today()}"><p class="sm mute" style="margin:10px 4px 0">${age!=null&&age>=0?age+' años':'Puedes dejarlo para luego.'}</p>`;
@@ -1023,12 +1027,13 @@ gastos(o){const h=H();const G=S.gastos.filter(g=>g.homeId===h.id);
  <div class="xs mute" style="margin-top:6px">${Object.entries(sh).map(([id,v])=>{const t=tenant(h,id);return (t?esc(t.name):'?')+': '+eur(v)}).join(' · ')}</div></div>`}).join('')||'<div class="empty">Aún no hay compras.</div>'}</div></div>`},
 
 homes(){return layerHead('Hogares',back,`<button class="ib" data-act="hNew" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
- <div class="card">${S.homes.map(h=>`<button class="rm" data-act="hEdit" data-a="${h.id}"><span class="rbadge">${I(h.student?'users':'home')}</span><div class="sp"><b>${esc(h.name)}</b><div class="xs mute">${h.rooms.length} estancias${h.student?' · Piso compartido · '+(h.tenants||[]).length+' personas':''}</div></div>${h.id===(H()||{}).id?'<span class="pill">Actual</span>':''}</button>`).join('')||'<p class="mute sm">Todavía no hay hogares.</p>'}</div>
+ <div class="card">${S.homes.map(h=>`<button class="rm" data-act="hEdit" data-a="${h.id}"><span class="rbadge">${I(h.student?'users':'home')}</span><div class="sp"><b>${esc(h.name)}</b><div class="xs mute">${h.rooms.length} estancias${h.student?' · Piso compartido · '+(h.tenants||[]).length+' personas':''}${h.sh?' · En la nube':''}</div></div>${h.id===(H()||{}).id?'<span class="pill">Actual</span>':''}</button>`).join('')||'<p class="mute sm">Todavía no hay hogares.</p>'}</div>
  <button class="btn w" data-act="hNew">${I('plus')} Nuevo hogar</button></div></div>`},
 home(o){const d=o.d;const T=d.tenants||[];
  return layerHead(d.isNew?'Nuevo hogar':'Editar hogar',back,`<button class="btn s" data-act="hSave">Guardar</button>`)+`<div class="lb"><div class="in">
  <label class="fl" for="h-n">Nombre</label><input id="h-n" class="f" data-f="d:name" value="${esc(d.name)}" placeholder="Casa de Ourense, Piso de Coruña…">
  <div class="card row" style="margin-top:16px"><div class="sp"><b>Piso compartido</b><div class="xs mute">Compañeros de piso, tareas por persona y turnos de limpieza</div></div><input type="checkbox" data-f="dc:student" ${d.student?'checked':''} aria-label="Piso de estudiantes"></div>
+ ${shCard(d)}
  ${d.student?`<h3 style="margin:18px 4px 6px">Compañeros de piso</h3><div class="card">${T.map(t=>`<div class="tn"><span class="av" style="background:${t.color}">${esc(t.name.charAt(0).toUpperCase())}</span><b class="sp">${esc(t.name)}</b><button class="me ${d.me===t.id?'on':''}" data-act="hMe" data-a="${t.id}">${d.me===t.id?'Soy yo':'¿Eres tú?'}</button><button class="ib" data-act="hTDel" data-a="${t.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')}
   <div class="qadd"><input class="f" id="tnIn" placeholder="Nombre del compañero" data-enter="hTAdd"><button class="ib" data-act="hTAdd" aria-label="Añadir">${I('plus')}</button></div>
   ${T.length&&!d.me?`<p class="xs mute" style="margin:8px 2px 0">Marca cuál eres tú para que tu lista diaria solo tenga tus tareas y tus turnos.</p>`:''}</div>`:''}
@@ -1243,7 +1248,7 @@ hSave(){const o=top();const d=o.d;hSort(d);d.name=(d.name||'').trim();if(!d.name
  if(d.rota)d.rota.zones=d.rota.zones.filter(z=>ids.has(z));if(d.rota)d.rota.order=d.rota.order.filter(id=>d.tenants.some(t=>t.id===id));
  if(isNew)S.cur=d.id;save();freshMain=true;pop();toast(isNew?'Hogar creado':'Guardado');
  if(isNew&&S.homes.length===1&&!S.ov.some(o=>o.k==='onb'))setTimeout(()=>sheet('¿Metemos ya las primeras tareas?',[{l:'Crear una tarea',f:()=>ACT.tNew()},{l:'Luego'}]),500)},
-hDel(){const d=top().d;sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos',dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);for(const k of ['tasks','log','shop','stock','food','gastos'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}])},
+hDel(){const d=top().d;if(d.sh){shLeaveAsk(d.id);return}sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos',dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);for(const k of ['tasks','log','shop','stock','food','gastos'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}])},
 tNew(){const h=H();if(!h){ACT.hNew();return}push({k:'task',d:taskDraft(h)})},
 tEdit(a){const t=S.tasks.find(x=>x.id===a);if(t)push({k:'task',d:JSON.parse(JSON.stringify(t)),edit:true})},
 tTog(a){const d=top().d;tMulti(d);const [f,v]=a.split('|');let L=d[f];
@@ -1286,7 +1291,7 @@ obDone(){const d=top().d;if(moveRestore((d.imp||'').trim()))return;let t=(d.imp|
  if(t&&o&&Array.isArray(o.homes)&&(o.app==='vida'||!o.workouts)){vidaRestore(o);t=''}
  else if(t&&!(o&&(o.app==='ferro'||Array.isArray(o.workouts)))&&!/^FORZA:/.test(t)){toast('Ese texto no es una copia de Forza ni de Acougo');return}
  S.settings.name=d.name.trim();S.settings.onb=true;S.settings.pend={...(S.settings.pend||{}),birth:d.birth||'',sex:d.sex||'',fig:d.fig||'auto',...(t?{imp:t}:{})};
- S.ov=[];S.ui.hsec='tareas';S.tab='home';save();salPend();salSync();freshMain=true;render();scrollTo(0,0);toast('¡Listo, '+S.settings.name+'!');setTimeout(dayAsk,900)},
+ S.ov=[];S.ui.hsec='tareas';S.tab='home';save();salPend();salSync();freshMain=true;render();scrollTo(0,0);toast('¡Listo, '+S.settings.name+'!');setTimeout(()=>{if(!shResume())dayAsk()},900)},
 clLink(){window.open(CLAUDE_URL,'_blank');const A=SAL();if(A){A.claudeLink();render()}},
 clSend(){const A=SAL();if(!A)return;const txt=A.claudeTxt();let ok=true;try{navigator.clipboard.writeText(txt).catch(()=>{ok=false})}catch(e){ok=false}window.open(A.claude().url,'_blank');setTimeout(()=>{toast(ok?'Copiado: pégalo en la página de Claude y toca Sincronizar':'No se pudo copiar');render()},300)},
 ordEdit(a){push({k:'ord',pg:a})},
@@ -1483,7 +1488,7 @@ async function gSync(){if(gSync.busy||!gTok())return '';gSync.busy=true;G.state=
  gSync.busy=false;gSave();gUi();return out}
 let gT=0;gTouchV=gTouch;function gTouch(){if(!gIn())return;clearTimeout(gT);gT=setTimeout(()=>{if(gTok())gSync()},2500)}
 // ¿Merece la pena pedir un token nuevo ahora (al abrir la app)? Solo si hay cambios sin subir o hace rato que no se mira Google.
-const gWantBounce=()=>gIn()&&gCid()&&!G.need&&!gTok()&&Date.now()-(G.bounce||0)>180000&&navigator.onLine!==false&&(gDirty()||Date.now()-(G.at||0)>6*3600e3);
+const gWantBounce=()=>gIn()&&gCid()&&!G.need&&!gTok()&&Date.now()-(G.bounce||0)>180000&&navigator.onLine!==false&&(gDirty()||Date.now()-(G.at||0)>6*3600e3||(shHomes().length&&!FBS.rt));
 function gSince(t){if(!t)return '';const m=Math.round((Date.now()-t)/60000);if(m<1)return 'ahora mismo';if(m<60)return 'hace '+m+' min';const h=Math.round(m/60);if(h<24)return 'hace '+h+' h';return new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}
 function gCard(){const cid=gCid();let st='Sin conectar',body='';
  if(!cid){body=`<p class="sm mute" style="margin:8px 0 0">Guarda Hogar y Salud en tu Google Drive automáticamente. Falta un paso de configuración: pega el ID de cliente de Google.</p><button class="btn g w" style="margin-top:12px" data-act="gCid">Configurar Google</button>`}
@@ -1498,17 +1503,170 @@ Object.assign(ACT,{
  gLogin(){gAuth(false)},
  gNow(){if(gTok())gSync();else gAuth(false)},
  gCid(){ask('ID de cliente de Google','…apps.googleusercontent.com',G.cid||'',v=>{v=v.trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){toast('Ese ID no parece válido');return}G.cid=v;gSave();toast('Google configurado')},`<p class="sm mute" style="margin:0 2px 10px">Lo creas una vez en Google Cloud (Credenciales › ID de cliente de OAuth › Aplicación web).</p>`)},
- gOut(){sheet('¿Cerrar sesión de Google?',[{l:'Cerrar sesión',dg:1,f:()=>{const t=G.tok;if(t)fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t),{method:'POST',mode:'no-cors'}).catch(()=>{});G={cid:G.cid};gSave();toast('Sesión cerrada')}}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tus datos siguen en este móvil y la copia sigue en tu Google Drive.</p>`)},
+ gOut(){sheet('¿Cerrar sesión de Google?',[{l:'Cerrar sesión',dg:1,f:()=>{const t=G.tok;if(t)fetch('https://oauth2.googleapis.com/revoke?token='+encodeURIComponent(t),{method:'POST',mode:'no-cors'}).catch(()=>{});G={cid:G.cid};gSave();FBS={};fbSave();toast('Sesión cerrada')}}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tus datos siguen en este móvil y la copia sigue en tu Google Drive.</p>`)},
  obGoogle(){gAuth(false)}
 });
 window.addEventListener('storage',e=>{if(e.key&&/^(vida|ferro)\./.test(e.key))gTouch()});
 
+/* ============ pisos compartidos (Firebase) ============ */
+// Cada piso compartido es un documento homes/{id} de Firestore con sus miembros y todos sus datos
+// (casa, tareas, historial, compra, stock, alimentos y cuentas). users/{uid} guarda tu lista: máximo 2.
+// Sin librerías: Firebase Auth e Firestore por REST. Cada móvil fusiona sus cambios con los de los demás.
+const FB={key:'AIzaSyBjC7nHAgQIG6LzTErCLoycQC3ZoduZF80',pid:'acougo-518020'};const SHMAX=2,SHK=['tasks','log','shop','stock','food','gastos'],LOGMAX=400;
+const FX={it:'https://identitytoolkit.googleapis.com/v1',st:'https://securetoken.googleapis.com/v1',fs:'https://firestore.googleapis.com/v1'};
+const FBK='acg.fb',FSR=`projects/${FB.pid}/databases/(default)/documents`;
+let FBS=(()=>{try{return JSON.parse(localStorage.getItem(FBK))||{}}catch(e){return {}}})();
+const fbSave=()=>{try{localStorage.setItem(FBK,JSON.stringify(FBS))}catch(e){}};
+const shHomes=()=>S.homes.filter(h=>h.sh&&h.sh.id);
+const JS=JSON.stringify;
+function fbErr(m,st){const e=new Error(m);e.st=st;return e}
+async function fbPost(url,body,form){const r=await fetch(url,{method:'POST',headers:{'Content-Type':form?'application/x-www-form-urlencoded':'application/json'},body:form?new URLSearchParams(body):JS(body)});
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw fbErr((j.error&&j.error.message)||'http '+r.status,r.status);return j}
+function fbSet(j){FBS={uid:j.localId||j.user_id,idt:j.idToken||j.id_token,rt:j.refreshToken||j.refresh_token,exp:Date.now()+(+(j.expiresIn||j.expires_in)||3600)*1000,email:j.email||FBS.email||'',name:j.displayName||FBS.name||''};fbSave()}
+// Token de Firebase: se renueva solo con el refresh token; si no hay sesión, se crea con el token de Google.
+async function fbTok(){if(FBS.idt&&FBS.exp>Date.now()+60000)return FBS.idt;
+ if(FBS.rt){try{fbSet(await fbPost(`${FX.st}/token?key=${FB.key}`,{grant_type:'refresh_token',refresh_token:FBS.rt},1));return FBS.idt}catch(e){if(e.st&&e.st<500){FBS={};fbSave()}else throw e}}
+ const g=gTok();if(!g)throw fbErr('needg');
+ fbSet(await fbPost(`${FX.it}/accounts:signInWithIdp?key=${FB.key}`,{postBody:'access_token='+encodeURIComponent(g)+'&providerId=google.com',requestUri:gRedir(),returnSecureToken:true,returnIdpCredential:true}));return FBS.idt}
+const fsV=v=>v==null?{nullValue:null}:typeof v==='string'?{stringValue:v}:typeof v==='number'?{integerValue:String(Math.round(v))}:typeof v==='boolean'?{booleanValue:v}:Array.isArray(v)?{arrayValue:v.length?{values:v.map(fsV)}:{}}:{mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fsV(x)]))}};
+function fsD(v){if(!v)return null;if('stringValue' in v)return v.stringValue;if('integerValue' in v)return +v.integerValue;if('booleanValue' in v)return v.booleanValue;if('timestampValue' in v)return v.timestampValue;
+ if('arrayValue' in v)return (v.arrayValue.values||[]).map(fsD);if('mapValue' in v){const o={};for(const k in (v.mapValue.fields||{}))o[k]=fsD(v.mapValue.fields[k]);return o}return null}
+async function fsReq(p,opt={},again){const t=await fbTok();const r=await fetch(`${FX.fs}/${FSR}${p}`,{...opt,headers:{'Content-Type':'application/json',Authorization:'Bearer '+t}});
+ if(r.status===401&&!again){FBS.idt=null;fbSave();return fsReq(p,opt,1)}
+ const j=await r.json().catch(()=>({}));if(!r.ok)throw fbErr((j.error&&j.error.status)||'http',r.status);return j}
+// Lee un documento; null si no existe o no tienes acceso.
+async function fsGet(p){try{const j=await fsReq('/'+p);const o={};for(const k in (j.fields||{}))o[k]=fsD(j.fields[k]);o._ut=j.updateTime;return o}catch(e){if(e.st===404||e.st===403)return null;throw e}}
+const fsN=p=>FSR+'/'+p;
+const fsCommit=w=>fsReq(':commit',{method:'POST',body:JS({writes:w})});
+const fsArr=(op,f,vals)=>({fieldPath:f,[op]:{values:vals.map(fsV)}});
+const fsWho=()=>'who.`'+FBS.uid+'`';
+const fsMine=(op,id)=>({update:{name:fsN('users/'+FBS.uid),fields:{}},updateMask:{fieldPaths:[]},updateTransforms:[fsArr(op,'homes',[id])]});
+const rid=n=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';return Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>c[x%c.length]).join('')};
+
+// Lo que se comparte de un piso. "Soy yo" (me) y el enlace (sh) son de cada móvil.
+function shBundle(h){const home=JSON.parse(JS(h));delete home.me;delete home.sh;const o={v:1,home};
+ for(const k of SHK){let L=S[k].filter(x=>x.homeId===h.id);if(k==='log')L=L.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0).slice(0,LOGMAX);o[k]=L}return JSON.parse(JS(o))}
+const shBK=id=>'acg.fbb.'+id;
+const shBase=id=>{try{return JSON.parse(localStorage.getItem(shBK(id)))}catch(e){return null}};
+const shSetBase=(id,b)=>{try{localStorage.setItem(shBK(id),JS(b))}catch(e){}};
+// Fusión a tres bandas (última copia común, este móvil, la nube): gana lo que cambió; si cambiaron los dos, se mezcla campo a campo.
+const idArr=a=>Array.isArray(a)&&a.every(x=>x&&typeof x==='object'&&!Array.isArray(x)&&x.id!=null);
+function mVal(b,l,r){const L=JS(l),R=JS(r);if(L===R)return l;const B=JS(b);if(L===B)return r;if(R===B)return l;
+ if(idArr(l)&&idArr(r))return mArr(idArr(b)?b:[],l,r);
+ if(l&&r&&typeof l==='object'&&typeof r==='object'&&!Array.isArray(l)&&!Array.isArray(r))return mObj(b&&typeof b==='object'&&!Array.isArray(b)?b:{},l,r);
+ return l===undefined||r===undefined?(l===undefined?r:l):l}
+function mObj(b,l,r){const o={};for(const k of new Set([...Object.keys(l),...Object.keys(r)])){const v=mVal(b[k],l[k],r[k]);if(v!==undefined)o[k]=v}return o}
+function mArr(b,l,r){const bm=new Map(b.map(x=>[x.id,x])),lm=new Map(l.map(x=>[x.id,x])),rm=new Map(r.map(x=>[x.id,x]));const out=[],seen=new Set();
+ const one=id=>{const B=bm.get(id),L=lm.get(id),R=rm.get(id);
+  if(B===undefined)return L!==undefined&&R!==undefined?mVal(undefined,L,R):(L!==undefined?L:R);
+  if(L===undefined&&R===undefined)return;if(L===undefined)return JS(R)===JS(B)?undefined:R;if(R===undefined)return JS(L)===JS(B)?undefined:L;return mVal(B,L,R)};
+ const add=id=>{if(seen.has(id))return;seen.add(id);const v=one(id);if(v!==undefined)out.push(v)};
+ for(const x of r)if(!lm.has(x.id)&&!bm.has(x.id))add(x.id);for(const x of l)add(x.id);for(const x of r)add(x.id);return out}
+function shMerge(B,L,R){if(!B){const o={v:1,home:R.home};for(const k of SHK){const ids=new Set((R[k]||[]).map(x=>x.id));o[k]=[...(L[k]||[]).filter(x=>!ids.has(x.id)),...(R[k]||[])]}return o}
+ const o={v:1,home:mVal(B.home||{},L.home,R.home)};for(const k of SHK)o[k]=mArr(B[k]||[],L[k]||[],R[k]||[]);return o}
+function shApply(h,M){const i=S.homes.findIndex(x=>x.id===h.id);if(i<0)return h;const nh={...JSON.parse(JS(M.home)),id:h.id,sh:h.sh,me:h.me||null};
+ if(nh.me&&!(nh.tenants||[]).some(t=>t.id===nh.me))nh.me=null;hFloors(nh);S.homes[i]=nh;
+ for(const k of SHK){let keep=[];if(k==='log'&&M.log.length>=LOGMAX){const ids=new Set(M.log.map(x=>x.id)),min=M.log[M.log.length-1].date;keep=S.log.filter(x=>x.homeId===h.id&&!ids.has(x.id)&&x.date<min)}
+  S[k]=[...M[k].map(x=>({...x,homeId:h.id})),...keep,...S[k].filter(x=>x.homeId!==h.id)]}
+ if(S.market&&S.market.homeId===h.id&&!S.homes[i])S.market=null;return nh}
+
+// Sincroniza un piso: baja la nube, fusiona, aplica aquí y sube si hace falta (con control de versión).
+async function shSyncOne(h){const id=h.sh.id;let ch=false;
+ for(let n=0;n<4;n++){const doc=await fsGet('homes/'+id);
+  if(!doc){await shGone(h);return true}
+  let R;try{R=JSON.parse(doc.d)}catch(e){return ch}
+  const who=doc.who||{},mine=who[FBS.uid]||'';h.sh.n=(doc.members||[]).length;
+  if(!h.me&&mine&&(h.tenants||[]).some(t=>t.id===mine)){h.me=mine;ch=true}
+  const L=shBundle(h),M=shMerge(shBase(id),L,R),Ms=JS(M);
+  if(Ms!==JS(L)){h=shApply(h,M);ch=true}
+  const needD=Ms!==JS(R),needW=!!h.me&&mine!==h.me;
+  if(!needD&&!needW){shSetBase(id,M);return ch}
+  const f={},mask=[];if(needD){Object.assign(f,{d:fsV(Ms),rev:fsV((doc.rev||0)+1),at:fsV(nowISO()),by:fsV(FBS.uid)});mask.push('d','rev','at','by')}
+  if(needW){f.who={mapValue:{fields:{[FBS.uid]:fsV(h.me)}}};mask.push(fsWho())}
+  try{await fsCommit([{update:{name:fsN('homes/'+id),fields:f},updateMask:{fieldPaths:mask},currentDocument:{updateTime:doc._ut}}]);shSetBase(id,M);return ch}
+  catch(e){if(!(e.st===400||e.st===409||e.message==='FAILED_PRECONDITION'||e.message==='ABORTED'))throw e}}
+ return ch}
+// Ya no estás en el piso (saliste desde otro móvil o se borró): queda como hogar normal en este móvil.
+async function shGone(h){const id=h.sh.id;delete h.sh;try{localStorage.removeItem(shBK(id))}catch(e){}
+ try{await fsCommit([fsMine('removeAllFromArray',id)])}catch(e){}toast('«'+h.name+'» ya no está compartido: queda solo en este móvil')}
+let shBusy=false,shT=0,shQuiet=0;
+async function shSync(){if(shBusy||!shHomes().length||(!FBS.rt&&!gTok())||navigator.onLine===false)return;shBusy=true;let ch=false;
+ try{for(const h of shHomes()){if(S.ov.some(o=>o.k==='home'&&o.d&&o.d.id===h.id))continue;if(await shSyncOne(h))ch=true}}catch(e){if(e.message!=='needg')console.warn('pisos',e)}
+ shBusy=false;if(ch){shQuiet=1;save();shQuiet=0;render()}}
+function shTouch(){if(!shHomes().length)return;clearTimeout(shT);shT=setTimeout(shSync,1500)}
+gTouchV=()=>{gTouch();if(!shQuiet)shTouch()};
+setInterval(()=>{if(document.visibilityState==='visible')shSync()},30000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(shSync,400)});
+
+// Sesión: si no hay, pide entrar con Google y guarda qué se quería hacer para seguir a la vuelta.
+async function fbReady(pend){if(FBS.rt)return true;if(gTok()){try{await fbTok();return true}catch(e){toast(navigator.onLine===false?'Sin conexión':'No se pudo conectar con Google');return false}}
+ if(pend)try{localStorage.setItem('acg.pend',pend)}catch(e){}
+ sheet('Entra con Google',[{l:'Continuar con Google',f:()=>gAuth(false)},{l:'Ahora no',f:()=>localStorage.removeItem('acg.pend')}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Los pisos compartidos usan tu cuenta de Google para saber quién eres en cada piso.</p>`);return false}
+const shPend=()=>{try{return localStorage.getItem('acg.pend')||''}catch(e){return ''}};
+function shResume(){const p=shPend();if(!p||!S.settings.onb)return false;const [k,id]=p.split(':');
+ if(!FBS.rt&&!gTok()){if(k==='join'){sheet('Te han invitado a un piso compartido',[{l:'Entrar con Google',f:()=>gAuth(false)},{l:'Ahora no',f:()=>localStorage.removeItem('acg.pend')}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Entra con tu cuenta de Google para unirte y llevar el piso entre todos desde vuestros móviles.</p>`);return true}localStorage.removeItem('acg.pend');return false}
+ localStorage.removeItem('acg.pend');if(k==='join'){shJoin(id);return true}if(k==='share'){const h=homeOf(id);if(h){shShare(h);return true}}return false}
+function shLimit(){sheet('Ya tienes '+SHMAX+' pisos compartidos',[{l:'Vale'}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Cada persona puede estar como mucho en ${SHMAX} pisos compartidos a la vez. Sal de uno (Perfil › Mis hogares › el piso › Salir del piso compartido) y vuelve a intentarlo.</p>`)}
+function shFail(e,what){gVeil();toast(e&&e.message==='needg'?'Entra con Google primero':navigator.onLine===false?'Sin conexión':e&&e.st===403?'Firebase aún no tiene las reglas puestas':'No se pudo '+what+': inténtalo luego')}
+
+async function shShare(h){if(!h||h.sh)return;if(!h.student){toast('Márcalo antes como piso compartido');return}if(shHomes().length>=SHMAX){shLimit();return}
+ if(!await fbReady('share:'+h.id))return;gVeil('Compartiendo «'+h.name+'»…');
+ try{const u=await fsGet('users/'+FBS.uid);if(((u&&u.homes)||[]).length>=SHMAX){gVeil();shLimit();return}
+  const id=rid(20),B=shBundle(h);
+  await fsCommit([fsMine('appendMissingElements',id),{update:{name:fsN('homes/'+id),fields:{owner:fsV(FBS.uid),members:fsV([FBS.uid]),who:fsV({[FBS.uid]:h.me||''}),d:fsV(JS(B)),rev:fsV(1),at:fsV(nowISO()),by:fsV(FBS.uid)}},currentDocument:{exists:false}}]);
+  h=homeOf(h.id);h.sh={id,n:1};shSetBase(id,B);save();gVeil();for(const o of S.ov)if(o.k==='home'&&o.d&&o.d.id===h.id)o.d.sh={...h.sh};
+  sheet('¡«'+h.name+'» ya es compartido!',[{l:'Enviar invitación',f:()=>shInvite(h.id)},{l:'Luego'}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Mándales el enlace a tus compañeros. Entran con su cuenta de Google, dicen quiénes son y a partir de ahí lo veis todo igual: tareas, turnos, compra, stock, alimentos y cuentas.</p>`)}
+ catch(e){shFail(e,'compartir')}}
+function shInvite(hid){const h=homeOf(hid);if(!h||!h.sh)return;const url=gRedir()+'#unir='+h.sh.id,txt='Únete a «'+h.name+'» en Acougo y llevamos el piso entre todos:';
+ const copy=()=>{try{navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Enlace copiado: pásaselo a tus compañeros'),()=>ask('Enlace de invitación','',url,()=>{}))}catch(e){ask('Enlace de invitación','',url,()=>{})}};
+ if(navigator.share)navigator.share({title:'Acougo',text:txt,url}).catch(e=>{if(e&&e.name!=='AbortError')copy()});else copy()}
+async function shJoin(id){const ex=S.homes.find(h=>h.sh&&h.sh.id===id);if(ex){S.cur=ex.id;save();freshMain=true;render();toast('Ya estás en «'+ex.name+'»');return}
+ if(!await fbReady('join:'+id))return;gVeil('Entrando en el piso…');
+ try{const u=await fsGet('users/'+FBS.uid),L=(u&&u.homes)||[];
+  if(!L.includes(id)){if(L.length>=SHMAX){gVeil();shLimit();return}
+   await fsCommit([fsMine('appendMissingElements',id),{update:{name:fsN('homes/'+id),fields:{who:fsV({[FBS.uid]:''})}},updateMask:{fieldPaths:[fsWho()]},updateTransforms:[fsArr('appendMissingElements','members',[FBS.uid])],currentDocument:{exists:true}}])}
+  const doc=await fsGet('homes/'+id);if(!doc)throw fbErr('gone',404);const R=JSON.parse(doc.d);
+  const mine=(doc.who||{})[FBS.uid]||'',old=homeOf(R.home.id);
+  const nh={...R.home,sh:{id,n:(doc.members||[]).length},me:(R.home.tenants||[]).some(t=>t.id===mine)?mine:old&&old.me&&(R.home.tenants||[]).some(t=>t.id===old.me)?old.me:null};hFloors(nh);
+  if(old)S.homes[S.homes.indexOf(old)]=nh;else S.homes.push(nh);
+  for(const k of SHK){const ids=new Set(R[k].map(x=>x.id));S[k]=[...R[k],...S[k].filter(x=>x.homeId!==nh.id&&!ids.has(x.id))]}
+  shSetBase(id,R);S.cur=nh.id;S.tab='home';S.ui.hsec='tareas';S.ov=[];save();freshMain=true;gVeil();render();
+  if(!nh.me)setTimeout(()=>shWho(nh.id),350);else toast('Ya estás en «'+nh.name+'»')}
+ catch(e){gVeil();toast(e.st===403||e.st===404?'Esta invitación ya no vale':navigator.onLine===false?'Sin conexión':'No se pudo entrar en el piso: inténtalo luego')}}
+function shWho(hid){const h=homeOf(hid);if(!h)return;const T=h.tenants||[];
+ const pick=tid=>{const x=homeOf(hid);if(!x)return;x.me=tid;save();shTouch();render();toast('¡Bienvenido a «'+x.name+'»!')};
+ sheet('¿Quién eres en «'+h.name+'»?',[...T.map(t=>({l:t.name,f:()=>pick(t.id)})),{l:'No estoy en la lista: añadirme',f:()=>ask('Tu nombre','Nombre',S.settings.name||'',v=>{v=(v||'').trim();const x=homeOf(hid);if(!v||!x)return;x.tenants=x.tenants||[];
+  const c=TCOL.find(c=>!x.tenants.some(t=>t.color===c))||TCOL[x.tenants.length%TCOL.length];const t={id:uid(),name:v,color:c};x.tenants.push(t);pick(t.id)})}],
+  `<p class="sm mute" style="margin:0 10px 10px;text-align:center">Así tu lista del día solo tendrá tus tareas y tus turnos.</p>`)}
+function shLeaveAsk(hid){const h=homeOf(hid);if(!h||!h.sh)return;
+ sheet('¿Salir de «'+h.name+'»?',[{l:'Salir y quedarme una copia',f:()=>shLeave(hid,false)},{l:'Salir y borrarlo de este móvil',dg:1,f:()=>shLeave(hid,true)}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tus compañeros siguen con el piso. ${(h.sh.n||1)<=1?'Eres el único que queda, así que el piso compartido se borra de la nube.':'Dejarás de ver sus cambios y ellos los tuyos.'}</p>`)}
+async function shLeave(hid,del){let h=homeOf(hid);if(!h||!h.sh)return;if(!await fbReady(''))return;const id=h.sh.id;gVeil('Saliendo del piso…');
+ try{const doc=await fsGet('homes/'+id);const W=[fsMine('removeAllFromArray',id)];
+  if(doc)W.unshift((doc.members||[]).length<=1&&(doc.members||[])[0]===FBS.uid?{delete:fsN('homes/'+id)}:{update:{name:fsN('homes/'+id),fields:{}},updateMask:{fieldPaths:[fsWho()]},updateTransforms:[fsArr('removeAllFromArray','members',[FBS.uid])]});
+  await fsCommit(W)}catch(e){shFail(e,'salir');return}
+ h=homeOf(hid);gVeil();if(h)delete h.sh;try{localStorage.removeItem(shBK(id))}catch(e){}
+ if(del){S.homes=S.homes.filter(x=>x.id!==hid);for(const k of SHK)S[k]=S[k].filter(x=>x.homeId!==hid);if(S.market&&S.market.homeId===hid)S.market=null;if(S.cur===hid)S.cur=S.homes[0]?S.homes[0].id:null}
+ S.ov=[];save();freshMain=true;render();toast(del?'Has salido del piso':'Has salido: te queda una copia en este móvil')}
+// Tarjeta de compartir dentro de «Editar hogar»
+function shCard(d){if(!d.student||d.isNew)return '';const n=shHomes().length;
+ if(d.sh)return `<div class="card shc"><div class="row" style="gap:12px"><span class="si shi">${I('users')}</span><div class="sp"><b>Compartido en Acougo</b><div class="xs mute">${(d.sh.n||1)>1?d.sh.n+' personas lo llevan desde su móvil':'De momento solo estás tú: invita a tus compañeros'}</div></div></div>
+  <button class="btn w" style="margin-top:12px" data-act="shInv" data-a="${d.id}">${I('share')} Invitar compañeros</button><button class="btn g w s" style="margin-top:8px" data-act="shOut" data-a="${d.id}">${I('out')} Salir del piso compartido</button></div>`;
+ return `<div class="card shc"><div class="row" style="gap:12px"><span class="si shi">${I('users')}</span><div class="sp"><b>Llevadlo entre todos</b><div class="xs mute">Cada compañero lo usa desde su móvil y todo se actualiza solo. Puedes estar en ${SHMAX} pisos compartidos (llevas ${n}).</div></div></div>
+  <button class="btn w" style="margin-top:12px" data-act="shShare" data-a="${d.id}" ${n>=SHMAX?'disabled':''}>${I('share')} Compartir piso</button></div>`}
+Object.assign(ACT,{
+ shShare(a){shShare(homeOf(a))},
+ shInv(a){shInvite(a)},
+ shOut(a){shLeaveAsk(a)}
+});
+
 /* ============ arranque ============ */
 S.ui.hsec='tareas';S.ui.ssec='home';
 if(S.cur&&!homeOf(S.cur))S.cur=S.homes[0]?S.homes[0].id:null;
+const shHash=()=>{const m=location.hash.match(/^#unir=([A-Za-z0-9]{10,40})$/);if(!m)return false;try{localStorage.setItem('acg.pend','join:'+m[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search);return true};shHash();
+window.addEventListener('hashchange',()=>{if(shHash()&&S.settings.onb)shResume()});
 const gR=gReturn();
 render();
-const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('vida.forceOnb')))setTimeout(onbStart,300);else if(needDay())setTimeout(dayAsk,600)};
+const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('vida.forceOnb')))setTimeout(onbStart,300);else if(shPend())setTimeout(()=>{if(!shResume()&&needDay())dayAsk()},600);else if(needDay())setTimeout(dayAsk,600);if(shHomes().length)setTimeout(shSync,1200)};
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}

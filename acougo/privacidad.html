@@ -18,22 +18,27 @@ ul{padding-left:20px}footer{margin-top:40px;font-size:14px;color:var(--mute);bor
 <title>Política de privacidad · Acougo</title></head><body><main>
 <div class="hd"><img src="icons/icon-180.png" alt=""><div><b>Acougo</b><span>Política de privacidad</span></div></div>
 <h1>Política de privacidad</h1><p class="mute">Última actualización: 17 de diciembre de 2026</p>
-<p>Acougo es una aplicación web que se usa desde el navegador o instalada en la pantalla de inicio. Esta página explica qué datos usa y dónde se guardan. En resumen: <b>tus datos son tuyos y no pasan por ningún servidor de Acougo.</b></p>
+<p>Acougo es una aplicación web que se usa desde el navegador o instalada en la pantalla de inicio. Esta página explica qué datos usa y dónde se guardan. En resumen: <b>tus datos son tuyos y se quedan en tu dispositivo</b>, salvo lo que tú decidas guardar en tu Google Drive o compartir con tus compañeros de piso.</p>
 <h2>1. Datos que guardas en la app</h2>
-<p>Lo que apuntas en Acougo (hogares, tareas, lista de la compra, stock, alimentos, entrenamientos, carreras, medidas, ajustes y datos de perfil como nombre, fecha de nacimiento, sexo o peso) se guarda únicamente en el almacenamiento local de tu dispositivo. Acougo no tiene servidores propios ni base de datos, y su autor no puede ver esta información.</p>
+<p>Lo que apuntas en Acougo (hogares, tareas, lista de la compra, stock, alimentos, entrenamientos, carreras, medidas, ajustes y datos de perfil como nombre, fecha de nacimiento, sexo o peso) se guarda en el almacenamiento local de tu dispositivo. La única excepción son los pisos que tú decidas compartir (punto 3).</p>
 <h2>2. Inicio de sesión con Google (opcional)</h2>
 <p>Si eliges «Continuar con Google», Acougo pide permiso a Google para:</p>
 <ul><li><b>Tu nombre, correo y foto de perfil</b> (permisos <code>openid</code>, <code>email</code> y <code>profile</code>): solo para mostrarte en la app con qué cuenta estás conectado.</li>
 <li><b>La carpeta de datos de la app en tu Google Drive</b> (permiso <code>drive.appdata</code>): para guardar ahí una copia de tus datos de Acougo y recuperarla en otro dispositivo. Es una carpeta oculta y privada de la app: Acougo no puede ver, leer ni modificar ningún otro archivo de tu Drive.</li></ul>
 <p>La comunicación se hace directamente entre tu dispositivo y Google. El acceso que da Google caduca a la hora y se guarda solo en tu dispositivo. Los datos no se envían a Acougo, no se venden, no se comparten con terceros, no se usan para publicidad ni para entrenar modelos de inteligencia artificial.</p>
 <p>El uso que hace Acougo de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
-<h2>3. Cómo borrar tus datos o quitar el acceso</h2>
-<ul><li>En la app: <i>Perfil › Google › Cerrar sesión</i> deja de sincronizar, y <i>Perfil › Borrar todo</i> elimina los datos del dispositivo.</li>
+<h2>3. Pisos compartidos (opcional)</h2>
+<p>Si compartes un piso o entras en uno con un enlace de invitación, los datos <b>de ese piso</b> (nombre, estancias, compañeros y sus nombres, tareas, turnos, historial de tareas hechas, lista de la compra, stock, alimentos y cuentas del piso) se guardan en <b>Google Firebase</b> (Cloud Firestore, servidores en Madrid) para que todos los miembros los vean igual desde su móvil. Los datos de Salud y de tus otros hogares no se comparten nunca.</p>
+<ul><li>Para saber quién eres, Firebase Authentication crea una cuenta con tu identidad de Google (identificador, nombre, correo y foto). El autor de la app, como administrador del proyecto de Firebase, puede ver la lista de cuentas y los datos de los pisos compartidos; no los usa para nada más que para que la función funcione.</li>
+<li>Solo los miembros de un piso pueden leerlo y cambiarlo. Cada persona puede estar como máximo en 2 pisos compartidos.</li>
+<li>Al salir de un piso dejas de tener acceso; si eres el último miembro, el piso se borra de Firebase. Si quieres que se borre tu cuenta de Firebase, pídelo en la dirección de contacto del final.</li></ul>
+<h2>4. Cómo borrar tus datos o quitar el acceso</h2>
+<ul><li>En la app: <i>Perfil › Google › Cerrar sesión</i> deja de sincronizar, <i>Editar hogar › Salir del piso compartido</i> te saca de un piso, y <i>Perfil › Borrar todo</i> elimina los datos del dispositivo.</li>
 <li>En Google: puedes quitar el acceso de Acougo en <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>. Para borrar la copia guardada en Drive, abre Google Drive en el ordenador, ve a <i>Configuración › Gestionar aplicaciones</i>, busca Acougo y elige <i>Eliminar datos de aplicaciones ocultas</i>.</li></ul>
-<h2>4. Otros servicios</h2>
+<h2>5. Otros servicios</h2>
 <p>La app se aloja en GitHub Pages (GitHub, Inc.), que puede registrar datos técnicos de las visitas como la dirección IP, según su propia política de privacidad. Acougo no usa cookies de seguimiento, analítica ni publicidad. Si usas las opciones de enviar datos a Claude, eso solo ocurre cuando tú lo pides y lo envías tú.</p>
-<h2>5. Menores</h2><p>Acougo no está dirigida a menores de 14 años.</p>
-<h2>6. Cambios y contacto</h2>
+<h2>6. Menores</h2><p>Acougo no está dirigida a menores de 14 años.</p>
+<h2>7. Cambios y contacto</h2>
 <p>Si esta política cambia, se actualizará en esta página con su nueva fecha. Para cualquier pregunta, escribe en <a href="https://github.com/hugoforfer/Forza/issues">github.com/hugoforfer/Forza/issues</a>.</p>
 <footer><a href="inicio.html">Acougo</a> · <a href="./">Abrir la app</a></footer>
 </main></body></html>
