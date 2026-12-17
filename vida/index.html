@@ -674,15 +674,18 @@ const SECTXT={mente:'Aquí irá todo lo de Mente.',armario:'Aquí irá tu armari
 const secHead=(t,x='')=>`<div class="shd"><h2 class="sp">${t}</h2>${x}</div>`;
 const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo">${I(i)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${SECTXT[k]} De momento está en blanco.</p>${k==='perfil'?`<button class="btn g" data-act="settings" style="margin-top:18px">${I('gear')} Ajustes de la app</button>`:''}</div>`;
 function tareasView(){const h=H();
- const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas',`<button class="ib" data-act="cal" aria-label="Calendario">${I('cal')}</button><button class="ib" data-act="tNew" aria-label="Nueva tarea">${I('plus')}</button>`);
+ const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas');
  const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Vida en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
  if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso de estudiantes y quién vive en él. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
- return head+`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}<button class="chip add" data-act="homes">${I('gear')}Hogares</button></div>`
- +inst+planCard()+tasksCard(h)+tenantsCard(h)+shopCard(h)+stockCard(h)+calCard(h)}
+ return head+homeChips(h)+inst+planCard()+tasksCard(h)+tenantsCard(h)+calCard(h)}
+const homeChips=h=>`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}<button class="chip add" data-act="homes">${I('gear')}Hogares</button></div>`;
+function homeSec(t,ic,txt,card){const h=H();
+ if(!h)return secHead(t)+`<div class="hero"><div class="oblogo">${I(ic)}</div><h2>Primero, tu casa</h2><p class="mute" style="margin:8px 0 16px">${txt}</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
+ return secHead(t)+homeChips(h)+card(h)}
 const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[2];
  const head=`<div class="top htop"><h1 class="sp">Hogar</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
- return head+(sec[0]==='tareas'?tareasView():secBlank(sec))},
+ return head+(sec[0]==='tareas'?tareasView():sec[0]==='mente'?homeSec('Mente','brain','La lista de la compra va por hogares: crea uno y empieza a apuntar lo que hace falta.',shopCard):sec[0]==='sumi'?homeSec('Suministros','bulb','El stock va por hogares: crea uno y apunta los productos que tienes en casa.',stockCard):secBlank(sec))},
 salud:()=>soon('Salud','heart','Aquí irá todo lo de tu salud. De momento está en blanco.'),
 prod:()=>soon('Productividad','bolt','Aquí irá tu productividad. De momento está en blanco.'),
 ges:()=>soon('Gestión','brief','Aquí irá la gestión. De momento está en blanco.')};
