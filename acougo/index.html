@@ -481,6 +481,14 @@ body{min-height:calc(100vh + env(safe-area-inset-bottom) + 1px);min-height:calc(
 #tabs .lens{width:calc(100% / var(--n,5))!important}
 #tabs button{min-width:0;overflow:hidden}
 #tabs .tgh{position:absolute;top:0;bottom:0;pointer-events:none;z-index:2}
+/* scroll: el gesto nunca se escapa a la página de fondo (en iOS eso deja la pantalla "pillada") */
+.lb,#sh .p{overscroll-behavior:contain}
+.lb>.in{min-height:calc(100% + 1px)}
+.layer,#sh,#tabs{touch-action:none}
+#salf.gone{pointer-events:none!important}
+/* respuesta al toque en tarjetas que no la tenían */
+.pr,.fover,.mkb,.byc,.svown{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s}
+.pr:active,.fover:active,.mkb:active,.byc:active,.svown:active{transform:scale(.97);transition-duration:.12s}
 </style>
 </head>
 <body>
@@ -766,7 +774,7 @@ const vgFix=()=>{let g=0;if(navigator.standalone===true&&matchMedia('(orientatio
 addEventListener('resize',vgFix);addEventListener('orientationchange',()=>setTimeout(vgFix,300));document.addEventListener('visibilitychange',()=>setTimeout(vgFix,200));[0,300,1000].forEach(t=>setTimeout(vgFix,t));
 const tabOff=k=>k!=='perfil'&&!!((S.settings||{}).tabsOff||{})[k];let tabsPrev=null;
 const TABS=[['home','Hogar','home'],['salud','Salud','heart'],['perfil','Perfil','user'],['prod','Productividad','bolt'],['ges','Gestión','brief']];
-let tabsBuilt=false,curTab=null;
+let tabsBuilt=false,curTab=null,tabTap=0;
 // Solo están en la barra los botones de las secciones encendidas. Al cambiar, se rehacen y se animan con transform (iOS no repinta bien la barra de cristal si cambia el ancho poco a poco).
 const tabBtn=([k,l,i])=>{const b=document.createElement('button');b.dataset.act='tab';b.dataset.a=k;b.innerHTML=I(i)+'<span>'+l+'</span>';return b};
 function renderTabs(){const t=$('#tabs');const V=TABS.filter(x=>!tabOff(x[0])),offK=TABS.filter(x=>tabOff(x[0])).map(x=>x[0]).join();
@@ -797,7 +805,7 @@ function tabDrag(t){const inn=t.querySelector('.in'),lens=inn.querySelector('.le
  inn.addEventListener('pointermove',e=>{if(!d)return;if(!d.moved){if(Math.abs(e.clientX-d.x0)<7)return;d.moved=true;try{inn.setPointerCapture(d.id)}catch(_){}lens.classList.add('drag');lens.getAnimations().forEach(a=>a.cancel());raf=requestAnimationFrame(frame)}
   const {w,max}=geo(d.r);d.tx=Math.max(-8,Math.min(max+8,e.clientX-d.r.left-w/2))});
  const end=e=>{if(!d)return;const q=d;d=null;cancelAnimationFrame(raf);lens.getAnimations().forEach(a=>a.cancel());
-  if(!q.moved){return}vis().forEach(b=>b.classList.remove('hov'));lens.classList.remove('drag');
+  if(!q.moved){if(e.type==='pointerup'){const V=vis(),i=Math.floor((e.clientX-q.r.left)/(q.r.width/V.length)),b=V[i];if(b&&e.clientY>=q.r.top-8&&e.clientY<=q.r.bottom+8){tabTap=Date.now();ACT.tab(b.dataset.a)}}return}vis().forEach(b=>b.classList.remove('hov'));lens.classList.remove('drag');
   const {w}=geo(q.r);const V=vis(),i=Math.max(0,Math.min(V.length-1,Math.round(q.p/w)));const st=Math.min(.42,Math.abs(q.v)*.045);
   const from=`translateX(${q.p}px) scale(${(1.2+st).toFixed(3)},${(1.12-st*.5).toFixed(3)})`,to=`translateX(${i*100}%)`;curTab=i;const k=V[i].dataset.a;
   ACT.tab(k);lens.style.transform=to;
@@ -827,12 +835,12 @@ let mainLast=null;function render(){applyPal();if(tabOff(S.tab)){S.tab='perfil';
    const fi=sh.querySelector('#shIn');if(fi)setTimeout(()=>fi.focus(),350)}
   else{const p=sh.firstChild;sh.classList.remove('dim');anim(p,[{transform:'none'},{transform:'translateY(110%)'}],{duration:300,easing:OUT}).then(()=>{if(!S.sheet){sh.classList.remove('open');sh.innerHTML=''}})}}
  navTitle();renderMini()}
-let salEl=null,salPop=false,salHide=0;const SAL=()=>{try{return salEl&&salEl.contentWindow&&salEl.contentWindow.SAL||null}catch(e){return null}};
+let salEl=null,salPop=false,salHide=0,salBye=false,salSoon=0;const SAL=()=>{try{return salEl&&salEl.contentWindow&&salEl.contentWindow.SAL||null}catch(e){return null}};
 function salMake(){if(salEl)return;const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(pr);const cs=getComputedStyle(pr);const st=Math.round(parseFloat(cs.paddingTop)||0),sb=Math.round(parseFloat(cs.paddingBottom)||0);pr.remove();
  salEl=document.createElement('iframe');salEl.id='salf';salEl.title='Salud';salEl.src='salud/?embed=1&st='+st+'&sb='+sb;document.body.insertBefore(salEl,$('#tabs'))}
 function salFrame(){const on=(S.tab==='salud'&&ssec()!=='mente')||salPop;
- if(on||S.tab==='perfil')salMake();
- if(salEl){const was=salEl.classList.contains('on');salEl.classList.toggle('on',on);salEl.classList.toggle('pop',salPop);document.body.classList.toggle('salon',on&&!salPop);if(on&&!was&&!salPop)anim(salEl,[{opacity:0},{opacity:1}],{duration:260});if(!on)document.body.classList.remove('fzov')}}
+ if(on)salMake();else if(S.tab==='perfil'&&!salEl&&!salSoon)salSoon=setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:1200}),400);
+ if(salEl){const was=salEl.classList.contains('on');salEl.classList.toggle('on',on);salEl.classList.toggle('pop',salPop);salEl.classList.toggle('gone',salPop&&salBye);document.body.classList.toggle('salon',on&&!salPop);if(on&&!was&&!salPop)anim(salEl,[{opacity:0},{opacity:1}],{duration:260});if(!on)document.body.classList.remove('fzov')}}
 function salSync(){const A=SAL();if(!A)return;salPend();const a=A.st(),st=S.settings;if(!st.name&&a.name){st.name=a.name;save()}
  for(const k of ['name','theme'])if((a[k]||'')!==(st[k]||''))A.set(k,st[k]||(k==='theme'?'auto':''));render()}
 function salSet(k,v){const A=SAL();if(A)A.set(k,v)}
@@ -844,7 +852,7 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.f
  if(m.go==='perfil'){ACT.tab('perfil');return}
  if(m.tab&&S.tab==='salud'&&!salPop&&SSECS.some(x=>x[0]===m.tab)&&m.tab!==S.ui.ssec){S.ui.ssec=m.tab;save();navTitle()}
  clearTimeout(salHide);
- if(salPop&&!m.ov){document.body.classList.remove('fzov');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render();renderMini()},330);return}
+ if(salPop&&!m.ov){document.body.classList.remove('fzov');salBye=true;if(salEl)salEl.classList.add('gone');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render();renderMini()},330);return}
  document.body.classList.toggle('fzov',!!m.ov&&(S.tab==='salud'||salPop));renderMini()});
 const salHead=()=>`<div class="top htop"><h1>Mente</h1>${(()=>{const A=SAL();return A&&A.lvHTML?A.lvHTML():''})()}<span class="sp"></span><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
 const PFS=[['dat','Datos personales','user','var(--acc)'],['pers','Personalización','gear','linear-gradient(135deg,var(--acc),var(--grn,#34C759))'],['hog','Hogar','home','#FF9500'],['sal','Salud','heart','#FF3B30'],['prod','Productividad','bolt','#0A84FF'],['ges','Gestión','brief','#AF52DE'],['datos','Tus datos','download','#636366']];
@@ -895,7 +903,7 @@ function pfBody(k){const st=S.settings,A=SAL(),a=A?A.st():{},lw=A?A.lastW():null
  <div class="row" style="gap:8px"><button class="btn g s sp" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g s sp" data-act="bkIn">${I('upload')} Restaurar</button></div></div>
  <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo lo de Hogar</button>`;
  return ''}
-function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'?(SECS.find(x=>x[0]===S.ui.hsec)||SECS[1]):S.tab==='salud'&&SSECS.find(x=>x[0]===ssec());n.firstChild.textContent=t[1]+(sc?' · '+sc[1]:'')}
+function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'?(SECS.find(x=>x[0]===S.ui.hsec)||SECS[1]):S.tab==='salud'&&SSECS.find(x=>x[0]===ssec());n.firstChild.textContent=S.tab==='perfil'?'Hola'+(S.settings.name?', '+S.settings.name:''):t[1]+(sc?' · '+sc[1]:'')}
 
 function layerHead(title,left,right){return `<div class="lh"><div class="in">${left}<h3>${esc(title)}</h3>${right||''}</div></div>`}
 function sheet(title,items,html){S.sheet={title,items,html};render()}
@@ -1371,7 +1379,7 @@ function furnAsk(room,after){const arts=['el','la','los','las'];S.fArt='el';
  ask('Nuevo mueble · '+roomName(room),'cajones, mueble de la tele…','',v=>{v=v.trim().replace(/^(el|la|los|las)\s+/i,m=>{S.fArt=m.trim().toLowerCase();return ''});if(!v)return;const f={id:uid(),art:S.fArt,name:low1(v)};room.furn=room.furn||[];room.furn.push(f);after&&after(f)},
   `<div class="seg" style="margin-bottom:10px">${arts.map(a=>`<button class="${a==='el'?'on':''}" data-act="fArt" data-a="${a}">${a}</button>`).join('')}</div>`)}
 const ACT={
-tab(a){if(tabOff(a))return;if(a!==S.tab)freshMain=true;if(a==='home'&&S.ui.hsec!=='tareas'){S.ui.hsec='tareas';freshMain=true;save()}if(a==='salud'){if(S.ui.ssec!=='home'){S.ui.ssec='home';freshMain=true;save()}const A=SAL();if(A)A.tab('home')}S.tab=a;S.ov=[];render();scrollTo(0,0)},
+tab(a,t){if(tabOff(a))return;if(t&&t.closest&&t.closest('#tabs')&&Date.now()-tabTap<600)return;if(a!==S.tab)freshMain=true;if(a==='home'&&S.ui.hsec!=='tareas'){S.ui.hsec='tareas';freshMain=true;save()}if(a==='salud'){if(S.ui.ssec!=='home'){S.ui.ssec='home';freshMain=true;save()}const A=SAL();if(A)A.tab('home')}S.tab=a;S.ov=[];render();scrollTo(0,0)},
 back(){pop()},
 fold(a){S.ui[a]=!S.ui[a];save();render()},
 hSec(a){if(S.ui.hsec===a&&a)return;S.ui.hsec=a;save();freshMain=true;render();scrollTo(0,0)},
@@ -1379,7 +1387,7 @@ hideInstall(){S.ui.noInstall=true;save();render()},
 settings(){ACT.tab('perfil')},
 sSec(a){const k=SSECS.some(x=>x[0]===a)?a:'home';const was=ssec();S.ui.ssec=k;save();if(k!=='mente'){const A=SAL();if(A)A.tab(k)}if(was==='mente'||k==='mente'){freshMain=true;render();scrollTo(0,0)}else render()},
 salSt(a){const i=a.indexOf(':');salSet(a.slice(0,i),a.slice(i+1));render()},
-salOpen(a){const A=SAL();if(!A)return;salPop=true;clearTimeout(salHide);salFrame();A.open(a||'prof');document.body.classList.add('fzov')},
+salOpen(a){const A=SAL();if(!A)return;salPop=true;salBye=false;clearTimeout(salHide);salFrame();A.open(a||'prof');document.body.classList.add('fzov')},
 hSel(a){S.cur=a;save();freshMain=true;render()},
 homes(){push({k:'homes'})},
 pfOpen(a){push({k:'pf',s:a})},
@@ -1580,6 +1588,8 @@ const buyers=h=>[...(h.tenants||[])].sort((a,b)=>(b.id===h.me)-(a.id===h.me));
 function reviewProd(p,v){p.qty=v;(p.ev=p.ev||[]).push({d:nowISO(),t:'r',q:v});p.pend=false;if(p.mode==='dias')p.next=addDays(today(),p.every||7);
  if(stOf(p)!=='ok'&&p.auto!==false)return addShop(homeOf(p.homeId),p.name,needQty(p),p.id);return false}
 function calAddOn(dt){const h=H();sheet('¿Qué estancia se limpió entera?',h.rooms.map(r=>({l:roomName(r),f:()=>{const l={id:uid(),homeId:h.id,date:dt===today()?nowISO():(()=>{const x=parseDay(dt);x.setHours(12);return x.toISOString()})(),act:'limpiar',roomId:r.id,furnId:null,mins:0,taskId:null,who:h.student?h.me||null:null,txt:'Limpiar '+roomPh(r),full:true,manual:true};S.log.unshift(l);save();toast('Apuntado en el calendario')}})))}
+// iOS solo pinta el estado :active (el botón que se hunde al tocar) si hay alguien escuchando touchstart
+document.addEventListener('touchstart',()=>{},{passive:true});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.a??'',t)}});
 $('#sh').addEventListener('click',e=>{if(e.target.id==='sh'){S.sheet=null;render()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.dataset&&t.dataset.enter){e.preventDefault();ACT[t.dataset.enter]()}});
