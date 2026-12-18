@@ -474,13 +474,13 @@ body{min-height:calc(100vh + env(safe-area-inset-bottom) + 1px);min-height:calc(
 .svown .i{width:18px;height:18px;color:var(--acc);flex:none}.svown .xs{color:var(--acc);font-weight:600}
 .svinfo{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:0 0 12px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge)}
 .svinfo .i{width:20px;height:20px;color:var(--acc);flex:none}
-#tabs .in{display:flex!important}
-#tabs button{flex:1 1 0;min-width:0;overflow:hidden;transition:flex-grow .6s cubic-bezier(.34,1.3,.5,1),opacity .35s,transform .45s cubic-bezier(.34,1.56,.64,1),background .2s,color .2s}
-#tabs button.off{flex-grow:0;opacity:0;transform:scale(.3);pointer-events:none}
 #tabs button span{white-space:nowrap}
-#tabs .lens{width:calc(100% / var(--n,5))!important;transition:width .6s cubic-bezier(.34,1.3,.5,1)}
 .setc .sh .tbsw{margin-left:auto}
 .setc .pr{transition:opacity .3s}.tboff .pr{opacity:.45}.tboff .si{filter:grayscale(1);opacity:.6;transition:filter .3s,opacity .3s}
+#tabs .in{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))!important}
+#tabs .lens{width:calc(100% / var(--n,5))!important}
+#tabs button{min-width:0;overflow:hidden}
+#tabs .tgh{position:absolute;top:0;bottom:0;pointer-events:none;z-index:2}
 </style>
 </head>
 <body>
@@ -767,20 +767,28 @@ addEventListener('resize',vgFix);addEventListener('orientationchange',()=>setTim
 const tabOff=k=>k!=='perfil'&&!!((S.settings||{}).tabsOff||{})[k];let tabsPrev=null;
 const TABS=[['home','Hogar','home'],['salud','Salud','heart'],['perfil','Perfil','user'],['prod','Productividad','bolt'],['ges','Gestión','brief']];
 let tabsBuilt=false,curTab=null;
-function renderTabs(){const t=$('#tabs');if(!tabsBuilt){t.innerHTML='<div class="in"><span class="lens"></span>'+TABS.map(([k,l,i])=>`<button data-act="tab" data-a="${k}">${I(i)}<span>${l}</span></button>`).join('')+'</div>';tabsBuilt=true;tabDrag(t)}
- const all=[...t.querySelectorAll('button')];all.forEach(b=>b.classList.toggle('off',tabOff(b.dataset.a)));const btns=all.filter(b=>!b.classList.contains('off'));t.style.setProperty('--n',btns.length);
- const offK=all.filter(b=>b.classList.contains('off')).map(b=>b.dataset.a).join();const chg=tabsPrev!==null&&tabsPrev!==offK;
- if(chg){const was=tabsPrev.split(',');all.forEach(b=>{if(!b.classList.contains('off')&&was.includes(b.dataset.a))anim(b,[{transform:'scale(.2)',opacity:0},{transform:'scale(1.25)',opacity:1,offset:.55},{transform:'scale(.92)',offset:.8},{transform:'scale(1)'}],{duration:650,easing:'ease-out'})});
+// Solo están en la barra los botones de las secciones encendidas. Al cambiar, se rehacen y se animan con transform (iOS no repinta bien la barra de cristal si cambia el ancho poco a poco).
+const tabBtn=([k,l,i])=>{const b=document.createElement('button');b.dataset.act='tab';b.dataset.a=k;b.innerHTML=I(i)+'<span>'+l+'</span>';return b};
+function renderTabs(){const t=$('#tabs');const V=TABS.filter(x=>!tabOff(x[0])),offK=TABS.filter(x=>tabOff(x[0])).map(x=>x[0]).join();
+ if(!tabsBuilt){t.innerHTML='<div class="in"><span class="lens"></span></div>';V.forEach(x=>t.firstChild.appendChild(tabBtn(x)));t.style.setProperty('--n',V.length);tabsBuilt=true;tabDrag(t)}
+ const chg=tabsPrev!==null&&tabsPrev!==offK;
+ if(chg){const inn=t.firstChild,ir=inn.getBoundingClientRect(),old={};const olds=[...inn.querySelectorAll('button')];olds.forEach(b=>old[b.dataset.a]=b.getBoundingClientRect());
+  olds.forEach(b=>b.remove());inn.querySelectorAll('.tgh').forEach(g=>g.remove());V.forEach(x=>inn.appendChild(tabBtn(x)));t.style.setProperty('--n',V.length);
+  olds.forEach(b=>{if(V.some(x=>x[0]===b.dataset.a))return;const r=old[b.dataset.a];b.className='tgh';b.removeAttribute('data-act');b.style.cssText=`left:${r.left-ir.left}px;width:${r.width}px`;inn.appendChild(b);
+   anim(b,[{transform:'scale(1)',opacity:1},{transform:'scale(1.15)',opacity:.9,offset:.25},{transform:'scale(.2)',opacity:0}],{duration:420,easing:'ease-in',fill:'forwards'}).then(()=>b.remove())});
+  inn.querySelectorAll('button[data-act]').forEach(b=>{const r=b.getBoundingClientRect(),o=old[b.dataset.a];
+   if(o)anim(b,[{transform:`translateX(${o.left-r.left}px)`},{transform:'translateX(-3px)',offset:.7},{transform:'none'}],{duration:560,easing:'cubic-bezier(.3,.8,.3,1)'});
+   else anim(b,[{transform:'scale(.2)',opacity:0},{transform:'scale(1.25)',opacity:1,offset:.55},{transform:'scale(.92)',offset:.8},{transform:'scale(1)'}],{duration:650,easing:'ease-out'})});
   anim(t,[{transform:'scale(1)'},{transform:'scale(1.045,.94)',offset:.3},{transform:'scale(.985,1.02)',offset:.65},{transform:'scale(1)'}],{duration:620,easing:'cubic-bezier(.3,.7,.2,1)'})}
- tabsPrev=offK;const idx=Math.max(0,btns.findIndex(b=>b.dataset.a===S.tab));document.body.dataset.tab=S.tab;document.documentElement.dataset.tab=S.tab;vgFix();
+ tabsPrev=offK;const btns=[...t.querySelectorAll('button[data-act]')];const idx=Math.max(0,btns.findIndex(b=>b.dataset.a===S.tab));document.body.dataset.tab=S.tab;document.documentElement.dataset.tab=S.tab;vgFix();
  btns.forEach((b,i)=>b.classList.toggle('on',i===idx));
  const lens=t.querySelector('.lens');const to=`translateX(${idx*100}%)`;
  if(chg){lens.getAnimations().forEach(a=>a.cancel());lens.style.transform=`translateX(${idx*100}%)`;anim(lens,[{opacity:0,transform:`translateX(${idx*100}%) scale(.6)`},{opacity:1,transform:`translateX(${idx*100}%) scale(1.12,.92)`,offset:.6},{opacity:1,transform:`translateX(${idx*100}%) scale(1)`}],{duration:560,delay:180,easing:'ease-out',fill:'backwards'})}
  else if(curTab!==null&&curTab!==idx){const dir=idx>curTab?1:-1,far=Math.min(1,Math.abs(idx-curTab)/3);lens.classList.add('fly');setTimeout(()=>lens.classList.remove('fly'),520);anim(lens,[{transform:`translateX(${curTab*100}%) scale(1)`},{transform:`translateX(${curTab*100+dir*12}%) scale(1.12,1.06)`,offset:.12},{transform:`translateX(${(curTab+idx)*50}%) scale(${1.3+.15*far},${.84-.06*far})`,offset:.45},{transform:`translateX(${idx*100+dir*4}%) scale(.9,1.1)`,offset:.72},{transform:to+' scale(1.04,.97)',offset:.86},{transform:to+' scale(1)'}],{duration:680,easing:'cubic-bezier(.3,.7,.2,1)'});
   anim(btns[idx].querySelector('svg'),[{transform:'scale(1)'},{transform:'scale(.7)',offset:.3},{transform:'scale(1.18)',offset:.7},{transform:'scale(1)'}],{duration:480,easing:'ease-out'})}
  lens.style.transform=to;curTab=idx}
-function tabDrag(t){const inn=t.querySelector('.in'),lens=inn.querySelector('.lens');const btns=[...inn.querySelectorAll('button')];let d=null,raf=0;
- const vis=()=>btns.filter(b=>!b.classList.contains('off'));const geo=r=>{const w=r.width/vis().length;return {w,max:r.width-w}};
+function tabDrag(t){const inn=t.querySelector('.in'),lens=inn.querySelector('.lens');let d=null,raf=0;
+ const vis=()=>[...inn.querySelectorAll('button[data-act]')];const geo=r=>{const w=r.width/vis().length;return {w,max:r.width-w}};
  const frame=()=>{if(!d)return;const {w}=geo(d.r);const k=.32;const prev=d.p;d.p+=(d.tx-d.p)*k;const v=d.p-prev;d.v=d.v*.6+v*.4;
   const st=Math.min(.42,Math.abs(d.v)*.045),sx=1.2+st,sy=1.12-st*.5;lens.style.transform=`translateX(${d.p}px) scale(${sx.toFixed(3)},${sy.toFixed(3)})`;
   const i=Math.round(d.p/w);if(i!==d.i){d.i=i;vis().forEach((b,k)=>b.classList.toggle('hov',k===i))}raf=requestAnimationFrame(frame)};
@@ -789,7 +797,7 @@ function tabDrag(t){const inn=t.querySelector('.in'),lens=inn.querySelector('.le
  inn.addEventListener('pointermove',e=>{if(!d)return;if(!d.moved){if(Math.abs(e.clientX-d.x0)<7)return;d.moved=true;try{inn.setPointerCapture(d.id)}catch(_){}lens.classList.add('drag');lens.getAnimations().forEach(a=>a.cancel());raf=requestAnimationFrame(frame)}
   const {w,max}=geo(d.r);d.tx=Math.max(-8,Math.min(max+8,e.clientX-d.r.left-w/2))});
  const end=e=>{if(!d)return;const q=d;d=null;cancelAnimationFrame(raf);lens.getAnimations().forEach(a=>a.cancel());
-  if(!q.moved){return}btns.forEach(b=>b.classList.remove('hov'));lens.classList.remove('drag');
+  if(!q.moved){return}vis().forEach(b=>b.classList.remove('hov'));lens.classList.remove('drag');
   const {w}=geo(q.r);const V=vis(),i=Math.max(0,Math.min(V.length-1,Math.round(q.p/w)));const st=Math.min(.42,Math.abs(q.v)*.045);
   const from=`translateX(${q.p}px) scale(${(1.2+st).toFixed(3)},${(1.12-st*.5).toFixed(3)})`,to=`translateX(${i*100}%)`;curTab=i;const k=V[i].dataset.a;
   ACT.tab(k);lens.style.transform=to;
@@ -1586,7 +1594,7 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
  if(f.startsWith('ob:')){top().d[f.slice(3)]=v;if(f==='ob:birth'){const o=top(),el=document.querySelector('.layer:last-child .obp p.sm');if(el&&o.d.birth){const b=parseDay(o.d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;el.textContent=y>=0?y+' años':''}}if(f==='ob:name'){const b=document.querySelector('.layer:last-child .obf .btn');if(b)b.disabled=!v.trim()}return}
  if(f==='s:name'){S.settings.name=v.trim();save();clearTimeout(salNT);salNT=setTimeout(()=>salSet('name',S.settings.name),300);return}});let salNT=0;
 document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!f)return;const o=top();
- if(f.startsWith('tab:')){const k=f.slice(4),n=TABS.find(x=>x[0]===k);S.settings.tabsOff={...(S.settings.tabsOff||{}),[k]:!t.checked};save();setTimeout(render,120);toast(t.checked?n[1]+' vuelve a la barra':n[1]+' fuera de la barra');return}
+ if(f.startsWith('tab:')){const k=f.slice(4),n=TABS.find(x=>x[0]===k);S.settings.tabsOff={...(S.settings.tabsOff||{}),[k]:!t.checked};save();setTimeout(render,120);renderTabs();toast(t.checked?n[1]+' vuelve a la barra':n[1]+' fuera de la barra');return}
  if(f==='dc:student'){o.d.student=t.checked;render();return}
  if(f==='ro:on'){o.d.on=t.checked;render();return}
  if(f==='t-relay'){o.d.relay=t.checked;return}
