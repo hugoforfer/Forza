@@ -998,7 +998,7 @@ function tenantsCard(h){if(!h.student)return '';const T=h.tenants||[];
 /* ============ vistas ============ */
 const soon=(t,ic,txt)=>`<div class="top"><h1 class="sp">${t}</h1></div><div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${txt}</p></div>`;
 const SECS=[['armario','Armario','hanger'],['tareas','Tareas','broom'],['stock','Stock','box']];
-const SSECS=[['mente','Mente','brain'],['home','Inicio','home'],['train','Gym y correr','lift'],['prog','Progreso','chart']];
+const SSECS=[['mente','Mente','brain'],['home','Inicio','home'],['train','Gym y correr','lift']];
 const ssec=()=>SSECS.some(x=>x[0]===S.ui.ssec)?S.ui.ssec:'home';
 const SECTXT={mente:'Aquí irá todo lo de tu salud mental.',armario:'Aquí irá tu armario: la ropa y lo que tienes en él.'};
 const secHead=()=>'';

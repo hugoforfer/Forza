@@ -139,7 +139,7 @@ textarea.f{min-height:80px;resize:vertical}
 label.fl,div.fl{display:block;margin:14px 0 6px;font-size:13px;color:var(--mute);padding-left:4px}
 .top{display:flex;align-items:center;gap:8px;padding:10px 0 12px}
 #tabs{position:fixed;left:12px;right:12px;bottom:calc(10px + var(--sab,env(safe-area-inset-bottom)));z-index:30;border-radius:34px;max-width:560px;margin:0 auto;padding:6px}
-#tabs .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+#tabs .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
 #tabs button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;font-size:11px;font-weight:600;color:var(--ink);position:relative;border-radius:26px}
 #tabs button.on{color:var(--acc);background:var(--soft)}
 .dot{position:absolute;top:5px;left:calc(50% + 8px);width:9px;height:9px;border-radius:50%;background:var(--fail)}
@@ -388,6 +388,7 @@ html.emb .gtools{margin:-10px 0 6px;gap:6px;min-height:0;padding-top:0;padding-b
 .lb>.in{min-height:calc(100% + 1px)}
 .layer,#sh,#tabs{touch-action:none}
 html.emb{overscroll-behavior-y:contain}html.emb body{min-height:calc(100vh + 1px)}
+.lvsec{font-size:22px;margin:26px 4px 10px}
 </style>
 </head>
 <body>
@@ -1386,7 +1387,7 @@ function enterFx(root,stagger){if(RM||!root)return;
  root.querySelectorAll('.trophy svg').forEach((b,i)=>anim(b,[{transform:'scale(0) rotate(-30deg)'},{transform:'none'}],{duration:650,delay:300+i*90,easing:BNC,fill:'backwards'}));
  root.querySelectorAll('[data-count]').forEach(countUp);
  root.querySelectorAll('svg[data-chart]').forEach(s=>s.dataset.anim='1')}
-const TABS=[['home','Inicio','home'],['train','Gym','lift'],['run','Correr','run'],['prog','Progreso','chart']];
+const TABS=[['home','Inicio','home'],['train','Gym','lift'],['run','Correr','run']];
 let tabsBuilt=false,curTab=null;
 function renderTabs(){const t=$('#tabs');if(!tabsBuilt){t.innerHTML='<div class="in"><span class="lens"></span>'+TABS.map(([k,l,i])=>`<button data-act="tab" data-a="${k}">${I(i)}<span>${l}</span></button>`).join('')+'</div>';tabsBuilt=true;tabDrag(t)}
  const btns=[...t.querySelectorAll('button')];const idx=TABS.findIndex(x=>x[0]===(S.tab==='me'?'home':S.tab));document.body.dataset.tab=S.tab;
@@ -1523,7 +1524,7 @@ function lvState(){const cw=weekOf(new Date());const v=HV+'|'+cw;if(LVC.v===v)re
  const nx=lv<LVL.length-1?req(lv+1):null;
  LVC={v,r:{lv,xp,streak,nx,log,gain,cur:req(lv)}};return LVC.r}
 const lvDown=()=>{const L=lvState(),d=L.log.filter(e=>e.k==='down').pop();return d&&S.collapsed.lvAck!==d.wk&&Date.now()-new Date(d.t)<30*864e5?d:null};
-function lvTop(){const L=lvState();return `<button class="lvtop" data-act="levels" aria-label="Nivel: ${LVL[L.lv].n}">${lvBadge(L.lv,36)}${lvDown()?'<i class="lvdot"></i>':''}</button>`}
+function lvTop(){const L=lvState();return `<button class="lvtop" data-act="levels" aria-label="Nivel y progreso: ${LVL[L.lv].n}">${lvBadge(L.lv,36)}${lvDown()?'<i class="lvdot"></i>':''}</button>`}
 function lvCard(down){const L=lvState(),C=LVL[L.lv];const last=down;
  const pX=L.nx?Math.min(1,L.xp/Math.max(1,L.nx.xp)):1,pW=L.nx?Math.min(1,L.streak/Math.max(1,L.nx.wk)):1;
  return `<div class="card lvc" style="--lc:${C.c}">${down?`<div class="lvdn"><div class="sp"><b>Has bajado a Novato</b><div class="xs">No entrenaste la semana del ${esc(fmtDate(last.wk))}. Eras ${LVL[last.from].n}: vuelve a sumar semanas seguidas para recuperarlo.</div></div></div>`:''}
@@ -1533,10 +1534,11 @@ function lvUpCard(w){const L=lvState();const up=L.log.filter(e=>e.k==='up'&&e.id
  if(up)return `<div class="card lvup" style="--lc:${LVL[up.lv].c}">${lvBadge(up.lv,64)}<div class="sp"><div class="lab">¡Subes de nivel!</div><b>${LVL[up.lv].n}</b><div class="xs mute">${LVL[up.lv].d}</div></div></div>`;
  return g?`<button class="card lvx" data-act="levels">${lvBadge(L.lv,30)}<div class="sp"><b>+${fmtN(g)} XP</b><div class="xs mute">${LVL[L.lv].n}${L.nx?` · ${fmtN(Math.max(0,L.nx.xp-L.xp))} XP para ${LVL[L.lv+1].n}`:''}</div></div>${I('back')}</button>`:''}
 function lvHtml(o){const L=lvState();
- return layerHead('Niveles',back)+`<div class="lb"><div class="in">
+ return layerHead('Nivel y progreso',back)+`<div class="lb"><div class="in">
  <div class="hero lvhero" style="text-align:center;--lc:${LVL[L.lv].c}">${lvBadge(L.lv,88)}<div class="lab" style="margin-top:10px">Tu nivel</div><h1 style="margin:2px 0">${LVL[L.lv].n}</h1><p class="sm mute" style="margin:4px 0 0">${LVL[L.lv].d}</p></div>
  ${lvCard(o&&o.down)}
- <div class="card">${LVL.map((x,i)=>`<div class="lvr ${i===L.lv?'on':''} ${i<L.lv?'ok':''}" style="--lc:${x.c}">${lvBadge(i,36)}<div class="sp"><b>${x.n}</b>${i===L.lv?' <span class="pill">Tú</span>':''}<div class="xs mute">${x.d}</div>${i===L.lv+1&&L.nx?`<div class="xs" style="margin-top:3px">Necesitas ${fmtN(L.nx.xp)} XP y ${L.nx.wk} ${L.nx.wk===1?'semana seguida':'semanas seguidas'} entrenando</div>`:''}</div>${i<L.lv?I('check'):''}</div>`).join('')}</div>
+ <h2 class="lvsec">Tu progreso</h2>${progView()}
+ <h2 class="lvsec">Niveles</h2><div class="card">${LVL.map((x,i)=>`<div class="lvr ${i===L.lv?'on':''} ${i<L.lv?'ok':''}" style="--lc:${x.c}">${lvBadge(i,36)}<div class="sp"><b>${x.n}</b>${i===L.lv?' <span class="pill">Tú</span>':''}<div class="xs mute">${x.d}</div>${i===L.lv+1&&L.nx?`<div class="xs" style="margin-top:3px">Necesitas ${fmtN(L.nx.xp)} XP y ${L.nx.wk} ${L.nx.wk===1?'semana seguida':'semanas seguidas'} entrenando</div>`:''}</div>${i<L.lv?I('check'):''}</div>`).join('')}</div>
  <div class="card"><h3>Cómo se sube</h3><p class="sm" style="margin:6px 0">Cada entreno suma experiencia (XP): más series efectivas y récords personales dan más XP. Correr también cuenta, según los km.</p><p class="sm" style="margin:6px 0">Además necesitas <b>constancia</b>: un número de semanas seguidas entrenando (gym o correr).</p><h3 style="margin-top:14px">Ojo</h3><p class="sm" style="margin:6px 0 0">Si eres <b>Intermedio o más</b> y pasas una semana entera (de lunes a domingo) sin entrenar, vuelves a <b>Novato</b> y la experiencia vuelve a la de ese nivel.</p></div>
  </div></div>`}
 // Secciones plegables y reordenables
@@ -1546,7 +1548,7 @@ const SECN={home:{hoy:'Hoy toca',cal:'Calendario del mes',rec:'Recuperación mus
 const secOrder=pg=>{const def=Object.keys(SECN[pg]),o=(S.collapsed['ord_'+pg]||[]).filter(k=>def.includes(k));return [...o,...def.filter(k=>!o.includes(k))]};
 const ordSecs=(pg,SEC)=>secOrder(pg).map(k=>`<div class="osec" data-sec="${k}">${SEC[k]?SEC[k]():''}</div>`).join('');
 function ordHtml(o){const pg=o.pg,l=secOrder(pg);
- return layerHead('Ordenar secciones',back)+`<div class="lb"><div class="in"><p class="sm mute" style="margin:0 4px 12px">Cambia el orden en el que aparecen en ${pg==='home'?'Inicio':'Progreso'}. Se guarda al momento.</p>
+ return layerHead('Ordenar secciones',back)+`<div class="lb"><div class="in"><p class="sm mute" style="margin:0 4px 12px">Cambia el orden en el que aparecen en ${pg==='home'?'Inicio':'Nivel y progreso'}. Se guarda al momento.</p>
  <div class="card ordl">${l.map((k,i)=>`<div class="ordr"><span class="ordn">${i+1}</span><b class="sp">${SECN[pg][k]}</b><button class="ib" data-act="ordMv" data-a="${pg}:${k}:-1" aria-label="Subir" ${i?'':'disabled'}>${I('back')}</button><button class="ib" data-act="ordMv" data-a="${pg}:${k}:1" aria-label="Bajar" ${i<l.length-1?'':'disabled'}>${I('back')}</button></div>`).join('')}</div>
  <button class="btn g w" data-act="ordReset" data-a="${pg}">Restablecer orden</button></div></div>`}
 // Grupo de rutinas que sigues: toca la siguiente del grupo después de la última que hiciste
@@ -1633,7 +1635,7 @@ function progView(){const days=RANGES[S.range][1];const cut=Date.now()-days*864e
  ${bwPts.length>1?`<svg class="chart" data-chart="${bwKey}"></svg>`:''}
  ${S.measures.slice(0,6).map(m=>`<button class="li" data-act="editMeasure" data-a="${esc(m.id)}"><div class="sp"><b>${esc(parseDay(m.date).toLocaleDateString('es-ES',{day:'numeric',month:'short',year:'numeric'}))}</b><div class="xs mute">${['waist:Cintura','chest:Pecho','arm:Brazo','thigh:Muslo','hip:Cadera','bodyfat:Grasa'].map(p=>{const [k,l]=p.split(':');return m[k]?l+' '+(k==='bodyfat'?fmtN(m[k])+' %':fmtN(Lc(m[k]))+' '+LU()):''}).filter(Boolean).join(' · ')||'Solo peso'}</div>${(m.photos||[]).length?`<div class="mthumbs">${m.photos.slice(0,4).map(phImg).join('')}${m.photos.length>4?`<span>+${m.photos.length-4}</span>`:''}</div>`:''}</div><b>${m.weight?W(m.weight)+' '+U():''}</b></button>`).join('')||'<p class="mute sm">Registra peso, % de grasa y perímetros para ver su evolución.</p>'}</div>`,
   tools:()=>`<div class="card"><h3>Herramientas</h3><div class="row wrapr" style="margin-top:10px"><button class="btn g s" data-act="tools" data-a="plates">${I('calc')} Discos</button><button class="btn g s" data-act="tools" data-a="warm">Calentamiento</button><button class="btn g s" data-act="tools" data-a="rm">1RM</button><button class="btn g s" data-act="exList">${I('search')} Ejercicios</button></div></div>`};
- return `${EMB?'':'<div class="top"><h1 class="sp">Progreso</h1></div>'}${ordSecs('prog',SEC)}<div class="ordb"><button class="btn g s" data-act="ordEdit" data-a="prog">${I('sort')} Ordenar secciones</button></div>`}
+ return `${ordSecs('prog',SEC)}<div class="ordb"><button class="btn g s" data-act="ordEdit" data-a="prog">${I('sort')} Ordenar secciones</button></div>`}
 
 function yearCal(cnt,rset){const now=new Date();const cy=now.getFullYear();
  const ys=[...S.workouts.map(w=>new Date(w.start).getFullYear()),...S.runs.map(r=>new Date(r.start).getFullYear())].filter(y=>y>2000&&y<=cy);const y0=Math.min(cy,...ys);
@@ -2334,7 +2336,7 @@ async function copyText(t,title){try{await navigator.clipboard.writeText(t);toas
 function moveFolderSheet(r){sheet('Mover a carpeta',[{l:'Sin carpeta',f:()=>{r.folderId=null;put('routines',r)}},...S.folders.map(f=>({l:f.name,cur:r.folderId===f.id,f:()=>{r.folderId=f.id;put('routines',r)}}))])}
 function promptSheet(title,val,cb){S.sheet={title,html:`<div style="padding:0 10px 10px"><input id="shIn" class="f" value="${esc(val||'')}"><button class="btn w" style="margin-top:10px" data-act="shOk">Aceptar</button></div>`,items:[],cb};render();setTimeout(()=>{const i=$('#shIn');if(i){i.focus();i.select()}},50)}
 const ACT={
-tab(a){if(EMB&&a==='me'){embGo('perfil');return}if(a!==S.tab)freshMain=true;S.tab=a;S.ov=[];render();scrollTo(0,0)},
+tab(a){if(a==='prog'){ACT.levels();return}if(EMB&&a==='me'){embGo('perfil');return}if(a!==S.tab)freshMain=true;S.tab=a;S.ov=[];render();scrollTo(0,0)},
 more(){S.feedN=(S.feedN||15)+15;render()},
 back(){if(top()&&top().k==='picker'&&top().target==='wk'&&S.active&&!S.active.exercises.length){pop();return}pop()},
 startEmpty(){startWorkout(null)},
@@ -2545,7 +2547,7 @@ if(EMB){window.SAL={openWk(){if(S.active){S.wkOpen=true;render()}},st:()=>S.sett
  set(k,v){if(k==='weight'){saveWeightNow(v);return}if(['goal','rest','inc','bar','runGoal'].includes(k))v=+v;if(k==='plates')v=parsePlates(v);S.settings[k]=v;saveSettings()},
  lastW(){const lw=S.measures.filter(m=>m.weight).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];return lw?{v:W(lw.weight),date:lw.date,u:U()}:null},
  stats:()=>({wk:S.workouts.length,runs:S.runs.length,km:S.runs.reduce((a,r)=>a+(+r.km||0),0),rout:S.routines.length,du:DU()}),
- tab(k){if(TABS.some(x=>x[0]===k)&&(k!==S.tab||S.ov.length)){S.ov=[];S.sheet=null;freshMain=true;S.tab=k;render();scrollTo(0,0)}},
+ tab(k){if(k==='prog'){S.sheet=null;S.ov=[];ACT.levels();return}if(TABS.some(x=>x[0]===k)&&(k!==S.tab||S.ov.length)){S.ov=[];S.sheet=null;freshMain=true;S.tab=k;render();scrollTo(0,0)}},
  open(k){document.documentElement.classList.add('pop');S.sheet=null;S.ov=[];if(k==='levels'){ACT.levels();return}push({k})},claude:()=>({linked:!!S.collapsed.claudeLinked,last:S.collapsed.lastSend||null,url:CLAUDE_URL}),
  claudeLink(){S.collapsed.claudeLinked=true;LS.set('vida.salud.ui.v1',S.collapsed)},
  claudeTxt(){const o={app:'ferro',v:1,at:nowISO(),settings:S.settings};for(const k of COLLS)o[k]=S[k];if(S.plan)o.plan=S.plan;if(S.gplan)o.gplan=S.gplan;S.collapsed.lastSend=nowISO();LS.set('vida.salud.ui.v1',S.collapsed);return JSON.stringify(o)},
