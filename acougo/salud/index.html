@@ -1429,10 +1429,10 @@ function topEl(){const l=liveLayers();return l[l.length-1]}
 const LIN=(()=>{try{return CSS.supports('animation-timing-function','linear(0, 1)')}catch(e){return false}})();
 function spring(resp,damp,fb){if(!LIN)return fb;const w=2*Math.PI/resp;
  const f=damp>=1?t=>1-Math.exp(-w*t)*(1+w*t):(()=>{const wd=w*Math.sqrt(1-damp*damp);return t=>1-Math.exp(-damp*w*t)*(Math.cos(wd*t)+damp*w/wd*Math.sin(wd*t))})();
- let T=.1;for(;T<2.5;T+=.01){let ok=true;for(let u=T;u<T+.4;u+=.02)if(Math.abs(1-f(u))>.002){ok=false;break}if(ok)break}
+ let T=.1;for(;T<2.5;T+=.01){let ok=true;for(let u=T;u<T+.4;u+=.02)if(Math.abs(1-f(u))>.004){ok=false;break}if(ok)break}
  const n=56,p=[];for(let i=0;i<=n;i++)p.push(i===n?1:+f(T*i/n).toFixed(4));return {easing:`linear(${p.join(',')})`,duration:Math.round(T*1000)}}
-const MO={open:spring(.52,.8,{duration:560,easing:SPR}),close:spring(.44,1,{duration:500,easing:SPR}),nav:spring(.42,1,{duration:520,easing:SPR}),
- snap:spring(.34,1,{duration:380,easing:SPR}),sheet:spring(.46,.86,{duration:520,easing:SPR}),sheetOut:spring(.36,1,{duration:340,easing:SPR}),back:spring(.5,1,{duration:520,easing:SPR})};
+const MO={open:spring(.4,.84,{duration:440,easing:SPR}),close:spring(.34,1,{duration:380,easing:SPR}),nav:spring(.34,1,{duration:400,easing:SPR}),
+ snap:spring(.28,1,{duration:300,easing:SPR}),sheet:spring(.36,.88,{duration:420,easing:SPR}),sheetOut:spring(.28,1,{duration:280,easing:SPR}),back:spring(.4,1,{duration:420,easing:SPR})};
 const ZC='inset(0px 0px 0px 0px round 0px)';
 let zSrc=null,shB=null,zHold=0;
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]');
@@ -1481,8 +1481,8 @@ function zClose(el,t){const z=el._z;
  if(r&&zOk(r)){const g=zG(el,r,z.rad);const cl=tg?zClone(tg,r,(parseInt(el.style.zIndex)||300)+1):null;z.cl=cl;
   const TF={...T,fill:'forwards'};el.animate([{transform:S0},{transform:g.T0}],TF).finished.then(done,done);
   el.animate([{clipPath:`inset(0px 0px 0px 0px round ${f2(d.rad/d.k)}px)`},{clipPath:g.C0}],TF);
-  if(cl)cl.animate([{transform:`translate(${f2(d.x)}px,${f2(d.y)}px) scale(${(d.k/g.s).toFixed(4)})`,opacity:0},{opacity:0,offset:.4},{opacity:1,offset:.8},{transform:g.K0,opacity:1}],{...T,fill:'forwards'});
-  el.animate([{opacity:1},{opacity:1,offset:cl?.55:.75},{opacity:0}],TF);
+  if(cl)cl.animate([{transform:`translate(${f2(d.x)}px,${f2(d.y)}px) scale(${(d.k/g.s).toFixed(4)})`,opacity:0},{opacity:0,offset:.12},{opacity:1,offset:.45},{transform:g.K0,opacity:1}],{...T,fill:'forwards'});
+  el.animate(cl?[{opacity:1},{opacity:1,offset:.15},{opacity:0,offset:.5},{opacity:0}]:[{opacity:1},{opacity:1,offset:.6},{opacity:0}],TF);
   if(tg)tg.style.visibility='hidden'}
  else{const W=innerWidth,H=el.offsetHeight||innerHeight,k2=d.k*.86;
   anim(el,[{transform:S0,opacity:1,clipPath:`inset(0px round ${f2(d.rad/d.k)}px)`},{transform:`translate(${f2(W*(1-k2)/2)}px,${f2(H*(1-k2)/2)}px) scale(${k2.toFixed(4)})`,opacity:0,clipPath:`inset(0px round ${f2(40/k2)}px)`}],{duration:320,easing:OUT}).then(done)}}

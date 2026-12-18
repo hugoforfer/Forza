@@ -499,6 +499,8 @@ body{min-height:calc(100vh + env(safe-area-inset-bottom) + 1px);min-height:calc(
 #ov .layer.under.drag::after{opacity:var(--ud,.2);transition:none}
 #sh.dim.drg::before{opacity:var(--shd,1);transition:none}
 #sh .p::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--mute);opacity:.4;margin:-3px auto 5px}
+
+.setc[data-act]{cursor:pointer}.setc[data-act]:has(.tbsw:active){transform:none!important}
 </style>
 </head>
 <body>
@@ -829,10 +831,10 @@ const liveLayers=()=>[...$('#ov').children].filter(x=>!x.classList.contains('lea
 const LIN=(()=>{try{return CSS.supports('animation-timing-function','linear(0, 1)')}catch(e){return false}})();
 function spring(resp,damp,fb){if(!LIN)return fb;const w=2*Math.PI/resp;
  const f=damp>=1?t=>1-Math.exp(-w*t)*(1+w*t):(()=>{const wd=w*Math.sqrt(1-damp*damp);return t=>1-Math.exp(-damp*w*t)*(Math.cos(wd*t)+damp*w/wd*Math.sin(wd*t))})();
- let T=.1;for(;T<2.5;T+=.01){let ok=true;for(let u=T;u<T+.4;u+=.02)if(Math.abs(1-f(u))>.002){ok=false;break}if(ok)break}
+ let T=.1;for(;T<2.5;T+=.01){let ok=true;for(let u=T;u<T+.4;u+=.02)if(Math.abs(1-f(u))>.004){ok=false;break}if(ok)break}
  const n=56,p=[];for(let i=0;i<=n;i++)p.push(i===n?1:+f(T*i/n).toFixed(4));return {easing:`linear(${p.join(',')})`,duration:Math.round(T*1000)}}
-const MO={open:spring(.52,.8,{duration:560,easing:SPR}),close:spring(.44,1,{duration:500,easing:SPR}),nav:spring(.42,1,{duration:520,easing:SPR}),
- snap:spring(.34,1,{duration:380,easing:SPR}),sheet:spring(.46,.86,{duration:520,easing:SPR}),sheetOut:spring(.36,1,{duration:340,easing:SPR}),back:spring(.5,1,{duration:520,easing:SPR})};
+const MO={open:spring(.4,.84,{duration:440,easing:SPR}),close:spring(.34,1,{duration:380,easing:SPR}),nav:spring(.34,1,{duration:400,easing:SPR}),
+ snap:spring(.28,1,{duration:300,easing:SPR}),sheet:spring(.36,.88,{duration:420,easing:SPR}),sheetOut:spring(.28,1,{duration:280,easing:SPR}),back:spring(.4,1,{duration:420,easing:SPR})};
 const ZC='inset(0px 0px 0px 0px round 0px)';
 let zSrc=null,shB=null,zHold=0;
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-act]');
@@ -881,8 +883,8 @@ function zClose(el,t){const z=el._z;
  if(r&&zOk(r)){const g=zG(el,r,z.rad);const cl=tg?zClone(tg,r,(parseInt(el.style.zIndex)||300)+1):null;z.cl=cl;
   const TF={...T,fill:'forwards'};el.animate([{transform:S0},{transform:g.T0}],TF).finished.then(done,done);
   el.animate([{clipPath:`inset(0px 0px 0px 0px round ${f2(d.rad/d.k)}px)`},{clipPath:g.C0}],TF);
-  if(cl)cl.animate([{transform:`translate(${f2(d.x)}px,${f2(d.y)}px) scale(${(d.k/g.s).toFixed(4)})`,opacity:0},{opacity:0,offset:.4},{opacity:1,offset:.8},{transform:g.K0,opacity:1}],{...T,fill:'forwards'});
-  el.animate([{opacity:1},{opacity:1,offset:cl?.55:.75},{opacity:0}],TF);
+  if(cl)cl.animate([{transform:`translate(${f2(d.x)}px,${f2(d.y)}px) scale(${(d.k/g.s).toFixed(4)})`,opacity:0},{opacity:0,offset:.12},{opacity:1,offset:.45},{transform:g.K0,opacity:1}],{...T,fill:'forwards'});
+  el.animate(cl?[{opacity:1},{opacity:1,offset:.15},{opacity:0,offset:.5},{opacity:0}]:[{opacity:1},{opacity:1,offset:.6},{opacity:0}],TF);
   if(tg)tg.style.visibility='hidden'}
  else{const W=innerWidth,H=el.offsetHeight||innerHeight,k2=d.k*.86;
   anim(el,[{transform:S0,opacity:1,clipPath:`inset(0px round ${f2(d.rad/d.k)}px)`},{transform:`translate(${f2(W*(1-k2)/2)}px,${f2(H*(1-k2)/2)}px) scale(${k2.toFixed(4)})`,opacity:0,clipPath:`inset(0px round ${f2(40/k2)}px)`}],{duration:320,easing:OUT}).then(done)}}
@@ -949,7 +951,7 @@ const ZP={cur:null,
  rev(){const c=this.cur;if(!c)return;c.closing=true;if(c.a&&c.cl&&c.a.playState==='running'){c.a.reverse();c.a.finished.then(()=>this.fin(c),()=>{})}else this.fin(c)},
  land(d){const c=this.cur;if(!c)return;c.closing=true;if(c.a)c.a.cancel();if(c.cl)c.cl.remove();const el=c.z.el,r=c.z.r;if(!el.isConnected){this.fin(c);return}
   d=d||{x:0,y:0,k:1};const s=r.width/innerWidth,cl=c.cl=zClone(el,r,45);el.style.visibility='hidden';if(!cl){this.fin(c);return}
-  c.a=cl.animate([{transform:`translate(${f2(d.x)}px,${f2(d.y)}px) scale(${(d.k/s).toFixed(4)})`,opacity:0},{opacity:0,offset:.4},{opacity:1,offset:.8},{transform:`translate(${f2(r.left)}px,${f2(r.top)}px) scale(1)`,opacity:1}],{...MO.close,fill:'both'});
+  c.a=cl.animate([{transform:`translate(${f2(d.x)}px,${f2(d.y)}px) scale(${(d.k/s).toFixed(4)})`,opacity:0},{opacity:0,offset:.12},{opacity:1,offset:.45},{transform:`translate(${f2(r.left)}px,${f2(r.top)}px) scale(1)`,opacity:1}],{...MO.close,fill:'both'});
   c.a.finished.then(()=>this.fin(c),()=>{})},
  fin(c){if(this.cur===c)this.cur=null;if(c.cl){c.cl.remove();c.cl=null}c.z.el.style.visibility=''}};
 window.ZP=ZP;
@@ -1008,11 +1010,11 @@ function pfSum(k){const st=S.settings,A=SAL(),a=A?A.st():{},lw=A?A.lastW():null,
  if(k==='datos'){const c=A&&A.claude();return [gIn()?'Guardado en Google Drive':'Guardado en este móvil',['Google: '+(gIn()?(G.need?'hay que reconectar':'conectado'):'sin conectar'),'Claude: '+(c&&c.linked?'conectado':'sin conectar'),'Copias en archivo'].join(' · ')]}
  return ['','']}
 function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},age=pfAge(a);
- const PTK={hog:'home',sal:'salud',prod:'prod',ges:'ges'};const tg=(k,l)=>PTK[k]?`<input type="checkbox" class="tbsw" data-f="tab:${PTK[k]}" ${tabOff(PTK[k])?'':'checked'} aria-label="Mostrar ${l} en la barra">`:'';const cc=k=>PTK[k]&&tabOff(PTK[k])?' tboff':'';
- const sec=([k,l,ic,bg])=>k==='sal'?`<div class="card setc${cc(k)}"><div class="sh"><span class="si" style="background:${bg}">${I(ic)}</span><h3 class="sp">${l}</h3>${tg(k,l)}</div>
- <button class="pr" data-act="salOpen" data-a="prof" ${A?'':'disabled'}><div class="sp"><b style="font-weight:600">Entrenamiento</b><div class="xs mute">Desarrollo muscular, unidades, descansos, discos, ejercicios y copias de Salud</div></div>${chev}</button></div>`
-  :(([b,d])=>`<div class="card setc${cc(k)}"><div class="sh"><span class="si" style="background:${bg}">${I(ic)}</span><h3 class="sp">${l}</h3>${tg(k,l)}</div>
- <button class="pr" data-act="pfOpen" data-a="${k}"><div class="sp"><b style="font-weight:600">${esc(b)}</b><div class="xs mute">${esc(d)}</div></div>${chev}</button></div>`)(pfSum(k));
+ const PTK={hog:'home',sal:'salud',prod:'prod',ges:'ges'};const tg=(k,l)=>PTK[k]?`<input type="checkbox" class="tbsw" data-act="tbsw" data-f="tab:${PTK[k]}" ${tabOff(PTK[k])?'':'checked'} aria-label="Mostrar ${l} en la barra">`:'';const cc=k=>PTK[k]&&tabOff(PTK[k])?' tboff':'';
+ const sec=([k,l,ic,bg])=>k==='sal'?`<div class="card setc${cc(k)}" ${A?'data-act="salOpen" data-a="prof"':''} role="button"><div class="sh"><span class="si" style="background:${bg}">${I(ic)}</span><h3 class="sp">${l}</h3>${tg(k,l)}</div>
+ <div class="pr"><div class="sp"><b style="font-weight:600">Entrenamiento</b><div class="xs mute">Desarrollo muscular, unidades, descansos, discos, ejercicios y copias de Salud</div></div></div></div>`
+  :(([b,d])=>`<div class="card setc${cc(k)}" data-act="pfOpen" data-a="${k}" role="button"><div class="sh"><span class="si" style="background:${bg}">${I(ic)}</span><h3 class="sp">${l}</h3>${tg(k,l)}</div>
+ <div class="pr"><div class="sp"><b style="font-weight:600">${esc(b)}</b><div class="xs mute">${esc(d)}</div></div></div></div>`)(pfSum(k));
  return `<div class="top"><h1 class="sp">Hola${st.name?', '+esc(st.name):''}</h1></div>
  <div class="hero"><div class="row"><div class="av" style="width:56px;height:56px;font-size:24px;color:var(--acc)">${esc((st.name||'V').charAt(0).toUpperCase())}</div><div class="sp"><h2>${esc(st.name||'Tu perfil')}</h2><div class="lab">${age!=null?age+' años · ':''}${gIn()?'Guardado en tu Google Drive':'Guardado en este iPhone'}</div></div></div></div>
  ${PFS.map(sec).join('')}
