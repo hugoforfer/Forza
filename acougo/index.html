@@ -489,6 +489,8 @@ body{min-height:calc(100vh + env(safe-area-inset-bottom) + 1px);min-height:calc(
 /* respuesta al toque en tarjetas que no la tenían */
 .pr,.fover,.mkb,.byc,.svown{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s}
 .pr:active,.fover:active,.mkb:active,.byc:active,.svown:active{transform:scale(.97);transition-duration:.12s}
+/* cabecera de tarjeta fija (no se pliega) */
+.fold.fx{cursor:default}
 </style>
 </head>
 <body>
@@ -915,6 +917,7 @@ const top=()=>S.ov[S.ov.length-1];
 const inTop=s=>{const l=liveLayers().pop();return (l&&l.querySelector(s))||$(s)};
 const back=`<button class="ib" data-act="back" aria-label="Atrás">${I('back')}</button>`;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const fT=(t,x='')=>`<div class="card fcard"><div class="fold fx"><h3 class="sp">${t}</h3>${x}</div>`;
 const fH=(k,t,x='')=>`<div class="card fcard ${S.ui[k]?'shut':''}"><button class="fold ${S.ui[k]?'':'open'}" data-act="fold" data-a="${k}"><h3 class="sp">${t}</h3>${x}${I('down')}</button>`;
 const chip=(act,a,l,on,dot)=>`<button class="chip ${on?'on':''}" data-act="${act}" data-a="${esc(a)}">${dot?`<i class="cd" style="background:${dot}"></i>`:''}${esc(l)}</button>`;
 const pill=p=>`<span class="pp" style="--pc:${PRC[p]}">${PRN[p]}</span>`;
@@ -936,7 +939,7 @@ function planCard(){const td=today();if(!S.homes.length)return '';
  <div class="prog"><i style="width:${tot?dn/tot*100:0}%"></i></div>
  ${tot?hs.map(h=>{const it=planItems(h.id);if(!it.length)return '';const m=S.day.mins[h.id];return `${hs.length>1?`<div class="plh"><h3>${esc(h.name)}</h3><span class="ptime">${minTxt(m)}</span></div>`:''}${it.map(x=>taskRow(x.t,h,{done:x.done,txt:x.txt})).join('')}`}).join(''):`<p class="sm mute" style="margin:12px 0 0">No tienes tareas pendientes que quepan en el tiempo que dijiste. ¡Disfruta!</p>`}
  ${tot&&dn===tot?`<div class="hoyd">${I('check')}<b>¡Todo hecho por hoy!</b></div>`:''}
- <div class="row" style="margin-top:12px"><button class="btn g s" data-act="dayOpen">${I('refresh')} Rehacer plan</button><span class="sp"></span><button class="btn g s" data-act="tNew">${I('plus')} Tarea</button></div></div>`}
+ <div class="row tkb" style="margin-top:12px"><button class="btn g s" data-act="dayOpen">${I('refresh')} Rehacer plan</button><button class="btn g s" data-act="tNew">${I('plus')} Tarea</button></div></div>`}
 function tasksCard(h){const P=pending(h);const rt=rotaTasks(h);const list=[...rt.filter(t=>!t.lock).map(t=>({t})),...P,...rt.filter(t=>t.lock).map(t=>({t}))].slice(0,6);
  return `${fH('tkShut','Tareas pendientes',`<span class="pill">${P.length+rt.length}</span>`)}
  ${list.length?`<div style="margin-top:6px">${list.map(x=>taskRow(x.t,h)).join('')}</div>`:`<p class="sm mute" style="margin:10px 0 4px">${S.tasks.some(t=>t.homeId===h.id)?'Todo al día. ¡Bien!':'Aún no has metido tareas en esta casa.'}</p>`}
@@ -952,10 +955,10 @@ function buyStats(h){if(!h.student||!(h.tenants||[]).length)return '';const mon=
  return `<div class="card"><div class="row"><h3 class="sp">¿Quién compra?</h3><span class="xs mute">${cap(new Date().toLocaleDateString('es-ES',{month:'long'}))}</span></div>${T.map(({t,n})=>`<div class="bys"><span class="who"><i style="background:${t.color}"></i>${esc(t.name)}${t.id===h.me?' (yo)':''}</span><div class="lvl sp" style="--pc:${t.color};margin:0"><i style="width:${n/mx*100}%"></i></div><b class="sm">${n}</b></div>`).join('')}</div>`}
 function shopRow(x){return `<div class="shi ${x.done?'dn':''}"><button class="ck ${x.done?'on':''}" data-act="shTog" data-a="${x.id}" aria-label="Comprado">${I('check')}</button><div class="sp"><b>${esc(x.name)}</b>${x.stockId?'<div class="xs mute">Del stock</div>':x.foodId&&S.food.find(f=>f.id===x.foodId)?'<div class="xs mute">'+PLN[S.food.find(f=>f.id===x.foodId).place]+'</div>':''}</div>${(()=>{if(!x.done)return '';const h=homeOf(x.homeId);const t=h&&h.student&&x.by&&tenant(h,x.by);return t?`<button class="byc" data-act="shBy" data-a="${x.id}" aria-label="Cambiar quién lo compró"><span class="who"><i style="background:${t.color}"></i>${esc(t.name)}</span></button>`:''})()}<button class="qty" data-act="shQty" data-a="${x.id}">×${x.qty||1}</button></div>`}
 function stockCard(h){const P=S.stock.filter(p=>p.homeId===h.id);const low=P.filter(p=>stOf(p)!=='ok');const rv=P.filter(reviewDue);
- return `${fH('stShut','Stock de casa',`<span class="pill">${P.length}</span>`)}
+ return `${fT('Suministros',`<span class="pill">${P.length}</span>`)}
  ${rv.length?`<button class="warnc" style="width:100%;text-align:left" data-act="review" data-a="${h.id}">${I('alert')}<div class="sp"><b>Toca revisar ${rv.length} ${rv.length===1?'producto':'productos'}</b><div class="xs mute">${esc(rv.slice(0,3).map(p=>p.name).join(', '))}${rv.length>3?'…':''}</div></div></button>`:''}
  ${low.length?low.slice(0,5).map(prodRow).join(''):P.length?`<p class="sm mute" style="margin:10px 0 0">Tienes de todo. 👌</p>`:`<p class="sm mute" style="margin:10px 0 0">Apunta lo que tienes en casa (papel, multiusos, velas…) y te aviso cuando quede poco.</p>`}
- <div class="row" style="margin-top:10px;gap:8px"><button class="btn s" data-act="pNew">${I('plus')} Producto</button></div></div>`}
+ <div class="row tkb"><button class="btn s" data-act="pNew">${I('plus')} Producto</button></div></div>`}
 function prodRow(p){const s=stOf(p);const mx=Math.max(p.min*3||3,p.qty,1);const rt=rateTxt(p);
  return `<button class="pr" data-act="prod" data-a="${p.id}"><div class="sp"><div class="row" style="gap:8px"><b class="sp" style="font-weight:600">${esc(p.name)}</b><span class="pp stt ${s}">${STN[s]}</span></div><div class="lvl stt ${s}"><i style="width:${Math.min(100,p.qty/mx*100)}%"></i></div><div class="xs mute" style="margin-top:4px">${fmtN(p.qty,1)} ${esc(unitTxt(p,p.qty))}${rt?' · gastas '+rt:''}${reviewDue(p)?' · <b style="color:var(--warm)">revisar</b>':''}</div></div></button>`}
 function monthGrid(h,y,m,big){const td=today();const lead=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();const cells=[];for(let i=0;i<lead;i++)cells.push('<i class="x"></i>');
@@ -992,7 +995,7 @@ function calCard(h){const now=new Date();const g=tGrid(h,h.me,now.getFullYear(),
 function tenantsCard(h){if(!h.student)return '';const T=h.tenants||[];
  return `${fH('tnShut','Compañeros de piso',`<span class="pill">${T.length}</span>`)}
  ${T.map(t=>`<div class="tn"><span class="av" style="background:${t.color}">${esc(t.name.charAt(0).toUpperCase())}</span><b class="sp">${esc(t.name)}</b>${h.me===t.id?'<span class="me on">Tú</span>':''}</div>`).join('')||'<p class="sm mute">Añade a la gente del piso.</p>'}
- <div class="row" style="margin-top:10px;gap:8px"><button class="btn g s" data-act="hEdit" data-a="${h.id}">${I('users')} Editar</button><button class="btn g s" data-act="rota" data-a="${h.id}">${I('refresh')} Turnos</button></div>
+ <div class="row tkb"><button class="btn g s" data-act="hEdit" data-a="${h.id}">${I('users')} Editar</button><button class="btn g s" data-act="rota" data-a="${h.id}">${I('refresh')} Turnos</button></div>
  <button class="btn ${h.sh?'g ':''}s w" style="margin-top:8px" data-act="${h.sh?'shInv':'hEdit'}" data-a="${h.id}">${I('share')} ${h.sh?'Invitar a la app':'Compartir el piso en Acougo'}</button></div>`}
 
 /* ============ vistas ============ */
@@ -1020,10 +1023,10 @@ function fRow(p,h){const q=fQty(p),cad=fNext(p),qs=p.tup?'ok':fSt(p);const t=p.t
  return `<button class="pr" data-act="food" data-a="${p.id}">${p.tup?`<span class="fic">${I('tup')}</span>`:''}<div class="sp"><div class="row" style="gap:8px"><b class="sp" style="font-weight:600">${esc(p.name)}</b>${pill}</div>
  <div class="xs mute" style="margin-top:3px">${p.tup?`${q} ${q===1?'ración':'raciones'}${t?` · <span class="who"><i style="background:${t.color}"></i>${esc(t.name)}</span>`:p.tup&&h.student?' · De todos':''}`:`${fmtN(q,1)} ${esc(fUnit(p,q))}`}${q>0?' · '+cadLbl(cad):''}</div></div></button>`}
 function placeCard(h,pl){const P=fSort(S.food.filter(p=>p.homeId===h.id&&p.place===pl));
- return `${fH(pl+'Shut',PLN[pl],`<span class="pill">${P.length}</span>`)}
+ return `${fT(PLN[pl],`<span class="pill">${P.length}</span>`)}
  ${P.slice(0,6).map(p=>fRow(p,h)).join('')}${P.length>6?`<div class="xs mute" style="padding:6px 2px">y ${P.length-6} más…</div>`:''}
  ${!P.length?`<p class="sm mute" style="margin:10px 0 0">${pl==='nevera'?'Apunta lo que tienes en la nevera'+(h.student?' (y los tuppers)':'')+' con su caducidad y te aviso antes de que se ponga malo.':'Apunta lo que tienes en la despensa: pasta, arroz, latas… con su caducidad.'}</p>`:''}
- <div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn s" data-act="fNew" data-a="${pl}">${I('plus')} Alimento</button>${pl==='nevera'&&h.student?`<button class="btn s g" data-act="tupNew">${I('tup')} Tupper</button>`:''}</div>${P.length?`<button class="btn g w s" style="margin-top:8px" data-act="foodL" data-a="${pl}">Ver todo</button>`:''}</div>`}
+ <div class="row tkb"><button class="btn s" data-act="fNew" data-a="${pl}">${I('plus')} Alimento</button>${pl==='nevera'&&h.student?`<button class="btn s g" data-act="tupNew">${I('tup')} Tupper</button>`:''}</div>${P.length?`<button class="btn g w s" style="margin-top:8px" data-act="foodL" data-a="${pl}">Ver todo</button>`:''}</div>`}
 function alertCard(h){const A=fAlerts(h);if(!A.length)return '';
  return `<div class="card cadc"><div class="row" style="gap:8px">${I('alert')}<h3 class="sp">${A.length===1?'1 alimento caduca pronto':A.length+' alimentos caducan pronto'}</h3></div>${A.slice(0,5).map(p=>fRow(p,h)).join('')}${A.length>5?`<div class="xs mute" style="padding:6px 2px">y ${A.length-5} más…</div>`:''}</div>`}
 function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.filter(p=>['cad','hoy','pronto'].includes(cadSt(p))).length,po=all.filter(p=>!p.tup&&fSt(p)!=='ok').length;
@@ -1096,7 +1099,7 @@ setInterval(()=>{const el=document.getElementById('mkT');if(el&&S.market){const 
 const CLAUDE_URL='https://claude.ai/artifact/CwkocBsP3j5LeqWmN5P92Q';
 /* orden de secciones (como en Salud › Inicio) */
 const SECN={tareas:{warn:'Avisos de caducidad',inst:'Instalar en el iPhone',plan:'Plan de hoy',tasks:'Tareas',ten:'Compañeros de piso',cal:'Calendario de limpieza'},
- stock:{shop:'Lista de la compra',cuentas:'Cuentas del piso',food:'Stock de alimentos',sumi:'Stock de suministros',alert:'Alimentos que caducan pronto',nevera:'Nevera',despensa:'Despensa',casa:'Stock de casa'}};
+ stock:{shop:'Lista de la compra',cuentas:'Cuentas del piso',food:'Stock de alimentos',sumi:'Stock de suministros',alert:'Alimentos que caducan pronto',nevera:'Nevera',despensa:'Despensa',casa:'Suministros'}};
 const secOrder=pg=>{const def=Object.keys(SECN[pg]),o=((S.ui.ord||{})[pg]||[]).filter(k=>def.includes(k));if(!o.length)return def;
  def.forEach((k,i)=>{if(o.includes(k))return;const pi=i?o.indexOf(def[i-1]):-1;o.splice(pi+1,0,k)});return o};
 const ordSecs=(pg,SEC)=>secOrder(pg).map(k=>SEC[k]?SEC[k]():'').join('');
