@@ -48,5 +48,21 @@ service cloud.firestore {
       // Borrar: solo el último que queda
       allow delete: if isMember() && resource.data.members == [me()];
     }
+    // Stock compartido por enlace (alimentos o suministros): el dueño lo cambia; quien abre el enlace solo se apunta para verlo
+    match /shares/{sid} {
+      function svShape(d) {
+        return d.keys().hasOnly(['owner', 'kind', 'name', 'hn', 'd', 'at', 'vw'])
+          && d.d is string && d.d.size() < 400000 && d.vw is map && d.vw.size() <= 20 && d.kind in ['food', 'sumi'];
+      }
+      allow read: if signed() && (resource.data.owner == me() || me() in resource.data.vw);
+      allow create: if signed() && request.resource.data.owner == me() && svShape(request.resource.data) && request.resource.data.vw.size() == 0;
+      allow update: if signed() && resource.data.owner == me() && request.resource.data.owner == me() && svShape(request.resource.data);
+      // Abrir el enlace o dejar de verlo: solo tu propia entrada en vw
+      allow update: if signed() && resource.data.owner != me()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vw'])
+        && request.resource.data.vw.diff(resource.data.vw).affectedKeys().hasOnly([me()])
+        && request.resource.data.vw.size() <= 20;
+      allow delete: if signed() && resource.data.owner == me();
+    }
   }
 }

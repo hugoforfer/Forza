@@ -467,6 +467,13 @@ body{min-height:calc(100vh + env(safe-area-inset-bottom) + 1px);min-height:calc(
 /* cambios de turno */
 .swc{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:12px;border-radius:16px;background:var(--soft)}.swc>.i{color:var(--acc);flex:none;margin-top:2px}
 .swr{padding:6px 0}.swr+.swr{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
+.hsw .chip{flex:1 0 0;min-width:max-content;justify-content:center}
+.svav{font-weight:700;font-size:18px;color:var(--acc)}
+.svin{border-style:dashed}
+.svown{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 14px;margin:0 0 12px;border-radius:16px;background:color-mix(in srgb,var(--acc) 10%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 25%,transparent);font-size:14px}
+.svown .i{width:18px;height:18px;color:var(--acc);flex:none}.svown .xs{color:var(--acc);font-weight:600}
+.svinfo{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:0 0 12px;border-radius:16px;background:var(--glass2);border:1px solid var(--edge)}
+.svinfo .i{width:20px;height:20px;color:var(--acc);flex:none}
 </style>
 </head>
 <body>
@@ -819,38 +826,53 @@ addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!e.data.f
  if(salPop&&!m.ov){document.body.classList.remove('fzov');salHide=setTimeout(()=>{salPop=false;salFrame();if(S.tab==='perfil')render();renderMini()},330);return}
  document.body.classList.toggle('fzov',!!m.ov&&(S.tab==='salud'||salPop));renderMini()});
 const salHead=()=>`<div class="top htop"><h1>Mente</h1>${(()=>{const A=SAL();return A&&A.lvHTML?A.lvHTML():''})()}<span class="sp"></span><div class="hsec">${SSECS.map(([k,l,i])=>`<button class="ib ${k===ssec()?'on':''}" data-act="sSec" data-a="${k}" aria-label="${l}">${I(i)}</button>`).join('')}</div></div>`;
-function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},ss=A?A.stats():null,lw=A?A.lastW():null;
- const age=(()=>{if(!a.birth)return null;const b=parseDay(a.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
- const sseg=(k,arr,dv)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${String(a[k]||dv||'')===v?'on':''}" data-act="salSt" data-a="${k}:${v}" ${A?'':'disabled'}>${l}</button>`).join('')}</div>`;
- const done=S.log.length,hm=S.homes.length;
- const stat=(l,v)=>`<div><div class="lab">${l}</div><div class="num">${v}</div></div>`;
+const PFS=[['dat','Datos personales','user','var(--acc)'],['pers','Personalización','gear','linear-gradient(135deg,var(--acc),var(--grn,#34C759))'],['hog','Hogar','home','#FF9500'],['sal','Salud','heart','#FF3B30'],['prod','Productividad','bolt','#0A84FF'],['ges','Gestión','brief','#AF52DE'],['datos','Tus datos','download','#636366']];
+const pfAge=a=>{if(!a.birth)return null;const b=parseDay(a.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y};
+const chev=`<svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>`;
+// Resumen de cada sección de Perfil: [línea principal, detalle]
+function pfSum(k){const st=S.settings,A=SAL(),a=A?A.st():{},lw=A?A.lastW():null,age=pfAge(a);
+ if(k==='dat')return [st.name||'Sin nombre',[age!=null?age+' años':'',a.sex==='m'?'Hombre':a.sex==='f'?'Mujer':'',lw?fmtN(lw.v,1)+' '+lw.u:''].filter(Boolean).join(' · ')||'Nombre, sexo, fecha de nacimiento y peso'];
+ if(k==='pers')return ['Tema '+({auto:'predeterminado',light:'claro',dark:'oscuro'})[st.theme||'auto'],'Figura '+({auto:'según tu sexo',m:'masculina',f:'femenina'})[a.fig||'auto']+' · Colores por sección'];
+ if(k==='hog'){const hm=S.homes.length,o=svOuts().length,n=svIns().length;return [hm?hm+' '+(hm===1?'hogar':'hogares'):'Aún no tienes hogares',[hm?S.homes.map(h=>h.name).join(', '):'',`Aviso ${cadAv()} ${cadAv()===1?'día':'días'} antes de caducar`,o?'Compartes '+o+' '+(o===1?'stock':'stocks'):'',n?'Ves '+n+' '+(n===1?'stock':'stocks')+' de otros':''].filter(Boolean).join(' · ')]}
+ if(k==='prod'||k==='ges')return ['Muy pronto','De momento está en blanco'];
+ if(k==='datos'){const c=A&&A.claude();return [gIn()?'Guardado en Google Drive':'Guardado en este móvil',['Google: '+(gIn()?(G.need?'hay que reconectar':'conectado'):'sin conectar'),'Claude: '+(c&&c.linked?'conectado':'sin conectar'),'Copias en archivo'].join(' · ')]}
+ return ['','']}
+function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},age=pfAge(a);
+ const sec=([k,l,ic,bg])=>k==='sal'?`<div class="card setc"><div class="sh"><span class="si" style="background:${bg}">${I(ic)}</span><h3>${l}</h3></div>
+ <button class="pr" data-act="salOpen" data-a="prof" ${A?'':'disabled'}><div class="sp"><b style="font-weight:600">Entrenamiento</b><div class="xs mute">Desarrollo muscular, unidades, descansos, discos, ejercicios y copias de Salud</div></div>${chev}</button></div>`
+  :(([b,d])=>`<div class="card setc"><div class="sh"><span class="si" style="background:${bg}">${I(ic)}</span><h3>${l}</h3></div>
+ <button class="pr" data-act="pfOpen" data-a="${k}"><div class="sp"><b style="font-weight:600">${esc(b)}</b><div class="xs mute">${esc(d)}</div></div>${chev}</button></div>`)(pfSum(k));
  return `<div class="top"><h1 class="sp">Perfil</h1></div>
- <div class="hero"><div class="row"><div class="av" style="width:56px;height:56px;font-size:24px;color:var(--acc)">${esc((st.name||'V').charAt(0).toUpperCase())}</div><div class="sp"><h2>${esc(st.name||'Tu perfil')}</h2><div class="lab">${age!=null?age+' años · ':''}Guardado en este iPhone</div></div></div>
- <div class="stats" style="margin-top:14px">${stat('Tareas hechas',done)}${stat('Entrenos',ss?ss.wk:'–')}${stat(ss&&ss.du==='mi'?'Millas':'Km corridos',ss?fmtN(ss.du==='mi'?ss.km/1.609344:ss.km,1):'–')}</div></div>
- <h2 style="margin:24px 0 10px">Ajustes</h2>
- <div class="card setc"><div class="sh"><span class="si" style="background:var(--acc)">${I('user')}</span><h3>Datos personales</h3></div>
- <label class="fl" for="s-n">Nombre</label><input id="s-n" class="f" data-f="s:name" value="${esc(st.name)}" placeholder="Tu nombre" autocomplete="given-name">
+ <div class="hero"><div class="row"><div class="av" style="width:56px;height:56px;font-size:24px;color:var(--acc)">${esc((st.name||'V').charAt(0).toUpperCase())}</div><div class="sp"><h2>${esc(st.name||'Tu perfil')}</h2><div class="lab">${age!=null?age+' años · ':''}${gIn()?'Guardado en tu Google Drive':'Guardado en este iPhone'}</div></div></div></div>
+ ${PFS.map(sec).join('')}
+ <p class="xs mute" style="text-align:center;margin-top:18px">Acougo</p>`}
+// Lo que hay dentro de cada sección
+function pfBody(k){const st=S.settings,A=SAL(),a=A?A.st():{},lw=A?A.lastW():null,age=pfAge(a);
+ const sseg=(f,arr,dv)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${String(a[f]||dv||'')===v?'on':''}" data-act="salSt" data-a="${f}:${v}" ${A?'':'disabled'}>${l}</button>`).join('')}</div>`;
+ if(k==='dat')return `<div class="card">
+ <label class="fl" for="s-n" style="margin-top:0">Nombre</label><input id="s-n" class="f" data-f="s:name" value="${esc(st.name)}" placeholder="Tu nombre" autocomplete="given-name">
  <div class="fl">Sexo</div>${sseg('sex',[['m','Hombre'],['f','Mujer']])}
  <label class="fl" for="s-b">Fecha de nacimiento${age!=null?' · '+age+' años':''}</label><input id="s-b" type="date" class="f" data-f="sal:birth" value="${esc(a.birth||'')}" max="${today()}" ${A?'':'disabled'}>
  <label class="fl" for="s-w">Peso (${lw?lw.u:'kg'})</label><input id="s-w" class="f" data-f="sal:weight" inputmode="decimal" enterkeyhint="done" value="${lw?esc(lw.v):''}" placeholder="Ej. 72,5" ${A?'':'disabled'}>
  <p class="xs mute" style="margin:6px 4px 0">${lw?'Último registro: '+esc(cap(fmtDL(lw.date)))+'. ':''}Se usa en Salud: al cambiarlo se guarda en tus medidas de hoy.</p></div>
- <div class="card setc"><div class="sh"><span class="si" style="background:linear-gradient(135deg,var(--acc),var(--grn,#34C759))">${I('gear')}</span><h3>Personalización</h3></div>
- <div class="fl">Modo oscuro</div><div class="seg">${[['auto','Predeterminado'],['light','Claro'],['dark','Oscuro']].map(([k,l])=>`<button class="${(st.theme||'auto')===k?'on':''}" data-act="sTheme" data-a="${k}">${l}</button>`).join('')}</div>
+ <div class="card"><h3>Resumen</h3><div class="stats" style="margin-top:10px">${(()=>{const ss=A?A.stats():null;const t=(l,v)=>`<div><div class="lab">${l}</div><div class="num">${v}</div></div>`;return t('Tareas hechas',S.log.length)+t('Entrenos',ss?ss.wk:'–')+t(ss&&ss.du==='mi'?'Millas':'Km corridos',ss?fmtN(ss.du==='mi'?ss.km/1.609344:ss.km,1):'–')})()}</div></div>`;
+ if(k==='pers')return `<div class="card">
+ <div class="fl" style="margin-top:0">Modo oscuro</div><div class="seg">${[['auto','Predeterminado'],['light','Claro'],['dark','Oscuro']].map(([v,l])=>`<button class="${(st.theme||'auto')===v?'on':''}" data-act="sTheme" data-a="${v}">${l}</button>`).join('')}</div>
  <p class="xs mute" style="margin:6px 4px 0">Cada sección tiene sus colores: Hogar en rojos, Salud en verdes, Perfil en grafito, Productividad en azules y Gestión en morados.</p>
- <div class="fl">Figura de los muñecos</div>${sseg('fig',[['auto','Según tu sexo'],['m','Masculina'],['f','Femenina']],'auto')}</div>
- <div class="card setc"><div class="sh"><span class="si" style="background:#FF9500">${I('home')}</span><h3>Hogar</h3></div>
- <button class="pr" data-act="homes"><div class="sp"><b style="font-weight:600">Mis hogares</b><div class="xs mute">${hm?hm+' '+(hm===1?'hogar':'hogares')+': '+esc(S.homes.map(h=>h.name).join(', ')):'Aún no tienes ninguno'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+ <div class="fl">Figura de los muñecos</div>${sseg('fig',[['auto','Según tu sexo'],['m','Masculina'],['f','Femenina']],'auto')}</div>`;
+ if(k==='hog'){const hm=S.homes.length;return `<div class="card">
+ <button class="pr" data-act="homes" style="padding-top:0"><div class="sp"><b style="font-weight:600">Mis hogares</b><div class="xs mute">${hm?hm+' '+(hm===1?'hogar':'hogares')+': '+esc(S.homes.map(h=>h.name).join(', ')):'Aún no tienes ninguno'}</div></div>${chev}</button>
  <div class="fl">Avisarme antes de que caduque algo</div><div class="seg">${[1,2,3,5].map(n=>`<button class="${cadAv()===n?'on':''}" data-act="fAv" data-a="${n}">${n} ${n===1?'día':'días'}</button>`).join('')}</div></div>
- <div class="card setc"><div class="sh"><span class="si" style="background:#FF3B30">${I('heart')}</span><h3>Salud</h3></div>
- <button class="pr" data-act="salOpen" data-a="prof" ${A?'':'disabled'}><div class="sp"><b style="font-weight:600">Entrenamiento</b><div class="xs mute">Desarrollo muscular, unidades, descansos, discos, ejercicios y copias de Salud</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
-${(()=>{if(!A)return '';const c=A.claude();return `<div class="card setc"><div class="sh"><span class="si" style="background:#D97757">${I('spark')}</span><h3 class="sp">Claude</h3><span class="xs mute">${c.linked?(c.last?'Último envío: '+esc(cap(fmtDL(day(c.last)))):'Conectado'):'Sin conectar'}</span></div>
+ ${svProfCard()}`}
+ if(k==='prod'||k==='ges'){const [,l,ic]=PFS.find(x=>x[0]===k);return `<div class="card soon"><div class="oblogo">${I(ic)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">Aquí irán los ajustes de ${l}. De momento está en blanco.</p></div>`}
+ if(k==='datos')return `${(()=>{if(!A)return '';const c=A.claude();return `<div class="card setc"><div class="sh"><span class="si" style="background:#D97757">${I('spark')}</span><h3 class="sp">Claude</h3><span class="xs mute">${c.linked?(c.last?'Último envío: '+esc(cap(fmtDL(day(c.last)))):'Conectado'):'Sin conectar'}</span></div>
  <p class="sm mute" style="margin:8px 0 0">Claude puede ver tu progreso cuando se lo pidas en un chat. Solo le llegan tus datos cuando tocas el botón, y estar conectado no gasta uso.</p>
  ${c.linked?`<button class="btn w" style="margin-top:12px" data-act="clSend">${I('spark')} Enviar a Claude</button><button class="btn g w s" style="margin-top:8px" data-act="clLink">Volver a abrir Claude</button>`:`<button class="btn w" style="margin-top:12px" data-act="clLink">Iniciar sesión en Claude</button>`}</div>`})()}
  ${gCard()}
- <div class="card"><h3>Tus datos</h3><p class="sm mute">${gIn()?'Se guarda en tu Google Drive. También puedes guardar una copia en un archivo.':'Todo se guarda solo en este móvil. Haz copias de vez en cuando.'} La copia de Acougo guarda Hogar; la de Salud está en Entrenamiento.</p>
+ <div class="card"><h3>Copias</h3><p class="sm mute">${gIn()?'Se guarda en tu Google Drive. También puedes guardar una copia en un archivo.':'Todo se guarda solo en este móvil. Haz copias de vez en cuando.'} La copia de Acougo guarda Hogar; la de Salud está en Entrenamiento.</p>
  <div class="row" style="gap:8px"><button class="btn g s sp" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g s sp" data-act="bkIn">${I('upload')} Restaurar</button></div></div>
- <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo lo de Hogar</button>
- <p class="xs mute" style="text-align:center;margin-top:18px">Acougo</p>`}
+ <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo lo de Hogar</button>`;
+ return ''}
 function navTitle(){const n=$('#nav');const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'?(SECS.find(x=>x[0]===S.ui.hsec)||SECS[1]):S.tab==='salud'&&SSECS.find(x=>x[0]===ssec());n.firstChild.textContent=t[1]+(sc?' · '+sc[1]:'')}
 
 function layerHead(title,left,right){return `<div class="lh"><div class="in">${left}<h3>${esc(title)}</h3>${right||''}</div></div>`}
@@ -958,7 +980,7 @@ function tareasView(){const h=H();
  const fa=fAlerts(h);const warn=()=>(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="stock">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'');return head+homeChips(h)+ordSecs('tareas',{warn,inst:()=>inst,plan:planCard,tasks:()=>tasksCard(h),ten:()=>tenantsCard(h),cal:()=>calCard(h)})+ordBtn('tareas')}
 const homeChips=h=>S.homes.length<2?'':`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${x.id}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}</div>`;
 function homeSec(t,ic,txt,card){const h=H();
- if(!h)return secHead(t)+`<div class="hero"><div class="oblogo">${I(ic)}</div><h2>Primero, tu casa</h2><p class="mute" style="margin:8px 0 16px">${txt}</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
+ if(!h)return secHead(t)+(t==='Stock'?svInCards('food')+svInCards('sumi'):'')+`<div class="hero"><div class="oblogo">${I(ic)}</div><h2>Primero, tu casa</h2><p class="mute" style="margin:8px 0 16px">${txt}</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
  return secHead(t)+homeChips(h)+card(h)}
 function cadPick(d,f){const opts=[[3,'3 días'],[7,'1 semana'],[14,'2 semanas'],[30,'1 mes'],[90,'3 meses'],[365,'1 año']];
  return `<div class="chips">${chip('fSet',f+'|','Sin fecha',!d[f])}${opts.map(([n,l])=>{const v=addDays(today(),n);return chip('fSet',f+'|'+v,l,d[f]===v)}).join('')}</div>
@@ -975,10 +997,10 @@ function placeCard(h,pl){const P=fSort(S.food.filter(p=>p.homeId===h.id&&p.place
 function alertCard(h){const A=fAlerts(h);if(!A.length)return '';
  return `<div class="card cadc"><div class="row" style="gap:8px">${I('alert')}<h3 class="sp">${A.length===1?'1 alimento caduca pronto':A.length+' alimentos caducan pronto'}</h3></div>${A.slice(0,5).map(p=>fRow(p,h)).join('')}${A.length>5?`<div class="xs mute" style="padding:6px 2px">y ${A.length-5} más…</div>`:''}</div>`}
 function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.filter(p=>['cad','hoy','pronto'].includes(cadSt(p))).length,po=all.filter(p=>!p.tup&&fSt(p)!=='ok').length;
- const ov=`<button class="card fover" data-act="foodL" data-a="todo"><span class="fic big2">${I('box')}</span><div class="sp"><b>Stock de alimentos</b><div class="xs mute">${all.length?`${all.length} ${all.length===1?'alimento':'alimentos'} en casa${pr?' · '+pr+' caducan pronto':''}${po?' · '+po+' queda poco':''}`:'Todo lo que tienes, de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+ const ov=`<button class="card fover" data-act="foodL" data-a="todo"><span class="fic big2">${I('box')}</span><div class="sp"><b>Stock de alimentos</b><div class="xs mute">${svOut(h.id,'food')?(svWho(svOut(h.id,'food'))?'Lo ve '+esc(svWho(svOut(h.id,'food')))+' · ':'Compartido · '):''}${all.length?`${all.length} ${all.length===1?'alimento':'alimentos'} en casa${pr?' · '+pr+(pr===1?' caduca':' caducan')+' pronto':''}${po?' · '+po+' queda poco':''}`:'Todo lo que tienes, de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
  const P=S.stock.filter(p=>p.homeId===h.id),lw=P.filter(p=>stOf(p)!=='ok').length,rv=P.filter(reviewDue).length;
- const su=`<button class="card fover" data-act="stock"><span class="fic big2">${I('boxes')}</span><div class="sp"><b>Stock de suministros</b><div class="xs mute">${P.length?`${P.length} ${P.length===1?'producto':'productos'} en casa${lw?' · '+lw+' queda poco':''}${rv?' · '+rv+' por revisar':''}`:'Papel, limpieza, velas… de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
- return {food:()=>ov,sumi:()=>su,alert:()=>alertCard(h),nevera:()=>placeCard(h,'nevera'),despensa:()=>placeCard(h,'despensa')}}
+ const su=`<button class="card fover" data-act="stock"><span class="fic big2">${I('boxes')}</span><div class="sp"><b>Stock de suministros</b><div class="xs mute">${svOut(h.id,'sumi')?(svWho(svOut(h.id,'sumi'))?'Lo ve '+esc(svWho(svOut(h.id,'sumi')))+' · ':'Compartido · '):''}${P.length?`${P.length} ${P.length===1?'producto':'productos'} en casa${lw?' · '+lw+' queda poco':''}${rv?' · '+rv+' por revisar':''}`:'Papel, limpieza, velas… de un vistazo'}</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>`;
+ return {food:()=>ov+svInCards('food'),sumi:()=>su+svInCards('sumi'),alert:()=>alertCard(h),nevera:()=>placeCard(h,'nevera'),despensa:()=>placeCard(h,'despensa')}}
 const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[1];
  const head=`<div class="top htop"><h1 class="sp">${sec[1]}</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
@@ -1059,6 +1081,8 @@ function moveRestore(t){let o=null;try{o=JSON.parse(t)}catch(e){}if(!o||o.app!==
 function vidaRestore(o){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=Array.isArray(o[k])?o[k]:[];S.durs=o.durs&&typeof o.durs==='object'?o.durs:{};S.cur=S.homes[0]?S.homes[0].id:null;S.day=null}
 const OBN=6;
 const OV={
+pf(o){const x=PFS.find(y=>y[0]===o.s)||PFS[0];return layerHead(x[1],back)+`<div class="lb"><div class="in">${pfBody(o.s)}</div></div>`},
+svl(o){return svLayer(o)},
 onb(o){const st=o.s,d=o.d;const dots=`<div class="obdots">${Array.from({length:OBN},(_,i)=>`<i class="${i===st?'on':i<st?'ok':''}"></i>`).join('')}</div>`;
  const age=(()=>{if(!d.birth)return null;const b=parseDay(d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;return y})();
  const sg=(k,arr)=>`<div class="seg">${arr.map(([v,l])=>`<button class="${(d[k]||'')===v?'on':''}" data-act="obSet" data-a="${k}:${v}">${l}</button>`).join('')}</div>`;
@@ -1176,7 +1200,7 @@ shop(o){const h=H();const L=S.shop.filter(x=>x.homeId===h.id);const pend=L.filte
  <div class="card">${pend.map(shopRow).join('')||'<div class="empty" style="padding:16px">Nada que comprar</div>'}</div>${buyStats(h)}
  ${dn.length?`<div class="row" style="margin:16px 4px 0"><h3 class="sp">Comprado</h3><button class="btn g s" data-act="shClear">Vaciar</button></div><div class="card">${dn.map(shopRow).join('')}</div><p class="xs mute" style="margin:0 4px">Al marcar como comprado algo del stock, la nevera o la despensa, se suma a lo que tienes en casa.</p>`:''}</div></div>`},
 stock(o){const h=H();const P=S.stock.filter(p=>p.homeId===h.id);const ord={no:0,poco:1,ok:2};P.sort((a,b)=>ord[stOf(a)]-ord[stOf(b)]||a.name.localeCompare(b.name,'es'));const rv=P.filter(reviewDue);
- return layerHead('Stock de suministros',back,`<button class="ib" data-act="pNew" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
+ return layerHead('Stock de suministros',back,`<button class="ib" data-act="svAsk" data-a="sumi" aria-label="Compartir">${I('share')}</button><button class="ib" data-act="pNew" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">${svOwnLine(h,'sumi')}
  ${rv.length?`<button class="warnc" style="width:100%;text-align:left;margin-top:0" data-act="review" data-a="${h.id}">${I('alert')}<div class="sp"><b>Revisar ${rv.length} ${rv.length===1?'producto':'productos'}</b><div class="xs mute">Te pregunto cuánto queda de cada uno</div></div></button>`:''}
  <div class="card">${P.map(prodRow).join('')||'<div class="empty">Aún no hay productos. Toca + para añadir.</div>'}</div></div></div>`},
 pnew(o){const d=o.d,h=homeOf(d.homeId);const C=(f,v,l)=>chip('pSet',f+'|'+v,l,String(d[f]??'')===String(v));
@@ -1245,7 +1269,7 @@ foodl(o){const h=H();const all=S.food.filter(p=>p.homeId===h.id);const fl=o.fl||
  const F={all:()=>true,pronto:p=>['cad','hoy','pronto'].includes(cadSt(p)),poco:p=>!p.tup&&fSt(p)!=='ok',tup:p=>p.tup};
  const P=fSort(all.filter(p=>(o.pl==='todo'||p.place===o.pl)&&F[fl](p)));const cnt=k=>all.filter(p=>(o.pl==='todo'||p.place===o.pl)&&F[k](p)).length;
  const grp=o.pl==='todo'?PLACES.map(([k,l])=>{const G=P.filter(p=>p.place===k);return G.length?`<h3 style="margin:16px 4px 6px">${l} <span class="mute sm">${G.length}</span></h3><div class="card">${G.map(p=>fRow(p,h)).join('')}</div>`:''}).join(''):(P.length?`<div class="card">${P.map(p=>fRow(p,h)).join('')}</div>`:'');
- return layerHead(o.pl==='todo'?'Stock de alimentos':PLN[o.pl],back,`<button class="ib" data-act="fNewAny" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">
+ return layerHead(o.pl==='todo'?'Stock de alimentos':PLN[o.pl],back,`<button class="ib" data-act="svAsk" data-a="food" aria-label="Compartir">${I('share')}</button><button class="ib" data-act="fNewAny" aria-label="Nuevo">${I('plus')}</button>`)+`<div class="lb"><div class="in">${svOwnLine(h,'food')}
  <div class="seg" style="margin-bottom:12px">${[['todo','Todo'],...PLACES].map(([k,l])=>`<button class="${o.pl===k?'on':''}" data-act="fPl" data-a="${k}">${l}</button>`).join('')}</div>
  <div class="card fsum">${[['all','Alimentos','apple'],['pronto','Caducan pronto','alert'],['poco','Queda poco','cart'],...(h.student?[['tup','Tuppers','tup']]:[])].map(([k,l,i])=>`<button class="${fl===k?'on':''} ${k}" data-act="fFl" data-a="${k}">${I(i)}<b>${cnt(k)}</b><span>${l}</span></button>`).join('')}</div>
  ${grp||`<div class="card"><div class="empty">${all.length?'Nada con este filtro.':'Aquí no hay nada todavía. Toca + para añadir.'}</div></div>`}</div></div>`},
@@ -1336,6 +1360,7 @@ salSt(a){const i=a.indexOf(':');salSet(a.slice(0,i),a.slice(i+1));render()},
 salOpen(a){const A=SAL();if(!A)return;salPop=true;clearTimeout(salHide);salFrame();A.open(a||'prof');document.body.classList.add('fzov')},
 hSel(a){S.cur=a;save();freshMain=true;render()},
 homes(){push({k:'homes'})},
+pfOpen(a){push({k:'pf',s:a})},
 hNew(){push({k:'home',d:homeDraft(null)})},
 hEdit(a){const h=homeOf(a);if(h)push({k:'home',d:homeDraft(h)})},
 hMe(a){const d=top().d;d.me=d.me===a?null:a;render()},
@@ -1601,7 +1626,7 @@ function gConflict(f){const when=f.modifiedTime?new Date(f.modifiedTime).toLocal
  sheet('Hay datos en tu cuenta de Google',[{l:'Usar los de Google',f:()=>gGo(()=>gPull(f))},{l:'Quedarme con los de este móvil',f:()=>gGo(gPush)}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tu cuenta tiene una copia de Acougo${when?' guardada el '+esc(when):''} distinta de lo que hay en este móvil. La que elijas sustituye a la otra.</p>`)}
 async function gGo(fn){G.state='sync';gUi();try{await fn();G.state='ok';G.err=''}catch(e){gFail(e)}gUi()}
 function gFail(e){if(e&&e.message==='notok'){G.state='';gSave();return}G.state='err';G.err=navigator.onLine===false?'Sin conexión':'No se pudo guardar';gSave()}
-const gUi=()=>{if(S.tab==='perfil'||S.sheet)render()};
+const gUi=()=>{if(S.tab==='perfil'||S.sheet||S.ov.some(o=>o.k==='pf'))render()};
 // Sincroniza: mira la copia de Google y sube o baja según quién haya cambiado. Devuelve 'pulled', 'none', 'pushed', 'conflict' u otro.
 async function gSync(){if(gSync.busy||!gTok())return '';gSync.busy=true;G.state='sync';gUi();let out='';
  try{if(!G.email){const u=await (await gApi('https://www.googleapis.com/oauth2/v3/userinfo')).json();G.email=u.email||'tu cuenta';G.name=u.name||'';G.pic=u.picture||'';gSave()}
@@ -1722,7 +1747,7 @@ async function shSync(){if(shBusy||!shHomes().length||(!FBS.rt&&!gTok())||naviga
  try{for(const h of shHomes()){if(S.ov.some(o=>o.k==='home'&&o.d&&o.d.id===h.id))continue;if(await shSyncOne(h))ch=true}}catch(e){if(e.message!=='needg')console.warn('pisos',e)}
  shBusy=false;if(ch){shQuiet=1;save();shQuiet=0;render()}}
 function shTouch(){if(!shHomes().length)return;clearTimeout(shT);shT=setTimeout(shSync,1500)}
-gTouchV=()=>{gTouch();if(!shQuiet)shTouch()};
+gTouchV=()=>{gTouch();if(!shQuiet)shTouch();if(!svQ&&typeof svTouch==='function')svTouch()};
 setInterval(()=>{if(document.visibilityState==='visible')shSync()},30000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(shSync,400)});
 
@@ -1732,8 +1757,8 @@ async function fbReady(pend){if(FBS.rt)return true;if(gTok()){try{await fbTok();
  sheet('Entra con Google',[{l:'Continuar con Google',f:()=>gAuth(false)},{l:'Ahora no',f:()=>localStorage.removeItem('acg.pend')}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Los pisos compartidos usan tu cuenta de Google para saber quién eres en cada piso.</p>`);return false}
 const shPend=()=>{try{return localStorage.getItem('acg.pend')||''}catch(e){return ''}};
 function shResume(){const p=shPend();if(!p||!S.settings.onb)return false;const [k,id]=p.split(':');
- if(!FBS.rt&&!gTok()){if(k==='join'){sheet('Te han invitado a un piso compartido',[{l:'Entrar con Google',f:()=>gAuth(false)},{l:'Ahora no',f:()=>localStorage.removeItem('acg.pend')}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Entra con tu cuenta de Google para unirte y llevar el piso entre todos desde vuestros móviles.</p>`);return true}localStorage.removeItem('acg.pend');return false}
- localStorage.removeItem('acg.pend');if(k==='join'){shJoin(id);return true}if(k==='share'){const h=homeOf(id);if(h){shShare(h);return true}}return false}
+ if(!FBS.rt&&!gTok()){if(k==='ver'){sheet('Te han compartido un stock',[{l:'Entrar con Google',f:()=>gAuth(false)},{l:'Ahora no',f:()=>localStorage.removeItem('acg.pend')}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Entra con tu cuenta de Google para verlo. Te aparecerá en Hogar › Stock, debajo del tuyo, y se actualiza solo.</p>`);return true}if(k==='join'){sheet('Te han invitado a un piso compartido',[{l:'Entrar con Google',f:()=>gAuth(false)},{l:'Ahora no',f:()=>localStorage.removeItem('acg.pend')}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Entra con tu cuenta de Google para unirte y llevar el piso entre todos desde vuestros móviles.</p>`);return true}localStorage.removeItem('acg.pend');return false}
+ localStorage.removeItem('acg.pend');if(k==='join'){shJoin(id);return true}if(k==='ver'){svJoin(id);return true}if(k==='sv'){const [hid,kk]=id.split('|');if(homeOf(hid)){svShare(hid,kk);return true}}if(k==='share'){const h=homeOf(id);if(h){shShare(h);return true}}return false}
 function shLimit(){sheet('Ya tienes '+SHMAX+' pisos compartidos',[{l:'Vale'}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Cada persona puede estar como mucho en ${SHMAX} pisos compartidos a la vez. Sal de uno (Perfil › Mis hogares › el piso › Salir del piso compartido) y vuelve a intentarlo.</p>`)}
 function shFail(e,what){gVeil();toast(e&&e.message==='needg'?'Entra con Google primero':navigator.onLine===false?'Sin conexión':e&&e.st===403?'Firebase aún no tiene las reglas puestas':'No se pudo '+what+': inténtalo luego')}
 
@@ -1787,14 +1812,113 @@ Object.assign(ACT,{
  shOut(a){shLeaveAsk(a)}
 });
 
+/* ============ stock compartido con alguien de fuera ============ */
+// Mandas un enlace (por WhatsApp, por ejemplo) y esa persona ve tu stock de alimentos o de suministros desde su Acougo. Solo lo ve: no lo cambia.
+// En la nube: shares/{id} = dueño, tipo, tu nombre, el hogar, la lista y quién lo ve. Lo que ves de otros se guarda aparte (acg.vw).
+const SVN={food:['alimentos','apple','Stock de alimentos'],sumi:['suministros','boxes','Stock de suministros']};
+const svOuts=()=>S.settings.outs||(S.settings.outs=[]);
+const svIns=()=>S.settings.ins||(S.settings.ins=[]);
+const svOut=(hid,k)=>svOuts().find(x=>x.h===hid&&x.k===k);
+let SVC=(()=>{try{return JSON.parse(localStorage.getItem('acg.vw'))||{}}catch(e){return {}}})();
+const svCSave=()=>{try{localStorage.setItem('acg.vw',JS(SVC))}catch(e){}};
+const svMe=()=>(S.settings.name||FBS.name||G.name||'Alguien').trim().slice(0,40);
+const svVw=o=>Object.entries(o.vw||{}).map(([u,n])=>({u,n:(o.nm||{})[u]||n||'Alguien'}));
+const svWho=o=>{const v=svVw(o).map(x=>x.n);return v.length?(v.length<3?v.join(' y '):v.slice(0,2).join(', ')+' y '+(v.length-2)+' más'):''};
+function svSnap(hid,k){const h=homeOf(hid);if(k==='food')return S.food.filter(p=>p.homeId===hid&&!(p.tup&&p.who&&h&&p.who!==h.me)).map(p=>{const o=JSON.parse(JS(p));delete o.homeId;return o});
+ return S.stock.filter(p=>p.homeId===hid).map(p=>{const o=JSON.parse(JS(p));delete o.homeId;return o})}
+const svDoc=(o,h)=>({d:fsV(JS(svSnap(o.h,o.k))),name:fsV(svMe()),hn:fsV(h.name),at:fsV(nowISO())});
+async function svShare(hid,k){const h=homeOf(hid);if(!h)return;let o=svOut(hid,k);
+ if(!o){if(!await fbReady('sv:'+hid+'|'+k))return;gVeil('Preparando el enlace…');
+  try{const id=rid(20);o={id,h:hid,k,vw:{},nm:{}};
+   await fsCommit([{update:{name:fsN('shares/'+id),fields:{owner:fsV(FBS.uid),kind:fsV(k),...svDoc(o,h),vw:fsV({})}},currentDocument:{exists:false}}]);
+   svOuts().push(o);svQ=1;save();svQ=0;gVeil();render()}catch(e){shFail(e,'compartir');return}}
+ svSend(o)}
+function svSend(o){const h=homeOf(o.h);if(!h)return;const url=gRedir()+'#ver='+o.id,txt=`Mira lo que me queda de ${SVN[o.k][0]} en casa. Ábrelo con Acougo y lo verás siempre al día:`;
+ const copy=()=>{try{navigator.clipboard.writeText(txt+' '+url).then(()=>toast('Enlace copiado'),()=>ask('Enlace','',url,()=>{}))}catch(e){ask('Enlace','',url,()=>{})}};
+ sheet('Compartir tu '+SVN[o.k][2].toLowerCase(),[{l:'Mandar por WhatsApp',f:()=>{window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank')}},...(navigator.share?[{l:'Otras apps…',f:()=>navigator.share({title:'Acougo',text:txt,url}).catch(e=>{if(e&&e.name!=='AbortError')copy()})}]:[]),{l:'Copiar enlace',f:copy}],
+  `<p class="sm mute" style="margin:0 10px 10px;text-align:center">Quien lo abra entra con su cuenta de Google y verá tu ${SVN[o.k][2].toLowerCase()} de «${esc(h.name)}» siempre al día, debajo del suyo. Solo podrá verlo, no cambiarlo.</p>`)}
+function svMan(hid,k){const o=svOut(hid,k);if(!o){svShare(hid,k);return}const V=svVw(o);
+ sheet(V.length?'Lo ve '+svWho(o):'Aún no lo ha abierto nadie',[{l:'Enviar el enlace',f:()=>setTimeout(()=>svSend(o),50)},
+  ...V.map(v=>({l:'Cambiar el nombre de '+v.n,f:()=>setTimeout(()=>ask('¿Cómo la llamas?','Ej. Mamá',v.n,x=>{x=(x||'').trim().slice(0,30);o.nm=o.nm||{};if(x)o.nm[v.u]=x;else delete o.nm[v.u];save();render()}),50)})),
+  ...V.map(v=>({l:'Dejar de compartir con '+v.n,dg:1,f:()=>svKick(o,v.u)})),
+  {l:V.length?'Dejar de compartir con todos':'Dejar de compartir',dg:1,f:()=>svStop(o)}],
+  `<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tu ${SVN[k][2].toLowerCase()} se actualiza solo para quien lo ve. Solo puede verlo, no cambiarlo.</p>`)}
+async function svKick(o,u){if(!await fbReady(''))return;try{await fsCommit([{update:{name:fsN('shares/'+o.id),fields:{}},updateMask:{fieldPaths:['vw.`'+u+'`']}}]);const n=svVw(o).find(v=>v.u===u);delete o.vw[u];if(o.nm)delete o.nm[u];save();render();toast((n?n.n:'Esa persona')+' ya no lo ve')}catch(e){shFail(e,'quitar')}}
+async function svStop(o){if(!await fbReady(''))return;try{await fsCommit([{delete:fsN('shares/'+o.id)}])}catch(e){if(e.st!==404){shFail(e,'dejar de compartir');return}}
+ S.settings.outs=svOuts().filter(x=>x.id!==o.id);save();render();toast('Ya no lo compartes')}
+// Abrir un enlace que te mandaron
+async function svJoin(id){if(svIns().some(x=>x.id===id)){svGo(id);return}
+ if(svOuts().some(x=>x.id===id)){toast('Este enlace es el tuyo: mándaselo a quien quieras');return}
+ if(!await fbReady('ver:'+id))return;gVeil('Abriendo el stock…');
+ try{await fsCommit([{update:{name:fsN('shares/'+id),fields:{vw:{mapValue:{fields:{[FBS.uid]:fsV(svMe())}}}}},updateMask:{fieldPaths:['vw.`'+FBS.uid+'`']},currentDocument:{exists:true}}]);
+  const doc=await fsGet('shares/'+id);if(!doc)throw fbErr('gone',404);svPut(id,doc);svIns().push({id});svQ=1;save();svQ=0;gVeil();svGo(id);toast('Ahora ves el stock de '+(doc.name||'tu contacto'))}
+ catch(e){gVeil();toast(e.st===403||e.st===404||e.st===400?'Este enlace ya no vale':navigator.onLine===false?'Sin conexión':'No se pudo abrir: inténtalo luego')}}
+function svPut(id,doc){let L=[];try{L=JSON.parse(doc.d)}catch(e){}const c={k:doc.kind==='sumi'?'sumi':'food',name:doc.name||'',hn:doc.hn||'',at:doc.at||'',L};if(JS(c)===JS(SVC[id]))return false;SVC[id]=c;svCSave();return true}
+function svGo(id){S.tab='home';S.ui.hsec='stock';S.ov=[];freshMain=true;render();setTimeout(()=>push({k:'svl',id}),60)}
+function svLeaveAsk(id){const c=SVC[id];sheet('¿Dejar de ver este stock?',[{l:'Dejar de verlo',dg:1,f:()=>svLeave(id)}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">${c?esc(c.name)+' tendría que mandarte el enlace otra vez para que vuelvas a verlo.':''}</p>`)}
+async function svLeave(id){if(await fbReady('')){try{await fsCommit([{update:{name:fsN('shares/'+id),fields:{}},updateMask:{fieldPaths:['vw.`'+FBS.uid+'`']},currentDocument:{exists:true}}])}catch(e){}}
+ S.settings.ins=svIns().filter(x=>x.id!==id);delete SVC[id];svCSave();S.ov=S.ov.filter(o=>!(o.k==='svl'&&o.id===id));save();render();toast('Ya no lo ves')}
+// Sube tus cambios a lo que compartes y baja lo que te comparten
+let svBusy=false,svT=0,svQ=0;
+async function svSync(){if(svBusy||(!svOuts().length&&!svIns().length)||(!FBS.rt&&!gTok())||navigator.onLine===false)return;svBusy=true;let ch=false,vc=false;
+ try{for(const o of svOuts().slice()){const h=homeOf(o.h);
+   if(!h){try{await fsCommit([{delete:fsN('shares/'+o.id)}])}catch(e){}S.settings.outs=svOuts().filter(x=>x!==o);ch=true;continue}
+   const doc=await fsGet('shares/'+o.id);if(!doc){S.settings.outs=svOuts().filter(x=>x!==o);ch=true;continue}
+   if(JS(doc.vw||{})!==JS(o.vw||{})){o.vw=doc.vw||{};ch=true}
+   const D=svDoc(o,h);if(D.d.stringValue!==doc.d||D.name.stringValue!==doc.name||D.hn.stringValue!==doc.hn)await fsCommit([{update:{name:fsN('shares/'+o.id),fields:D},updateMask:{fieldPaths:['d','name','hn','at']},currentDocument:{exists:true}}])}
+  for(const v of svIns().slice()){const doc=await fsGet('shares/'+v.id);
+   if(!doc||!(doc.vw||{})[FBS.uid]){const c=SVC[v.id];S.settings.ins=svIns().filter(x=>x!==v);delete SVC[v.id];svCSave();S.ov=S.ov.filter(o=>!(o.k==='svl'&&o.id===v.id));ch=true;toast(c?c.name+' ya no te comparte su stock':'Ya no ves un stock compartido');continue}
+   if(svPut(v.id,doc))vc=true}}
+ catch(e){if(e.message!=='needg')console.warn('stock compartido',e)}
+ svBusy=false;if(ch){svQ=1;save();svQ=0}if(ch||vc)render()}
+function svTouch(){if(!svOuts().length)return;clearTimeout(svT);svT=setTimeout(svSync,2500)}
+setInterval(()=>{if(document.visibilityState==='visible')svSync()},60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(svSync,700)});
+const svAgo=at=>{if(!at)return '';const m=Math.round((Date.now()-new Date(at))/60000);return m<1?'ahora mismo':m<60?'hace '+m+' min':m<1440?'hace '+Math.round(m/60)+' h':'hace '+Math.round(m/1440)+' '+(Math.round(m/1440)===1?'día':'días')};
+// Tarjetas de lo que te comparten (debajo de tu stock)
+function svInCards(k){return svIns().map(v=>{const c=SVC[v.id];if(!c||c.k!==k)return '';const L=c.L||[];
+ const sub=k==='food'?(()=>{const pr=L.filter(p=>['cad','hoy','pronto'].includes(cadSt(p))).length,po=L.filter(p=>!p.tup&&fSt(p)!=='ok').length;return L.length?`${L.length} ${L.length===1?'alimento':'alimentos'}${pr?' · '+pr+(pr===1?' caduca':' caducan')+' pronto':''}${po?' · '+po+' queda poco':''}`:'No le queda nada apuntado'})()
+  :(()=>{const lw=L.filter(p=>stOf(p)!=='ok').length;return L.length?`${L.length} ${L.length===1?'producto':'productos'}${lw?' · '+lw+' queda poco':''}`:'No tiene nada apuntado'})();
+ return `<button class="card fover svin" data-act="svOpen" data-a="${v.id}"><span class="fic big2 svav">${esc((c.name||'?').charAt(0).toUpperCase())}</span><div class="sp"><b>${SVN[k][2]} de ${esc(c.name||'tu contacto')}</b><div class="xs mute">${sub}</div></div>${chev}</button>`}).join('')}
+// Aviso en tu propio stock: a quién se lo compartes
+function svOwnLine(h,k){const o=svOut(h.id,k);if(!o)return '';const w=svWho(o);return `<button class="svown" data-act="svMan" data-a="${h.id}|${k}">${I('users')}<span class="sp">${w?'Lo compartes con <b>'+esc(w)+'</b>':'Compartido: aún no lo ha abierto nadie'}</span><span class="xs">Gestionar</span></button>`}
+function svLayer(o){const c=SVC[o.id];if(!c)return layerHead('Stock',back)+`<div class="lb"><div class="in"><div class="card"><div class="empty">Ya no tienes acceso a este stock.</div></div></div></div>`;
+ const L=c.L||[],k=c.k,fh={id:'',student:false,tenants:[]},ro=html=>html.replace(/data-act="(food|prod)"/g,'data-act="svIt"');
+ const info=`<div class="svinfo">${I('users')}<div class="sp"><b>De ${esc(c.name)}${c.hn?' · '+esc(c.hn):''}</b><div class="xs mute">Actualizado ${svAgo(c.at)} · Solo puedes verlo</div></div></div>`;
+ let body;
+ if(k==='food'){const pl=o.pl||'todo',fl=o.fl||'all';const F={all:()=>true,pronto:p=>['cad','hoy','pronto'].includes(cadSt(p)),poco:p=>!p.tup&&fSt(p)!=='ok'};
+  const inPl=p=>pl==='todo'||p.place===pl,P=fSort(L.filter(p=>inPl(p)&&F[fl](p))),cnt=x=>L.filter(p=>inPl(p)&&F[x](p)).length;
+  const grp=pl==='todo'?PLACES.map(([q,l])=>{const G=P.filter(p=>p.place===q);return G.length?`<h3 style="margin:16px 4px 6px">${l} <span class="mute sm">${G.length}</span></h3><div class="card">${G.map(p=>ro(fRow(p,fh))).join('')}</div>`:''}).join(''):(P.length?`<div class="card">${P.map(p=>ro(fRow(p,fh))).join('')}</div>`:'');
+  body=`<div class="seg" style="margin-bottom:12px">${[['todo','Todo'],...PLACES].map(([q,l])=>`<button class="${pl===q?'on':''}" data-act="fPl" data-a="${q}">${l}</button>`).join('')}</div>
+  <div class="card fsum">${[['all','Alimentos','apple'],['pronto','Caducan pronto','alert'],['poco','Queda poco','cart']].map(([q,l,i])=>`<button class="${fl===q?'on':''} ${q}" data-act="fFl" data-a="${q}">${I(i)}<b>${cnt(q)}</b><span>${l}</span></button>`).join('')}</div>
+  ${grp||`<div class="card"><div class="empty">${L.length?'Nada con este filtro.':'No tiene nada apuntado todavía.'}</div></div>`}`}
+ else{const ord={no:0,poco:1,ok:2};const P=L.slice().sort((a,b)=>ord[stOf(a)]-ord[stOf(b)]||a.name.localeCompare(b.name,'es'));body=`<div class="card">${ro(P.map(prodRow).join(''))||'<div class="empty">No tiene nada apuntado todavía.</div>'}</div>`}
+ return layerHead(cap(SVN[k][0])+' de '+(c.name||''),back,`<button class="ib" data-act="svRef" data-a="${o.id}" aria-label="Actualizar">${I('refresh')}</button>`)+`<div class="lb"><div class="in">${info}${body}
+ <button class="btn g w s" style="margin-top:14px" data-act="svLeave" data-a="${o.id}">${I('out')} Dejar de verlo</button></div></div>`}
+// En Perfil › Hogar
+function svProfCard(){const O=svOuts(),N=svIns().filter(v=>SVC[v.id]);
+ const row=(ic,b,d,act,a)=>`<button class="pr" data-act="${act}" data-a="${a}"><span class="fic">${I(ic)}</span><div class="sp"><b style="font-weight:600">${b}</b><div class="xs mute">${d}</div></div>${chev}</button>`;
+ return `<h3 style="margin:22px 4px 6px">Stock compartido</h3><div class="card">${O.map(o=>{const h=homeOf(o.h);return h?row(SVN[o.k][1],SVN[o.k][2]+' · '+esc(h.name),svWho(o)?'Lo ve '+esc(svWho(o)):'Aún no lo ha abierto nadie','svMan',o.h+'|'+o.k):''}).join('')}
+ ${N.map(v=>{const c=SVC[v.id];return row('users',SVN[c.k][2]+' de '+esc(c.name),(c.hn?esc(c.hn)+' · ':'')+'Actualizado '+svAgo(c.at),'svOpen',v.id)}).join('')}
+ ${(()=>{const h=H();return h?['food','sumi'].filter(k=>!svOut(h.id,k)).map(k=>row('share','Compartir '+SVN[k][2].toLowerCase(),'De «'+esc(h.name)+'», con un enlace por WhatsApp','svMan',h.id+'|'+k)).join(''):''})()}
+ ${!O.length&&!N.length&&!H()?'<p class="sm mute" style="margin:0">Puedes mandarle a alguien de fuera del piso (tu madre, por ejemplo) un enlace para que vea tu stock de alimentos o de suministros. Lo compartes desde Stock, con el botón de compartir.</p>':''}</div>`}
+Object.assign(ACT,{
+ svAsk(a){const h=H();if(h)svMan(h.id,a)},
+ svMan(a){const [h,k]=a.split('|');svMan(h,k)},
+ svOpen(a){push({k:'svl',id:a})},
+ svIt(){const c=SVC[(top()||{}).id];toast('Solo puedes verlo'+(c?': lo apunta '+c.name:''))},
+ svRef(){svSync().then(()=>toast('Al día'))},
+ svLeave(a){svLeaveAsk(a)}
+});
+
 /* ============ arranque ============ */
 S.ui.hsec='tareas';S.ui.ssec='home';
 if(S.cur&&!homeOf(S.cur))S.cur=S.homes[0]?S.homes[0].id:null;
-const shHash=()=>{const m=location.hash.match(/^#unir=([A-Za-z0-9]{10,40})$/);if(!m)return false;try{localStorage.setItem('acg.pend','join:'+m[1])}catch(e){}history.replaceState(null,'',location.pathname+location.search);return true};shHash();
+const shHash=()=>{const m=location.hash.match(/^#(unir|ver)=([A-Za-z0-9]{10,40})$/);if(!m)return false;try{localStorage.setItem('acg.pend',(m[1]==='ver'?'ver:':'join:')+m[2])}catch(e){}history.replaceState(null,'',location.pathname+location.search);return true};shHash();
 window.addEventListener('hashchange',()=>{if(shHash()&&S.settings.onb)shResume()});
 const gR=gReturn();
 render();
-const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('vida.forceOnb')))setTimeout(onbStart,300);else if(shPend())setTimeout(()=>{if(!shResume()&&needDay())dayAsk()},600);else if(needDay())setTimeout(dayAsk,600);if(shHomes().length)setTimeout(shSync,1200)};
+const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getItem('vida.forceOnb')))setTimeout(onbStart,300);else if(shPend())setTimeout(()=>{if(!shResume()&&needDay())dayAsk()},600);else if(needDay())setTimeout(dayAsk,600);if(shHomes().length)setTimeout(shSync,1200);setTimeout(svSync,1600)};
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
