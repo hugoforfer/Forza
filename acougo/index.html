@@ -514,7 +514,7 @@ const addDays=(s,n)=>{const d=parseDay(s);d.setDate(d.getDate()+n);return day(d)
 const diffDays=(a,b)=>Math.round((parseDay(b)-parseDay(a))/864e5);
 const monday=d=>{d=new Date(d);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
 const num=v=>{if(v===''||v==null)return null;const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?n:null};
-const fmtN=(n,d=1)=>n==null?'':(+n.toFixed(d)).toLocaleString('es-ES');
+const fmtN=(n,d=1)=>{if(n==null||n==='')return '';const v=typeof n==='number'?n:parseFloat(String(n).replace(',','.'));return isFinite(v)?(+v.toFixed(d)).toLocaleString('es-ES'):''};
 const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
 const low1=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
 const fmtD=s=>parseDay(s).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
@@ -826,7 +826,7 @@ function renderOvs(){const host=$('#ov');const live=liveLayers();let k=0;while(k
 let shLast=null;
 let mainLast=null;function render(){applyPal();if(tabOff(S.tab)){S.tab='perfil';freshMain=true}
  const main=$('#main');const cov=!freshMain&&S.ov.length&&liveLayers().length;
- if(!cov&&!busy(main)){const html=VIEWS[S.tab]();if(html!==mainLast||freshMain){if(freshMain||mainLast==null)main.innerHTML=html;else morph(main,html);mainLast=html}if(freshMain){enterFx(main,true);freshMain=false}}
+ if(!cov&&!busy(main)){let html;try{html=VIEWS[S.tab]()}catch(err){console.error(err);html=`<div class="top"><h1>${esc((TABS.find(x=>x[0]===S.tab)||[,'Acougo'])[1])}</h1></div><div class="card" style="text-align:center"><p>Algo ha fallado al mostrar esta pantalla.</p><p class="xs mute">${esc(String(err&&err.message||err))}</p></div>`}if(html!==mainLast||freshMain){if(freshMain||mainLast==null)main.innerHTML=html;else morph(main,html);mainLast=html}if(freshMain){enterFx(main,true);freshMain=false}}
  renderTabs();salFrame();renderOvs();
  const sh=$('#sh');if(S.sheet!==shLast){const was=!!shLast;shLast=S.sheet;
   if(S.sheet){sh.innerHTML=`<div class="p" role="dialog">${S.sheet.title?`<h3>${esc(S.sheet.title)}</h3>`:''}${S.sheet.html||''}${(S.sheet.items||[]).map((it,i)=>`<button class="it ${it.dg?'dg':''} ${it.cur?'cur':''}" data-act="shItem" data-a="${i}">${esc(it.l)}</button>`).join('')}<button class="it" data-act="shClose" style="justify-content:center;color:var(--mute)">Cancelar</button></div>`;sh.classList.add('open');
