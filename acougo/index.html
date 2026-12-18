@@ -447,6 +447,26 @@ body.haslive #main{padding-bottom:calc(170px + var(--lv,0) * 56px)}
 /* iOS: si la página no llega a hacer scroll, Safari deja la barra flotando por encima de la zona inferior. Que siempre sea algo más alta que la pantalla */
 body{min-height:calc(100vh + env(safe-area-inset-bottom) + 1px);min-height:calc(100lvh + env(safe-area-inset-bottom) + 1px)}
 #tabs,#rest,.dock,#mini{margin-bottom:calc(0px - var(--vg,0px))}body::before,.layer,#sh,#gveil{bottom:calc(0px - var(--vg,0px))}#salf{height:calc(100% + var(--vg,0px))}
+/* tareas: botones partidos a medias, turno aún no disponible */
+.tkb{margin-top:10px;gap:8px}.tkb .btn{flex:1 1 0;min-width:0;padding:0 10px}
+.tk.lk .ck{opacity:.4}
+/* calendario de tareas: aro pendiente, círculo relleno todo hecho */
+.mcal .g7 i.pd{background:none;box-shadow:inset 0 0 0 2.5px var(--acc)}
+.leg i.lpd{background:none!important;box-shadow:inset 0 0 0 2px var(--acc)}
+.mnavc{padding-bottom:12px}.mnavc .leg{margin-top:6px}
+.ev .ring{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--acc);flex:none;margin:0 2px}
+/* tipos de tarea */
+.tcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tcats button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:18px;background:var(--glass2);border:1px solid var(--edge);font-size:13px;font-weight:600;text-align:center;color:var(--ink)}
+.tcats button .i{width:24px;height:24px;color:var(--acc)}
+.tcats button.on{background:var(--acc);color:var(--on,#fff);border-color:transparent}.tcats button.on .i{color:inherit}
+.tcats.big{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 8px 10px}.tcats.big button{padding:16px 10px}
+.tcats small{font-size:11px;font-weight:500;color:var(--mute);line-height:1.25}
+.chip.dpk{position:relative;gap:6px}.chip.dpk .i{width:15px;height:15px}.chip.dpk input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.rlc{margin-top:14px}
+/* cambios de turno */
+.swc{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:12px;border-radius:16px;background:var(--soft)}.swc>.i{color:var(--acc);flex:none;margin-top:2px}
+.swr{padding:6px 0}.swr+.swr{border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
 </style>
 </head>
 <body>
@@ -486,7 +506,7 @@ lift:'<path d="M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12"/>',
 run:'<circle cx="15" cy="4" r="2"/><path d="M13 8l-2 6M13 9l-4 1-2 3M13 9l3 3h3M11 14l3 3-1 4M11 14l-3 3H4"/>',
 chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
 home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-heart:'<path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.7 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.5 0 5.8 3.4 4.5 6.8C19.5 15.4 12 20 12 20z"/>',
+paw:'<circle cx="5.5" cy="10" r="2"/><circle cx="9.5" cy="5.5" r="2"/><circle cx="14.5" cy="5.5" r="2"/><circle cx="18.5" cy="10" r="2"/><path d="M12 12c-3 0-6 3.5-6 6 0 1.6 1.3 2.5 3 2.2 1.1-.2 2-.7 3-.7s1.9.5 3 .7c1.7.3 3-.6 3-2.2 0-2.5-3-6-6-6z"/>',swap:'<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>',heart:'<path d="M12 20s-7.5-4.6-9.3-9.2C1.4 7.4 3.7 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.5 0 5.8 3.4 4.5 6.8C19.5 15.4 12 20 12 20z"/>',
 bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
 brief:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
 cart:'<path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.2a1 1 0 0 0 1-.8L20 8H6.2"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>',
@@ -523,6 +543,21 @@ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',edit:'<pat
 /* ============ catálogo del hogar ============ */
 const ACTS=[['ordenar','Ordenar'],['limpiar','Limpiar'],['aspirar','Aspirar'],['fregar','Fregar'],['otra','Otra tarea']];
 const ACTN=Object.fromEntries(ACTS);
+// tipos de tarea: [clave, nombre, icono, ejemplos]
+const TCATS=[['limpieza','Limpieza','broom','Ordenar, limpiar, aspirar, fregar'],['lavanderia','Lavandería','wash','Lavadora, tender, planchar'],['cocina','Cocina','pot','Desayuno, comida, cena, platos'],['casa','Casa y recados','home','Basura, plantas, sábanas, compra'],['mascotas','Mascotas','paw','Paseos, comida, arenero'],['otra','Otra','plus','Lo que quieras']];
+const TCN=Object.fromEntries(TCATS.map(c=>[c[0],c]));
+const CACTS={lavanderia:[['lv_poner','Poner la lavadora'],['lv_sacar','Sacar la ropa de la lavadora'],['lv_tender','Tender la ropa'],['lv_secadora','Poner la secadora'],['lv_recoger','Recoger la ropa'],['lv_planchar','Planchar'],['lv_doblar','Doblar y guardar la ropa']],
+ cocina:[['co_desayuno','Hacer el desayuno'],['co_comida','Hacer la comida'],['co_merienda','Hacer la merienda'],['co_cena','Hacer la cena'],['co_platos','Fregar los platos'],['co_lavav','Poner el lavavajillas'],['co_vaciar','Vaciar el lavavajillas'],['co_tuppers','Preparar los tuppers']],
+ casa:[['ca_basura','Sacar la basura'],['ca_recicla','Bajar el reciclaje'],['ca_plantas','Regar las plantas'],['ca_sabanas','Cambiar las sábanas'],['ca_toallas','Cambiar las toallas'],['ca_compra','Hacer la compra'],['ca_nevera','Revisar la nevera']],
+ mascotas:[['ma_pasear','Pasear al perro'],['ma_comida','Darle de comer'],['ma_agua','Cambiarle el agua'],['ma_arenero','Limpiar el arenero']]};
+const CACAT={};for(const k in CACTS)for(const [a,l] of CACTS[k]){ACTN[a]=l;CACAT[a]=k}
+const catOf=t=>t.cat&&TCN[t.cat]?t.cat:CACAT[t.act]||'limpieza';
+// quién la hace (una o varias personas)
+const whoL=t=>Array.isArray(t.whos)&&t.whos.length?t.whos:t.who?[t.who]:[];
+// tareas con fecha: la importancia sube sola según se acerca
+const dPrio=due=>{const n=diffDays(today(),due);return n<=1?4:n===2?3:n===3?2:1};
+const prioOf=t=>t.due&&!t.done?dPrio(t.due):t.prio;
+function dueTxt(due){const n=diffDays(today(),due);return n<-1?'Hace '+(-n)+' días':n===-1?'Era ayer':n===0?'Para hoy':n===1?'Para mañana':'Para el '+fmtD(due)}
 // tipo de estancia: [nombre, artículo, icono]
 const RT={habitacion:['Habitación','la','bed'],sala:['Sala','la','sofa'],bano:['Baño','el','bath'],cocina:['Cocina','la','pot'],lavanderia:['Lavandería','la','wash'],trastero:['Trastero','el','boxes'],pasillo:['Pasillo','el','hall'],hall:['Hall','el','door'],escaleras:['Escaleras','las','stairs']};
 const FURN={habitacion:[['la','cama'],['el','armario'],['el','escritorio'],['la','mesita de noche'],['los','cajones'],['la','estantería'],['la','ventana']],
@@ -570,22 +605,45 @@ function taskTxt(t,h){h=h||homeOf(t.homeId);const r=roomIn(h,t.roomId);
  const a=ACTN[t.act]||'Tarea';if(!r)return a;const f=furnIn(r,t.furnId);return a+' '+(f?f.art+' '+f.name+' '+deP(roomPh(r)):roomPh(r))}
 function tenant(h,id){return h&&(h.tenants||[]).find(x=>x.id===id)}
 // tareas pendientes y cuánto aprietan
-function dueInfo(t){const td=today();if(!t.freq){return t.done?null:{over:0,next:td}}
+function dueInfo(t){const td=today();if(t.due&&!t.freq){return t.done?null:{over:Math.max(0,diffDays(t.due,td)),next:t.due}}if(!t.freq){return t.done?null:{over:0,next:td}}
  if(!t.last)return {over:0,next:td};const next=addDays(day(t.last),t.freq);const over=diffDays(next,td);return over>=0?{over,next}:null}
-function nextOf(t){if(!t.freq)return t.done?null:today();if(!t.last)return today();return addDays(day(t.last),t.freq)}
-function score(t,d){d=d||dueInfo(t);if(!d)return -1;return t.prio*10+Math.min(d.over,14)*(t.freq?Math.min(3,7/t.freq):0.5)+(t.freq?0:Math.min(diffDays(day(t.created||nowISO()),today()),10)*.3)}
-function mineIn(h,t){if(!h||!h.student||!h.me)return true;return !t.who||t.who===h.me}
+function nextOf(t){if(!t.freq)return t.done?null:t.due||today();if(!t.last)return today();return addDays(day(t.last),t.freq)}
+function score(t,d){d=d||dueInfo(t);if(!d)return -1;return prioOf(t)*10+Math.min(d.over,14)*(t.freq?Math.min(3,7/t.freq):0.5)+(t.freq?0:Math.min(diffDays(day(t.created||nowISO()),today()),10)*.3)}
+function mineIn(h,t){if(!h||!h.student||!h.me)return true;const L=whoL(t);return !L.length||L.includes(h.me)}
 function pending(h,opt={}){return S.tasks.filter(t=>t.homeId===h.id&&(!opt.mine||mineIn(h,t))).map(t=>({t,d:dueInfo(t)})).filter(x=>x.d).map(x=>({...x,s:score(x.t,x.d)})).sort((a,b)=>b.s-a.s)}
 // turnos del piso compartido
 function rotaOf(h,dateStr){const R=h&&h.student&&h.rota;if(!R||!R.on||!(R.zones||[]).length||!(R.order||[]).length)return null;
  const per=R.period||7;const m0=monday(parseDay(R.start||today()));const md=monday(parseDay(dateStr));const idx=Math.floor(Math.round((md-m0)/864e5)/per);if(idx<0)return null;
  const blockStart=day(new Date(+m0+idx*per*864e5));
- return {idx,start:blockStart,end:addDays(blockStart,per-1),dow:R.dow??5,list:R.zones.map((z,i)=>({roomId:z,who:R.order[(i+idx)%R.order.length]})).filter(x=>roomIn(h,x.roomId))}}
+ let list=R.zones.map((z,i)=>({roomId:z,who:R.order[(i+idx)%R.order.length]})).filter(x=>roomIn(h,x.roomId));
+ // cambios de turno aceptados (siempre con trueque)
+ for(const w of h.swaps||[]){if(w.st!=='ok')continue;
+  if(w.blk===blockStart)list=list.map(x=>x.who===w.from?{...x,who:w.to,sw:1}:w.type==='x'&&x.who===w.to?{...x,who:w.from,sw:1}:x);
+  if(w.type!=='x'&&w.back===blockStart)list=list.map(x=>x.who===w.to?{...x,who:w.from,sw:1}:x)}
+ return {idx,start:blockStart,end:addDays(blockStart,per-1),per,dow:R.dow??5,list}}
 const cleanLog=h=>S.log.filter(l=>l.homeId===h.id&&l.roomId&&!l.furnId&&(l.act==='limpiar'||l.full));
 function lastClean(h,roomId){let b=null;for(const l of S.log)if(l.homeId===h.id&&l.roomId===roomId&&!l.furnId&&(l.act==='limpiar'||l.full)&&(!b||l.date>b))b=l.date;return b}
 function rotaTasks(h){const td=today();const R=rotaOf(h,td);if(!R||!h.me)return [];
  return R.list.filter(x=>x.who===h.me).filter(x=>{const lc=lastClean(h,x.roomId);return !lc||day(lc)<R.start}).map(x=>{const r=roomIn(h,x.roomId);const cd=addDays(R.start,R.dow);const late=td>=cd;
-  return {rota:true,id:'rota:'+x.roomId+':'+R.start,homeId:h.id,act:'limpiar',roomId:x.roomId,prio:late?4:3,mins:h.rota.mins||30,freq:0,txt:'Limpiar '+roomPh(r)+' (tu turno)'}})}
+  // solo se puede marcar desde el día antes del día de limpieza: así nadie lo hace demasiado pronto
+  const from=addDays(cd,-1);return {rota:true,id:'rota:'+x.roomId+':'+R.start,homeId:h.id,act:'limpiar',roomId:x.roomId,prio:late?4:3,mins:h.rota.mins||30,freq:0,cd,from,lock:td<from,txt:'Limpiar '+roomPh(r)+' (tu turno)'}})}
+const rotaOpen=h=>rotaTasks(h).filter(t=>!t.lock);
+// cambios de turno: bloques (semana o periodo) y textos
+function rBlocks(h,n){const R0=rotaOf(h,today());if(!R0)return [];const out=[R0];for(let k=1;k<n;k++){const X=rotaOf(h,addDays(R0.start,R0.per*k));if(X)out.push(X)}return out}
+const blkTxt=(h,b)=>{const R0=rotaOf(h,today());const w=(R0&&R0.per)===7?'semana':'turno';if(R0&&b===R0.start)return 'est'+(w==='semana'?'a':'e')+' '+w;if(R0&&b===addDays(R0.start,R0.per))return (w==='semana'?'la semana que viene':'el turno siguiente');return (w==='semana'?'la semana del ':'el turno del ')+fmtD(b)};
+const tnm=(h,id,me)=>{const t=tenant(h,id);return t?(me&&id===h.me?'tú':t.name):'?'};
+const zonesOf=(h,X,who)=>X?X.list.filter(x=>x.who===who).map(x=>roomName(roomIn(h,x.roomId))):[];
+function swTxt(h,w){const f=tnm(h,w.from,1),t=tnm(h,w.to,1);
+ const v=id=>id===h.me?'limpias':'limpia';return w.type==='x'?(w.from===h.me||w.to===h.me?`Tú y ${w.from===h.me?t:f} os cambiáis las zonas ${blkTxt(h,w.blk)}`:`${f} y ${t} se cambian las zonas ${blkTxt(h,w.blk)}`):`${cap(t)} ${v(w.to)} todo ${blkTxt(h,w.blk)} y ${f} lo ${v(w.from)} todo ${blkTxt(h,w.back)}`}
+const swLive=h=>{const R0=rotaOf(h,today());return (h.swaps||[]).filter(w=>R0&&(w.type==='x'?w.blk:w.back)>=R0.start&&!(w.st==='no'&&w.seen)&&w.st!=='off')};
+function swCard(h){if(!h.student||!rotaOf(h,today()))return '';const L=swLive(h);const can=h.me&&(h.tenants||[]).length>1;
+ return `${L.map(w=>{const mine=w.from===h.me,forMe=w.to===h.me;const st=w.st==='ok'?'<span class="pp" style="--pc:#34C759">Aceptado</span>':w.st==='no'?'<span class="pp" style="--pc:#FF3B30">Rechazado</span>':'<span class="pp" style="--pc:#FF9500">Pendiente</span>';
+  let btn='';if(w.st==='pend'&&forMe)btn=`<div class="row" style="gap:8px;margin-top:8px"><button class="btn s sp" data-act="swOk" data-a="${w.id}">Aceptar</button><button class="btn g s sp" data-act="swNo" data-a="${w.id}">Rechazar</button></div>`;
+  else if(w.st==='pend'&&mine)btn=`<div class="row" style="gap:8px;margin-top:8px">${h.sh?`<span class="xs mute sp">Esperando a ${esc(tnm(h,w.to))}…</span>`:`<button class="btn s sp" data-act="swOk" data-a="${w.id}">${esc(tnm(h,w.to))} dice que sí</button>`}<button class="btn g s" data-act="swOff" data-a="${w.id}">Cancelar</button></div>`;
+  else if(w.st==='no'&&mine)btn=`<div class="row" style="margin-top:8px"><span class="xs mute sp">${esc(tnm(h,w.to))} ha dicho que no</span><button class="btn g s" data-act="swSeen" data-a="${w.id}">Vale</button></div>`;
+  return `<div class="swc">${I('swap')}<div class="sp"><div class="row" style="gap:6px"><b class="sp sm">${forMe&&w.st==='pend'?esc(tnm(h,w.from))+' te pide un cambio':'Cambio de turno'}</b>${st}</div><div class="xs mute">${esc(swTxt(h,w))}</div>${btn}</div></div>`}).join('')}
+ ${can?`<button class="btn g s w" style="margin-top:10px" data-act="swNew">${I('swap')} Pedir un cambio de turno</button>`:''}`}
+const dowN=k=>DOWL[(parseDay(k).getDay()+6)%7];
 // stock
 function stOf(p){return p.qty<=0?'no':p.qty<=(p.min||0)?'poco':'ok'}
 const STN={ok:'Hay',poco:'Queda poco',no:'No queda'};
@@ -632,16 +690,21 @@ function logDone(h,o){const l={id:uid(),homeId:h.id,date:nowISO(),act:o.act,room
  let n=0;if(l.roomId&&['limpiar','fregar','aspirar'].includes(l.act))for(const p of S.stock)if(p.homeId===h.id&&p.mode==='limpieza'&&(!p.roomId||p.roomId===l.roomId)&&!p.pend){p.pend=true;n++}
  return {l,n}}
 function completeTask(id){const h0=H();let t=S.tasks.find(x=>x.id===id);let h,r;
- if(!t&&String(id).startsWith('rota:')){for(const hh of S.homes){const rt=rotaTasks(hh).find(x=>x.id===id);if(rt){h=hh;r=logDone(hh,{act:'limpiar',roomId:rt.roomId,mins:rt.mins,txt:rt.txt,full:true});break}}if(!h)return}
+ if(!t&&String(id).startsWith('rota:')){for(const hh of S.homes){const rt=rotaTasks(hh).find(x=>x.id===id);if(rt&&rt.lock){toast('Tu turno es el '+dowN(rt.cd)+': puedes marcarlo desde el '+dowN(rt.from));return}if(rt){h=hh;r=logDone(hh,{act:'limpiar',roomId:rt.roomId,mins:rt.mins,txt:rt.txt,full:true});break}}if(!h)return}
  else{if(!t)return;h=homeOf(t.homeId);if(t.freq)t.last=nowISO();else t.done=nowISO();r=logDone(h,{act:t.act,roomId:t.roomId,furnId:t.furnId,mins:t.mins,taskId:t.id,txt:taskTxt(t,h)})}
  save();const cl=r.l.roomId&&!r.l.furnId&&(r.l.act==='limpiar'||r.l.full);
  if(r.n){const ps=S.stock.filter(p=>p.homeId===h.id&&p.pend);sheet(`Has limpiado ${roomPh(roomIn(h,r.l.roomId))}. ¿Revisas el stock?`,[{l:'Revisar ahora ('+ps.length+')',f:()=>push({k:'review',h:h.id})},{l:'Más tarde'}])}
- else toast(cl?'Hecho · apuntado en el calendario':'¡Hecho!')}
+ else{toast(cl?'Hecho · apuntado en el calendario':'¡Hecho!');if(t&&t.relay&&t.freq&&h.student&&(h.tenants||[]).length>1)relayAsk(t,h)}}
+// relevo: quien la hace elige a quién le toca la próxima vez (y lo mismo para las tareas que se crearon juntas y también ha hecho hoy)
+function relayAsk(t,h){const td=today();const G=t.grp?S.tasks.filter(x=>x.id!==t.id&&x.homeId===h.id&&x.relay&&x.grp===t.grp&&S.log.some(l=>l.taskId===x.id&&day(l.date)===td&&(!h.me||l.who===h.me))):[];
+ const T=h.tenants||[];const i=Math.max(0,T.findIndex(p=>p.id===h.me));const ord=[...T.slice(i+1),...T.slice(0,i+1)];
+ const set=id=>{for(const x of [t,...G]){x.whos=id?[id]:[];x.who=id||''}save();const p=tenant(h,id);toast(p?(id===h.me?'Te sigue tocando a ti':'La próxima le toca a '+p.name):'La próxima, cualquiera')};
+ sheet('¿A quién le toca la próxima vez?',[...ord.map(p=>({l:p.name+(p.id===h.me?' (yo otra vez)':''),f:()=>set(p.id)})),{l:'A cualquiera',f:()=>set('')}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">${esc(taskTxt(t,h))}${G.length?' · y también '+esc(G.map(x=>low1(taskTxt(x,h))).join(', ')):''}</div>`)}
 function undoTask(id){const t=S.tasks.find(x=>x.id===id);if(!t)return;const i=S.log.findIndex(l=>l.taskId===id);if(i>=0)S.log.splice(i,1);if(t.freq){const prev=S.log.find(l=>l.taskId===id);t.last=prev?prev.date:null}else delete t.done;save()}
 const isDoneToday=t=>t.rota?false:t.freq?(t.last&&day(t.last)===today()):!!t.done;
 
 /* ============ plan del día ============ */
-function buildPlan(h,mins){const items=[...rotaTasks(h).map(t=>({t,s:score(t,{over:0})+5})),...pending(h,{mine:true})];items.sort((a,b)=>b.s-a.s);
+function buildPlan(h,mins){const items=[...rotaOpen(h).map(t=>({t,s:score(t,{over:0})+5})),...pending(h,{mine:true})];items.sort((a,b)=>b.s-a.s);
  let left=mins;const pick=[],out=[];for(const x of items){const m=x.t.mins||15;if(m<=left){pick.push(x.t.id);left-=m}else out.push(x.t.id)}
  return {ids:pick,left,out:out.length}}
 function planItems(hid){const P=S.day&&S.day.plan&&S.day.plan[hid];if(!P)return [];const h=homeOf(hid);if(!h)return [];const rt=rotaTasks(h);
@@ -805,11 +868,13 @@ const chip=(act,a,l,on,dot)=>`<button class="chip ${on?'on':''}" data-act="${act
 const pill=p=>`<span class="pp" style="--pc:${PRC[p]}">${PRN[p]}</span>`;
 
 /* ============ piezas de Hogar ============ */
-function taskRow(t,h,o={}){const done=o.done??isDoneToday(t);const d=t.rota?null:dueInfo(t);const tw=h.student&&t.who&&tenant(h,t.who);
- const meta=[pill(t.prio),`<span>${minTxt(t.mins||15)}</span>`];if(t.rota)meta.push('<span>Turno</span>');else if(t.freq)meta.push(`<span>${FRN(t.freq)}</span>`);
+function taskRow(t,h,o={}){const done=o.done??isDoneToday(t);const d=t.rota?null:dueInfo(t);const tw=h.student?whoL(t).map(id=>tenant(h,id)).filter(Boolean):[];const lk=t.rota&&t.lock&&!done;
+ const meta=[pill(lk?1:prioOf(t)),`<span>${minTxt(t.mins||15)}</span>`];if(t.rota)meta.push(lk?`<span>Turno · desde el ${dowN(t.from)}</span>`:'<span>Turno</span>');else if(t.freq)meta.push(`<span>${FRN(t.freq)}</span>`);
+ if(t.due&&!t.freq&&!done)meta.push(`<span${diffDays(today(),t.due)<0?' style="color:var(--fail);font-weight:600"':''}>${dueTxt(t.due)}</span>`);
  if(d&&d.over>0&&t.freq)meta.push(`<span style="color:var(--fail);font-weight:600">${d.over===1?'1 día tarde':d.over+' días tarde'}</span>`);
- if(tw)meta.push(`<span class="who"><i style="background:${tw.color}"></i>${esc(tw.name)}</span>`);
- return `<div class="tk ${done?'dn':''}"><button class="ck ${done?'on':''}" data-act="${done?'tUndo':'tDone'}" data-a="${esc(t.id)}" aria-label="${done?'Desmarcar':'Hecha'}">${I('check')}</button><button class="tt" data-act="${t.rota?'rota':'tEdit'}" data-a="${esc(t.rota?h.id:t.id)}"><b>${esc(o.txt||t.txt||taskTxt(t,h))}</b><div class="xs mute">${meta.join('')}</div></button></div>`}
+ if(t.relay&&h.student)meta.push(`<span>Relevo</span>`);
+ if(tw.length)meta.push(tw.map(x=>`<span class="who"><i style="background:${x.color}"></i>${esc(x.name)}</span>`).join(''));
+ return `<div class="tk ${done?'dn':''} ${lk?'lk':''}"><button class="ck ${done?'on':''}" data-act="${done?'tUndo':lk?'rotaLock':'tDone'}" data-a="${esc(t.id)}" aria-label="${done?'Desmarcar':'Hecha'}">${I('check')}</button><button class="tt" data-act="${t.rota?'rota':'tEdit'}" data-a="${esc(t.rota?h.id:t.id)}"><b>${esc(o.txt||t.txt||taskTxt(t,h))}</b><div class="xs mute">${meta.join('')}</div></button></div>`}
 function planCard(){const td=today();if(!S.homes.length)return '';
  if(!S.day||S.day.date!==td)return `<div class="hero"><div class="row"><div class="sp"><div class="lab">${cap(fmtDL(td))}</div><b style="font-size:22px;display:block;margin-top:4px">¿Cuánto tiempo tienes hoy?</b><div class="sm mute" style="margin-top:4px">Te monto la lista de tareas por orden de importancia.</div></div></div><button class="btn w" style="margin-top:14px" data-act="dayOpen">${I('sun')} Planificar mi día</button></div>`;
  if(S.day.skip)return `<div class="hero"><div class="row"><div class="sp"><div class="lab">Hoy</div><b style="font-size:20px">Día libre de tareas</b><div class="sm mute">Hoy no planificaste nada.</div></div><button class="btn g s" data-act="dayOpen">Planificar</button></div></div>`;
@@ -820,10 +885,10 @@ function planCard(){const td=today();if(!S.homes.length)return '';
  ${tot?hs.map(h=>{const it=planItems(h.id);if(!it.length)return '';const m=S.day.mins[h.id];return `${hs.length>1?`<div class="plh"><h3>${esc(h.name)}</h3><span class="ptime">${minTxt(m)}</span></div>`:''}${it.map(x=>taskRow(x.t,h,{done:x.done,txt:x.txt})).join('')}`}).join(''):`<p class="sm mute" style="margin:12px 0 0">No tienes tareas pendientes que quepan en el tiempo que dijiste. ¡Disfruta!</p>`}
  ${tot&&dn===tot?`<div class="hoyd">${I('check')}<b>¡Todo hecho por hoy!</b></div>`:''}
  <div class="row" style="margin-top:12px"><button class="btn g s" data-act="dayOpen">${I('refresh')} Rehacer plan</button><span class="sp"></span><button class="btn g s" data-act="tNew">${I('plus')} Tarea</button></div></div>`}
-function tasksCard(h){const P=pending(h);const rt=rotaTasks(h);const list=[...rt.map(t=>({t})),...P].slice(0,6);
+function tasksCard(h){const P=pending(h);const rt=rotaTasks(h);const list=[...rt.filter(t=>!t.lock).map(t=>({t})),...P,...rt.filter(t=>t.lock).map(t=>({t}))].slice(0,6);
  return `${fH('tkShut','Tareas pendientes',`<span class="pill">${P.length+rt.length}</span>`)}
  ${list.length?`<div style="margin-top:6px">${list.map(x=>taskRow(x.t,h)).join('')}</div>`:`<p class="sm mute" style="margin:10px 0 4px">${S.tasks.some(t=>t.homeId===h.id)?'Todo al día. ¡Bien!':'Aún no has metido tareas en esta casa.'}</p>`}
- <div class="row" style="margin-top:10px;gap:8px"><button class="btn s" data-act="tNew">${I('plus')} Nueva tarea</button><button class="btn g s" data-act="tasks">${I('list')} Ver todas</button></div>${S.run&&runTask()?`<button class="mkb on" data-act="runOpen"><span class="fic">${I('timer')}</span><div class="sp"><b>${esc(runTask().txt||taskTxt(runTask()))}</b><div class="xs">Tarea en vivo · <span data-clock="${S.run.start}">${clk((Date.now()-new Date(S.run.start))/1000)}</span></div></div><span class="mklive"></span></button>`:list.length?`<button class="mkb" data-act="runPick"><span class="fic">${I('play')}</span><div class="sp"><b>Hacer una tarea en vivo</b><div class="xs">Cronometro lo que tardas y la próxima vez te recomiendo ese tiempo</div></div></button>`:''}</div>`}
+ <div class="row tkb"><button class="btn s" data-act="tNew">${I('plus')} Nueva tarea</button><button class="btn g s" data-act="tasks">${I('list')} Ver todas</button></div>${S.run&&runTask()?`<button class="mkb on" data-act="runOpen"><span class="fic">${I('timer')}</span><div class="sp"><b>${esc(runTask().txt||taskTxt(runTask()))}</b><div class="xs">Tarea en vivo · <span data-clock="${S.run.start}">${clk((Date.now()-new Date(S.run.start))/1000)}</span></div></div><span class="mklive"></span></button>`:list.length?`<button class="mkb" data-act="runPick"><span class="fic">${I('play')}</span><div class="sp"><b>Hacer una tarea en vivo</b><div class="xs">Cronometro lo que tardas y la próxima vez te recomiendo ese tiempo</div></div></button>`:''}</div>`}
 function shopCard(h){const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);
  return `${fH('shShut','Lista de la compra',`<span class="pill">${L.length}</span>`)}
  ${L.slice(0,5).map(shopRow).join('')}${L.length>5?`<div class="xs mute" style="padding:6px 2px">y ${L.length-5} más…</div>`:''}
@@ -848,11 +913,30 @@ function monthGrid(h,y,m,big){const td=today();const lead=(new Date(y,m,1).getDa
   const inner=`<i class="${c?'c':''} ${isR?'rtd':''} ${k===td?'td':''} ${k>td&&!isR?'fu':''}">${d}${dots?`<span class="td3">${dots}</span>`:''}</i>`;
   cells.push(big?`<button data-act="calDay" data-a="${k}" aria-label="${k}">${inner}</button>`:inner)}
  return {html:`<div class="g7 hd">${DOW.map(c=>`<span>${c}</span>`).join('')}</div><div class="g7">${cells.join('')}</div>`,nc}}
-function calCard(h){const now=new Date();const g=monthGrid(h,now.getFullYear(),now.getMonth(),true);const R=rotaOf(h,today());const mine=R&&h.me?R.list.filter(x=>x.who===h.me):[];
- return `<div class="card mcal fcard ${S.ui.calShut?'shut':''}"><button class="row fold ${S.ui.calShut?'':'open'}" data-act="fold" data-a="calShut" style="text-align:left"><div class="sp"><div class="lab">${cap(now.toLocaleDateString('es-ES',{month:'long'}))} ${now.getFullYear()}</div><b style="font-size:19px">${g.nc} ${g.nc===1?'día':'días'} de limpieza</b><div class="mute sm">Estancias limpiadas enteras</div></div>${I('down')}</button>
- ${g.html}
- ${R?`<div class="mg" style="display:block"><div class="lab">Turnos ${R.start===R.end?'':'del '+fmtD(R.start)+' al '+fmtD(R.end)}</div>${R.list.map(x=>{const t=tenant(h,x.who),r=roomIn(h,x.roomId);const lc=lastClean(h,x.roomId);const ok=lc&&day(lc)>=R.start;return `<div class="row" style="margin-top:6px"><span class="who sp"><i style="background:${t?t.color:'#999'}"></i>${esc(t?t.name:'—')}${h.me===x.who?' (tú)':''}</span><span class="sm">${esc(roomName(r))}</span>${ok?`<span style="color:#34C759">${I('check')}</span>`:''}</div>`}).join('')}</div>`:''}
- <button class="btn g w s" style="margin-top:12px" data-act="cal">${I('cal')} Abrir calendario</button></div>`}
+// calendario de tareas de una persona: aro = algo pendiente ese día, círculo relleno = todo hecho
+function calMap(h,pid,from,to){const M=new Map(),td=today();const g=k=>{let e=M.get(k);if(!e){e={n:0,d:0,a:0,L:[]};M.set(k,e)}return e};const inR=k=>k>=from&&k<=to;
+ const T=h.student&&(h.tenants||[]).length;const forP=t=>{if(!T)return true;const L=whoL(t);return !L.length||L.includes(pid)};
+ for(const t of S.tasks){if(t.homeId!==h.id||!forP(t))continue;const tx=taskTxt(t,h);
+  if(t.due&&!t.freq){if(inR(t.due)){const e=g(t.due);e.n++;if(t.done)e.d++;if(!t.done||!S.log.some(l=>l.taskId===t.id&&day(l.date)===t.due))e.L.push({tx,ok:!!t.done})}continue}
+  if(!t.freq){if(!t.done&&inR(td)){const e=g(td);e.n++;e.L.push({tx,ok:false})}continue}
+  let k=nextOf(t);if(k<td)k=td;for(let i=0;k<=to&&i<62;i++,k=addDays(k,t.freq))if(k>=from){const e=g(k);e.n++;e.L.push({tx,ok:false})}}
+ if(T&&h.rota){let k=from;for(let i=0;i<62&&k<=to;i++,k=addDays(k,1)){const X=rotaOf(h,k);if(!X||k!==addDays(X.start,X.dow))continue;
+  for(const x of X.list){if(x.who!==pid)continue;const lc=lastClean(h,x.roomId);const ok=!!lc&&day(lc)>=X.start&&day(lc)<=X.end;const e=g(k);e.n++;if(ok)e.d++;if(!ok)e.L.push({tx:'Limpiar '+roomPh(roomIn(h,x.roomId))+' (turno)',ok:false})}}}
+ for(const l of S.log){if(l.homeId!==h.id)continue;if(T&&(l.who?l.who!==pid:pid!==h.me))continue;const k=day(l.date);if(!inR(k))continue;const e=g(k);e.a++;e.L.push({tx:l.txt,ok:true})}
+ return M}
+const calSt=e=>!e?'':e.n>e.d?'pd':(e.n||e.a)?'c':'';
+function tGrid(h,pid,y,m){const td=today();const lead=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();const from=day(new Date(y,m,1)),to=day(new Date(y,m,n));const M=calMap(h,pid,from,to);const cells=[];
+ for(let i=0;i<lead;i++)cells.push('<i class="x"></i>');let nd=0,full=0;
+ for(let d=1;d<=n;d++){const k=day(new Date(y,m,d));const e=M.get(k);const st=calSt(e);if(e&&k<=td)nd+=e.a;if(st==='c'&&k<=td)full++;
+  cells.push(`<button data-act="calDay" data-a="${k}|${pid||''}" aria-label="${k}"><i class="${st} ${k===td?'td':''} ${k>td&&!st?'fu':''}">${d}</i></button>`)}
+ return {html:`<div class="g7 hd">${DOW.map(c=>`<span>${c}</span>`).join('')}</div><div class="g7">${cells.join('')}</div>`,nd,full}}
+const calLeg=`<div class="leg"><span><i class="lpd"></i>Tarea pendiente</span><span><i style="background:var(--acc)"></i>Todo hecho</span></div>`;
+function calCard(h){const now=new Date();const g=tGrid(h,h.me,now.getFullYear(),now.getMonth());const R=rotaOf(h,today());const mine=R&&h.me?R.list.filter(x=>x.who===h.me):[];const sh=h.student&&(h.tenants||[]).length>1;
+ return `<div class="card mcal fcard ${S.ui.calShut?'shut':''}"><button class="row fold ${S.ui.calShut?'':'open'}" data-act="fold" data-a="calShut" style="text-align:left"><div class="sp"><div class="lab">${cap(now.toLocaleDateString('es-ES',{month:'long'}))} ${now.getFullYear()} · tus tareas</div><b style="font-size:19px">${g.nd} ${g.nd===1?'tarea hecha':'tareas hechas'}</b><div class="mute sm">${g.full} ${g.full===1?'día':'días'} con todo hecho</div></div>${I('down')}</button>
+ ${g.html}${calLeg}
+ ${R?`<div class="mg" style="display:block"><div class="lab">Turnos ${R.start===R.end?'':'del '+fmtD(R.start)+' al '+fmtD(R.end)}</div>${R.list.map(x=>{const t=tenant(h,x.who),r=roomIn(h,x.roomId);const lc=lastClean(h,x.roomId);const ok=lc&&day(lc)>=R.start;return `<div class="row" style="margin-top:6px"><span class="who sp"><i style="background:${t?t.color:'#999'}"></i>${esc(t?t.name:'—')}${h.me===x.who?' (tú)':''}</span><span class="sm">${esc(roomName(r))}</span>${ok?`<span style="color:#34C759">${I('check')}</span>`:''}</div>`}).join('')}${swCard(h)}</div>`:''}
+ <button class="btn g w s" style="margin-top:12px" data-act="cal">${I(sh?'users':'cal')} ${sh?'Calendario de toda la casa':'Abrir calendario'}</button></div>`}
+
 function tenantsCard(h){if(!h.student)return '';const T=h.tenants||[];
  return `${fH('tnShut','Compañeros de piso',`<span class="pill">${T.length}</span>`)}
  ${T.map(t=>`<div class="tn"><span class="av" style="background:${t.color}">${esc(t.name.charAt(0).toUpperCase())}</span><b class="sp">${esc(t.name)}</b>${h.me===t.id?'<span class="me on">Tú</span>':''}</div>`).join('')||'<p class="sm mute">Añade a la gente del piso.</p>'}
@@ -941,7 +1025,7 @@ const mkPend=h=>S.shop.filter(x=>x.homeId===h.id&&!x.done);
 const mkGot=h=>mkPend(h).filter(x=>S.market.got[x.id]);
 const mkTot=h=>mkGot(h).reduce((a,x)=>a+(S.market.got[x.id].p||0),0);
 const tDot=t=>`<span class="who"><i style="background:${t.color}"></i>${esc(t.name)}</span>`;
-function mkBtn(h){if(!h||!h.student)return '';
+function mkBtn(h){if(!h)return '';
  if(mkOn(h)){const g=mkGot(h).length;return `<button class="mkb on" data-act="mkGo"><span class="fic">${I('cart')}</span><div class="sp"><b>Compra en curso</b><div class="xs">${g} ${g===1?'cosa':'cosas'} en el carro · ${eur(mkTot(h))}</div></div><span class="mklive"></span></button>`}
  return `<button class="btn w s" style="margin-top:8px" data-act="mkStart">${I('cart')} Modo supermercado</button>`}
 function gShare(g){const o={};for(const it of g.items){const n=(it.pay||[]).length;if(!n)continue;for(const t of it.pay)o[t]=(o[t]||0)+(it.p||0)/n}return o}
@@ -1059,23 +1143,26 @@ room(o){const h=o.d,r=roomIn(h,o.r);if(!r)return layerHead('Estancia',back);cons
  ${multiFl(h)?`<label class="fl">Planta</label><div class="chips cw">${h.floors.map(f=>chip('hRFl',f.id,f.name,r.fl===f.id)).join('')}</div>`:''}
  <h3 style="margin:18px 4px 6px">Muebles</h3><div class="card">${(r.furn||[]).map(f=>`<div class="rm"><b class="sp">${esc(cap(f.art+' '+f.name))}</b><button class="ib" data-act="fDel" data-a="${f.id}" aria-label="Quitar">${I('x')}</button></div>`).join('')||'<p class="sm mute">Sin muebles todavía. Añádelos para poder crear tareas como «Ordenar los cajones del baño».</p>'}
  <label class="fl">Sugerencias</label><div class="chips cw">${(FURN[r.type]||[]).filter(f=>!has.has(f[1])).map(f=>`<button class="chip add" data-act="fAdd" data-a="${f[0]}|${esc(f[1])}">+ ${esc(f[1])}</button>`).join('')}<button class="chip add" data-act="fCustom">+ Otro…</button></div></div></div></div>`},
-task(o){const d=o.d,h=homeOf(d.homeId);const r=roomIn(h,d.roomId);tMulti(d);
+task(o){const d=o.d,h=homeOf(d.homeId);const r=roomIn(h,d.roomId);tMulti(d);const cat=catOf(d);const cl=cat==='limpieza';const T=h.student?(h.tenants||[]):[];const wl=whoL(d);
  const C=(f,v,l,dot)=>chip('tSet',f+'|'+v,l,String(d[f]??'')===String(v),dot),M=(f,v,l)=>chip('tTog',f+'|'+v,l,d[f].includes(v));const cb=tCombos(d);if(!d._mt){const ls=durLast(cb[0],h);if(ls)d.mins=nearDur(ls)}
  return layerHead(o.edit?'Editar tarea':'Nueva tarea',back,`<button class="btn s" data-act="tSave">Guardar</button>`)+`<div class="lb"><div class="in">
- <div class="tprev"><div class="lab">${esc(h.name)}${cb.length>1?' · Se crean '+cb.length+' tareas':''}</div>${cb.map(x=>`<b style="display:block${cb.length>1?";font-size:17px;line-height:1.3":""}">${esc(taskTxt(x,h))}</b>`).join('')}<div class="xs">${pill(d.prio)}<span class="mute">${minTxt(d.mins)} · ${FRN(d.freq)}</span></div></div>
+ <div class="tprev"><div class="lab">${esc(h.name)}${cb.length>1?' · Se crean '+cb.length+' tareas':''}</div>${cb.map(x=>`<b style="display:block${cb.length>1?";font-size:17px;line-height:1.3":""}">${esc(taskTxt(x,h))}</b>`).join('')}<div class="xs">${pill(prioOf(d))}<span class="mute">${minTxt(d.mins)} · ${d.due?dueTxt(d.due):FRN(d.freq)}</span></div></div>
  ${S.homes.length>1&&!o.edit?`<label class="fl">Hogar</label><div class="chips">${S.homes.map(x=>C('homeId',x.id,x.name)).join('')}</div>`:''}
- <label class="fl">¿Qué hay que hacer? <span class="xs mute" style="font-weight:400">Puedes elegir varias</span></label><div class="chips cw">${ACTS.map(([v,l])=>M('acts',v,l)).join('')}</div>
- ${d.act==='otra'?`<input class="f" style="margin-top:8px" data-f="t:custom" value="${esc(d.custom||'')}" placeholder="Poner la lavadora, sacar la basura…">`:''}
- <label class="fl">Estancia</label><div class="chips cw">${d.act==='otra'?C('roomId','','Ninguna'):''}${roomGroups(h,x=>C('roomId',x.id,roomName(x)))}</div>
- ${r?`<label class="fl">¿Toda la estancia o un mueble? <span class="xs mute" style="font-weight:400">Puedes elegir varios</span></label><div class="chips cw">${M('furns','',todoPh(roomPh(r)))}${(r.furn||[]).map(f=>M('furns',f.id,cap(f.name))).join('')}<button class="chip add" data-act="tFurn">+ Mueble</button></div>`:''}
- <label class="fl">Importancia</label><div class="chips cw">${PRIO.map(([v,l,c])=>C('prio',v,l,c)).join('')}</div>
+ <label class="fl">Tipo de tarea</label><div class="tcats">${TCATS.map(([k,l,ic])=>`<button class="${cat===k?'on':''}" data-act="tCat" data-a="${k}">${I(ic)}<span>${l}</span></button>`).join('')}</div>
+ ${cat==='otra'?'':`<label class="fl">¿Qué hay que hacer? <span class="xs mute" style="font-weight:400">Puedes elegir varias</span></label><div class="chips cw">${(cl?ACTS:[...CACTS[cat],['otra','Otra…']]).map(([v,l])=>M('acts',v,l)).join('')}</div>`}
+ ${d.act==='otra'?`<input class="f" style="margin-top:8px" data-f="t:custom" value="${esc(d.custom||'')}" placeholder="${cat==='otra'?'¿Qué hay que hacer?':cl?'Quitar el polvo, limpiar los cristales…':'Escribe la tarea'}">`:''}
+ ${cl?`<label class="fl">Estancia</label><div class="chips cw">${d.act==='otra'?C('roomId','','Ninguna'):''}${roomGroups(h,x=>C('roomId',x.id,roomName(x)))}</div>`:''}
+ ${cl&&r?`<label class="fl">¿Toda la estancia o un mueble? <span class="xs mute" style="font-weight:400">Puedes elegir varios</span></label><div class="chips cw">${M('furns','',todoPh(roomPh(r)))}${(r.furn||[]).map(f=>M('furns',f.id,cap(f.name))).join('')}<button class="chip add" data-act="tFurn">+ Mueble</button></div>`:''}
+ <label class="fl">¿Para cuándo?</label><div class="chips cw">${C('due','','Sin fecha')}${C('due',today(),'Hoy')}${C('due',addDays(today(),1),'Mañana')}${C('due',addDays(today(),2),'Pasado')}<label class="chip ${d.due&&d.due>addDays(today(),2)?'on':''} dpk">${I('cal')} ${d.due&&d.due>addDays(today(),2)?esc(fmtD(d.due)):'Elegir día'}<input type="date" data-f="tdue" min="${today()}" value="${d.due||''}" aria-label="Elegir día"></label></div>
+ ${d.due?`<div class="rec">${I('alert')}<div class="sp">Importancia automática: <b>${PRN[dPrio(d.due)]}</b><div class="xs">Sube sola: baja con 4 días o más, media a 3 días, alta a 2 días y urgente el día anterior y el mismo día. Puedes hacerla antes.</div></div></div>`:`<label class="fl">Importancia</label><div class="chips cw">${PRIO.map(([v,l,c])=>C('prio',v,l,c)).join('')}</div>`}
  <label class="fl">Tiempo aproximado</label><div class="chips">${[...new Set([...DUR,+d.mins||15])].sort((a,b)=>a-b).map(v=>C('mins',v,minTxt(v))).join('')}</div>${(()=>{const L=cb.map(x=>[x,durLast(x,h)]).filter(x=>x[1]);if(!L.length)return '';return `<div class="rec">${I('timer')}<div class="sp">${L.length===1&&cb.length===1?`La última vez tardaste <b>${durTxt(L[0][1])}</b>.`:L.map(([x,sec])=>`${esc(taskTxt(x,h))}: <b>${durTxt(sec)}</b>`).join('<br>')}${d._mt?'':'<div class="xs">Te he puesto ese tiempo.</div>'}</div></div>`})()}
- <label class="fl">¿Se repite?</label><div class="chips cw">${FREQ.map(([v,l])=>C('freq',v,l)).join('')}</div>
- ${h.student&&(h.tenants||[]).length?`<label class="fl">¿Quién la hace?</label><div class="chips cw">${C('who','','Cualquiera')}${h.tenants.map(t=>C('who',t.id,t.name+(h.me===t.id?' (yo)':''),t.color)).join('')}</div>`:''}
+ ${d.due?'':`<label class="fl">¿Se repite?</label><div class="chips cw">${FREQ.map(([v,l])=>C('freq',v,l)).join('')}</div>`}
+ ${T.length?`<label class="fl">¿Quién la hace? <span class="xs mute" style="font-weight:400">Puedes elegir a varios</span></label><div class="chips cw">${chip('tWho','','Cualquiera',!wl.length)}${T.map(t=>chip('tWho',t.id,t.name+(h.me===t.id?' (yo)':''),wl.includes(t.id),t.color)).join('')}</div>`:''}
+ ${T.length>1&&d.freq&&!d.due?`<div class="card row rlc"><div class="sp"><b>Por relevo</b><div class="xs mute">Cuando alguien la hace, elige a quién le toca la próxima vez. Ideal para la lavadora, la basura…</div></div><input type="checkbox" data-f="t-relay" ${d.relay?'checked':''} aria-label="Por relevo"></div>`:''}
  <label class="fl" for="t-no">Notas</label><textarea id="t-no" class="f" data-f="t:notes" placeholder="Opcional">${esc(d.notes||'')}</textarea>
  ${o.edit?`${d.last?`<p class="xs mute" style="margin:12px 4px 0">Última vez: ${fmtDL(day(d.last))}</p>`:''}<button class="btn d w" style="margin-top:14px" data-act="tDel">${I('trash')} Eliminar tarea</button>`:''}</div></div>`},
 tasks(o){const h=H();const f=o.f||'pend';
- let body='';if(f==='pend'){const rt=rotaTasks(h);const P=pending(h);body=[...rt.map(t=>({t})),...P].map(x=>taskRow(x.t,h)).join('')||'<div class="empty">Nada pendiente 🎉</div>'}
+ let body='';if(f==='pend'){const rt=rotaTasks(h);const P=pending(h);body=[...rt.filter(t=>!t.lock).map(t=>({t})),...P,...rt.filter(t=>t.lock).map(t=>({t}))].map(x=>taskRow(x.t,h)).join('')||'<div class="empty">Nada pendiente 🎉</div>'}
  else if(f==='room'){body=h.rooms.map(r=>{const L=S.tasks.filter(t=>t.homeId===h.id&&t.roomId===r.id);if(!L.length)return '';return `<div class="plh"><h3>${esc(roomName(r))}</h3><span class="ptime">${agoTxt(lastClean(h,r.id)?diffDays(day(lastClean(h,r.id)),today()):null)}</span></div>${L.sort((a,b)=>b.prio-a.prio).map(t=>taskRow(t,h)).join('')}`}).join('')+(()=>{const L=S.tasks.filter(t=>t.homeId===h.id&&!roomIn(h,t.roomId));return L.length?`<div class="plh"><h3>Otras</h3></div>${L.map(t=>taskRow(t,h)).join('')}`:''})()||'<div class="empty">Sin tareas</div>'}
  else{const L=S.log.filter(l=>l.homeId===h.id).slice(0,60);body=L.map(l=>{const t=h.student&&l.who&&tenant(h,l.who);return `<div class="ev"><span class="sp">${esc(l.txt)}${t?` <span class="who"><i style="background:${t.color}"></i>${esc(t.name)}</span>`:''}</span><span class="xs mute">${fmtD(day(l.date))}</span></div>`}).join('')||'<div class="empty">Aún no has completado tareas.</div>'}
  return layerHead('Tareas · '+h.name,back,`<button class="ib" data-act="tNew" aria-label="Nueva">${I('plus')}</button>`)+`<div class="lb"><div class="in">
@@ -1083,7 +1170,7 @@ tasks(o){const h=H();const f=o.f||'pend';
  <div class="card" style="padding-top:6px;padding-bottom:6px">${body}</div></div></div>`},
 shop(o){const h=H();const L=S.shop.filter(x=>x.homeId===h.id);const pend=L.filter(x=>!x.done),dn=L.filter(x=>x.done&&!x.arch);
  const low=S.stock.filter(p=>p.homeId===h.id&&stOf(p)!=='ok'&&!pend.some(x=>x.stockId===p.id));const lowF=S.food.filter(p=>p.homeId===h.id&&!p.tup&&fSt(p)!=='ok'&&!pend.some(x=>x.foodId===p.id));
- return layerHead('Lista de la compra',back)+`<div class="lb"><div class="in">${h.student?mkBtn(h).replace('margin-top:8px','margin:0 0 12px'):''}
+ return layerHead('Lista de la compra',back)+`<div class="lb"><div class="in">${mkBtn(h).replace('margin-top:8px','margin:0 0 12px')}
  <div class="qadd" style="margin-top:0"><input class="f" id="qShop" placeholder="Añadir producto…" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
  ${lowF.length?`<div class="card"><h3>Alimentos: queda poco</h3>${lowF.map(p=>`<div class="shi"><b class="sp">${esc(p.name)}</b><span class="pp stt ${fSt(p)}">${STN[fSt(p)]}</span><button class="btn g s" data-act="fShop" data-a="${p.id}">Añadir</button></div>`).join('')}</div>`:''}${low.length?`<div class="card"><h3>Del stock: queda poco</h3>${low.map(p=>`<div class="shi"><b class="sp">${esc(p.name)}</b><span class="pp stt ${stOf(p)}">${STN[stOf(p)]}</span><button class="btn g s" data-act="pShop" data-a="${p.id}">Añadir</button></div>`).join('')}</div>`:''}
  <div class="card">${pend.map(shopRow).join('')||'<div class="empty" style="padding:16px">Nada que comprar</div>'}</div>${buyStats(h)}
@@ -1166,13 +1253,30 @@ review(o){const h=homeOf(o.h);const P=S.stock.filter(p=>p.homeId===h.id&&reviewD
  return layerHead('Revisar stock',back,`<button class="btn s" data-act="rvSave">Listo</button>`)+`<div class="lb"><div class="in">
  <p class="sm mute" style="margin:0 4px 10px">Ajusta lo que queda de cada cosa. Si queda poco te lo añado a la compra.</p>
  ${P.map(p=>{const v=o.v[p.id]??p.qty;const s=stOf({...p,qty:v});return `<div class="card row"><div class="sp"><b>${esc(p.name)}</b><div class="xs"><span class="pp stt ${s}">${STN[s]}</span> <span class="mute">${esc(p.unit)}</span></div></div><div class="stp"><button class="ib" data-act="rvStep" data-a="${p.id}|-1">${I('minus')}</button><b>${fmtN(v,1)}</b><button class="ib" data-act="rvStep" data-a="${p.id}|1">${I('plus')}</button></div></div>`}).join('')||'<div class="empty">Nada que revisar</div>'}</div></div>`},
-cal(o){const h=H();const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+(o.m||0));const y=base.getFullYear(),m=base.getMonth();const g=monthGrid(h,y,m,true);
- return layerHead('Calendario de limpieza',back,`<button class="ib" data-act="calAdd" aria-label="Apuntar limpieza">${I('plus')}</button>`)+`<div class="lb"><div class="in">
- <div class="card mcal"><div class="mnav"><button class="ib" data-act="calM" data-a="-1" aria-label="Mes anterior">${I('back')}</button><b>${cap(base.toLocaleDateString('es-ES',{month:'long'}))} ${y}</b><button class="ib" data-act="calM" data-a="1" aria-label="Mes siguiente" style="transform:scaleX(-1)">${I('back')}</button></div>
- ${g.html}<div class="leg"><span><i style="background:var(--acc)"></i>Estancia limpiada</span>${h.student?`<span><i style="box-shadow:inset 0 0 0 2px var(--acc)"></i>Día de turno</span>`:''}</div>
- <p class="xs mute" style="margin:10px 2px 0">Solo se apunta cuando limpias una estancia entera (no un mueble). Toca un día para ver el detalle.</p></div>
+cal(o){const h=H();const base=new Date();base.setDate(1);base.setMonth(base.getMonth()+(o.m||0));const y=base.getFullYear(),m=base.getMonth();
+ const sh=h.student&&(h.tenants||[]).length>1;const P=sh?[...(h.tenants||[]).filter(t=>t.id===h.me),...(h.tenants||[]).filter(t=>t.id!==h.me)]:[null];
+ const one=t=>{const g=tGrid(h,t?t.id:h.me,y,m);return `<div class="card mcal">${t?`<div class="row"><span class="who sp" style="font-size:17px;font-weight:700"><i style="background:${t.color};width:12px;height:12px"></i>${esc(t.name)}${t.id===h.me?' (tú)':''}</span><span class="xs mute">${g.nd} ${g.nd===1?'hecha':'hechas'}</span></div>`:''}${g.html}</div>`};
+ return layerHead(sh?'Calendario de la casa':'Calendario de tareas',back,`<button class="ib" data-act="calAdd" aria-label="Apuntar limpieza">${I('plus')}</button>`)+`<div class="lb"><div class="in">
+ <div class="card mnavc"><div class="mnav"><button class="ib" data-act="calM" data-a="-1" aria-label="Mes anterior">${I('back')}</button><b>${cap(base.toLocaleDateString('es-ES',{month:'long'}))} ${y}</b><button class="ib" data-act="calM" data-a="1" aria-label="Mes siguiente" style="transform:scaleX(-1)">${I('back')}</button></div>${calLeg}</div>
+ ${P.map(one).join('')}
+ <p class="xs mute" style="margin:4px 4px 0">Aro: ese día hay alguna tarea pendiente. Círculo relleno: todas las tareas de ese día están hechas. Toca un día para ver el detalle.</p>
  <h3 style="margin:18px 4px 6px">Última limpieza</h3><div class="card">${h.rooms.map(r=>{const lc=lastClean(h,r.id);const n=lc?diffDays(day(lc),today()):null;return `<div class="lr"><span class="rbadge">${I(RT[r.type][2])}</span><b class="sp">${esc(roomName(r))}</b><span class="ago ${n==null||n>14?'old':n>7?'mid':'ok'}">${agoTxt(n)}</span></div>`}).join('')}</div>
  ${h.student?`<button class="btn g w" data-act="rota" data-a="${h.id}">${I('users')} Organizar turnos de limpieza</button>`:''}</div></div>`},
+swap(o){const h=H();const d=o.d;const B=rBlocks(h,6);const T=(h.tenants||[]).filter(t=>t.id!==h.me);const X=B.find(b=>b.start===d.blk)||B[0];const Y=B.find(b=>b.start===d.back);
+ const my=zonesOf(h,X,h.me),th=zonesOf(h,X,d.to);const myB=Y?zonesOf(h,Y,h.me):[],thB=Y?zonesOf(h,Y,d.to):[];const tn=esc(tnm(h,d.to));
+ const ok=d.to&&(d.type==='x'?my.length&&th.length&&my.join()!==th.join():my.length&&Y);
+ const zl=L=>L.length?esc(L.join(', ')):'nada';
+ return layerHead('Pedir un cambio',back)+`<div class="lb"><div class="in">
+ <p class="sm mute" style="margin:0 4px 6px">Los cambios siempre son un trueque: si alguien hace lo tuyo, tú haces lo suyo. Solo cuenta cuando la otra persona acepta.</p>
+ <label class="fl">¿Con quién?</label><div class="chips cw">${T.map(t=>chip('swSet','to|'+t.id,t.name,d.to===t.id,t.color)).join('')}</div>
+ <label class="fl">¿Qué cambio?</label><div class="seg">${[['all','Que lo haga todo'],['x','Cambiarnos las zonas']].map(([k,l])=>`<button class="${d.type===k?'on':''}" data-act="swSet" data-a="type|${k}">${l}</button>`).join('')}</div>
+ <label class="fl">¿Cuándo?</label><div class="chips cw">${B.slice(0,3).map(b=>chip('swSet','blk|'+b.start,cap(blkTxt(h,b.start)),d.blk===b.start)).join('')}</div>
+ ${d.type==='all'?`<label class="fl">A cambio, tú lo haces todo…</label><div class="chips cw">${B.filter(b=>b.start>d.blk).slice(0,4).map(b=>chip('swSet','back|'+b.start,cap(blkTxt(h,b.start)),d.back===b.start)).join('')}</div>`:''}
+ ${d.to?`<h3 style="margin:18px 4px 6px">Así quedaría</h3><div class="card">
+  ${d.type==='x'?`<div class="swr"><b>${cap(blkTxt(h,d.blk))}</b><div class="sm">Tú: ${zl(th)}</div><div class="sm">${tn}: ${zl(my)}</div></div>`:
+  `<div class="swr"><b>${cap(blkTxt(h,d.blk))}</b><div class="sm">${tn}: ${zl([...th,...my])}</div><div class="sm">Tú: nada</div></div>${Y?`<div class="swr"><b>${cap(blkTxt(h,d.back))}</b><div class="sm">Tú: ${zl([...myB,...thB])}</div><div class="sm">${tn}: nada</div></div>`:''}`}
+  ${!my.length?`<p class="xs" style="color:var(--fail);margin:8px 0 0">Ese ${(B[0]&&B[0].per)===7?'semana':'turno'} no tienes zonas.</p>`:d.type==='x'&&!th.length?`<p class="xs" style="color:var(--fail);margin:8px 0 0">${tn} no tiene zonas ese turno.</p>`:''}</div>`:''}
+ <button class="btn w" style="margin-top:14px" data-act="swSend" ${ok?'':'disabled'}>${I('share')} Enviar solicitud</button></div></div>`},
 rota(o){const h=homeOf(o.h);const R=o.d;const T=h.tenants||[];const ord=R.order.map(id=>tenant(h,id)).filter(Boolean);
  const C=(f,v,l)=>chip('roSet',f+'|'+v,l,String(R[f])===String(v));
  const prev=(()=>{if(!R.on||!R.zones.length||!ord.length)return '';const fake={...h,rota:R};let out='';for(let w=0;w<4;w++){const dd=addDays(day(monday(new Date())),w*7);const X=rotaOf(fake,dd);if(!X)continue;out+=`<div class="plh"><h3 style="font-size:15px">${w===0?'Esta semana':'Semana del '+fmtD(day(monday(parseDay(dd))))}</h3></div>`+X.list.map(x=>{const t=tenant(h,x.who);return `<div class="row" style="padding:3px 0"><span class="who sp"><i style="background:${t.color}"></i>${esc(t.name)}</span><span class="sm">${esc(roomName(roomIn(h,x.roomId)))}</span></div>`}).join('')}return `<h3 style="margin:18px 4px 6px">Así quedan</h3><div class="card">${out}</div>`})();
@@ -1193,7 +1297,7 @@ day(o){const td=today();const st=o.step||0;const sel=o.sel;
   ${S.homes.length>1?`<p class="xs mute" style="margin:6px 4px">Puedes marcar varias si vas a estar en más de una.</p>`:''}`;
  if(st===1)body=`<div class="obh"><h1>¿Cuánto tiempo tienes hoy?</h1><p>Para hacer tareas de casa${sel.length>1?', en cada casa':''}.</p></div>`+sel.map(id=>{const h=homeOf(id);const v=o.mins[id];return `<div class="card"><h3 style="display:flex;gap:8px;align-items:center">${I(h.student?'users':'home')}${esc(h.name)}</h3><div class="chips cw" style="margin-top:10px">${[15,30,45,60,90,120,180].map(m=>chip('dMin',id+'|'+m,minTxt(m),v===m)).join('')}</div></div>`}).join('');
  if(st===2){body=`<div class="obh"><h1>Tu lista de hoy</h1><p>Ordenada por importancia y por lo que lleva más tiempo esperando.</p></div>`+sel.map(id=>{const h=homeOf(id);const P=buildPlan(h,o.mins[id]);o.plans[id]=P;const rt=rotaTasks(h);
-  return `<div class="card"><div class="plh" style="margin-top:0"><h3>${esc(h.name)}</h3><span class="ptime">${minTxt(o.mins[id])}</span></div>${P.ids.map(tid=>{const t=S.tasks.find(x=>x.id===tid)||rt.find(x=>x.id===tid);return `<div class="tk"><span class="pp" style="--pc:${PRC[t.prio]}">${PRN[t.prio]}</span><div class="tt"><b>${esc(t.txt||taskTxt(t,h))}</b></div><span class="ptime">${minTxt(t.mins||15)}</span></div>`}).join('')||'<p class="sm mute">Nada pendiente que quepa.</p>'}
+  return `<div class="card"><div class="plh" style="margin-top:0"><h3>${esc(h.name)}</h3><span class="ptime">${minTxt(o.mins[id])}</span></div>${P.ids.map(tid=>{const t=S.tasks.find(x=>x.id===tid)||rt.find(x=>x.id===tid);return `<div class="tk"><span class="pp" style="--pc:${PRC[prioOf(t)]}">${PRN[prioOf(t)]}</span><div class="tt"><b>${esc(t.txt||taskTxt(t,h))}</b></div><span class="ptime">${minTxt(t.mins||15)}</span></div>`}).join('')||'<p class="sm mute">Nada pendiente que quepa.</p>'}
   <div class="xs mute" style="margin-top:8px">${P.left>0&&P.ids.length?'Te sobran '+minTxt(P.left)+'. ':''}${P.out?P.out+' '+(P.out===1?'tarea no cabe':'tareas no caben')+' hoy.':''}</div></div>`}).join('')}
  const can=st===0?sel.length:st===1?sel.every(id=>o.mins[id]):true;
  return `<div class="lb onb" style="margin-top:0;padding-top:0"><div class="in"><div class="obtop">${st?`<button class="ib" data-act="dBack" aria-label="Atrás">${I('back')}</button>`:'<span style="width:44px"></span>'}${dots}<button class="btn g s" data-act="dSkip">${st===0?'Hoy no':'Cerrar'}</button></div>
@@ -1213,7 +1317,10 @@ restore(){return layerHead('Restaurar copia',back,`<button class="btn s" data-ac
 /* ============ acciones ============ */
 function tMulti(d){if(!Array.isArray(d.acts))d.acts=[d.act||'limpiar'];if(!Array.isArray(d.furns))d.furns=[d.furnId||'']}
 function tCombos(d){tMulti(d);const fs=d.acts[0]==='otra'||!d.roomId?[d.furns[0]||'']:d.furns,out=[];for(const a of d.acts)for(const f of fs){const x=JSON.parse(JSON.stringify(d));delete x.acts;delete x.furns;delete x._mt;x.act=a;x.furnId=f;if(!d._mt){const ls=durLast(x);if(ls)x.mins=nearDur(ls)}out.push(x)}return out}
-function taskDraft(h){const r=h.rooms[0];return {id:uid(),homeId:h.id,act:'limpiar',custom:'',roomId:r?r.id:'',furnId:'',prio:2,mins:15,freq:7,who:'',notes:''}}
+function tCatTo(d,c,h){tMulti(d);d.cat=c;d.custom=d.custom||'';
+ if(c==='limpieza'){d.acts=['limpiar'];d.act='limpiar';d.roomId=h.rooms[0]?h.rooms[0].id:'';d.furns=[''];d.furnId=''}
+ else{d.acts=[c==='otra'?'otra':CACTS[c][0][0]];d.act=d.acts[0];d.roomId='';d.furns=[''];d.furnId='';if(c==='cocina'&&!d._ft)d.freq=1}}
+function taskDraft(h){const r=h.rooms[0];return {id:uid(),homeId:h.id,cat:'limpieza',act:'limpiar',custom:'',roomId:r?r.id:'',furnId:'',prio:2,mins:15,freq:7,who:'',whos:[],due:'',notes:''}}
 function furnAsk(room,after){const arts=['el','la','los','las'];S.fArt='el';
  ask('Nuevo mueble · '+roomName(room),'cajones, mueble de la tele…','',v=>{v=v.trim().replace(/^(el|la|los|las)\s+/i,m=>{S.fArt=m.trim().toLowerCase();return ''});if(!v)return;const f={id:uid(),art:S.fArt,name:low1(v)};room.furn=room.furn||[];room.furn.push(f);after&&after(f)},
   `<div class="seg" style="margin-bottom:10px">${arts.map(a=>`<button class="${a==='el'?'on':''}" data-act="fArt" data-a="${a}">${a}</button>`).join('')}</div>`)}
@@ -1255,18 +1362,30 @@ hSave(){const o=top();const d=o.d;hSort(d);d.name=(d.name||'').trim();if(!d.name
  if(isNew)S.cur=d.id;save();freshMain=true;pop();toast(isNew?'Hogar creado':'Guardado');
  if(isNew&&S.homes.length===1&&!S.ov.some(o=>o.k==='onb'))setTimeout(()=>sheet('¿Metemos ya las primeras tareas?',[{l:'Crear una tarea',f:()=>ACT.tNew()},{l:'Luego'}]),500)},
 hDel(){const d=top().d;if(d.sh){shLeaveAsk(d.id);return}sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos',dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);for(const k of ['tasks','log','shop','stock','food','gastos'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}])},
-tNew(){const h=H();if(!h){ACT.hNew();return}push({k:'task',d:taskDraft(h)})},
+tNew(){const h=H();if(!h){ACT.hNew();return}S.sheet={title:'¿Qué tipo de tarea?',items:[],html:`<div class="tcats big">${TCATS.map(([k,l,ic,ej])=>`<button data-act="tNewCat" data-a="${k}">${I(ic)}<span>${l}</span><small>${ej}</small></button>`).join('')}</div>`};render()},
+tNewCat(a){const h=H();if(!h)return;S.sheet=null;const d=taskDraft(h);tCatTo(d,a,h);push({k:'task',d})},
+tCat(a){const d=top().d;tCatTo(d,a,homeOf(d.homeId));render()},
+tWho(a){const d=top().d;let L=whoL(d);L=!a?[]:L.includes(a)?L.filter(x=>x!==a):[...L,a];d.whos=L;d.who=L.length===1?L[0]:'';render()},
 tEdit(a){const t=S.tasks.find(x=>x.id===a);if(t)push({k:'task',d:JSON.parse(JSON.stringify(t)),edit:true})},
 tTog(a){const d=top().d;tMulti(d);const [f,v]=a.split('|');let L=d[f];
  if(f==='acts'&&v==='otra')L=['otra'];else{L=L.filter(x=>x!=='otra');L=L.includes(v)?L.filter(x=>x!==v):[...L,v];if(!L.length)L=[v]}
- d[f]=L;if(f==='acts'){d.act=L[0];if(d.act!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}}else d.furnId=L[0];render()},
+ d[f]=L;if(f==='acts'){d.act=L[0];if(catOf(d)==='limpieza'&&d.act!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}}else d.furnId=L[0];render()},
 tSet(a){const d=top().d;const [f,v]=a.split('|');const n=['prio','mins','freq'].includes(f)?+v:v;d[f]=n;if(f==='mins')d._mt=true;
- if(f==='homeId'){const h=homeOf(v);d.roomId=h.rooms[0]?h.rooms[0].id:'';d.furnId='';d.who=''}if(f==='roomId'||f==='homeId'){d.furnId='';d.furns=['']}if(f==='act'&&v!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}render()},
+ if(f==='freq')d._ft=true;if(f==='due'&&v)d.freq=0;if(f==='homeId'){const h=homeOf(v);d.roomId=catOf(d)==='limpieza'&&h.rooms[0]?h.rooms[0].id:'';d.furnId='';d.who='';d.whos=[]}if(f==='roomId'||f==='homeId'){d.furnId='';d.furns=['']}if(f==='act'&&v!=='otra'&&!d.roomId){const h=homeOf(d.homeId);d.roomId=h.rooms[0]?h.rooms[0].id:''}render()},
 tFurn(){const d=top().d;const h=homeOf(d.homeId);const r=roomIn(h,d.roomId);if(!r)return;furnAsk(r,f=>{tMulti(d);d.furns=[...d.furns.filter(x=>x!==''),f.id];d.furnId=d.furns[0];save()})},
-tSave(){const o=top();const d=o.d;if(d.act==='otra'&&!(d.custom||'').trim()){toast('Escribe qué hay que hacer');return}if(d.act!=='otra'&&!d.roomId){toast('Elige una estancia');return}
- const cb=tCombos(d);cb.forEach((x,k)=>{if(k)x.id=uid();const i=S.tasks.findIndex(t=>t.id===x.id);if(i>=0)S.tasks[i]=x;else{x.created=nowISO();S.tasks.push(x)}});save();pop();toast(cb.length>1?cb.length+' tareas '+(o.edit?'guardadas':'creadas'):o.edit?'Tarea guardada':'Tarea creada')},
+tSave(){const o=top();const d=o.d;if(d.act==='otra'&&!(d.custom||'').trim()){toast('Escribe qué hay que hacer');return}if(catOf(d)==='limpieza'&&d.act!=='otra'&&!d.roomId){toast('Elige una estancia');return}
+ if(d.due)d.freq=0;if(!d.freq||d.due)delete d.relay;const cb=tCombos(d);const grp=cb.length>1?(d.grp||uid()):d.grp;cb.forEach((x,k)=>{if(k)x.id=uid();if(grp)x.grp=grp;if(!x.due)delete x.due;delete x._ft;const i=S.tasks.findIndex(t=>t.id===x.id);if(i>=0)S.tasks[i]=x;else{x.created=nowISO();S.tasks.push(x)}});save();pop();toast(cb.length>1?cb.length+' tareas '+(o.edit?'guardadas':'creadas'):o.edit?'Tarea guardada':'Tarea creada')},
 tDel(){const d=top().d;sheet('¿Eliminar la tarea?',[{l:'Eliminar',dg:1,f:()=>{S.tasks=S.tasks.filter(t=>t.id!==d.id);save();pop()}}])},
 tDone(a,el){const b=el;anim(b,[{transform:'scale(.55)'},{transform:'scale(1.18)',offset:.55},{transform:'scale(1)'}],{duration:460,easing:'ease-out'});completeTask(a);render()},
+swNew(){const h=H();const B=rBlocks(h,6);if(!B.length)return;const T=(h.tenants||[]).filter(t=>t.id!==h.me);push({k:'swap',d:{to:T[0]?T[0].id:'',type:'all',blk:B[0].start,back:B[1]?B[1].start:''}})},
+swSet(a){const d=top().d;const i=a.indexOf('|');const k=a.slice(0,i),v=a.slice(i+1);d[k]=v;if(k==='blk'&&d.back<=v){const B=rBlocks(H(),6);const n=B.find(b=>b.start>v);d.back=n?n.start:''}render()},
+swSend(){const d=top().d;const h=H();h.swaps=h.swaps||[];const w={id:uid(),from:h.me,to:d.to,type:d.type,blk:d.blk,st:'pend',at:nowISO()};if(d.type!=='x')w.back=d.back;h.swaps.push(w);save();pop();
+ toast(h.sh?'Solicitud enviada a '+tnm(h,d.to):'Solicitud apuntada');if(h.sh&&typeof shSync==='function')shSync()},
+swOk(a){const h=H();const w=(h.swaps||[]).find(x=>x.id===a);if(!w)return;w.st='ok';w.ans=nowISO();save();render();toast('Cambio aceptado');if(h.sh&&typeof shSync==='function')shSync()},
+swNo(a){const h=H();const w=(h.swaps||[]).find(x=>x.id===a);if(!w)return;w.st='no';w.ans=nowISO();save();render();toast('Cambio rechazado');if(h.sh&&typeof shSync==='function')shSync()},
+swOff(a){const h=H();h.swaps=(h.swaps||[]).filter(x=>x.id!==a);save();render()},
+swSeen(a){const h=H();const w=(h.swaps||[]).find(x=>x.id===a);if(w){w.seen=1;save();render()}},
+rotaLock(a){for(const hh of S.homes){const rt=rotaTasks(hh).find(x=>x.id===a);if(rt){toast('Tu turno es el '+dowN(rt.cd)+': puedes marcarlo desde el '+dowN(rt.from));return}}},
 tUndo(a){if(String(a).startsWith('rota:'))return;undoTask(a);render()},
 tasks(){push({k:'tasks',f:'pend'})},tkF(a){top().f=a;render()},
 rota(a){const h=homeOf(a);if(!h)return;const R=h.rota?JSON.parse(JSON.stringify(h.rota)):{on:true,zones:h.rooms.filter(r=>!['habitacion','trastero'].includes(r.type)).map(r=>r.id),order:(h.tenants||[]).map(t=>t.id),period:7,dow:5,mins:30,start:day(monday(new Date()))};
@@ -1276,10 +1395,10 @@ roZone(a){const R=top().d;R.zones=R.zones.includes(a)?R.zones.filter(z=>z!==a):[
 roMv(a){const R=top().d;const [i,d]=a.split('|').map(Number);const j=i+d;if(j<0||j>=R.order.length)return;[R.order[i],R.order[j]]=[R.order[j],R.order[i]];render()},
 roSave(){const o=top();const h=homeOf(o.h);h.rota=o.d;save();pop();toast('Turnos guardados')},
 cal(){if(!H()){ACT.hNew();return}push({k:'cal',m:0})},calM(a){top().m=(top().m||0)+ +a;render()},
-calDay(a){const h=H();const L=cleanLog(h).filter(l=>day(l.date)===a);const R=rotaOf(h,a);const isR=R&&((parseDay(a).getDay()+6)%7)===R.dow;
- const html=`<div style="padding:0 12px 8px">${L.length?L.map(l=>`<div class="ev">${I('check')}<span class="sp">${esc(roomName(roomIn(h,l.roomId))||l.txt)}</span>${l.who&&tenant(h,l.who)?`<span class="who"><i style="background:${tenant(h,l.who).color}"></i>${esc(tenant(h,l.who).name)}</span>`:''}</div>`).join(''):'<p class="sm mute" style="margin:0">Ese día no se limpió ninguna estancia entera.</p>'}
- ${isR?`<div class="lab" style="margin-top:12px">Turnos de ese día</div>${R.list.map(x=>{const t=tenant(h,x.who);return `<div class="row" style="padding:4px 0"><span class="who sp"><i style="background:${t?t.color:'#999'}"></i>${esc(t?t.name:'')}</span><span class="sm">${esc(roomName(roomIn(h,x.roomId)))}</span></div>`}).join('')}`:''}</div>`;
- sheet(cap(fmtDL(a)),[...(a<=today()?[{l:'Apuntar limpieza este día',f:()=>calAddOn(a)}]:[]),...L.map(l=>({l:'Borrar: '+roomName(roomIn(h,l.roomId)),dg:1,f:()=>{S.log=S.log.filter(x=>x.id!==l.id);save()}}))],html)},
+calDay(a){const h=H();const [k,pid0]=a.split('|');const pid=pid0||h.me;const e=calMap(h,pid,k,k).get(k);const L=cleanLog(h).filter(l=>day(l.date)===k&&(!h.student||!pid||l.who===pid||(!l.who&&pid===h.me)));const p=h.student&&tenant(h,pid);
+ const html=`<div style="padding:0 12px 8px">${p?`<div class="who" style="justify-content:center;display:flex;margin:-4px 0 8px"><i style="background:${p.color}"></i>${esc(p.name)}</div>`:''}${e&&e.L.length?e.L.map(x=>`<div class="ev ${x.ok?'':'pnd'}">${x.ok?I('check'):'<i class="ring"></i>'}<span class="sp">${esc(x.tx)}</span><span class="xs mute">${x.ok?'Hecha':'Pendiente'}</span></div>`).join(''):'<p class="sm mute" style="margin:0">Nada ese día.</p>'}</div>`;
+ const mine=!h.student||pid===h.me;
+ sheet(cap(fmtDL(k)),[...(mine&&k<=today()?[{l:'Apuntar limpieza este día',f:()=>calAddOn(k)}]:[]),...(mine?L.map(l=>({l:'Borrar: '+roomName(roomIn(h,l.roomId)),dg:1,f:()=>{S.log=S.log.filter(x=>x.id!==l.id);save()}})):[])],html)},
 calAdd(){calAddOn(today())},
 shopAdd(){const i=inTop('#qShop');const v=i&&i.value.trim();if(!v){i&&i.focus();return}const h=H();const p=S.stock.find(x=>x.homeId===h.id&&x.name.toLowerCase()===v.toLowerCase());const fp=!p&&S.food.find(x=>x.homeId===h.id&&!x.tup&&x.name.toLowerCase()===v.toLowerCase());if(!addShop(h,v,p?needQty(p):fp?fNeed(fp):1,p?p.id:null,fp?fp.id:null)){toast('Ya está en la lista');return}i.value='';i.blur();save();render();setTimeout(()=>{const n=inTop('#qShop');n&&n.focus()},60)},
 shTog(a){const x=S.shop.find(s=>s.id===a);if(!x)return;const h=homeOf(x.homeId);
@@ -1301,7 +1420,7 @@ obDone(){const d=top().d;if(moveRestore((d.imp||'').trim()))return;let t=(d.imp|
 clLink(){window.open(CLAUDE_URL,'_blank');const A=SAL();if(A){A.claudeLink();render()}},
 clSend(){const A=SAL();if(!A)return;const txt=A.claudeTxt();let ok=true;try{navigator.clipboard.writeText(txt).catch(()=>{ok=false})}catch(e){ok=false}window.open(A.claude().url,'_blank');setTimeout(()=>{toast(ok?'Copiado: pégalo en la página de Claude y toca Sincronizar':'No se pudo copiar');render()},300)},
 ordEdit(a){push({k:'ord',pg:a})},
-runPick(){const h=H();if(!h)return;const L=[...rotaTasks(h).map(t=>({t})),...pending(h)].filter(x=>!isDoneToday(x.t));if(!L.length){toast('No hay tareas pendientes');return}
+runPick(){const h=H();if(!h)return;const L=[...rotaOpen(h).map(t=>({t})),...pending(h)].filter(x=>!isDoneToday(x.t));if(!L.length){toast('No hay tareas pendientes');return}
  sheet('¿Qué tarea vas a hacer?',L.slice(0,12).map(x=>{const ls=durLast(x.t,h);return {l:(x.t.txt||taskTxt(x.t,h))+(ls?' · '+durTxt(ls):''),f:()=>ACT.tGo(x.t.id)}}))},
 tGo(a){const h=H();const go=()=>{S.run={id:a,start:nowISO(),homeId:h.id};save();setTimeout(()=>{push({k:'run'});render()},S.sheet?320:0)};
  if(S.run&&S.run.id!==a&&runTask()){sheet('Ya tienes una tarea en marcha',[{l:'Seguir con «'+(runTask().txt||taskTxt(runTask()))+'»',f:()=>ACT.runOpen()},{l:'Dejarla sin guardar y empezar esta',dg:1,f:go}]);return}
@@ -1328,7 +1447,8 @@ mkOk(){const c=S.mkCur;if(!c||!S.market)return;const p=num($('#mkP')&&$('#mkP').
  S.market.got[c.id]={q:c.q,p:p||0};S.mkCur=null;S.sheet=null;save();render()},
 mkUn(a){if(S.market){delete S.market.got[a];save();render()}},
 mkAdd(){const i=$('#mkIn');const v=i&&i.value.trim();if(!v){i&&i.focus();return}const h=homeOf(S.market.homeId);addShop(h,cap(v),1);i.value='';save();render();const nx=S.shop.find(s=>s.homeId===h.id&&!s.done&&s.name.toLowerCase()===v.toLowerCase());if(nx&&!S.market.got[nx.id])ACT.mkTog(nx.id)},
-mkFin(){const h=homeOf(S.market.homeId);const all=(h.tenants||[]).map(t=>t.id);const pay={};for(const x of mkGot(h))pay[x.id]=[...all];push({k:'mksplit',d:{payer:h.me||all[0],pay}})},
+mkFin(){const h=homeOf(S.market.homeId);if(!h.student||(h.tenants||[]).length<2){const got=mkGot(h);const tot=mkTot(h);
+  sheet('¿Terminar la compra?',[{l:'Sí, terminar · '+eur(tot),f:()=>{for(const x of got){x.qty=S.market.got[x.id].q;x.price=S.market.got[x.id].p||0;shDone(x,null,true)}S.market=null;S.ov=[];save();toast('Compra terminada · '+eur(tot))}}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">${got.length} ${got.length===1?'cosa':'cosas'} pasan a «Comprado»</div>`);return}const all=(h.tenants||[]).map(t=>t.id);const pay={};for(const x of mkGot(h))pay[x.id]=[...all];push({k:'mksplit',d:{payer:h.me||all[0],pay}})},
 mkPayer(a){top().d.payer=a;render()},
 mkPay(a){const [id,t]=a.split('|');const P=top().d.pay[id]=top().d.pay[id]||[];const i=P.indexOf(t);if(i>=0)P.splice(i,1);else P.push(t);render()},
 mkAll(a){const h=homeOf(S.market.homeId);top().d.pay[a]=(h.tenants||[]).map(t=>t.id);render()},
@@ -1429,6 +1549,8 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
 document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!f)return;const o=top();
  if(f==='dc:student'){o.d.student=t.checked;render();return}
  if(f==='ro:on'){o.d.on=t.checked;render();return}
+ if(f==='t-relay'){o.d.relay=t.checked;return}
+ if(f==='tdue'){o.d.due=t.value||'';if(o.d.due)o.d.freq=0;t.blur();render();return}
  if(f==='pc:auto'){o.d.auto=t.checked;return}
  if(f==='fc:auto'){o.d.auto=t.checked;return}
  if(f.startsWith('fd:')){const k=f.slice(3);const v=t.value;if(k==='made'&&(!v||v>today()))return;o.d[k]=v||null;t.blur();render();return}
