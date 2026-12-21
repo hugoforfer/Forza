@@ -635,6 +635,21 @@ button.awx:active{transform:scale(.97);transition-duration:.12s}
 .avr .ibx{width:34px;flex:none}
 .avr .an{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
 .avr .arm-in{gap:10px}
+/* ===== Encuadre con silueta v26 ===== */
+.fitw{position:relative;width:min(100%,56vh);aspect-ratio:1;margin:0 auto;border-radius:22px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background:var(--field);cursor:grab;box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.07),rgba(255,255,255,.12))}
+.fitw.cut{background-color:#fff;background-image:linear-gradient(45deg,#e4e4e8 25%,transparent 25%,transparent 75%,#e4e4e8 75%),linear-gradient(45deg,#e4e4e8 25%,transparent 25%,transparent 75%,#e4e4e8 75%);background-size:20px 20px;background-position:0 0,10px 10px}
+.fitw:active{cursor:grabbing}
+.fitw canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.fitw .empty{position:absolute;inset:0;display:grid;place-items:center;color:#666}
+.fsil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 0 1.2px rgba(0,0,0,.85)) drop-shadow(0 0 5px rgba(0,0,0,.25))}
+.fsil path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.fsil .f{fill:rgba(255,255,255,.16);stroke:#fff;stroke-width:2.4;stroke-dasharray:8 6}
+.fsil .l{fill:none;stroke:rgba(255,255,255,.85);stroke-width:1.6}
+.ath img.fit{object-fit:cover;padding:0}
+.fsil .d{fill:rgba(255,255,255,.9);stroke:none}
+.fitb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.fitb .btn{min-width:0;white-space:nowrap}
+.fitb .el{overflow:hidden;text-overflow:ellipsis;min-width:0}
 </style>
 </head>
 <body>
@@ -707,7 +722,7 @@ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-
 apple:'<path d="M12 7.5c-1.6-1.2-4.6-1.6-6.4.3C3.5 10 3.8 14.6 6.3 18c1.3 1.8 2.8 2.7 4.2 2.2.9-.3 2.1-.3 3 0 1.4.5 2.9-.4 4.2-2.2 2.5-3.4 2.8-8 .7-10.2-1.8-1.9-4.8-1.5-6.4-.3z"/><path d="M12 7.5c0-2 .8-3.6 2.8-4.5"/>',
 tup:'<rect x="3" y="9" width="18" height="11" rx="3"/><path d="M2 9h20M7 9V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M8 14h8"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',spark:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
-tee:'<path d="M8 3 3.5 6l2 4 2-1v12h9V9l2 1 2-4L16 3a4 2.6 0 0 1-8 0z"/>',shirt:'<path d="M8 3 3.5 6l2 4 2-1v12h9V9l2 1 2-4L16 3z"/><path d="M8 3l4 4 4-4M12 7v14M14.5 12h.01M14.5 16h.01"/>',hoodie:'<path d="M8.5 4.6 4.6 7 3 20h3l1.5-8.6V21h9v-9.6L18 20h3L19.4 7l-3.9-2.4"/><path d="M8.5 4.6C8.5 2.6 15.5 2.6 15.5 4.6c0 2.4-1.6 4-3.5 4s-3.5-1.6-3.5-4zM11 8.6v3M13 8.6v3M9.5 16.5h5"/>',pants:'<path d="M6 3h12l1 18h-4.5L12 10l-2.5 11H5z"/><path d="M6 6.5h12"/>',shorts:'<path d="M5 5h14l1.2 10.5h-6.4L12 10l-1.8 5.5H3.8z"/><path d="M5 8h14"/>',skirt:'<path d="M8 4h8l4 16H4z"/><path d="M8 7h8M10 7l-1.5 13M14 7l1.5 13"/>',dress:'<path d="M9 3v3.5L7 10 4.5 21h15L17 10l-2-3.5V3"/><path d="M9 6.5h6M7 10h10"/>',jacket:'<path d="M8.5 3 4 5.5 3.5 21h17L20 5.5 15.5 3"/><path d="M8.5 3 12 10l3.5-7M12 10v11M6.5 15.5H9M15 15.5h2.5"/>',under:'<path d="M3 6h18v3.5c-3.5.4-6 3.6-6.8 8.5H9.8C9 13.1 6.5 9.9 3 9.5z"/><path d="M3 8.3h18"/>',sock:'<path d="M8 3h7v9l3.5 3.2a3 3 0 0 1-4 4.4L8.6 14.4A2 2 0 0 1 8 13z"/><path d="M8 7h7"/>',shoe:'<path d="M3 16.5V8h4.5c.8 2 2.8 3 5 3.2l6.4 1.6A2.8 2.8 0 0 1 21 15.5v1z"/><path d="M3 19.5h18M9 10.5l1.5-1.5M11.5 11.5 13 10"/>',cap:'<path d="M4 16a7.5 7.5 0 0 1 15 0z"/><path d="M4 16h17a1 1 0 0 1-.6 1.8L16 19H4.5M11.5 8.5V7"/>',gem:'<path d="M6 4h12l3.5 5L12 20 2.5 9z"/><path d="M2.5 9h19M9.5 4 12 9l2.5-5M8 9l4 11 4-11"/>',earring:'<path d="M12 2v4"/><circle cx="12" cy="8" r="2"/><path d="M12 10l-3.5 7a3.9 3.9 0 1 0 7 0z"/>',bracelet:'<ellipse cx="12" cy="11" rx="9" ry="5"/><path d="M3 11v2c0 2.8 4 5 9 5s9-2.2 9-5v-2"/>',necklace:'<path d="M4 3c0 6 3.6 10 8 10s8-4 8-10"/><path d="M12 13l-2.5 3.5L12 21l2.5-4.5z"/>',ring:'<circle cx="12" cy="15" r="6"/><path d="M9.5 6 12 9l2.5-3-1-2h-3z"/>',watch:'<circle cx="12" cy="12" r="5"/><path d="M9 7.5 9.5 3h5l.5 4.5M9 16.5l.5 4.5h5l.5-4.5M12 10v2l1.5 1"/>',basket:'<path d="M4 9h16l-1.6 10.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M3 9h18M8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.5"/>',cloud:'<path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7 18.5z"/>',rain:'<path d="M7 14.5h10.5a3.6 3.6 0 0 0 .4-7.2 5.5 5.5 0 0 0-10.6 1.5A2.9 2.9 0 0 0 7 14.5z"/><path d="M8.5 17.5 7.5 20M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/>',storm:'<path d="M7 14.5h10.5a3.6 3.6 0 0 0 .4-7.2 5.5 5.5 0 0 0-10.6 1.5A2.9 2.9 0 0 0 7 14.5z"/><path d="M12.5 14.5 10 18.5h3.5L11 22"/>',fog:'<path d="M4 9h13M7 13h13M4 17h13M8 5h8"/>',wand:'<path d="M4 20 15 9M13 7l4 4"/><path d="M18 3v3M16.5 4.5h3M20 9v2M19 10h2M10 3v2M9 4h2"/>',eraser:'<path d="M8.5 20H20M4.6 14.6l8.8-8.8a2 2 0 0 1 2.8 0l2.8 2.8a2 2 0 0 1 0 2.8L11 19.4a2 2 0 0 1-1.4.6H8.3a2 2 0 0 1-1.4-.6l-2.3-2.3a2 2 0 0 1 0-2.5zM9 10l5 5"/>',brush:'<path d="M20 4 10.5 13.5M9.5 13c-2.2 0-3.5 1.6-3.5 3.6 0 1.3-.9 2.4-2.5 2.9 1.2.8 2.7 1 4 1 2.8 0 4.5-2 4.5-4.4z"/>',suitcase:'<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M8 7v12.5M16 7v12.5M7 21.5v-2M17 21.5v-2"/>',tag:'<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.5 6.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.4"/>',needle:'<path d="M19.5 4.5 6 18M17 4.5a1.8 1.8 0 1 1 2.5 2.5"/><path d="M6 18c-2 2.5-3.5 1-2.5-.5S8 13 10 14s-1.5 5-4 6"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'};
+tee:'<path d="M8 3 3.5 6l2 4 2-1v12h9V9l2 1 2-4L16 3a4 2.6 0 0 1-8 0z"/>',shirt:'<path d="M8 3 3.5 6l2 4 2-1v12h9V9l2 1 2-4L16 3z"/><path d="M8 3l4 4 4-4M12 7v14M14.5 12h.01M14.5 16h.01"/>',hoodie:'<path d="M8.5 4.6 4.6 7 3 20h3l1.5-8.6V21h9v-9.6L18 20h3L19.4 7l-3.9-2.4"/><path d="M8.5 4.6C8.5 2.6 15.5 2.6 15.5 4.6c0 2.4-1.6 4-3.5 4s-3.5-1.6-3.5-4zM11 8.6v3M13 8.6v3M9.5 16.5h5"/>',pants:'<path d="M6 3h12l1 18h-4.5L12 10l-2.5 11H5z"/><path d="M6 6.5h12"/>',shorts:'<path d="M5 5h14l1.2 10.5h-6.4L12 10l-1.8 5.5H3.8z"/><path d="M5 8h14"/>',skirt:'<path d="M8 4h8l4 16H4z"/><path d="M8 7h8M10 7l-1.5 13M14 7l1.5 13"/>',dress:'<path d="M9 3v3.5L7 10 4.5 21h15L17 10l-2-3.5V3"/><path d="M9 6.5h6M7 10h10"/>',jacket:'<path d="M8.5 3 4 5.5 3.5 21h17L20 5.5 15.5 3"/><path d="M8.5 3 12 10l3.5-7M12 10v11M6.5 15.5H9M15 15.5h2.5"/>',under:'<path d="M3 6h18v3.5c-3.5.4-6 3.6-6.8 8.5H9.8C9 13.1 6.5 9.9 3 9.5z"/><path d="M3 8.3h18"/>',sock:'<path d="M8 3h7v9l3.5 3.2a3 3 0 0 1-4 4.4L8.6 14.4A2 2 0 0 1 8 13z"/><path d="M8 7h7"/>',shoe:'<path d="M3 16.5V8h4.5c.8 2 2.8 3 5 3.2l6.4 1.6A2.8 2.8 0 0 1 21 15.5v1z"/><path d="M3 19.5h18M9 10.5l1.5-1.5M11.5 11.5 13 10"/>',cap:'<path d="M4 16a7.5 7.5 0 0 1 15 0z"/><path d="M4 16h17a1 1 0 0 1-.6 1.8L16 19H4.5M11.5 8.5V7"/>',gem:'<path d="M6 4h12l3.5 5L12 20 2.5 9z"/><path d="M2.5 9h19M9.5 4 12 9l2.5-5M8 9l4 11 4-11"/>',earring:'<path d="M12 2v4"/><circle cx="12" cy="8" r="2"/><path d="M12 10l-3.5 7a3.9 3.9 0 1 0 7 0z"/>',bracelet:'<ellipse cx="12" cy="11" rx="9" ry="5"/><path d="M3 11v2c0 2.8 4 5 9 5s9-2.2 9-5v-2"/>',necklace:'<path d="M4 3c0 6 3.6 10 8 10s8-4 8-10"/><path d="M12 13l-2.5 3.5L12 21l2.5-4.5z"/>',ring:'<circle cx="12" cy="15" r="6"/><path d="M9.5 6 12 9l2.5-3-1-2h-3z"/>',watch:'<circle cx="12" cy="12" r="5"/><path d="M9 7.5 9.5 3h5l.5 4.5M9 16.5l.5 4.5h5l.5-4.5M12 10v2l1.5 1"/>',basket:'<path d="M4 9h16l-1.6 10.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M3 9h18M8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.5"/>',cloud:'<path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7 18.5z"/>',rain:'<path d="M7 14.5h10.5a3.6 3.6 0 0 0 .4-7.2 5.5 5.5 0 0 0-10.6 1.5A2.9 2.9 0 0 0 7 14.5z"/><path d="M8.5 17.5 7.5 20M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/>',storm:'<path d="M7 14.5h10.5a3.6 3.6 0 0 0 .4-7.2 5.5 5.5 0 0 0-10.6 1.5A2.9 2.9 0 0 0 7 14.5z"/><path d="M12.5 14.5 10 18.5h3.5L11 22"/>',fog:'<path d="M4 9h13M7 13h13M4 17h13M8 5h8"/>',wand:'<path d="M4 20 15 9M13 7l4 4"/><path d="M18 3v3M16.5 4.5h3M20 9v2M19 10h2M10 3v2M9 4h2"/>',eraser:'<path d="M8.5 20H20M4.6 14.6l8.8-8.8a2 2 0 0 1 2.8 0l2.8 2.8a2 2 0 0 1 0 2.8L11 19.4a2 2 0 0 1-1.4.6H8.3a2 2 0 0 1-1.4-.6l-2.3-2.3a2 2 0 0 1 0-2.5zM9 10l5 5"/>',brush:'<path d="M20 4 10.5 13.5M9.5 13c-2.2 0-3.5 1.6-3.5 3.6 0 1.3-.9 2.4-2.5 2.9 1.2.8 2.7 1 4 1 2.8 0 4.5-2 4.5-4.4z"/>',suitcase:'<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M8 7v12.5M16 7v12.5M7 21.5v-2M17 21.5v-2"/>',tag:'<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.5 6.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.4"/>',needle:'<path d="M19.5 4.5 6 18M17 4.5a1.8 1.8 0 1 1 2.5 2.5"/><path d="M6 18c-2 2.5-3.5 1-2.5-.5S8 13 10 14s-1.5 5-4 6"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',frame:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9.5 8.5 8 10l1.2.8V16h5.6v-5.2L16 10l-1.5-1.5h-1.3a1.2 1.2 0 0 1-2.4 0z"/>'};
 
 /* ============ catálogo del hogar ============ */
 const ACTS=[['ordenar','Ordenar'],['limpiar','Limpiar'],['aspirar','Aspirar'],['fregar','Fregar'],['otra','Otra tarea']];
@@ -1962,24 +1977,24 @@ function armHomeGone(hid){const o=S.homes.find(h=>h.id!==hid);const L=S.arm.it.f
  if(o){L.forEach(x=>x.homeId=o.id);setTimeout(()=>toast(L.length+(L.length===1?' cosa del armario pasa':' cosas del armario pasan')+' a «'+o.name+'»'),400)}else{L.forEach(x=>x.ph&&aphDel(x.id));S.arm.it=S.arm.it.filter(x=>x.homeId!==hid)}}
 
 /* fotos: en este móvil (IndexedDB), pequeñas y en JPEG */
-const APH={db:null,url:{},ld:{},tmp:{},tmpo:{},t:0};
+const APH={db:null,url:{},ld:{},tmp:{},tmpo:{},tmpc:{},t:0};
 function aphDB(){return APH.db||(APH.db=new Promise((res,rej)=>{try{const r=indexedDB.open('acougo-armario',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
 async function aphTx(mode,fn){const db=await aphDB();return new Promise((res,rej)=>{const t=db.transaction('f',mode);const st=t.objectStore('f');const r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}
 const aphPut=(id,b)=>aphTx('readwrite',s=>s.put(b,id)).catch(()=>{});
 const aphGet=id=>aphTx('readonly',s=>s.get(id)).catch(()=>null);
-function aphDel(id){if(APH.url[id]){URL.revokeObjectURL(APH.url[id]);delete APH.url[id]}delete APH.ld[id];aphTx('readwrite',s=>s.delete(id+':o')).catch(()=>{});
+function aphDel(id){if(APH.url[id]){URL.revokeObjectURL(APH.url[id]);delete APH.url[id]}delete APH.ld[id];aphTx('readwrite',s=>{s.delete(id+':c');return s.delete(id+':o')}).catch(()=>{});
  if(S.arm&&!S.arm.phx.includes(id)){S.arm.phx.push(id);S.arm.phx=S.arm.phx.slice(-300);aphSoon()}return aphTx('readwrite',s=>s.delete(id)).catch(()=>{})}
 function aphSrc(id){if(APH.url[id])return APH.url[id];if(!APH.ld[id]){APH.ld[id]=1;aphGet(id).then(b=>{if(b instanceof Blob){APH.url[id]=URL.createObjectURL(b);clearTimeout(APH.t);APH.t=setTimeout(render,40)}})}return ''}
 async function aphShrink(file){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const M=900,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));
  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  return await new Promise(r=>c.toBlob(r,'image/jpeg',.8))}finally{URL.revokeObjectURL(u)}}
 async function armPhoto(file,o){if(!o||o.k!=='anew')return;toast('Preparando la foto…');let b=null;try{b=await aphShrink(file)}catch(e){}
- if(!b){toast('No se pudo leer esa foto');return}const k='t:'+o.d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[o.d.id]=b;APH.url[k]=URL.createObjectURL(b);delete APH.tmpo[o.d.id];o.d.ph=Date.now();o.d.phc=0;if(S.ov.includes(o))render()}
+ if(!b){toast('No se pudo leer esa foto');return}const k='t:'+o.d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[o.d.id]=b;APH.url[k]=URL.createObjectURL(b);APH.tmpo[o.d.id]=b;delete APH.tmpc[o.d.id];o.d.ph=Date.now();o.d.phc=0;delete o.d.fit;delete o.d._rm;if(S.ov.includes(o)){render();if(top()===o)setTimeout(()=>{if(top()===o)ACT.aFit()},120)}}
 
 /* piezas */
 const aSw=it=>{const c=aColT(it);return c?{bg:c[6],lt:!!c[7]}:{bg:'var(--field)',lt:1}};
 function aTh(it,cls='',src){const c=aSw(it);src=src!==undefined?src:(it.ph?aphSrc(it.id):'');
- return `<span class="ath ${cls} ${c.lt?'lt':''}" style="--sw:${esc(c.bg)}">${src?`<img src="${esc(src)}" alt=""${it.phc?' class="cut"':''}>`:I(aIcon(it))}</span>`}
+ return `<span class="ath ${cls} ${c.lt?'lt':''}" style="--sw:${esc(c.bg)}">${src?`<img src="${esc(src)}" alt=""${it.phc||it.fit?` class="${it.phc?'cut':''}${it.fit?' fit':''}"`:''}>`:I(aIcon(it))}</span>`}
 const aDot=k=>`<i class="lvd" style="background:${esc(aLavSw(k))}"></i>`;
 const aPill=(t,c)=>`<span class="pp" style="--pc:${c}">${esc(t)}</span>`;
 function aMeta(it){const L=[];if(it.st==='fuera'&&it.fx){const f=it.fx;return [AFXT[f.t]?AFXT[f.t][0]:'Fuera',f.w,f.d?(f.d<=today()?'Lista para recoger':'Recoger '+aWhen(f.d).toLowerCase()):''].filter(Boolean).join(' · ')}if(it.k==='j'){const d=aJDays(it);L.push(d==null?'Sin limpiar aún':d===0?'Limpiada hoy':d===1?'Limpiada ayer':'Limpiada hace '+d+' días');L.push(it.wet?'Se puede mojar':'No mojar');return L.join(' · ')}
@@ -2073,7 +2088,7 @@ anew(o){const d=o.d,j=d.k==='j';const src=APH.tmp[d.id]?APH.url['t:'+d.id]:d.ph?
  const cats=j?[...AJT.map(x=>[x[0],x[2]]),...S.arm.jts.map(x=>[x.k,x.n])]:[...ACATS.map(x=>[x[0],x[1]]),...S.arm.cats.map(x=>[x.k,x.n])];const cols=j?AJC:ACOL;
  const ph=aName({...d,n:''});const wash=!j&&d.temp!=='no';
  return layerHead(o.edit?(j?'Editar joya':'Editar prenda'):(j?'Nueva joya':'Nueva prenda'),back,`<button class="btn s" data-act="aSave">Guardar</button>`)+`<div class="lb"><div class="in">
- <div class="aphb">${aTh(d,'xl',src)}<div class="sp"><label class="btn g s aphl">${I('camera')} ${src?'Cambiar foto':'Añadir foto'}<input type="file" accept="image/*" data-f="aph" hidden></label>${src?`<button class="btn g s" style="margin-top:8px" data-act="aCut">${I('wand')} ${d.phc?'Retocar recorte':'Quitar fondo'}</button><button class="btn g s" style="margin-top:8px" data-act="aPhDel">${I('trash')} Quitar</button>`:''}<p class="xs mute" style="margin:8px 2px 0">Opcional. ${gIn()&&S.arm.dph?'Se guarda en el móvil y en tu Drive.':'Se guarda en este móvil.'}</p></div></div>
+ <div class="aphb">${aTh(d,'xl',src)}<div class="sp"><label class="btn g s aphl">${I('camera')} ${src?'Cambiar foto':'Añadir foto'}<input type="file" accept="image/*" data-f="aph" hidden></label>${src?`<button class="btn g s" style="margin-top:8px" data-act="aFit">${I('frame')} ${d.fit?'Reencuadrar':'Encuadrar'}</button><button class="btn g s" style="margin-top:8px" data-act="aCut">${I('wand')} ${d.phc?'Retocar recorte':'Quitar fondo'}</button><button class="btn g s" style="margin-top:8px" data-act="aPhDel">${I('trash')} Quitar</button>`:''}<p class="xs mute" style="margin:8px 2px 0">Opcional. ${gIn()&&S.arm.dph?'Se guarda en el móvil y en tu Drive.':'Se guarda en este móvil.'}</p></div></div>
  <label class="fl">${j?'Tipo de joya':'Categoría'}</label><div class="chips cw">${cats.map(([k,l])=>C(j?'jt':'cat',k,l)).join('')}<button class="chip" data-act="aNewCat">${I('plus')} ${j?'Nuevo tipo':'Crear nueva'}</button></div>
  <label class="fl">Color</label><div class="chips cw acc">${cols.map(c=>C('col',c[0],c[1],c[6])).join('')}</div>
  ${j?`<label class="fl">Material</label><div class="chips cw">${AMAT.map(m=>C('mat',m[0],m[1])).join('')}</div>
@@ -2164,10 +2179,11 @@ aStep(a){const d=top().d;const [f,s]=a.split('|');if(f==='rec')d.rec=Math.max(1,
 aNewCat(){const d=top().d,j=d.k==='j';ask(j?'Nuevo tipo de joya':'Nueva categoría',j?'Ej. Gemelos':'Ej. Chaleco','',v=>{v=String(v||'').replace(/\s+/g,' ').trim().slice(0,28);if(!v)return;const L=j?S.arm.jts:S.arm.cats;
  const ex=[...(j?AJT.map(x=>[x[0],x[1],x[2]]):ACATS.map(x=>[x[0],x[1]])),...L.map(x=>[x.k,x.n])].find(x=>x.slice(1).some(n=>n.toLowerCase()===v.toLowerCase()));
  if(ex){d[j?'jt':'cat']=ex[0];render();return}const k='u'+uid();L.push(j?{k,n:v}:{k,n:v,rec:3});d[j?'jt':'cat']=k;if(!j)d.rec=null;save();render()})},
-aPhDel(){const d=top().d;delete APH.tmp[d.id];delete APH.tmpo[d.id];d.ph=0;d.phc=0;d._rm=1;render()},
+aPhDel(){const d=top().d;delete APH.tmp[d.id];delete APH.tmpo[d.id];delete APH.tmpc[d.id];d.ph=0;d.phc=0;delete d.fit;d._rm=1;render()},
 aSave(){const o=top(),d=o.d;if(!homeOf(d.homeId))d.homeId=(H()||{}).id;const j=d.k==='j';d.n=String(d.n||'').replace(/\s+/g,' ').trim().slice(0,40);
  const it={...d};delete it.lcw;delete it._rm;const pr=aNum(it.pr);if(pr)it.pr=pr;else delete it.pr;if(!it.ssn)delete it.ssn;if(!it.phc)delete it.phc;if(!j){if(it.rec===aCat(it.cat)[3])it.rec=null;if(!aWash(it))it.cnt=false;if(it.lav&&!aLavKeys().includes(it.lav))it.lav=''}
- const b=APH.tmp[d.id];if(b){aphPut(d.id,b);if(APH.tmpo[d.id]&&d.phc)aphPut(d.id+':o',APH.tmpo[d.id]);else if(!d.phc)aphTx('readwrite',s=>s.delete(d.id+':o')).catch(()=>{});delete APH.tmpo[d.id];aphSoon();const k='t:'+d.id;if(APH.url[d.id])URL.revokeObjectURL(APH.url[d.id]);APH.url[d.id]=APH.url[k];delete APH.url[k];delete APH.tmp[d.id];APH.ld[d.id]=1}
+ const b=APH.tmp[d.id];if(b){aphPut(d.id,b);if(APH.tmpo[d.id]&&(d.phc||d.fit))aphPut(d.id+':o',APH.tmpo[d.id]);else if(!d.phc&&!d.fit)aphTx('readwrite',s=>s.delete(d.id+':o')).catch(()=>{});
+  if(APH.tmpc[d.id]&&d.phc)aphPut(d.id+':c',APH.tmpc[d.id]);else if(!d.phc)aphTx('readwrite',s=>s.delete(d.id+':c')).catch(()=>{});delete APH.tmpo[d.id];delete APH.tmpc[d.id];aphSoon();const k='t:'+d.id;if(APH.url[d.id])URL.revokeObjectURL(APH.url[d.id]);APH.url[d.id]=APH.url[k];delete APH.url[k];delete APH.tmp[d.id];APH.ld[d.id]=1}
  else if(d._rm){aphDel(d.id);it.ph=0}
  const i=S.arm.it.findIndex(x=>x.id===d.id);
  if(o.wid)S.arm.wish=S.arm.wish.filter(x=>x.id!==o.wid);
@@ -2376,18 +2392,22 @@ function cutLab(px,n){const O=new Float32Array(n*3);const f=t=>t>.008856?Math.cb
 const cutD=(L,i,j)=>{const dl=(L[i*3]-L[j*3])*.55,da=L[i*3+1]-L[j*3+1],db=L[i*3+2]-L[j*3+2];return Math.sqrt(dl*dl+da*da+db*db)};
 const cutDc=(L,i,c)=>{const dl=(L[i*3]-c[0])*.55,da=L[i*3+1]-c[1],db=L[i*3+2]-c[2];return Math.sqrt(dl*dl+da*da+db*db)};
 // automático: mira los colores del borde de la foto (el fondo) y los va quitando hacia dentro mientras se parezcan
-function cutAuto(C){const {w,h}=C,n=w*h,L=C.lab,tol=C.tol;const B=[];for(let x=0;x<w;x+=2){B.push(x,(h-1)*w+x)}for(let y=0;y<h;y+=2){B.push(y*w,y*w+w-1)}
+// si con esa tolerancia se come la prenda entera (o no quita nada), prueba más fino
+function cutAuto(C){const t0=C.tol||16;for(const f of [1,.65,.42]){if(cutAuto1(C,t0*f))return true}C.m.fill(1);return false}
+function cutAuto1(C,tol){const {w,h}=C,n=w*h,L=C.lab;const B=[];for(let x=0;x<w;x+=2){B.push(x,(h-1)*w+x)}for(let y=0;y<h;y+=2){B.push(y*w,y*w+w-1)}
  // k-medias del borde: hasta 4 colores de fondo
  let K=[0,.33,.66,.99].map(f=>{const i=B[Math.floor(f*(B.length-1))];return [L[i*3],L[i*3+1],L[i*3+2]]});let as=new Int8Array(B.length);
  for(let it=0;it<8;it++){const S0=K.map(()=>[0,0,0,0]);B.forEach((i,bi)=>{let bk=0,bd=1e9;K.forEach((c,k)=>{const d=cutDc(L,i,c);if(d<bd){bd=d;bk=k}});as[bi]=bk;const s=S0[bk];s[0]+=L[i*3];s[1]+=L[i*3+1];s[2]+=L[i*3+2];s[3]++});K=K.map((c,k)=>S0[k][3]?[S0[k][0]/S0[k][3],S0[k][1]/S0[k][3],S0[k][2]/S0[k][3]]:c)}
  const share=K.map((_,k)=>{let c=0;for(let i=0;i<as.length;i++)if(as[i]===k)c++;return c/as.length});const BG=K.filter((_,k)=>share[k]>=.1);
  const nd=i=>{let m=1e9;for(const c of BG){const d=cutDc(L,i,c);if(d<m)m=d}return m};
- const bg=new Uint8Array(n),Q=new Int32Array(n);let qh=0,qt=0;
- for(const i of B){if(!bg[i]&&nd(i)<tol*1.3){bg[i]=1;Q[qt++]=i}}
+ const bg=new Uint8Array(n),Q=new Int32Array(n),D=new Float32Array(n),A=new Float32Array(n);let qh=0,qt=0;
+ for(const i of B){if(!bg[i]&&nd(i)<tol*1.3){bg[i]=1;D[i]=Math.max(tol,nd(i));Q[qt++]=i}}
+ // fuera de la tolerancia solo se avanza por degradados suaves y con un tope de subida (sombras, luz), sin colarse en la prenda
  while(qh<qt){const p=Q[qh++],x=p%w,y=(p-x)/w;const nb=[x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1];
-  for(const q of nb){if(q<0||bg[q])continue;const dn=nd(q);if(dn<tol||(dn<tol*2.2&&cutD(L,p,q)<tol*.42)){bg[q]=1;Q[qt++]=q}}}
+  for(const q of nb){if(q<0||bg[q])continue;const dn=nd(q);if(dn<tol){bg[q]=1;D[q]=tol;A[q]=0;Q[qt++]=q;continue}
+   if(dn<tol*2.2&&cutD(L,p,q)<tol*.42){const a=A[p]+Math.max(0,dn-D[p]);if(a<=tol*.5){bg[q]=1;D[q]=dn;A[q]=a;Q[qt++]=q}}}}
  const m=new Uint8Array(n);for(let i=0;i<n;i++)m[i]=bg[i]?0:1;cutClean(m,w,h);
- let fg=0;for(let i=0;i<n;i++)fg+=m[i];const ok=fg>n*.03&&fg<n*.97;if(!ok)m.fill(1);C.m=m;return ok}
+ let fg=0;for(let i=0;i<n;i++)fg+=m[i];C.m=m;return fg>n*.03&&fg<n*.97}
 // quita manchitas sueltas y suaviza el borde
 function cutClean(m,w,h){const n=w*h,lab=new Int32Array(n).fill(-1),Q=new Int32Array(n);const comps=[];
  for(let s=0;s<n;s++){if(!m[s]||lab[s]>=0)continue;let qh=0,qt=0;Q[qt++]=s;lab[s]=comps.length;while(qh<qt){const p=Q[qh++],x=p%w;const nb=[x>0?p-1:-1,x<w-1?p+1:-1,p-w,p+w];for(const q of nb){if(q<0||q>=n||!m[q]||lab[q]>=0)continue;lab[q]=comps.length;Q[qt++]=q}}comps.push(qt)}
@@ -2405,8 +2425,8 @@ async function cutOpen(id,blob){let u;try{u=URL.createObjectURL(blob);const im=n
   const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const px=x.getImageData(0,0,w,h).data;
   Object.assign(CUT,{id,w,h,px,lab:cutLab(px,w*h),tol:CUT.tol||16,br:CUT.br||Math.round(Math.max(w,h)/28),tool:'wand',show:'',hist:[],orig:blob});const ok=cutAuto(CUT);return ok}
  finally{if(u)URL.revokeObjectURL(u)}}
-async function cutExport(){const {w,h,px,m}=CUT;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(m[y*w+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
- if(x1<0)return null;const pad=Math.round(Math.max(x1-x0,y1-y0)*.04);x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);const W=x1-x0+1,Hh=y1-y0+1;
+async function cutExport(full){const {w,h,px,m}=CUT;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(m[y*w+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return null;if(full){x0=0;y0=0;x1=w-1;y1=h-1}else{const pad=Math.round(Math.max(x1-x0,y1-y0)*.04);x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad)}const W=x1-x0+1,Hh=y1-y0+1;
  const c=document.createElement('canvas');c.width=W;c.height=Hh;const ctx=c.getContext('2d');const id=ctx.createImageData(W,Hh),d=id.data;
  for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const sx=x+x0,sy=y+y0,p=sy*w+sx,o=(y*W+x)*4;let s=0,c9=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const qx=sx+dx,qy=sy+dy;if(qx<0||qy<0||qx>=w||qy>=h)continue;s+=m[qy*w+qx];c9++}
   d[o]=px[p*4];d[o+1]=px[p*4+1];d[o+2]=px[p*4+2];d[o+3]=Math.round(255*s/c9)}
@@ -2626,22 +2646,139 @@ aWiGot(a){const x=S.arm.wish.find(y=>y.id===a);if(!x)return;if(!H()){ACT.hNew();
 aGapAdd(a){const g=aGaps(H()).find(x=>x.k===a);if(!g)return;S.arm.wish.push({id:uid(),n:g.w.n||'',cat:g.w.cat,col:g.w.col,pri:'need',pr:null,nt:'',at:nowISO()});save();render();toast('A la lista de deseos')},
 aGapNo(a){if(!S.arm.gx.includes(a))S.arm.gx.push(a);save();render()},
 aCut(){const o=top();if(!o||o.k!=='anew')return;const d=o.d;const id=d.id;
- const get=async()=>APH.tmpo[id]||(APH.tmp[id]&&!d.phc?APH.tmp[id]:null)||await aphGet(id+':o')||APH.tmp[id]||await aphGet(id);
+ const get=async()=>APH.tmpo[id]||(APH.tmp[id]&&!d.phc&&!d.fit?APH.tmp[id]:null)||await aphGet(id+':o')||APH.tmp[id]||await aphGet(id);
  CUT.px=null;CUT.id=id;push({k:'aphed',id});get().then(async b=>{if(!(b instanceof Blob)){toast('No encuentro la foto');pop();return}let ok=false;try{ok=await cutOpen(id,b)}catch(e){toast('No se pudo abrir la foto');pop();return}
   render();requestAnimationFrame(cutDraw);if(!ok)toast('No he sabido separar el fondo solo: toca el fondo con la varita')})},
 aCutT(a){CUT.tool=a;render();requestAnimationFrame(cutDraw)},
 aCutUndo(){if(!CUT.hist||!CUT.hist.length)return;CUT.m=CUT.hist.pop();render();cutDraw()},
 aCutAuto(){if(!CUT.px)return;cutHist();const ok=cutAuto(CUT);CUT.show='';render();cutDraw();if(!ok)toast('No he sabido separar el fondo solo: usa la varita o el pincel')},
 aCutOrig(){CUT.show=CUT.show==='orig'?'':'orig';render();cutDraw()},
-async aCutOk(){const o=top();if(!CUT.px||!o||o.k!=='aphed')return;const b=await cutExport();if(!b){toast('Has borrado toda la foto: deshaz un poco');return}
- const nw=S.ov.find(x=>x.k==='anew'&&x.d.id===CUT.id);if(!nw){pop();return}const d=nw.d;APH.tmpo[d.id]=CUT.orig;const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=b;APH.url[k]=URL.createObjectURL(b);d.ph=Date.now();d.phc=1;delete d._rm;
- Object.assign(CUT,{px:null,lab:null,m:null,hist:[],orig:null});pop();toast('Fondo quitado')},
+async aCutOk(){const o=top();if(!CUT.px||!o||o.k!=='aphed')return;const b=await cutExport();if(!b){toast('Has borrado toda la foto: deshaz un poco');return}const bf=await cutExport(true);
+ const nw=S.ov.find(x=>x.k==='anew'&&x.d.id===CUT.id);if(!nw){pop();return}const d=nw.d;APH.tmpo[d.id]=CUT.orig;APH.tmpc[d.id]=bf;const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=b;APH.url[k]=URL.createObjectURL(b);d.ph=Date.now();d.phc=1;delete d._rm;
+ Object.assign(CUT,{px:null,lab:null,m:null,hist:[],orig:null});pop();toast('Fondo quitado');fitAfterCut(d)},
 aPhSyncNow(){if(!gIn()){toast('Conecta Google en Perfil › Ajustes');return}if(gTok())aphSync();else gAuth(false)}
 });
 async function aWxFind(h,q){try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=es&format=json&name='+encodeURIComponent(q));if(!r.ok)throw 0;const j=await r.json();const R=j.results||[];if(!R.length){toast('No encuentro «'+q+'»');return}
  const set=x=>{S.arm.loc[h.id]={n:x.name,lat:+(+x.latitude).toFixed(2),lon:+(+x.longitude).toFixed(2)};delete AWX[h.id];delete AWS.fail[h.id];save();render();aWxLoad(h)};
  if(R.length===1){set(R[0]);return}sheet('¿Cuál es?',R.map(x=>({l:[x.name,x.admin1,x.country].filter(Boolean).join(', '),f:()=>set(x)})))}catch(e){toast('Sin conexión: prueba luego')}}
 /* ==/ARM2== */
+/* ==ARM3== encuadre con silueta: todas las fotos a la misma escala */
+// Marco de 400×400. La ropa de cuerpo va a la misma escala (3,5 por cm): un abrigo sale más largo que una camiseta.
+// Cada forma: [ [d, relleno?], ... ] en coordenadas con x de -200 a 200. sym() dibuja media prenda y la refleja.
+function sym(P){let d=`M${P[0][0]},${P[0][1]}`;for(let i=1;i<P.length;i++){const p=P[i];d+=p.length>2?` Q${p[2]},${p[3]} ${p[0]},${p[1]}`:` L${p[0]},${p[1]}`}
+ for(let i=P.length-1;i>0;i--){const p=P[i],q=P[i-1];d+=p.length>2?` Q${-p[2]},${p[3]} ${-q[0]},${q[1]}`:` L${-q[0]},${q[1]}`}return d+' Z'}
+const mir=d=>d+' '+d.replace(/(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/g,(m,x,y)=>(-x)+','+y);
+const circ=(x,y,r)=>`M${x-r},${y} a${r},${r} 0 1 0 ${2*r},0 a${r},${r} 0 1 0 ${-2*r},0`;
+const SLV=(o,t,e)=>mir(`M${o[0]},${o[1]} L${o[0]+24},${o[1]+18} Q${e[0]-4},${(o[1]+e[1])/2} ${e[0]},${e[1]} L${e[0]-24},${e[1]+6} Q${t[0]+10},${(t[1]+e[1])/2} ${t[0]},${t[1]} Z`);
+const ASIL={
+ tee:{n:'Camiseta',b:1,p:[[sym([[0,50],[30,32,22,50],[78,44],[124,104],[100,124],[74,98],[76,272],[0,276,40,280]]),1],[mir('M-26,35 Q0,58 26,35'),0]]},
+ polo:{n:'Polo',b:1,p:[[sym([[0,50],[30,32,22,50],[78,44],[124,104],[100,124],[74,98],[76,272],[0,276,40,280]]),1],[mir('M-30,32 L-14,64 L0,50')+' M0,50 L0,94',0],[circ(0,66,3)+' '+circ(0,82,3),2]]},
+ tank:{n:'Camiseta de tirantes',b:1,p:[[sym([[0,74],[34,30,28,72],[54,30],[74,112,54,100],[72,264],[0,268,38,272]]),1]]},
+ camisa:{n:'Camisa',b:1,p:[[SLV([78,42],[76,112],[120,244]),1],[sym([[0,44],[24,30,12,42],[78,42],[76,112],[74,274],[30,292,64,296],[0,286]]),1],[mir('M-24,30 L-12,58 L0,44')+' M0,44 L0,284 M28,96 L52,96 L52,120 L28,120 Z',0],[[80,120,160,200,240].map(y=>circ(0,y,3)).join(' '),2]]},
+ jersey:{n:'Jersey',b:1,p:[[SLV([78,44],[76,112],[116,244]),1],[sym([[0,50],[30,32,22,50],[78,44],[76,112],[72,260],[70,272],[0,272]]),1],[mir('M-26,35 Q0,58 26,35')+' M-72,256 L72,256 '+mir('M96,232 L116,230'),0]]},
+ hoodie:{n:'Sudadera',b:1,p:[[`M-36,44 Q-50,0 0,0 Q50,0 36,44 Z`,1],[SLV([78,44],[76,112],[116,244]),1],[sym([[0,52],[30,34,22,52],[78,44],[76,112],[72,260],[70,272],[0,272]]),1],[`M-44,182 L44,182 L56,240 L-56,240 Z M-8,54 L-10,96 M8,54 L10,96 M-72,256 L72,256`,0]]},
+ jacket:{n:'Cazadora',b:1,p:[[SLV([82,44],[80,114],[122,236]),1],[sym([[0,56],[26,30],[82,44],[80,114],[82,246],[78,260],[0,260]]),1],[mir('M-26,30 L-42,52 L-18,64 L0,56')+' M0,56 L0,260 M-80,244 L80,244 '+mir('M28,92 L60,92 L60,100 L28,100 Z'),0]]},
+ coat:{n:'Abrigo',b:1,p:[[SLV([82,44],[80,114],[124,250]),1],[sym([[0,150],[26,30],[82,44],[80,114],[94,372],[0,378,48,382]]),1],[mir('M26,30 L48,64 L30,82 L48,98 L6,170')+' M6,170 L6,376 M-84,200 L84,200 M-84,214 L84,214 '+mir('M44,250 L60,290'),0],[[190,240,290].map(y=>circ(-22,y,4)+' '+circ(22,y,4)).join(' '),2]]},
+ pants:{n:'Pantalón',b:1,p:[[sym([[0,18],[64,18],[74,96],[66,384],[16,386],[6,124],[0,118]]),1],[`M-64,32 L64,32 M0,32 Q14,72 4,98 `+mir('M44,32 Q48,58 72,64'),0]]},
+ shorts:{n:'Pantalón corto',b:1,p:[[sym([[0,18],[64,18],[76,96],[82,186],[20,194],[6,118],[0,112]]),1],[`M-64,32 L64,32 M0,32 Q14,72 4,98 `+mir('M44,32 Q48,58 74,64'),0]]},
+ swim:{n:'Bañador',b:1,p:[[sym([[0,18],[62,18],[74,90],[78,150],[18,156],[6,100],[0,96]]),1],[`M-62,30 L62,30 M-6,30 L-10,54 M6,30 L10,54`,0]]},
+ skirt:{n:'Falda',b:1,p:[[sym([[0,18],[60,18],[100,206],[0,212,50,216]]),1],[`M-60,32 L60,32 `+mir('M30,32 L48,208'),0]]},
+ dress:{n:'Vestido',b:1,p:[[sym([[0,78],[30,28,20,78],[46,28],[60,92,44,80],[54,150],[112,372],[0,378,60,384]]),1],[`M-54,150 Q0,162 54,150`,0]]},
+ brief:{n:'Ropa interior',p:[[sym([[0,110],[118,110],[128,190],[130,270],[52,284],[16,214],[0,206]]),1],[`M-118,134 L118,134 M0,134 Q30,172 10,206`,0]]},
+ sock:{n:'Calcetín',p:[[`M-30,30 L60,30 L60,226 Q62,266 100,288 L150,314 Q186,336 166,362 Q146,380 108,366 L-6,314 Q-44,292 -36,250 Z`,1],[`M-30,64 L60,64 M-36,262 Q-6,250 2,304 M144,306 Q128,336 150,366`,0]]},
+ shoe:{n:'Zapatilla',p:[[`M-156,292 L-158,262 Q-156,226 -128,210 L-104,152 Q-62,140 -30,160 L22,206 Q66,218 114,228 Q166,240 164,276 L162,294 Q158,308 144,308 L-142,308 Q-156,308 -156,292 Z`,1],[`M-158,282 L164,282 M-14,176 L8,194 M0,164 L22,184 M14,154 L36,174 M104,228 Q118,262 164,268`,0]]},
+ cap:{n:'Gorra',p:[[`M-120,230 Q-120,104 0,98 Q120,104 120,230 Z`,1],[`M40,228 Q150,214 190,244 Q150,262 40,248 Z`,1],[`M0,98 L0,230 M-60,112 Q-40,170 -48,230 M60,112 Q40,170 48,230`,0],[circ(0,98,8),2]]},
+ neck:{n:'Collar',p:[[`M-130,40 Q-120,250 0,262 Q120,250 130,40 L116,40 Q106,236 0,246 Q-106,236 -116,40 Z`,1],[`M0,252 Q26,290 0,330 Q-26,290 0,252 Z`,1]]},
+ ear:{n:'Pendientes',p:[[circ(-80,110,14)+' '+circ(80,110,14),0],[`M-80,130 Q-36,214 -80,262 Q-124,214 -80,130 Z M80,130 Q124,214 80,262 Q36,214 80,130 Z`,1]]},
+ band:{n:'Pulsera',p:[[`M-150,200 a150,90 0 1 0 300,0 a150,90 0 1 0 -300,0 M-118,200 a118,62 0 1 1 236,0 a118,62 0 1 1 -236,0`,1]]},
+ ring:{n:'Anillo',p:[[`M-110,240 a110,110 0 1 0 220,0 a110,110 0 1 0 -220,0 M-84,240 a84,84 0 1 1 168,0 a84,84 0 1 1 -168,0`,1],[`M-36,128 L-24,98 L24,98 L36,128 L0,158 Z`,1]]},
+ watch:{n:'Reloj',p:[[`M-50,10 L50,10 L50,390 L-50,390 Z`,1],[circ(0,200,86),1],[`M0,200 L0,148 M0,200 L36,216`,0]]},
+ hoop:{n:'Piercing',p:[[`M-90,200 a90,90 0 1 0 180,0 a90,90 0 1 0 -180,0 M-72,200 a72,72 0 1 1 144,0 a72,72 0 1 1 -144,0`,1],[circ(0,110,16),1]]},
+ gem:{n:'Joya',p:[[`M-96,160 L-56,100 L56,100 L96,160 L0,300 Z`,1],[`M-96,160 L96,160 M-56,100 L-24,160 L0,300 L24,160 L56,100`,0]]},
+ brooch:{n:'Broche',p:[[[0,72,144,216,288].map(a=>circ(Math.round(66*Math.cos((a-90)*Math.PI/180)),Math.round(200+66*Math.sin((a-90)*Math.PI/180)),52)).join(' '),1],[circ(0,200,34),0]]}};
+const ASILC={camiseta:'tee',polo:'polo',top:'tank',camisa:'camisa',sudadera:'hoodie',jersey:'jersey',pantalon:'pants',vaquero:'pants',corto:'shorts',falda:'skirt',vestido:'dress',chaqueta:'jacket',abrigo:'coat',
+ interior:'brief',calcetines:'sock',pijama:'tee',deporte:'tee',banador:'swim',calzado:'shoe',complemento:'cap',
+ pendientes:'ear',pulsera:'band',collar:'neck',anillo:'ring',reloj:'watch',piercing:'hoop',tobillera:'band',broche:'brooch'};
+const aSilK=d=>d.sil&&ASIL[d.sil]?d.sil:ASILC[d.k==='j'?d.jt:d.cat]||(d.k==='j'?'gem':'tee');
+function aSilSvg(k,cls){const s=ASIL[k]||ASIL.tee;return `<svg class="${cls||''}" viewBox="-200 0 400 400" aria-hidden="true">${s.p.map(([d,f])=>`<path d="${d}" class="${f===2?'d':f?'f':'l'}" fill-rule="evenodd"/>`).join('')}</svg>`}
+// caja de la silueta (para colocar la foto sola): se mide una vez en el navegador
+const ASB={};function aSilBox(k){if(ASB[k])return ASB[k];let b={x:-120,y:30,w:240,h:340};try{const ns='http://www.w3.org/2000/svg';const sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','-200 0 400 400');sv.style.cssText='position:absolute;width:400px;height:400px;left:-9999px;top:0;visibility:hidden';
+ const g=document.createElementNS(ns,'g');(ASIL[k]||ASIL.tee).p.forEach(([d,f])=>{if(!f)return;const p=document.createElementNS(ns,'path');p.setAttribute('d',d);g.appendChild(p)});sv.appendChild(g);document.body.appendChild(sv);const r=g.getBBox();sv.remove();if(r.width>0)b={x:r.x,y:r.y,w:r.width,h:r.height}}catch(e){}return ASB[k]=b}
+
+// estado del editor
+const FIT={id:null,img:null,iw:0,ih:0,T:null,bg:'#eee',cut:false,box:null,show:true,src:null,kind:''};
+const fitR=v=>Math.round(v*100)/100;
+function fitAuto(){const {iw,ih}=FIT;const k=aSilK(fitDraft()||{});const sb=aSilBox(k);const b=FIT.box;
+ if(!b){const z=Math.min(400/iw,400/ih)*.92;FIT.T={x:200,y:200,s:iw*z,r:0};return}
+ const z=Math.min(sb.w/b.w,sb.h/b.h)*.96;FIT.T={x:200+sb.x+sb.w/2-(b.x+b.w/2-iw/2)*z,y:sb.y+sb.h/2-(b.y+b.h/2-ih/2)*z,s:iw*z,r:0}}
+const fitDraft=()=>{const nw=S.ov.find(x=>x.k==='anew'&&x.d.id===FIT.id);return nw&&nw.d};
+// dónde está la prenda en la foto: por la transparencia del recorte o separando el fondo en pequeño
+function fitFindBox(im,iw,ih,cut){const M=cut?320:200,k=Math.min(1,M/Math.max(iw,ih)),w=Math.max(8,Math.round(iw*k)),h=Math.max(8,Math.round(ih*k));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const px=x.getImageData(0,0,w,h).data;
+ let r=0,g=0,bb=0,nb=0;for(let i=0;i<w;i++)for(const j of [0,h-1]){const o=(j*w+i)*4;if(px[o+3]>200){r+=px[o];g+=px[o+1];bb+=px[o+2];nb++}}for(let j=0;j<h;j++)for(const i of [0,w-1]){const o=(j*w+i)*4;if(px[o+3]>200){r+=px[o];g+=px[o+1];bb+=px[o+2];nb++}}
+ const bg=nb?`rgb(${Math.round(r/nb)},${Math.round(g/nb)},${Math.round(bb/nb)})`:'#eee';
+ let m;if(cut){m=new Uint8Array(w*h);for(let i=0;i<w*h;i++)m[i]=px[i*4+3]>110?1:0}else{const C={w,h,px,lab:cutLab(px,w*h),tol:16};if(!cutAuto(C))return {bg,box:null};m=C.m}
+ let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(m[y*w+xx]){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return {bg,box:null};const f=iw/w;return {bg,box:{x:x0*f,y:y0*f,w:(x1-x0+1)*f,h:(y1-y0+1)*f}}}
+async function fitOpen(id,blob,T0,cut){let u;try{u=URL.createObjectURL(blob);const im=new Image();im.src=u;await im.decode();
+  const M=1400,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const iw=Math.max(8,Math.round(im.naturalWidth*k)),ih=Math.max(8,Math.round(im.naturalHeight*k));
+  const c=document.createElement('canvas');c.width=iw;c.height=ih;c.getContext('2d').drawImage(im,0,0,iw,ih);
+  const f=fitFindBox(c,iw,ih,cut);Object.assign(FIT,{id,img:c,iw,ih,cut,bg:f.bg,box:f.box,show:true});
+  if(T0&&T0.s>0)FIT.T={...T0};else fitAuto();return true}finally{if(u)URL.revokeObjectURL(u)}}
+function fitPaint(ctx,size,clear){const {img,iw,ih,T}=FIT;const z=size/400;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,size,size);if(!FIT.cut&&!clear){ctx.fillStyle=FIT.bg;ctx.fillRect(0,0,size,size)}
+ ctx.setTransform(z,0,0,z,0,0);ctx.translate(T.x,T.y);ctx.rotate(T.r);const h=T.s*ih/iw;ctx.imageSmoothingQuality='high';ctx.drawImage(img,-T.s/2,-h/2,T.s,h);ctx.setTransform(1,0,0,1,0,0)}
+function fitDraw(){const cv=document.getElementById('afc');if(!cv||!FIT.img)return;const W=Math.round(cv.clientWidth*(window.devicePixelRatio||1))||400;if(cv.width!==W){cv.width=W;cv.height=W}fitPaint(cv.getContext('2d'),W);
+ const rg=document.querySelector('input[data-f="fit:s"]');if(rg)rg.value=String(Math.round(Math.log2(FIT.T.s/400)*100))}
+async function fitExport(){const c=document.createElement('canvas');c.width=c.height=720;fitPaint(c.getContext('2d'),720);return await new Promise(r=>c.toBlob(r,FIT.cut?'image/png':'image/jpeg',.86))}
+// gestos: arrastrar mueve, dos dedos escalan y giran, la rueda hace zoom
+const FITP=new Map();let FITG=null;
+const fitPt=(e,r)=>({x:(e.clientX-r.left)*400/r.width,y:(e.clientY-r.top)*400/r.height});
+function fitG0(){const r=document.getElementById('afc').getBoundingClientRect();const P=[...FITP.values()];FITG={r,T:{...FIT.T},P:P.map(p=>fitPt(p,r))}}
+document.addEventListener('pointerdown',e=>{const st=e.target.closest&&e.target.closest('#afst');if(!st||!FIT.img)return;e.preventDefault();try{st.setPointerCapture(e.pointerId)}catch(_){}FITP.set(e.pointerId,e);fitG0()});
+document.addEventListener('pointermove',e=>{if(!FITP.has(e.pointerId)||!FITG)return;FITP.set(e.pointerId,e);const r=FITG.r,P0=FITG.P,P=[...FITP.values()].map(p=>fitPt(p,r)),T0=FITG.T;
+ if(P.length===1||P0.length===1){FIT.T={...T0,x:T0.x+P[0].x-P0[0].x,y:T0.y+P[0].y-P0[0].y}}
+ else{const m0={x:(P0[0].x+P0[1].x)/2,y:(P0[0].y+P0[1].y)/2},m1={x:(P[0].x+P[1].x)/2,y:(P[0].y+P[1].y)/2};const d0=Math.hypot(P0[1].x-P0[0].x,P0[1].y-P0[0].y)||1,d1=Math.hypot(P[1].x-P[0].x,P[1].y-P[0].y)||1;
+  const k=Math.max(.05,Math.min(20,d1/d0)),da=Math.atan2(P[1].y-P[0].y,P[1].x-P[0].x)-Math.atan2(P0[1].y-P0[0].y,P0[1].x-P0[0].x);
+  // el punto entre los dedos se queda bajo los dedos
+  const vx=T0.x-m0.x,vy=T0.y-m0.y,c=Math.cos(da),s=Math.sin(da);FIT.T={x:m1.x+(vx*c-vy*s)*k,y:m1.y+(vx*s+vy*c)*k,s:fitClampS(T0.s*k),r:T0.r+da}}
+ fitDraw()});
+const fitUp=e=>{if(!FITP.has(e.pointerId))return;FITP.delete(e.pointerId);if(FITP.size)fitG0();else FITG=null};document.addEventListener('pointerup',fitUp);document.addEventListener('pointercancel',fitUp);
+const fitClampS=s=>Math.max(30,Math.min(4000,s));
+function fitZoom(k,cx=200,cy=200){const T=FIT.T;const s=fitClampS(T.s*k);k=s/T.s;FIT.T={...T,s,x:cx+(T.x-cx)*k,y:cy+(T.y-cy)*k};fitDraw()}
+document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closest('#afst');if(!st||!FIT.img)return;e.preventDefault();const r=st.getBoundingClientRect(),p=fitPt(e,r);fitZoom(Math.exp(-e.deltaY*.0015),p.x,p.y)},{passive:false});
+
+Object.assign(OV,{
+afit(o){const ok=!!FIT.img&&FIT.id===o.id;const d=fitDraft()||{};const k=aSilK(d);const s=ASIL[k]||ASIL.tee;
+ return layerHead('Encuadrar',back,`<button class="btn s" data-act="aFitOk" ${ok?'':'disabled'}>Hecho</button>`)+`<div class="lb"><div class="in">
+ <div class="fitw noedge ${FIT.cut?'cut':''}" id="afst" role="img" aria-label="Foto con la silueta de ${esc(s.n.toLowerCase())} encima: arrastra para moverla y pellizca para cambiar el tamaño">${ok?`<canvas id="afc" width="400" height="400"></canvas>${FIT.show?aSilSvg(k,'fsil'):''}`:`<div class="empty">Preparando la foto…</div>`}</div>
+ <div class="card cuts"><label class="row"><span class="sp xs mute">Tamaño</span><input type="range" class="noedge" data-f="fit:s" min="-250" max="300" value="${FIT.T?Math.round(Math.log2(FIT.T.s/400)*100):0}" aria-label="Tamaño de la foto"></label></div>
+ <div class="fitb"><button class="btn g s" data-act="aFitSil" aria-label="Cambiar silueta: ${esc(s.n)}">${I('shirt')} <span class="el">${esc(s.n)}</span></button><button class="btn g s" data-act="aFitAuto">${I('spark')} Colocar sola</button><button class="btn g s" data-act="aFitRot">${I('undo')} Girar</button><button class="btn g s" data-act="aFitShow" aria-pressed="${FIT.show?'false':'true'}">${FIT.show?'Ocultar silueta':'Ver silueta'}</button></div>
+ <p class="xs mute" style="margin:6px 4px 0">Arrastra para moverla y pellizca con dos dedos para hacerla más grande, más pequeña o girarla, hasta que la prenda encaje en la silueta. ${s.b?'Toda la ropa va a la misma escala: así un abrigo sale más largo que una camiseta.':''}</p>
+ </div></div>`}
+});
+Object.assign(ACT,{
+async aFit(){const o=top();if(!o||o.k!=='anew')return;const d=o.d,id=d.id;
+ // base: el recorte si lo hay; si no, la foto original; si no queda ninguna, la foto ya encuadrada tal cual
+ let b=null,T0=null,cut=!!d.phc,kind=cut?'cut':'orig';if(cut)b=APH.tmpc[id]||await aphGet(id+':c');else b=APH.tmpo[id]||await aphGet(id+':o');
+ if(!(b instanceof Blob)&&!cut&&!d.fit){b=APH.tmp[id]||await aphGet(id)}
+ if(b instanceof Blob)T0=d.fit||null;else{b=APH.tmp[id]||await aphGet(id);kind='final';T0=d.fit?{x:200,y:200,s:400,r:0}:null}
+ if(!(b instanceof Blob)){toast('No encuentro la foto');return}
+ FIT.img=null;FIT.id=id;FIT.src=b;FIT.kind=kind;if(!S.ov.some(x=>x.k==='afit'))push({k:'afit',id});else render();try{await fitOpen(id,b,T0,cut)}catch(e){toast('No se pudo abrir la foto');if(top().k==='afit')pop();return}
+ render();requestAnimationFrame(fitDraw)},
+aFitSil(){const d=fitDraft();if(!d)return;const j=d.k==='j';const ks=Object.keys(ASIL).filter(k=>j?!ASIL[k].b&&['neck','ear','band','ring','watch','hoop','gem','brooch'].includes(k):!['neck','ear','band','ring','watch','hoop','gem','brooch'].includes(k));const cur=aSilK(d);
+ sheet('Silueta',ks.map(k=>({l:(k===cur?'✓ ':'')+ASIL[k].n,f:()=>{const def=ASILC[j?d.jt:d.cat]||(j?'gem':'tee');if(k===def)delete d.sil;else d.sil=k;render();requestAnimationFrame(fitDraw)}})))},
+aFitRot(){const T=FIT.T;if(!T)return;const q=Math.PI/2;FIT.T={...T,r:Math.round((T.r+q)/q)*q%(2*Math.PI)};fitDraw()},
+aFitAuto(){if(!FIT.img)return;fitAuto();fitDraw();if(!FIT.box)toast('No he encontrado bien la prenda: colócala tú')},
+aFitShow(){FIT.show=!FIT.show;render();requestAnimationFrame(fitDraw)},
+async aFitOk(){const o=top();if(!FIT.img||!o||o.k!=='afit')return;const d=fitDraft();if(!d){pop();return}const b=await fitExport();if(!b){toast('No se pudo guardar');return}
+ if(FIT.kind==='orig'&&!APH.tmpo[d.id])APH.tmpo[d.id]=FIT.src;
+ const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=b;APH.url[k]=URL.createObjectURL(b);const T=FIT.T;d.fit={x:fitR(T.x),y:fitR(T.y),s:fitR(T.s),r:fitR(T.r)};d.ph=Date.now();delete d._rm;
+ FIT.img=null;FIT.src=null;pop();toast('Foto encuadrada')}
+});
+// después del recorte: si ya estaba encuadrada, se vuelve a encuadrar igual; si no, se abre el encuadre
+async function fitAfterCut(d){const b=APH.tmpc[d.id];if(!(b instanceof Blob))return;if(d.fit){try{await fitOpen(d.id,b,d.fit,true);const o=await fitExport();const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=o;APH.url[k]=URL.createObjectURL(o);FIT.img=null;d.ph=Date.now();render()}catch(e){}return}
+ ACT.aFit()}
+/* ==/ARM3== */
 function shDone(x,by,quiet){x.done=!x.done;x.by=x.done?by:null;const p=x.stockId&&S.stock.find(s=>s.id===x.stockId);
  if(p){if(x.done){p.qty+=x.qty||1;(p.ev=p.ev||[]).push({d:nowISO(),t:'c',q:x.qty||1,sh:x.id});toast('+'+(x.qty||1)+' '+p.unit+' de '+p.name+' al stock')}else{p.qty=Math.max(0,p.qty-(x.qty||1));p.ev=(p.ev||[]).filter(e=>e.sh!==x.id)}}
  const fp=x.foodId&&S.food.find(s=>s.id===x.foodId);
@@ -2672,6 +2809,7 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
  if(f==='aw:pr'){o.d.pr=aNum(v);return}
  if(f==='atr:x'){o.xt=v;return}
  if(f==='cut:tol'||f==='cut:br'){CUT[f.slice(4)]=+v;return}
+ if(f==='fit:s'){if(FIT.T)fitZoom(400*Math.pow(2,+v/100)/FIT.T.s);return}
  if(f==='f:name'){o.d.name=v;const b=document.querySelector('.layer:last-child .tprev b');if(b)b.textContent=v||'Tupper';return}
  if(f.startsWith('ob:')){top().d[f.slice(3)]=v;if(f==='ob:birth'){const o=top(),el=document.querySelector('.layer:last-child .obp p.sm');if(el&&o.d.birth){const b=parseDay(o.d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;el.textContent=y>=0?y+' años':''}}if(f==='ob:name'){const b=document.querySelector('.layer:last-child .obf .btn');if(b)b.disabled=!v.trim()}return}
  if(f==='s:name'){S.settings.name=v.trim();save();clearTimeout(salNT);salNT=setTimeout(()=>salSet('name',S.settings.name),300);return}});let salNT=0;
@@ -3036,7 +3174,7 @@ const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getIt
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
-let hidAt=0,swOld='';const APPV="acougo-v25",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
+let hidAt=0,swOld='';const APPV="acougo-v26",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();armAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync();if(swOld)setTimeout(()=>{if(document.visibilityState==='hidden'&&!gSync.busy)swGo(swOld)},1500)}});
 setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:3000}),2500);
 // Actualización sin parpadeos: si la página ya es la versión nueva (primero la red), no se recarga; si es una copia vieja, se recarga ya (sin nada abierto) o al salir de la app
