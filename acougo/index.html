@@ -573,6 +573,68 @@ body{min-height:calc(100vh + env(safe-area-inset-bottom) + 1px);min-height:calc(
 .ahoy .tkb .btn,.alav .tkb .btn{flex:1 1 auto;min-width:fit-content}
 .acc .cd{box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.18),rgba(255,255,255,.25))}
 .acc .chip.on .cd{background:var(--cd)!important;box-shadow:0 0 0 2px #fff}
+/* ===== Armario v25 ===== */
+.ath img.cut{object-fit:contain;padding:6%;background:var(--field)}
+.ath.xs{--s:22px;border-radius:7px;box-shadow:none}
+.ath.xs>.i{width:64%;height:64%}
+.awx{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:11px 12px;margin:10px 0 2px;border-radius:16px;background:var(--field);color:inherit;font:inherit;border:0}
+.awx>.i:first-child{width:28px;height:28px;flex:none;color:#FF9F0A;stroke-width:1.7}
+.awx b{display:block;font-size:15px}
+.awx .xs{line-height:1.35}
+.awx .chev{color:var(--mute);width:16px;height:16px;flex:none}
+.awx.none>.i:first-child{color:var(--acc)}
+.awx.sm2{background:var(--card);margin:0 0 12px;box-shadow:0 1px 0 var(--line)}
+button.awx{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+button.awx:active{transform:scale(.97);transition-duration:.12s}
+.avb{background:linear-gradient(135deg,var(--acc),#AF52DE)}
+.avl{padding:6px 12px}
+.avr{display:flex;align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid var(--line)}
+.avr:last-of-type{border-bottom:0}
+.avr .arm-in{flex:1;min-width:0}
+.avr .ib[disabled]{opacity:.3}
+.avlk.on{color:var(--acc);background:var(--soft)}
+.awd .awt{font-size:19px;white-space:nowrap}
+.awd .awt .mute{font-size:15px;font-weight:600}
+.acalc{padding:12px}
+.acg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:6px}
+.acg.wk b{font-size:11px;color:var(--mute);text-align:center;font-weight:600}
+.acd{aspect-ratio:1;min-width:0;border:0;border-radius:11px;background:transparent;color:inherit;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:2px;position:relative}
+.acd span{font-size:13px;font-weight:600;line-height:1}
+.acd.tod span{color:var(--acc)}
+.acd.tod{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.acd.on{background:var(--acc);color:#fff}
+.acd.on span{color:#fff}
+.acd.pl .ath{opacity:.75;outline:1.5px dashed currentColor;outline-offset:1px}
+.acd.cl::after{content:'';position:absolute;right:5px;top:5px;width:5px;height:5px;border-radius:50%;background:#34C759}
+.acd:active{transform:scale(.92)}
+.ast{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ast b{font-size:22px}
+.abar{display:flex;align-items:center;gap:10px;padding:6px 2px;font-size:14px}
+.abar>.sp{min-width:0;flex:0 0 34%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.abar>i{flex:1;height:8px;border-radius:5px;background:var(--field);overflow:hidden;display:block}
+.abar>i>b{display:block;height:100%;border-radius:5px;background:var(--acc)}
+.abar>.xs{flex:none;min-width:58px;text-align:right}
+.aalr{margin:0 0 4px}
+.aalr .warnc{width:100%;text-align:left;color:inherit;font:inherit;border:0;margin:0 0 8px}
+.atk{width:26px;height:26px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line);display:grid;place-items:center;color:transparent;transition:background .2s,color .2s}
+.atk .i{width:16px;height:16px;stroke-width:2.6}
+.atk.on{background:#34C759;color:#fff;box-shadow:none}
+.atr .fic{color:var(--acc)}
+.cutw{position:relative;border-radius:20px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;background-color:#fff;background-image:linear-gradient(45deg,#e4e4e8 25%,transparent 25%,transparent 75%,#e4e4e8 75%),linear-gradient(45deg,#e4e4e8 25%,transparent 25%,transparent 75%,#e4e4e8 75%);background-size:20px 20px;background-position:0 0,10px 10px;min-height:200px;display:grid;place-items:center}
+.cutw canvas{display:block;width:auto;height:auto;max-width:100%;max-height:58vh;touch-action:none}
+.cutw .empty{color:#666}
+.cutt{margin-top:12px}
+.cutt button{display:flex;align-items:center;justify-content:center;gap:5px}
+.cutt .i{width:16px;height:16px}
+.cuts{padding:10px 14px;margin-top:10px}
+.cuts label{gap:12px}
+.cuts input[type=range]{flex:1;width:auto}
+@media (max-width:360px){.cutt button{font-size:13px;gap:3px}.abar>.sp{flex-basis:38%}}
+.avr .ath.md{--s:52px;border-radius:15px}
+.avr .ib{width:34px;height:34px;flex:none}
+.avr .ibx{width:34px;flex:none}
+.avr .an{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.2}
+.avr .arm-in{gap:10px}
 </style>
 </head>
 <body>
@@ -645,7 +707,7 @@ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-
 apple:'<path d="M12 7.5c-1.6-1.2-4.6-1.6-6.4.3C3.5 10 3.8 14.6 6.3 18c1.3 1.8 2.8 2.7 4.2 2.2.9-.3 2.1-.3 3 0 1.4.5 2.9-.4 4.2-2.2 2.5-3.4 2.8-8 .7-10.2-1.8-1.9-4.8-1.5-6.4-.3z"/><path d="M12 7.5c0-2 .8-3.6 2.8-4.5"/>',
 tup:'<rect x="3" y="9" width="18" height="11" rx="3"/><path d="M2 9h20M7 9V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M8 14h8"/>',
 user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',spark:'<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>',
-tee:'<path d="M8 3 3.5 6l2 4 2-1v12h9V9l2 1 2-4L16 3a4 2.6 0 0 1-8 0z"/>',shirt:'<path d="M8 3 3.5 6l2 4 2-1v12h9V9l2 1 2-4L16 3z"/><path d="M8 3l4 4 4-4M12 7v14M14.5 12h.01M14.5 16h.01"/>',hoodie:'<path d="M8.5 4.6 4.6 7 3 20h3l1.5-8.6V21h9v-9.6L18 20h3L19.4 7l-3.9-2.4"/><path d="M8.5 4.6C8.5 2.6 15.5 2.6 15.5 4.6c0 2.4-1.6 4-3.5 4s-3.5-1.6-3.5-4zM11 8.6v3M13 8.6v3M9.5 16.5h5"/>',pants:'<path d="M6 3h12l1 18h-4.5L12 10l-2.5 11H5z"/><path d="M6 6.5h12"/>',shorts:'<path d="M5 5h14l1.2 10.5h-6.4L12 10l-1.8 5.5H3.8z"/><path d="M5 8h14"/>',skirt:'<path d="M8 4h8l4 16H4z"/><path d="M8 7h8M10 7l-1.5 13M14 7l1.5 13"/>',dress:'<path d="M9 3v3.5L7 10 4.5 21h15L17 10l-2-3.5V3"/><path d="M9 6.5h6M7 10h10"/>',jacket:'<path d="M8.5 3 4 5.5 3.5 21h17L20 5.5 15.5 3"/><path d="M8.5 3 12 10l3.5-7M12 10v11M6.5 15.5H9M15 15.5h2.5"/>',under:'<path d="M3 6h18v3.5c-3.5.4-6 3.6-6.8 8.5H9.8C9 13.1 6.5 9.9 3 9.5z"/><path d="M3 8.3h18"/>',sock:'<path d="M8 3h7v9l3.5 3.2a3 3 0 0 1-4 4.4L8.6 14.4A2 2 0 0 1 8 13z"/><path d="M8 7h7"/>',shoe:'<path d="M3 16.5V8h4.5c.8 2 2.8 3 5 3.2l6.4 1.6A2.8 2.8 0 0 1 21 15.5v1z"/><path d="M3 19.5h18M9 10.5l1.5-1.5M11.5 11.5 13 10"/>',cap:'<path d="M4 16a7.5 7.5 0 0 1 15 0z"/><path d="M4 16h17a1 1 0 0 1-.6 1.8L16 19H4.5M11.5 8.5V7"/>',gem:'<path d="M6 4h12l3.5 5L12 20 2.5 9z"/><path d="M2.5 9h19M9.5 4 12 9l2.5-5M8 9l4 11 4-11"/>',earring:'<path d="M12 2v4"/><circle cx="12" cy="8" r="2"/><path d="M12 10l-3.5 7a3.9 3.9 0 1 0 7 0z"/>',bracelet:'<ellipse cx="12" cy="11" rx="9" ry="5"/><path d="M3 11v2c0 2.8 4 5 9 5s9-2.2 9-5v-2"/>',necklace:'<path d="M4 3c0 6 3.6 10 8 10s8-4 8-10"/><path d="M12 13l-2.5 3.5L12 21l2.5-4.5z"/>',ring:'<circle cx="12" cy="15" r="6"/><path d="M9.5 6 12 9l2.5-3-1-2h-3z"/>',watch:'<circle cx="12" cy="12" r="5"/><path d="M9 7.5 9.5 3h5l.5 4.5M9 16.5l.5 4.5h5l.5-4.5M12 10v2l1.5 1"/>',basket:'<path d="M4 9h16l-1.6 10.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M3 9h18M8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>'};
+tee:'<path d="M8 3 3.5 6l2 4 2-1v12h9V9l2 1 2-4L16 3a4 2.6 0 0 1-8 0z"/>',shirt:'<path d="M8 3 3.5 6l2 4 2-1v12h9V9l2 1 2-4L16 3z"/><path d="M8 3l4 4 4-4M12 7v14M14.5 12h.01M14.5 16h.01"/>',hoodie:'<path d="M8.5 4.6 4.6 7 3 20h3l1.5-8.6V21h9v-9.6L18 20h3L19.4 7l-3.9-2.4"/><path d="M8.5 4.6C8.5 2.6 15.5 2.6 15.5 4.6c0 2.4-1.6 4-3.5 4s-3.5-1.6-3.5-4zM11 8.6v3M13 8.6v3M9.5 16.5h5"/>',pants:'<path d="M6 3h12l1 18h-4.5L12 10l-2.5 11H5z"/><path d="M6 6.5h12"/>',shorts:'<path d="M5 5h14l1.2 10.5h-6.4L12 10l-1.8 5.5H3.8z"/><path d="M5 8h14"/>',skirt:'<path d="M8 4h8l4 16H4z"/><path d="M8 7h8M10 7l-1.5 13M14 7l1.5 13"/>',dress:'<path d="M9 3v3.5L7 10 4.5 21h15L17 10l-2-3.5V3"/><path d="M9 6.5h6M7 10h10"/>',jacket:'<path d="M8.5 3 4 5.5 3.5 21h17L20 5.5 15.5 3"/><path d="M8.5 3 12 10l3.5-7M12 10v11M6.5 15.5H9M15 15.5h2.5"/>',under:'<path d="M3 6h18v3.5c-3.5.4-6 3.6-6.8 8.5H9.8C9 13.1 6.5 9.9 3 9.5z"/><path d="M3 8.3h18"/>',sock:'<path d="M8 3h7v9l3.5 3.2a3 3 0 0 1-4 4.4L8.6 14.4A2 2 0 0 1 8 13z"/><path d="M8 7h7"/>',shoe:'<path d="M3 16.5V8h4.5c.8 2 2.8 3 5 3.2l6.4 1.6A2.8 2.8 0 0 1 21 15.5v1z"/><path d="M3 19.5h18M9 10.5l1.5-1.5M11.5 11.5 13 10"/>',cap:'<path d="M4 16a7.5 7.5 0 0 1 15 0z"/><path d="M4 16h17a1 1 0 0 1-.6 1.8L16 19H4.5M11.5 8.5V7"/>',gem:'<path d="M6 4h12l3.5 5L12 20 2.5 9z"/><path d="M2.5 9h19M9.5 4 12 9l2.5-5M8 9l4 11 4-11"/>',earring:'<path d="M12 2v4"/><circle cx="12" cy="8" r="2"/><path d="M12 10l-3.5 7a3.9 3.9 0 1 0 7 0z"/>',bracelet:'<ellipse cx="12" cy="11" rx="9" ry="5"/><path d="M3 11v2c0 2.8 4 5 9 5s9-2.2 9-5v-2"/>',necklace:'<path d="M4 3c0 6 3.6 10 8 10s8-4 8-10"/><path d="M12 13l-2.5 3.5L12 21l2.5-4.5z"/>',ring:'<circle cx="12" cy="15" r="6"/><path d="M9.5 6 12 9l2.5-3-1-2h-3z"/>',watch:'<circle cx="12" cy="12" r="5"/><path d="M9 7.5 9.5 3h5l.5 4.5M9 16.5l.5 4.5h5l.5-4.5M12 10v2l1.5 1"/>',basket:'<path d="M4 9h16l-1.6 10.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8z"/><path d="M3 9h18M8 9l2.5-5M16 9l-2.5-5M9 13v4M12 13v4M15 13v4"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/>',unlock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 7.7-1.5"/>',cloud:'<path d="M7 18.5h10.5a4 4 0 0 0 .4-8 6 6 0 0 0-11.5 1.6A3.3 3.3 0 0 0 7 18.5z"/>',rain:'<path d="M7 14.5h10.5a3.6 3.6 0 0 0 .4-7.2 5.5 5.5 0 0 0-10.6 1.5A2.9 2.9 0 0 0 7 14.5z"/><path d="M8.5 17.5 7.5 20M12.5 17.5l-1 2.5M16.5 17.5l-1 2.5"/>',snow:'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/>',storm:'<path d="M7 14.5h10.5a3.6 3.6 0 0 0 .4-7.2 5.5 5.5 0 0 0-10.6 1.5A2.9 2.9 0 0 0 7 14.5z"/><path d="M12.5 14.5 10 18.5h3.5L11 22"/>',fog:'<path d="M4 9h13M7 13h13M4 17h13M8 5h8"/>',wand:'<path d="M4 20 15 9M13 7l4 4"/><path d="M18 3v3M16.5 4.5h3M20 9v2M19 10h2M10 3v2M9 4h2"/>',eraser:'<path d="M8.5 20H20M4.6 14.6l8.8-8.8a2 2 0 0 1 2.8 0l2.8 2.8a2 2 0 0 1 0 2.8L11 19.4a2 2 0 0 1-1.4.6H8.3a2 2 0 0 1-1.4-.6l-2.3-2.3a2 2 0 0 1 0-2.5zM9 10l5 5"/>',brush:'<path d="M20 4 10.5 13.5M9.5 13c-2.2 0-3.5 1.6-3.5 3.6 0 1.3-.9 2.4-2.5 2.9 1.2.8 2.7 1 4 1 2.8 0 4.5-2 4.5-4.4z"/>',suitcase:'<rect x="3.5" y="7" width="17" height="12.5" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M8 7v12.5M16 7v12.5M7 21.5v-2M17 21.5v-2"/>',tag:'<path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1.4 1.4 0 0 1 0 2l-6.5 6.5a1.4 1.4 0 0 1-2 0z"/><circle cx="8" cy="8" r="1.4"/>',needle:'<path d="M19.5 4.5 6 18M17 4.5a1.8 1.8 0 1 1 2.5 2.5"/><path d="M6 18c-2 2.5-3.5 1-2.5-.5S8 13 10 14s-1.5 5-4 6"/>',undo:'<path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>'};
 
 /* ============ catálogo del hogar ============ */
 const ACTS=[['ordenar','Ordenar'],['limpiar','Limpiar'],['aspirar','Aspirar'],['fregar','Fregar'],['otra','Otra tarea']];
@@ -974,7 +1036,7 @@ function navOut(el,t){const d=el._drag;el._drag=null;const x0=d?`translateX(${f2
  if(t){t.classList.remove('under','drag');t.style.removeProperty('--ud');t.style.transform='';anim(t,[{transform:`translateX(${d?f2(-28*(1-d.p)):-28}%)`},{transform:'none'}],{...(d?MO.snap:MO.nav)})}}
 /* ---- volver deslizando desde el borde izquierdo ---- */
 let EG=null;const vel=(pts,i)=>{const n=pts.length;if(n<2)return 0;const a=pts[n-1];let b=pts[0];for(let j=n-2;j>=0;j--){b=pts[j];if(a[0]-b[0]>80)break}const dt=a[0]-b[0];return dt>0?(a[i]-b[i])/dt:0};
-document.addEventListener('touchstart',e=>{EG=null;if(e.touches.length!==1)return;const p=e.touches[0];if(p.clientX>26||document.querySelector('#sh.open')||zNoEdge())return;
+document.addEventListener('touchstart',e=>{EG=null;if(e.touches.length!==1)return;const p=e.touches[0];if(p.clientX>26||document.querySelector('#sh.open')||zNoEdge()||(e.target.closest&&e.target.closest('.noedge')))return;
  const l=liveLayers(),L=l[l.length-1];if(!L)return;const bk=L.querySelector('[data-act=back]');if(!bk)return;EG={L,bk,pv:l[l.length-2]||null,x0:p.clientX,y0:p.clientY,on:false,pts:[]}},{passive:true,capture:true});
 document.addEventListener('touchmove',e=>{const g=EG;if(!g)return;const p=e.touches[0],dx=p.clientX-g.x0,dy=p.clientY-g.y0;
  if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){EG=null;return}if(dx<10)return;g.on=true;egStart(g)}
@@ -1261,7 +1323,7 @@ function alimCards(h){const all=S.food.filter(p=>p.homeId===h.id);const pr=all.f
  return {food:()=>ov+svInCards('food'),sumi:()=>su+svInCards('sumi'),alert:()=>alertCard(h),nevera:()=>placeCard(h,'nevera'),despensa:()=>placeCard(h,'despensa')}}
 const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[1];
- const head=`<div class="top htop"><h1 class="sp">${sec[1]}</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length||k==='armario'&&armPend()?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
+ const head=`<div class="top htop"><h1 class="sp">${sec[1]}</h1><div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length||k==='armario'&&(armPend()||armAlerts(H()).length)?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
  return head+(sec[0]==='tareas'?tareasView():sec[0]==='stock'?homeSec('Stock','box','El stock va por hogares: crea uno y apunta la lista de la compra y lo que tienes en la nevera, en la despensa y en casa.',h=>ordSecs('stock',{shop:()=>shopCard(h),cuentas:()=>cuentasCard(h),...alimCards(h),casa:()=>stockCard(h)})+ordBtn('stock')):sec[0]==='armario'?homeSec('Armario','hanger','Cada casa tiene su armario: crea tu primer hogar y empieza a meter tu ropa y tus joyas.',armView):secBlank(sec))},
 salud(){if(ssec()!=='mente')return '';return salHead()+secBlank(['mente','Mente','brain'])},
 perfil:()=>perfilView(),
@@ -1326,7 +1388,7 @@ const CLAUDE_URL='https://claude.ai/artifact/CwkocBsP3j5LeqWmN5P92Q';
 /* orden de secciones (como en Salud › Inicio) */
 const SECN={tareas:{warn:'Avisos de caducidad',inst:'Instalar en el iPhone',plan:'Plan de hoy',tasks:'Tareas',ten:'Compañeros de piso',cal:'Calendario de limpieza'},
  stock:{shop:'Lista de la compra',cuentas:'Cuentas del piso',food:'Stock de alimentos',sumi:'Stock de suministros',alert:'Alimentos que caducan pronto',nevera:'Nevera',despensa:'Despensa',casa:'Suministros'},
- armario:{hoy:'Crear outfit',stock:'Stock de ropa',joyero:'Joyero',cesto:'Cesto de la ropa sucia',col:'Colección de outfits',add:'Añadir'}};
+ armario:{alert:'Avisos',hoy:'Crear outfit',stock:'Stock de ropa',joyero:'Joyero',cesto:'Cesto de la ropa sucia',col:'Colección de outfits',cal:'Calendario de outfits',stats:'Estadísticas',maleta:'Maleta entre casas',wish:'Lista de deseos',add:'Añadir'}};
 const secOrder=pg=>{const def=Object.keys(SECN[pg]),o=((S.ui.ord||{})[pg]||[]).filter(k=>def.includes(k));if(!o.length)return def;
  def.forEach((k,i)=>{if(o.includes(k))return;const pi=i?o.indexOf(def[i-1]):-1;o.splice(pi+1,0,k)});return o};
 const ordSecs=(pg,SEC)=>secOrder(pg).map(k=>SEC[k]?SEC[k]():'').join('');
@@ -1848,7 +1910,8 @@ const AJC=[['dorado','Dorado','dorado','dorada','dorados','doradas','#D4AF37',1]
 const AMAT=[['oro','Oro',60,1],['plata','Plata',30,0],['acero','Acero',90,1],['titanio','Titanio',90,1],['bisuteria','Bisutería',30,0],['perlas','Perlas',30,0],['cuero','Cuero',60,0],['madera','Madera',60,0],['otro','Otro',45,0]];
 // (función normal: se usa al cargar, antes de que exista lo demás)
 function armNorm(a){a=a&&typeof a==='object'?a:{};const A=k=>Array.isArray(a[k])?a[k]:[];
- return {it:A('it'),out:A('out'),days:A('days'),cats:A('cats'),jts:A('jts'),lav:Array.isArray(a.lav)&&a.lav.length?a.lav:['blanca','oscura','color','deporte'],eve:Number.isFinite(a.eve)?a.eve:21,snz:a.snz||0}}
+ return {it:A('it'),out:A('out'),days:A('days'),cats:A('cats'),jts:A('jts'),lav:Array.isArray(a.lav)&&a.lav.length?a.lav:['blanca','oscura','color','deporte'],eve:Number.isFinite(a.eve)?a.eve:21,snz:a.snz||0,
+ loc:a.loc&&typeof a.loc==='object'&&!Array.isArray(a.loc)?a.loc:{},wish:A('wish'),trips:A('trips'),full:Number.isFinite(a.full)?a.full:12,dph:a.dph!==false,gone:A('gone'),phx:A('phx'),gx:A('gx')}}
 const AI=id=>S.arm.it.find(x=>x.id===id);
 const aCat=k=>{const c=ACATS.find(x=>x[0]===k);if(c)return c;const u=S.arm.cats.find(x=>x.k===k);return u?[u.k,u.n,'tee',u.rec??3,/as?$/i.test(u.n)?'f':'m',/s$/i.test(u.n)?1:0]:['otra','Prenda','tee',3,'f']};
 const aJt=k=>{const c=AJT.find(x=>x[0]===k);if(c)return c;const u=S.arm.jts.find(x=>x.k===k);return u?[u.k,u.n,u.n,'gem',/as?$/i.test(u.n)?'f':'m',/s$/i.test(u.n)?1:0]:['otra','Otras joyas','Joya','gem','f']};
@@ -1882,7 +1945,9 @@ const aJDays=it=>it.lc?diffDays(it.lc,today()):null;
 const aJDue=it=>{const d=aJDays(it);return d==null?false:d>=(it.ce||45)};
 const aMatN=k=>(AMAT.find(x=>x[0]===k)||[,'Otro'])[1];
 const aTejN=k=>(ATEJ.find(x=>x[0]===k)||[,''])[1];
-const aClean=h=>S.arm.it.filter(x=>x.homeId===h.id&&x.k==='r'&&x.st!=='sucia');
+// «en el armario»: ni en el cesto ni fuera (tintorería, arreglo, zapatero)
+const aIn=x=>x.st!=='sucia'&&x.st!=='fuera';
+const aClean=h=>S.arm.it.filter(x=>x.homeId===h.id&&x.k==='r'&&aIn(x));
 const aDirty=h=>S.arm.it.filter(x=>x.homeId===h.id&&x.k==='r'&&x.st==='sucia');
 const aJoys=h=>S.arm.it.filter(x=>x.homeId===h.id&&x.k==='j');
 const aDay=(d=today())=>S.arm.days.find(x=>x.d===d)||null;
@@ -1891,35 +1956,36 @@ const aDayNew=x=>aDayItems(x).filter(i=>!(x.dn||[]).includes(i.id));
 // día con outfit sin cerrar al que ya toca preguntar qué va a lavar (los días pasados, en cuanto abres; hoy, desde la hora de la noche)
 function armPend(){const t=today(),h=new Date().getHours();const D=S.arm.days.filter(x=>!x.c&&aDayNew(x).some(i=>i.k==='r'));return D.find(x=>x.d<t)||D.find(x=>x.d===t&&h>=S.arm.eve)||null}
 function armAsk(){if(S.ov.length||S.sheet||tabOff('home')||(!S.settings.onb&&!navigator.webdriver))return;const x=armPend();if(!x||(S.arm.snz&&Date.now()<S.arm.snz))return;push({k:'aday',d:x.d,sel:aDaySel(x)})}
-const aDaySel=x=>aDayNew(x).filter(i=>i.k==='r'&&aWash(i)&&i.st!=='sucia'&&i.cnt&&(i.u||0)+1>=aRec(i)).map(i=>i.id);
+const aDaySel=x=>aDayNew(x).filter(i=>i.k==='r'&&aWash(i)&&aIn(i)&&i.cnt&&(i.u||0)+1>=aRec(i)).map(i=>i.id);
 // Si se borra una casa, su ropa pasa a otro armario (o se va con ella si no queda ninguno)
 function armHomeGone(hid){const o=S.homes.find(h=>h.id!==hid);const L=S.arm.it.filter(x=>x.homeId===hid);if(!L.length)return;
  if(o){L.forEach(x=>x.homeId=o.id);setTimeout(()=>toast(L.length+(L.length===1?' cosa del armario pasa':' cosas del armario pasan')+' a «'+o.name+'»'),400)}else{L.forEach(x=>x.ph&&aphDel(x.id));S.arm.it=S.arm.it.filter(x=>x.homeId!==hid)}}
 
 /* fotos: en este móvil (IndexedDB), pequeñas y en JPEG */
-const APH={db:null,url:{},ld:{},tmp:{},t:0};
+const APH={db:null,url:{},ld:{},tmp:{},tmpo:{},t:0};
 function aphDB(){return APH.db||(APH.db=new Promise((res,rej)=>{try{const r=indexedDB.open('acougo-armario',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}))}
 async function aphTx(mode,fn){const db=await aphDB();return new Promise((res,rej)=>{const t=db.transaction('f',mode);const st=t.objectStore('f');const r=fn(st);t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)})}
 const aphPut=(id,b)=>aphTx('readwrite',s=>s.put(b,id)).catch(()=>{});
 const aphGet=id=>aphTx('readonly',s=>s.get(id)).catch(()=>null);
-function aphDel(id){if(APH.url[id]){URL.revokeObjectURL(APH.url[id]);delete APH.url[id]}delete APH.ld[id];return aphTx('readwrite',s=>s.delete(id)).catch(()=>{})}
+function aphDel(id){if(APH.url[id]){URL.revokeObjectURL(APH.url[id]);delete APH.url[id]}delete APH.ld[id];aphTx('readwrite',s=>s.delete(id+':o')).catch(()=>{});
+ if(S.arm&&!S.arm.phx.includes(id)){S.arm.phx.push(id);S.arm.phx=S.arm.phx.slice(-300);aphSoon()}return aphTx('readwrite',s=>s.delete(id)).catch(()=>{})}
 function aphSrc(id){if(APH.url[id])return APH.url[id];if(!APH.ld[id]){APH.ld[id]=1;aphGet(id).then(b=>{if(b instanceof Blob){APH.url[id]=URL.createObjectURL(b);clearTimeout(APH.t);APH.t=setTimeout(render,40)}})}return ''}
 async function aphShrink(file){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();const M=900,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));
  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));c.getContext('2d').drawImage(im,0,0,c.width,c.height);
  return await new Promise(r=>c.toBlob(r,'image/jpeg',.8))}finally{URL.revokeObjectURL(u)}}
 async function armPhoto(file,o){if(!o||o.k!=='anew')return;toast('Preparando la foto…');let b=null;try{b=await aphShrink(file)}catch(e){}
- if(!b){toast('No se pudo leer esa foto');return}const k='t:'+o.d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[o.d.id]=b;APH.url[k]=URL.createObjectURL(b);o.d.ph=Date.now();if(S.ov.includes(o))render()}
+ if(!b){toast('No se pudo leer esa foto');return}const k='t:'+o.d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[o.d.id]=b;APH.url[k]=URL.createObjectURL(b);delete APH.tmpo[o.d.id];o.d.ph=Date.now();o.d.phc=0;if(S.ov.includes(o))render()}
 
 /* piezas */
 const aSw=it=>{const c=aColT(it);return c?{bg:c[6],lt:!!c[7]}:{bg:'var(--field)',lt:1}};
 function aTh(it,cls='',src){const c=aSw(it);src=src!==undefined?src:(it.ph?aphSrc(it.id):'');
- return `<span class="ath ${cls} ${c.lt?'lt':''}" style="--sw:${esc(c.bg)}">${src?`<img src="${esc(src)}" alt="">`:I(aIcon(it))}</span>`}
+ return `<span class="ath ${cls} ${c.lt?'lt':''}" style="--sw:${esc(c.bg)}">${src?`<img src="${esc(src)}" alt=""${it.phc?' class="cut"':''}>`:I(aIcon(it))}</span>`}
 const aDot=k=>`<i class="lvd" style="background:${esc(aLavSw(k))}"></i>`;
 const aPill=(t,c)=>`<span class="pp" style="--pc:${c}">${esc(t)}</span>`;
-function aMeta(it){const L=[];if(it.k==='j'){const d=aJDays(it);L.push(d==null?'Sin limpiar aún':d===0?'Limpiada hoy':d===1?'Limpiada ayer':'Limpiada hace '+d+' días');L.push(it.wet?'Se puede mojar':'No mojar');return L.join(' · ')}
+function aMeta(it){const L=[];if(it.st==='fuera'&&it.fx){const f=it.fx;return [AFXT[f.t]?AFXT[f.t][0]:'Fuera',f.w,f.d?(f.d<=today()?'Lista para recoger':'Recoger '+aWhen(f.d).toLowerCase()):''].filter(Boolean).join(' · ')}if(it.k==='j'){const d=aJDays(it);L.push(d==null?'Sin limpiar aún':d===0?'Limpiada hoy':d===1?'Limpiada ayer':'Limpiada hace '+d+' días');L.push(it.wet?'Se puede mojar':'No mojar');return L.join(' · ')}
  const s=aState(it);if(s&&s.sub)L.push(s.sub);if(it.temp)L.push(aTempTxt(it.temp));if(it.homeId!==(H()||{}).id){const h=homeOf(it.homeId);if(h)L.push('En '+h.name)}return L.join(' · ')}
-function aRow(it,o={}){const s=it.k==='r'&&it.st!=='sucia'?aState(it):null;const jd=it.k==='j'&&aJDue(it);
- const btn=o.btn===false?'':it.k==='j'?`<button class="ib arb" data-act="aJClean" data-a="${esc(it.id)}" aria-label="${esc(aName(it))}: ${aG(it,'limpi')}">${I('spark')}</button>`:it.st==='sucia'?`<button class="ib arb ok" data-act="aCleanOne" data-a="${esc(it.id)}" aria-label="${esc(aName(it))}: ${aG(it,'limpi')}">${I('check')}</button>`:aWash(it)?`<button class="ib arb" data-act="aToBasket" data-a="${esc(it.id)}" aria-label="${esc(aName(it))}: al cesto">${I('basket')}</button>`:'';
+function aRow(it,o={}){const s=it.k==='r'&&aIn(it)?aState(it):null;const jd=it.k==='j'&&aJDue(it);
+ const btn=o.btn===false?'':it.k==='j'?`<button class="ib arb" data-act="aJClean" data-a="${esc(it.id)}" aria-label="${esc(aName(it))}: ${aG(it,'limpi')}">${I('spark')}</button>`:it.st==='fuera'?`<button class="ib arb ok" data-act="aFxBack" data-a="${esc(it.id)}" aria-label="${esc(aName(it))}: ya ${aLo(it)} he recogido">${I('check')}</button>`:it.st==='sucia'?`<button class="ib arb ok" data-act="aCleanOne" data-a="${esc(it.id)}" aria-label="${esc(aName(it))}: ${aG(it,'limpi')}">${I('check')}</button>`:aWash(it)?`<button class="ib arb" data-act="aToBasket" data-a="${esc(it.id)}" aria-label="${esc(aName(it))}: al cesto">${I('basket')}</button>`:'';
  return `<div class="arow" data-k="ar-${esc(it.id)}"><button class="arm-in" data-act="${o.act||'aItem'}" data-a="${esc(it.id)}">${aTh(it)}<div class="sp"><b class="an">${esc(aName(it))}</b><div class="am">${s&&!s.sub?aPill(s.t,s.c):''}${jd?aPill('Toca limpiar','var(--warm)'):''}<span class="xs mute">${o.meta??esc(aMeta(it))}</span></div></div></button>${btn}</div>`}
 function aTile(it,on,o={}){return `<button class="atile ${on?'on':''} ${o.dim?'dim':''}" data-act="${o.act||'apTog'}" data-a="${esc(it.id)}" data-k="at-${esc(it.id)}" aria-pressed="${on?'true':'false'}">${aTh(it,'sq')}<i class="ack">${I(o.ic||'check')}</i><span class="atn">${esc(aName(it))}</span>${o.sub?`<span class="ats">${esc(o.sub)}</span>`:''}</button>`}
 const aLook=L=>L.length?`<div class="alook">${L.slice(0,8).map(it=>aTh(it,'sm')).join('')}${L.length>8?`<span class="ath sm more">+${L.length-8}</span>`:''}</div>`:'';
@@ -1928,15 +1994,18 @@ function aCestoTxt(L){const by={};L.forEach(it=>{const k=aLav(it);by[k]=(by[k]||
 /* vista principal (Hogar › Armario) */
 function armView(h){const all=S.arm.it.filter(x=>x.homeId===h.id);
  if(!all.length&&!aDay())return `<div class="hero ahero"><div class="oblogo">${I('hanger')}</div><h2>El armario de ${esc(h.name)}</h2><p class="mute" style="margin:8px 0 16px">Mete tu ropa y tus joyas: te digo qué está limpio, cuántos usos lleva cada prenda, qué toca lavar y qué hay en el cesto, separado por lavadoras. Cada casa tiene su armario.</p><button class="btn w" data-act="aAdd">${I('plus')} Añadir prenda o joya</button></div>`;
- return ordSecs('armario',{hoy:()=>armHoy(h),stock:()=>armStockC(h),joyero:()=>armJoyC(h),cesto:()=>armCestoC(h),col:()=>armColC(h),add:()=>`<button class="btn w aaddb" data-act="aAdd">${I('plus')} Añadir prenda o joya</button>`})+ordBtn('armario')}
+ return ordSecs('armario',{alert:()=>armAlertsC(h),hoy:()=>armHoy(h),cal:()=>armCalC(h),stats:()=>armStatsC(h),maleta:()=>armTripC(h),wish:()=>armWishC(h),stock:()=>armStockC(h),joyero:()=>armJoyC(h),cesto:()=>armCestoC(h),col:()=>armColC(h),add:()=>`<button class="btn w aaddb" data-act="aAdd">${I('plus')} Añadir prenda o joya</button>`})+ordBtn('armario')}
 function armHoy(h){const x=aDay(),L=aDayItems(x),p=armPend();
  const late=p&&p.d<today()?`<button class="warnc" style="width:100%;text-align:left;margin:0 0 10px" data-act="aDayOpen" data-a="${p.d}">${I('basket')}<div class="sp"><b>Cierra ${p.d===addDays(today(),-1)?'el día de ayer':'el '+esc(fmtD(p.d))}</b><div class="xs mute">Dime qué echaste a lavar y sumo un uso al resto</div></div></button>`:'';
+ const wx=aWxStrip(h);
  if(!x||!L.length)return `<div class="card ahoy">${late}<div class="row"><h3 class="sp" style="margin:0">Crear outfit</h3><span class="xs mute">${esc(cap(fmtD(today())))}</span></div>
- <p class="sm mute" style="margin:6px 0 12px">¿Qué te pones hoy? Elige la ropa y por la noche te pregunto qué va a lavar.</p>
- <div class="row tkb"><button class="btn s" data-act="aPick" data-a="hoy">${I('tee')} Outfit de hoy</button><button class="btn g s" data-act="aPick" data-a="col">${I('plus')} Para la colección</button></div>
+ ${wx}<p class="sm mute" style="margin:6px 0 12px">¿Qué te pones hoy? Elígelo tú o deja que te vista según el tiempo. Por la noche te pregunto qué va a lavar.</p>
+ <div class="row tkb"><button class="btn s" data-act="aPick" data-a="hoy">${I('tee')} Outfit de hoy</button><button class="btn s avb" data-act="aVis">${I('wand')} Vísteme</button></div>
+ <button class="btn g w s" style="margin-top:8px" data-act="aPick" data-a="col">${I('plus')} Para la colección</button>
  ${S.arm.out.length?`<button class="btn g w s" style="margin-top:8px" data-act="aColOpen">${I('hanger')} Elegir uno de la colección</button>`:''}</div>`;
  const done=x.c,eve=new Date().getHours()>=S.arm.eve;
- return `<div class="card ahoy">${late}<div class="row"><h3 class="sp" style="margin:0">Outfit de hoy</h3>${done?aPill('Día cerrado','#34C759'):`<span class="pill">${L.length}</span>`}</div>
+ return `<div class="card ahoy">${late}<div class="row"><h3 class="sp" style="margin:0">Outfit de hoy</h3>${done?aPill('Día cerrado','#34C759'):x.pl?aPill('Lo planeaste','var(--acc)'):`<span class="pill">${L.length}</span>`}</div>
+ ${wx}
  <div class="ahs">${L.map(it=>`<button class="ahi" data-act="aItem" data-a="${esc(it.id)}" data-k="ah-${esc(it.id)}">${aTh(it,'md')}<span>${esc(aName(it))}</span></button>`).join('')}</div>
  ${done?`<p class="sm mute" style="margin:10px 2px 0">${(()=>{const n=(x.cs||[]).filter(id=>L.some(i=>i.id===id)).length;return n?(n===1?'1 prenda al cesto':n+' prendas al cesto')+(L.length>n?' · lo demás suma un uso.':'.'):'Nada al cesto: todo suma un uso.'})()}</p><div class="row tkb"><button class="btn g s" data-act="aDayUndo">${I('refresh')} Deshacer</button><button class="btn g s" data-act="aPick" data-a="col">${I('plus')} Para la colección</button></div>`
  :`<div class="row tkb"><button class="btn g s" data-act="aPick" data-a="add">${I('plus')} Añadir prenda</button><button class="btn g s" data-act="aPick" data-a="edit">${I('edit')} Cambiar</button></div>
@@ -1959,7 +2028,8 @@ astock(o){const h=H();if(!h)return layerHead('Stock de ropa',back);const C=aClea
  ${aHomeChips('aHome',h.id)}
  ${C.length?`<div class="chips">${chip('aF','','Todo',!f)}${due?chip('aF','due','Toca lavar ('+due+')',f==='due'):''}${cats.map(k=>chip('aF',k,aCat(k)[1],f===k)).join('')}</div>`:''}
  ${grp.map(([k,G])=>f==='due'?`<div class="card">${G.map(it=>aRow(it)).join('')}</div>`:`<div class="card"><div class="row agh"><h3 class="sp">${esc(aCat(k)[1])}</h3><span class="pill">${G.length}</span></div>${G.map(it=>aRow(it)).join('')}</div>`).join('')}
- ${!C.length?`<div class="card"><div class="empty">${nd?'Todo lo de este armario está en el cesto.':'Aún no hay ropa en este armario. Toca + para añadir.'}</div></div>`:''}
+ ${!C.length?`<div class="card"><div class="empty">${nd||aFxOut(h).length?'No queda nada limpio en este armario.':'Aún no hay ropa en este armario. Toca + para añadir.'}</div></div>`:''}
+ ${(()=>{const F=aFxOut(h);return F.length?`<div class="card"><div class="row agh"><span class="fic">${I('needle')}</span><h3 class="sp">Fuera del armario</h3><span class="pill">${F.length}</span></div>${F.map(it=>aRow(it)).join('')}</div>`:''})()}
  ${nd?`<button class="btn g w" data-act="aCesto">${I('basket')} Cesto: ${nd} ${nd===1?'prenda':'prendas'} para lavar</button>`:''}
  <p class="xs mute" style="margin:12px 6px 0">El cesto de la derecha la manda a lavar. Lo que está en el cesto no sale aquí hasta que la marcas como limpia.</p></div></div>`},
 ajoy(o){const h=H();if(!h)return layerHead('Joyero',back);const J=aJoys(h);const tys=[...new Set(J.map(x=>x.jt))].sort((a,b)=>{const ia=AJT.findIndex(x=>x[0]===a),ib=AJT.findIndex(x=>x[0]===b);return (ia<0?99:ia)-(ib<0?99:ib)});const due=J.filter(aJDue);
@@ -1972,9 +2042,10 @@ ajoy(o){const h=H();if(!h)return layerHead('Joyero',back);const J=aJoys(h);const
 acesto(o){const h=H();if(!h)return layerHead('Cesto',back);const D=aDirty(h);const keys=aLavKeys();const by=k=>D.filter(x=>aLav(x)===k);const others=S.homes.filter(x=>x.id!==h.id).map(x=>[x,aDirty(x).length]).filter(x=>x[1]);
  return layerHead('Cesto de la ropa sucia',back,`<button class="ib" data-act="aSet" aria-label="Tipos de lavadora">${I('gear')}</button>`)+`<div class="lb"><div class="in">
  ${aHomeChips('aHome',h.id)}
+ ${aFull(h).map(([k,n])=>`<div class="warnc">${I('wash')}<div class="sp"><b>La lavadora ${esc(aLavN(k).toLowerCase())} ya está llena</b><div class="xs mute">${n} prendas: ya merece la pena ponerla</div></div></div>`).join('')}
  <div class="acnt">${keys.map(k=>`<span class="${by(k).length?'':'z'}">${aDot(k)}${esc(aLavN(k))} <b>(${by(k).length})</b></span>`).join('')}</div>
  ${keys.map(k=>{const G=by(k);if(!G.length)return '';const T=G.map(x=>x.temp).filter(t=>typeof t==='number');const mn=T.length?Math.min(...T):null;const hand=G.filter(x=>x.temp==='mano'&&k!=='mano');
-  return `<div class="card alav" data-k="lv-${esc(k)}"><div class="row agh">${aDot(k)}<h3 class="sp">${esc(aLavN(k))}</h3><span class="pill">${G.length}</span></div>
+  return `<div class="card alav" data-k="lv-${esc(k)}"><div class="row agh">${aDot(k)}<h3 class="sp">${esc(aLavN(k))}</h3>${S.arm.full&&G.length>=S.arm.full?aPill('Llena','var(--warm)'):''}<span class="pill">${G.length}${S.arm.full?' / '+S.arm.full:''}</span></div>
   ${mn||hand.length?`<div class="xs alt">${mn?`${I('timer')} Ponla a ${mn}° como mucho${T.length>1&&G.some(x=>x.temp>mn)?' (por '+esc(aName(G.find(x=>x.temp===mn)))+')':''}`:''}${hand.length?`${mn?' · ':''}${hand.length===1?esc(aName(hand[0]))+' va a mano':hand.length+' prendas van a mano'}`:''}</div>`:''}
   ${G.map(it=>aRow(it,{act:'aDirtyItem',meta:esc([it.ds?agoTxt(diffDays(it.ds,today()))==='Hoy'?'Al cesto hoy':'Al cesto '+agoTxt(diffDays(it.ds,today())).toLowerCase():'',aTempTxt(it.temp)].filter(Boolean).join(' · '))})).join('')}
   <div class="row tkb"><button class="btn s" data-act="aLavDone" data-a="${esc(k)}">${I('check')} Lavada</button>${S.homes.length>1?`<button class="btn g s" data-act="aLavMove" data-a="${esc(k)}">${I('swap')} A otra casa</button>`:''}</div></div>`}).join('')}
@@ -1984,21 +2055,25 @@ acesto(o){const h=H();if(!h)return layerHead('Cesto',back);const D=aDirty(h);con
 aitem(o){const it=AI(o.id);if(!it)return layerHead('Armario',back)+'<div class="lb"><div class="in"><div class="empty">Ya no está en el armario.</div></div></div>';const h=homeOf(it.homeId);const j=it.k==='j';
  const x=aDay();const inToday=x&&!x.c&&x.its.includes(it.id);const s=aState(it);const C=j?aJt(it.jt):aCat(it.cat);const co=aColT(it);
  const info=j?[['Tipo',C[2]],['Color',co?co[1]:'—'],['Material',aMatN(it.mat)],['Se puede mojar',it.wet?'Sí':'No'],['Limpiar cada',(it.ce||45)+' días'],['Armario',h?h.name:'—']]
-  :[['Categoría',C[1]],['Color',co?co[1]:'—'],['Tejido',aTejN(it.tej)||'—'],['Lavado',aTempTxt(it.temp)||'—'],...(aWash(it)?[['Lavadora',aLavN(aLav(it))]]:[]),['Armario',h?h.name:'—']];
+  :[['Categoría',C[1]],['Color',co?co[1]:'—'],['Tejido',aTejN(it.tej)||'—'],['Lavado',aTempTxt(it.temp)||'—'],...(aWash(it)?[['Lavadora',aLavN(aLav(it))]]:[]),['Para',(ASSN.find(x=>x[0]===aSsn(it))||[0,'—'])[1]],['Armario',h?h.name:'—']];
+ if(it.pr>0)info.push(['Precio',eur(it.pr)]);const fx=it.st==='fuera'&&it.fx;
  const big=j?(()=>{const d=aJDays(it);return `<div class="stats" style="grid-template-columns:1fr 1fr"><div><div class="lab">Última limpieza</div><b style="font-size:19px">${d==null?'—':d===0?'Hoy':d===1?'Ayer':'Hace '+d+' días'}</b></div><div><div class="lab">Puesta</div><b style="font-size:19px">${it.w||0} ${(it.w||0)===1?'vez':'veces'}</b></div></div>`})()
   :`<div class="stats" style="grid-template-columns:1fr 1fr 1fr"><div><div class="lab">Desde el lavado</div><b style="font-size:19px">${it.cnt&&aWash(it)?(it.u||0)+' / '+aRec(it):'—'}</b></div><div><div class="lab">Puesta</div><b style="font-size:19px">${it.w||0}</b></div><div><div class="lab">Última vez</div><b style="font-size:15px">${it.lw?esc(agoTxt(diffDays(it.lw,today()))):'—'}</b></div></div>`;
  return layerHead(aName(it),back,`<button class="ib" data-act="aEdit" data-a="${esc(it.id)}" aria-label="Editar">${I('edit')}</button>`)+`<div class="lb"><div class="in">
- <div class="hero aih">${aTh(it,'xl')}<div class="aip">${it.st==='sucia'?aPill('En el cesto','var(--warm)'):s?aPill(s.t,s.c):''}${j&&aJDue(it)?aPill('Toca limpiar','var(--warm)'):''}${inToday?aPill('Lo llevas hoy','var(--acc)'):''}</div></div>
- <div class="card">${big}</div>
+ <div class="hero aih">${aTh(it,'xl')}<div class="aip">${fx?aPill(AFXT[fx.t]?AFXT[fx.t][0]:'Fuera','#AF52DE'):it.st==='sucia'?aPill('En el cesto','var(--warm)'):s?aPill(s.t,s.c):''}${j&&aJDue(it)?aPill('Toca limpiar','var(--warm)'):''}${inToday?aPill('Lo llevas hoy','var(--acc)'):''}</div></div>
+ <div class="card">${big}${it.pr>0?`<p class="sm" style="margin:10px 2px 0">${I('tag')} ${it.w?'Te sale a <b>'+eur(it.pr/it.w)+'</b> por puesta':'Aún sin estrenar: cada vez que te '+aLo(it)+' pongas sale más barat'+(aGN(it)[0]?'a':'o')+(aGN(it)[1]?'s':'')}</p>`:''}</div>
+ ${fx?`<div class="card ainf"><div class="row"><span class="mute sp">${esc(AFXT[fx.t]?AFXT[fx.t][0]:'Fuera')}</span><b>${esc(fx.w||'—')}</b></div><div class="row"><span class="mute sp">Desde</span><b>${esc(aWhen(fx.s||today()))}</b></div><div class="row"><span class="mute sp">Recoger</span><b>${fx.d?esc(aWhen(fx.d)):'Sin fecha'}</b></div>${fx.n?`<div class="row"><span class="mute sp">Nota</span><b>${esc(fx.n)}</b></div>`:''}</div>`:''}
  <div class="card ainf">${info.map(([a,b])=>`<div class="row"><span class="mute sp">${a}</span><b>${esc(b)}</b></div>`).join('')}</div>
- ${j?`<button class="btn w" data-act="aJClean" data-a="${esc(it.id)}">${I('spark')} ${cap(aLo(it))} he limpiado hoy</button>`:it.st==='sucia'?`<button class="btn w" data-act="aCleanOne" data-a="${esc(it.id)}">${I('check')} Marcar como ${aG(it,'limpi')}</button>`:aWash(it)?`<button class="btn w" data-act="aToBasket" data-a="${esc(it.id)}">${I('basket')} Al cesto</button>`:''}
- ${it.st!=='sucia'?`<button class="btn g w" style="margin-top:8px" data-act="aWear" data-a="${esc(it.id)}" ${inToday?'disabled':''}>${I('tee')} ${inToday?aV(it,'Ya está','Ya están')+' en el outfit de hoy':'Me '+aLo(it)+' pongo hoy'}</button>`:''}
- ${S.homes.length>1?`<button class="btn g w" style="margin-top:8px" data-act="aMove" data-a="${esc(it.id)}">${I('swap')} Llevar a otra casa</button>`:''}</div></div>`},
+ ${j?`<button class="btn w" data-act="aJClean" data-a="${esc(it.id)}">${I('spark')} ${cap(aLo(it))} he limpiado hoy</button>`:fx?`<button class="btn w" data-act="aFxBack" data-a="${esc(it.id)}">${I('check')} Ya ${aLo(it)} he recogido</button>`:it.st==='sucia'?`<button class="btn w" data-act="aCleanOne" data-a="${esc(it.id)}">${I('check')} Marcar como ${aG(it,'limpi')}</button>`:aWash(it)?`<button class="btn w" data-act="aToBasket" data-a="${esc(it.id)}">${I('basket')} Al cesto</button>`:''}
+ ${aIn(it)?`<button class="btn g w" style="margin-top:8px" data-act="aWear" data-a="${esc(it.id)}" ${inToday?'disabled':''}>${I('tee')} ${inToday?aV(it,'Ya está','Ya están')+' en el outfit de hoy':'Me '+aLo(it)+' pongo hoy'}</button>`:''}
+ ${!j&&!fx?`<button class="btn g w" style="margin-top:8px" data-act="aFx" data-a="${esc(it.id)}">${I('needle')} Tintorería o arreglo</button>`:''}
+ ${S.homes.length>1?`<button class="btn g w" style="margin-top:8px" data-act="aMove" data-a="${esc(it.id)}">${I('swap')} Llevar a otra casa</button>`:''}
+ ${!j&&(it.lw?diffDays(it.lw,today()):aAge(it))>=90?`<button class="btn g w" style="margin-top:8px" data-act="aGone" data-a="${esc(it.id)}">${I('heart')} Soltar: donar o vender</button>`:''}</div></div>`},
 anew(o){const d=o.d,j=d.k==='j';const src=APH.tmp[d.id]?APH.url['t:'+d.id]:d.ph?aphSrc(d.id):'';const C=(f,v,l,dot)=>chip('aSetF',f+'|'+v,l,String(d[f]??'')===String(v),dot);
  const cats=j?[...AJT.map(x=>[x[0],x[2]]),...S.arm.jts.map(x=>[x.k,x.n])]:[...ACATS.map(x=>[x[0],x[1]]),...S.arm.cats.map(x=>[x.k,x.n])];const cols=j?AJC:ACOL;
  const ph=aName({...d,n:''});const wash=!j&&d.temp!=='no';
  return layerHead(o.edit?(j?'Editar joya':'Editar prenda'):(j?'Nueva joya':'Nueva prenda'),back,`<button class="btn s" data-act="aSave">Guardar</button>`)+`<div class="lb"><div class="in">
- <div class="aphb">${aTh(d,'xl',src)}<div class="sp"><label class="btn g s aphl">${I('camera')} ${src?'Cambiar foto':'Añadir foto'}<input type="file" accept="image/*" data-f="aph" hidden></label>${src?`<button class="btn g s" style="margin-top:8px" data-act="aPhDel">${I('trash')} Quitar</button>`:''}<p class="xs mute" style="margin:8px 2px 0">Opcional. Se guarda en este móvil.</p></div></div>
+ <div class="aphb">${aTh(d,'xl',src)}<div class="sp"><label class="btn g s aphl">${I('camera')} ${src?'Cambiar foto':'Añadir foto'}<input type="file" accept="image/*" data-f="aph" hidden></label>${src?`<button class="btn g s" style="margin-top:8px" data-act="aCut">${I('wand')} ${d.phc?'Retocar recorte':'Quitar fondo'}</button><button class="btn g s" style="margin-top:8px" data-act="aPhDel">${I('trash')} Quitar</button>`:''}<p class="xs mute" style="margin:8px 2px 0">Opcional. ${gIn()&&S.arm.dph?'Se guarda en el móvil y en tu Drive.':'Se guarda en este móvil.'}</p></div></div>
  <label class="fl">${j?'Tipo de joya':'Categoría'}</label><div class="chips cw">${cats.map(([k,l])=>C(j?'jt':'cat',k,l)).join('')}<button class="chip" data-act="aNewCat">${I('plus')} ${j?'Nuevo tipo':'Crear nueva'}</button></div>
  <label class="fl">Color</label><div class="chips cw acc">${cols.map(c=>C('col',c[0],c[1],c[6])).join('')}</div>
  ${j?`<label class="fl">Material</label><div class="chips cw">${AMAT.map(m=>C('mat',m[0],m[1])).join('')}</div>
@@ -2010,21 +2085,23 @@ anew(o){const d=o.d,j=d.k==='j';const src=APH.tmp[d.id]?APH.url['t:'+d.id]:d.ph?
  ${wash?`<label class="fl">Lavadora</label><div class="chips cw acc">${chip('aSetF','lav|','Automática ('+aLavN(aLavAuto(d))+')',!d.lav||!aLavKeys().includes(d.lav))}${aLavKeys().map(k=>chip('aSetF','lav|'+k,aLavN(k),d.lav===k,aLavSw(k))).join('')}</div>
  <div class="card row" style="margin-top:14px"><div class="sp"><b>Contar los usos</b><div class="xs mute">Para saber cuándo toca lavarla</div></div><input type="checkbox" data-f="ac:cnt" ${d.cnt?'checked':''} aria-label="Contar los usos"></div>
  ${d.cnt?`<div class="card row"><div class="sp"><b>Lavarla cada</b><div class="xs mute">Recomendado para ${esc(aCat(d.cat)[1].toLowerCase())}: ${aCat(d.cat)[3]||1} ${(aCat(d.cat)[3]||1)===1?'uso':'usos'}</div></div><div class="stp"><button class="ib" data-act="aStep" data-a="rec|-1" aria-label="Menos usos">${I('minus')}</button><b>${aRec(d)}</b><button class="ib" data-act="aStep" data-a="rec|1" aria-label="Más usos">${I('plus')}</button></div></div>`:''}`:''}
+ <label class="fl">¿Para qué tiempo?</label><div class="seg">${[['','Auto ('+(ASSN.find(x=>x[0]===aSsnAuto(d))||[0,''])[1]+')'],...ASSN].map(([v,l])=>`<button class="${(d.ssn||'')===v?'on':''}" data-act="aSetF" data-a="ssn|${v}">${esc(l)}</button>`).join('')}</div>
  ${o.edit?'':`<label class="fl">¿Dónde está ahora?</label><div class="seg">${[['ok','Limpia'],['sucia','En el cesto']].map(([v,l])=>`<button class="${d.st===v?'on':''}" data-act="aSetF" data-a="st|${v}">${l}</button>`).join('')}</div>`}`}
  <label class="fl" for="a-n">Nombre (opcional)</label><input id="a-n" class="f" data-f="a:n" value="${esc(d.n||'')}" placeholder="${esc(ph)}" maxlength="40">
+ <label class="fl" for="a-pr">Precio (opcional)</label><input id="a-pr" class="f" data-f="a:pr" inputmode="decimal" value="${d.pr!=null&&d.pr!==''?esc(String(d.pr).replace('.',',')):''}" placeholder="Ej. 19,99 · para saber cuánto te sale cada puesta" maxlength="9">
  ${S.homes.length>1?`<label class="fl">Armario</label><div class="chips cw">${S.homes.map(x=>C('homeId',x.id,x.name)).join('')}</div>`:''}
  ${o.edit?`<button class="btn d w" style="margin-top:18px" data-act="aDel">${I('trash')} Eliminar ${j?'joya':'prenda'}</button>`:''}</div></div>`},
-apick(o){const hid=o.hid&&homeOf(o.hid)?o.hid:(H()||{}).id;const d=o.d;const col=o.m==='col'||o.m==='cedit';
- const pool=S.arm.it.filter(x=>x.homeId===hid&&(col||x.k==='j'||x.st!=='sucia'||d.its.includes(x.id)));const cats=[...new Set(pool.filter(x=>x.k==='r').map(x=>x.cat))].sort((a,b)=>ACATS.findIndex(x=>x[0]===a)-ACATS.findIndex(x=>x[0]===b));
+apick(o){const hid=o.hid&&homeOf(o.hid)?o.hid:(H()||{}).id;const d=o.d;const col=o.m==='col'||o.m==='cedit';const loose=col||o.m==='past'||o.m==='plan'||o.m==='trip';
+ const pool=S.arm.it.filter(x=>x.homeId===hid&&(loose?x.st!=='fuera'||d.its.includes(x.id):x.k==='j'||aIn(x)||d.its.includes(x.id)));const cats=[...new Set(pool.filter(x=>x.k==='r').map(x=>x.cat))].sort((a,b)=>ACATS.findIndex(x=>x[0]===a)-ACATS.findIndex(x=>x[0]===b));
  const f=o.f==='_j'||cats.includes(o.f)?o.f:'';const L=pool.filter(x=>!f||(f==='_j'?x.k==='j':x.k==='r'&&x.cat===f)).sort((a,b)=>(a.k===b.k?0:a.k==='r'?-1:1)||ACATS.findIndex(x=>x[0]===a.cat)-ACATS.findIndex(x=>x[0]===b.cat));
- const sel=d.its.map(AI).filter(Boolean);const T={hoy:'Outfit de hoy',add:'Añadir al outfit',edit:'Outfit de hoy',col:'Nuevo outfit',cedit:'Editar outfit'}[o.m]||'Outfit';
+ const sel=d.its.map(AI).filter(Boolean);const T={hoy:'Outfit de hoy',add:'Añadir al outfit',edit:'Outfit de hoy',col:'Nuevo outfit',cedit:'Editar outfit',past:'Lo que llevé',plan:'Planear outfit',trip:'A la maleta'}[o.m]||'Outfit';
  return layerHead(T,back,`<button class="btn s" data-act="apSave">${o.m==='add'?'Añadir':'Guardar'}</button>`)+`<div class="lb"><div class="in">
  ${col?`<label class="fl" for="ap-n" style="margin-top:2px">Nombre</label><input id="ap-n" class="f" data-f="ap:n" value="${esc(d.n||'')}" placeholder="Ej. Cena con amigos" maxlength="40">`:''}
- <div class="card alk"><div class="row"><b class="sp">${sel.length?(o.m==='add'?'Vas a añadir':'Tu outfit'):o.m==='add'?'¿Qué te has puesto?':'Toca lo que te vas a poner'}</b>${sel.length?`<span class="pill">${sel.length}</span>`:''}</div>
- ${sel.length?`<div class="alook">${sel.map(it=>`<button class="ali" data-act="apTog" data-a="${esc(it.id)}" data-k="al-${esc(it.id)}" aria-label="Quitar ${esc(aName(it))}">${aTh(it,'sm')}<i>${I('minus')}</i></button>`).join('')}</div>`:`<p class="xs mute" style="margin:6px 0 0">${col?'Puedes meter también ropa que esté en el cesto.':'Solo sale lo que está limpio en este armario (y las joyas).'}</p>`}</div>
- ${aHomeChips('apHome',hid)}
+ <div class="card alk"><div class="row"><b class="sp">${o.date?esc(cap(fmtD(o.date)))+(sel.length?'':' · toca la ropa'):o.m==='trip'?(sel.length?'Te llevas':'Toca lo que te llevas'):sel.length?(o.m==='add'?'Vas a añadir':'Tu outfit'):o.m==='add'?'¿Qué te has puesto?':'Toca lo que te vas a poner'}</b>${sel.length?`<span class="pill">${sel.length}</span>`:''}</div>
+ ${sel.length?`<div class="alook">${sel.map(it=>`<button class="ali" data-act="apTog" data-a="${esc(it.id)}" data-k="al-${esc(it.id)}" aria-label="Quitar ${esc(aName(it))}">${aTh(it,'sm')}<i>${I('minus')}</i></button>`).join('')}</div>`:`<p class="xs mute" style="margin:6px 0 0">${o.m==='trip'?'Lo sucio también: lo lavas allí.':loose?'Puedes meter también ropa que esté en el cesto.':'Solo sale lo que está limpio en este armario (y las joyas).'}</p>`}</div>
+ ${o.m==='trip'?'':aHomeChips('apHome',hid)}
  ${pool.length?`<div class="chips">${chip('apF','','Todo',!f)}${cats.map(k=>chip('apF',k,aCat(k)[1],f===k)).join('')}${pool.some(x=>x.k==='j')?chip('apF','_j','Joyas',f==='_j'):''}</div>`:''}
- <div class="agrid">${L.map(it=>aTile(it,d.its.includes(it.id),{dim:it.st==='sucia',sub:it.st==='sucia'?'En el cesto':o.m!=='col'&&o.m!=='cedit'&&aDue(it)?'Toca lavar':''})).join('')}</div>
+ <div class="agrid">${L.map(it=>aTile(it,d.its.includes(it.id),{dim:!aIn(it),sub:it.st==='sucia'?'En el cesto':it.st==='fuera'?'Fuera':!loose&&aDue(it)?'Toca lavar':''})).join('')}</div>
  ${!pool.length?`<div class="card"><div class="empty">No hay nada limpio en este armario.<br><button class="btn s" style="margin-top:12px" data-act="aAdd">${I('plus')} Añadir prenda o joya</button></div></div>`:''}</div></div>`},
 acol(o){const O=S.arm.out;const wn=id=>S.arm.days.filter(x=>x.oid===id).length;
  return layerHead('Colección de outfits',back,`<button class="ib" data-act="aPick" data-a="col" aria-label="Nuevo outfit">${I('plus')}</button>`)+`<div class="lb"><div class="in">
@@ -2042,7 +2119,7 @@ aday(o){const x=aDay(o.d);if(!x)return layerHead('Fin del día',back);const L=aD
  const when=x.d===today()?'hoy':x.d===addDays(today(),-1)?'ayer':'el '+fmtD(x.d);const n=sel.length;
  return layerHead('Fin del día',`<button class="btn g s" data-act="aDayLater">Luego</button>`,`<button class="btn s" data-act="aDayOk">Listo</button>`)+`<div class="lb"><div class="in">
  <div class="obh" style="margin-top:4px"><h1>¿Qué echas a lavar?</h1><p>Lo que llevaste ${esc(when)}. Toca lo que va al cesto; lo demás suma un uso.</p></div>
- ${L.length?'':`<p class="sm mute" style="margin:6px 6px 0">No queda nada nuevo por contar: ya está todo apuntado.</p>`}<div class="agrid">${W.map(it=>aTile(it,sel.includes(it.id)||it.st==='sucia',{act:it.st==='sucia'?'aNop':'adTog',ic:'basket',sub:it.st==='sucia'?'Ya está en el cesto':sel.includes(it.id)?'Al cesto':it.cnt?((it.u||0)+1>=aRec(it)?'Le toca lavar':((it.u||0)+1)+' de '+aRec(it)+' usos'):'Sin contar usos'})).join('')}</div>
+ ${L.length?'':`<p class="sm mute" style="margin:6px 6px 0">No queda nada nuevo por contar: ya está todo apuntado.</p>`}<div class="agrid">${W.map(it=>aTile(it,sel.includes(it.id)||it.st==='sucia',{act:!aIn(it)?'aNop':'adTog',ic:'basket',dim:it.st==='fuera',sub:it.st==='sucia'?'Ya está en el cesto':it.st==='fuera'?'Fuera del armario':sel.includes(it.id)?'Al cesto':it.cnt?((it.u||0)+1>=aRec(it)?'Le toca lavar':((it.u||0)+1)+' de '+aRec(it)+' usos'):'Sin contar usos'})).join('')}</div>
  ${NW.length||J.length?`<p class="xs mute" style="margin:12px 6px 0">${esc([...NW,...J].map(aName).join(', '))}: no se ${NW.length+J.length===1?'lava':'lavan'}, ${NW.length+J.length===1?'suma':'suman'} un uso.</p>`:''}
  <button class="btn w" style="margin-top:16px" data-act="aDayOk">${n?`${I('basket')} ${n===1?'1 prenda':n+' prendas'} al cesto`:L.length?`${I('check')} No lavo nada`:`${I('check')} Vale`}</button></div></div>`},
 aset(o){const keys=aLavKeys();const cus=S.arm.lav.filter(x=>typeof x==='object');
@@ -2051,8 +2128,14 @@ aset(o){const keys=aLavKeys();const cus=S.arm.lav.filter(x=>typeof x==='object')
  ${cus.map(x=>`<div class="row asr">${aDot(x.k)}<b class="sp">${esc(x.n)}</b><button class="ib" data-act="aLavDel" data-a="${esc(x.k)}" aria-label="Quitar ${esc(x.n)}">${I('trash')}</button></div>`).join('')}
  <button class="btn g w s" style="margin-top:10px" data-act="aLavNew">${I('plus')} Crear tipo de lavadora</button></div>
  <p class="xs mute" style="margin:0 6px">Las prendas van a su lavadora según el color y la categoría; en cada prenda puedes elegir otra.</p>
+ <label class="fl">Avisar cuando una lavadora esté llena</label><div class="seg">${[[0,'No'],[8,'8'],[10,'10'],[12,'12'],[15,'15'],[20,'20']].map(([v,l])=>`<button class="${S.arm.full===v?'on':''}" data-act="aFullSet" data-a="${v}">${l}</button>`).join('')}</div>
+ <p class="xs mute" style="margin:8px 6px 0">Con ese número de prendas en una misma lavadora te aviso de que ya merece la pena ponerla.</p>
  <label class="fl">Pregunta de la noche</label><div class="seg">${[19,20,21,22,23].map(v=>`<button class="${S.arm.eve===v?'on':''}" data-act="aEve" data-a="${v}">${v}:00</button>`).join('')}</div>
  <p class="xs mute" style="margin:8px 6px 0">Desde esa hora, al abrir la app te pregunto qué va a lavar del outfit de hoy. Si se te pasa, te lo pregunto al día siguiente.</p>
+ <label class="fl">Fotos</label><div class="card"><div class="row asr"><div class="sp"><b>Guardar las fotos en Google Drive</b><div class="xs mute" id="aphst">${esc(aphStatus())}</div></div><input type="checkbox" data-f="ac2:dph" ${S.arm.dph?'checked':''} aria-label="Guardar las fotos en Google Drive"></div>
+ ${gIn()&&S.arm.dph?`<button class="btn g w s" style="margin-top:10px" data-act="aPhSyncNow" ${APS.busy?'disabled':''}>${I('upload')} Guardar ahora</button>`:''}</div>
+ <p class="xs mute" style="margin:0 6px">Van a la carpeta privada de Acougo en tu Drive (no la ves entre tus archivos). Así, si cambias de móvil, vuelven solas.</p>
+ <label class="fl">El tiempo</label><button class="card fover" data-act="aWx"><span class="fic">${I('sun')}</span><div class="sp"><b>${(()=>{const h=H(),L=aLoc(h);return L?esc(L.n):'Sin ubicación'})()}</b><div class="xs mute">Dónde está cada casa, para que Vísteme mire el tiempo</div></div><svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
  ${S.arm.cats.length||S.arm.jts.length?`<label class="fl">Categorías que has creado</label><div class="card">${[...S.arm.cats.map(x=>['c',x]),...S.arm.jts.map(x=>['j',x])].map(([t,x])=>`<div class="row asr"><b class="sp">${esc(x.n)}</b><span class="xs mute">${t==='j'?'Joyas':'Ropa'}</span><button class="ib" data-act="aCatDel" data-a="${t}:${esc(x.k)}" aria-label="Quitar ${esc(x.n)}">${I('trash')}</button></div>`).join('')}</div>`:''}</div></div>`}
 });
 
@@ -2081,29 +2164,31 @@ aStep(a){const d=top().d;const [f,s]=a.split('|');if(f==='rec')d.rec=Math.max(1,
 aNewCat(){const d=top().d,j=d.k==='j';ask(j?'Nuevo tipo de joya':'Nueva categoría',j?'Ej. Gemelos':'Ej. Chaleco','',v=>{v=String(v||'').replace(/\s+/g,' ').trim().slice(0,28);if(!v)return;const L=j?S.arm.jts:S.arm.cats;
  const ex=[...(j?AJT.map(x=>[x[0],x[1],x[2]]):ACATS.map(x=>[x[0],x[1]])),...L.map(x=>[x.k,x.n])].find(x=>x.slice(1).some(n=>n.toLowerCase()===v.toLowerCase()));
  if(ex){d[j?'jt':'cat']=ex[0];render();return}const k='u'+uid();L.push(j?{k,n:v}:{k,n:v,rec:3});d[j?'jt':'cat']=k;if(!j)d.rec=null;save();render()})},
-aPhDel(){const d=top().d;delete APH.tmp[d.id];d.ph=0;d._rm=1;render()},
+aPhDel(){const d=top().d;delete APH.tmp[d.id];delete APH.tmpo[d.id];d.ph=0;d.phc=0;d._rm=1;render()},
 aSave(){const o=top(),d=o.d;if(!homeOf(d.homeId))d.homeId=(H()||{}).id;const j=d.k==='j';d.n=String(d.n||'').replace(/\s+/g,' ').trim().slice(0,40);
- const it={...d};delete it.lcw;delete it._rm;if(!j){if(it.rec===aCat(it.cat)[3])it.rec=null;if(!aWash(it))it.cnt=false;if(it.lav&&!aLavKeys().includes(it.lav))it.lav=''}
- const b=APH.tmp[d.id];if(b){aphPut(d.id,b);const k='t:'+d.id;if(APH.url[d.id])URL.revokeObjectURL(APH.url[d.id]);APH.url[d.id]=APH.url[k];delete APH.url[k];delete APH.tmp[d.id];APH.ld[d.id]=1}
+ const it={...d};delete it.lcw;delete it._rm;const pr=aNum(it.pr);if(pr)it.pr=pr;else delete it.pr;if(!it.ssn)delete it.ssn;if(!it.phc)delete it.phc;if(!j){if(it.rec===aCat(it.cat)[3])it.rec=null;if(!aWash(it))it.cnt=false;if(it.lav&&!aLavKeys().includes(it.lav))it.lav=''}
+ const b=APH.tmp[d.id];if(b){aphPut(d.id,b);if(APH.tmpo[d.id]&&d.phc)aphPut(d.id+':o',APH.tmpo[d.id]);else if(!d.phc)aphTx('readwrite',s=>s.delete(d.id+':o')).catch(()=>{});delete APH.tmpo[d.id];aphSoon();const k='t:'+d.id;if(APH.url[d.id])URL.revokeObjectURL(APH.url[d.id]);APH.url[d.id]=APH.url[k];delete APH.url[k];delete APH.tmp[d.id];APH.ld[d.id]=1}
  else if(d._rm){aphDel(d.id);it.ph=0}
  const i=S.arm.it.findIndex(x=>x.id===d.id);
- if(i>=0){const old=S.arm.it[i];if(!j&&old.st!==it.st)it.st=old.st;S.arm.it[i]=it;toast('Guardado')}
+ if(o.wid)S.arm.wish=S.arm.wish.filter(x=>x.id!==o.wid);
+ if(i>=0){const old=S.arm.it[i];if(!j&&old.st!==it.st)it.st=old.st;if(old.fx)it.fx=old.fx;S.arm.it[i]=it;toast('Guardado')}
  else{it.at=nowISO();if(j){it.lc=d.lcw==='hoy'?today():null}else{if(it.st==='sucia')it.ds=today();it.u=0;it.wa=null}S.arm.it.push(it);toast(j?aName(it)+': al joyero':it.st==='sucia'?aName(it)+': directo al cesto':aName(it)+': al armario')}
  save();pop()},
 aDel(){const d=top().d;sheet('¿Eliminar «'+aName(d)+'»?',[{l:'Eliminar',dg:1,f:()=>{S.arm.it=S.arm.it.filter(x=>x.id!==d.id);S.arm.out.forEach(x=>x.its=x.its.filter(y=>y!==d.id));const t=aDay();if(t&&!t.c)t.its=t.its.filter(y=>y!==d.id);if(d.ph)aphDel(d.id);save();S.ov=S.ov.filter(o=>!((o.k==='aitem'&&o.id===d.id)||o.k==='anew'));toast(aG(d,'Eliminad')+' del armario')}}])},
 aItem(a){if(AI(a))push({k:'aitem',id:a})},
-aStock(){push({k:'astock'})},aJoy(){push({k:'ajoy'})},aCesto(){push({k:'acesto'})},aColOpen(){push({k:'acol'})},aSet(){push({k:'aset'})},
+aStock(){push({k:'astock'})},aJoy(){push({k:'ajoy'})},aCesto(){push({k:'acesto'})},aColOpen(){push({k:'acol'})},aSet(){push({k:'aset'});aphSoon(400)},
+aFullSet(a){S.arm.full=+a;save();render()},
 aHome(a){if(!homeOf(a))return;S.cur=a;save();freshMain=true;render()},
 aF(a){top().f=a;render()},
-aToBasket(a,el){const it=AI(a);if(!it||it.st==='sucia')return;const go=()=>{it.st='sucia';it.ds=today();save();render();toast('Al cesto · '+aLavN(aLav(it)))};const o=top();if(o&&o.k==='aitem'){go();return}aOutAt(0,el).then(go)},
+aToBasket(a,el){const it=AI(a);if(!it||!aIn(it))return;const go=()=>{it.st='sucia';it.ds=today();save();render();const k=aLav(it),h=homeOf(it.homeId),n=h?aDirty(h).filter(x=>aLav(x)===k).length:0;toast('Al cesto · '+aLavN(k)+(S.arm.full&&n>=S.arm.full?' · ¡ya está llena ('+n+')!':''))};const o=top();if(o&&o.k==='aitem'){go();return}aOutAt(0,el).then(go)},
 aCleanOne(a,el){const it=AI(a);if(!it||it.st!=='sucia')return;const go=()=>{it.st='ok';it.u=0;it.wa=today();delete it.ds;save();render();toast(aName(it)+': '+aV(it,'vuelve','vuelven')+' al stock')};const o=top();if(o&&o.k==='aitem'){go();return}aOutAt(0,el).then(go)},
 aDirtyItem(a){const it=AI(a);if(!it)return;const keys=aLavKeys().filter(k=>k!==aLav(it));
- sheet(aName(it),[{l:'Marcar como '+aG(it,'limpi'),f:()=>ACT.aCleanOne(a)},...(S.homes.length>1?[{l:'Llevar a otra casa',f:()=>setTimeout(()=>aMoveSheet([a]),60)}]:[]),...(keys.length?[{l:'Cambiar de lavadora',f:()=>setTimeout(()=>sheet('¿A qué lavadora?',keys.map(k=>({l:aLavN(k),f:()=>{it.lav=k;save();toast('Ahora va con la '+aLavN(k).toLowerCase())}}))),60)}]:[]),{l:'Ver la prenda',f:()=>push({k:'aitem',id:a})}])},
+ sheet(aName(it),[{l:'Marcar como '+aG(it,'limpi'),f:()=>ACT.aCleanOne(a)},...(S.homes.length>1?[{l:'Llevar a otra casa',f:()=>setTimeout(()=>aMoveSheet([a]),60)}]:[]),...(keys.length?[{l:'Cambiar de lavadora',f:()=>setTimeout(()=>sheet('¿A qué lavadora?',keys.map(k=>({l:aLavN(k),f:()=>{it.lav=k;save();toast('Ahora va con la '+aLavN(k).toLowerCase())}}))),60)}]:[]),{l:'A la tintorería o a arreglar',f:()=>ACT.aFx(a)},{l:'Ver la prenda',f:()=>push({k:'aitem',id:a})}])},
 aLavDone(a){const h=H();const G=aDirty(h).filter(x=>aLav(x)===a);if(!G.length)return;sheet('¿Lavadora '+aLavN(a).toLowerCase()+' lavada?',[{l:'Sí, '+(G.length===1?'la prenda está limpia':'las '+G.length+' prendas están limpias'),f:()=>{const t=today();G.forEach(it=>{it.st='ok';it.u=0;it.wa=t;delete it.ds});save();toast(G.length===1?'1 prenda vuelve al stock':G.length+' prendas vuelven al stock')}}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">Vuelven al stock de «${esc(h.name)}» como recién lavadas.</div>`)},
 aLavMove(a){const h=H();const G=aDirty(h).filter(x=>aLav(x)===a);if(G.length)aMoveSheet(G.map(x=>x.id),'Lavadora '+aLavN(a).toLowerCase()+' ('+G.length+')')},
 aMove(a){aMoveSheet([a])},
 aJClean(a,el){const it=AI(a);if(!it)return;it.lc=today();save();render();toast('✦ '+aName(it)+': '+aG(it,'limpi')+' desde hoy');const b=el&&el.closest('.arow');if(b)anim(b,[{background:'color-mix(in srgb,var(--acc) 14%,transparent)'},{background:'transparent'}],{duration:700})},
-aWear(a){const it=AI(a);if(!it||it.st==='sucia')return;const x=aDay();const had=x&&!x.c&&x.its.length;aWearAdd([a]);save();render();toast(had?aName(it)+': al outfit de hoy':'Outfit de hoy empezado')},
+aWear(a){const it=AI(a);if(!it||!aIn(it))return;const x=aDay();const had=x&&!x.c&&x.its.length;aWearAdd([a]);save();render();toast(had?aName(it)+': al outfit de hoy':'Outfit de hoy empezado')},
 aPick(a){if(!H()){ACT.hNew();return}const x=aDay();let its=[];let m=a;
  if(a==='edit'||a==='add'){if(!x){m='hoy'}else if(a==='edit')its=x.its.slice()}
  if(a==='hoy'&&x&&x.its.length&&!x.c){m='edit';its=x.its.slice()}
@@ -2113,18 +2198,26 @@ apTog(a,el){const o=top();if(!o||o.k!=='apick')return;const L=o.d.its;const i=L.
 apF(a){top().f=a;render()},
 apHome(a){const o=top();if(homeOf(a)){o.hid=a;o.f='';render()}},
 apSave(){const o=top();const d=o.d;const its=d.its.filter(AI);
+ if(o.m==='trip'){const tr=aTripOpen();if(tr){tr.its=its;tr.pk=tr.pk.filter(id=>its.includes(id))}save();pop();return}
+ if(o.m==='plan'){let x=aDay(o.date);if(!its.length){if(x)S.arm.days=S.arm.days.filter(y=>y!==x);save();pop();toast('Plan quitado');return}
+  if(!x){x={d:o.date,its:[],c:false,homeId:o.hid};S.arm.days.push(x)}x.its=its;x.pl=1;x.homeId=o.hid;save();pop();toast('Planeado para '+aWhen(o.date).toLowerCase());return}
+ if(o.m==='past'){if(!its.length){toast('Toca lo que llevaste');return}let x=aDay(o.date);if(!x){x={d:o.date,its:[],c:false,homeId:o.hid};S.arm.days.push(x);S.arm.days.sort((a,b)=>a.d<b.d?-1:1);S.arm.days=S.arm.days.slice(-400)}
+  its.forEach(id=>{if(!x.its.includes(id))x.its.push(id)});
+  // si es de hace días ya no pregunto qué lavaste: solo cuento que te lo pusiste
+  if(o.date<addDays(today(),-2)){const L=aDayNew(x);L.forEach(it=>{it.w=(it.w||0)+1;if(!it.lw||it.lw<x.d)it.lw=x.d});x.dn=[...(x.dn||[]),...L.map(i=>i.id)];x.c=true;save();pop();toast('Apuntado')}
+  else{x.c=false;save();pop();toast('Apuntado: ahora dime qué fue a lavar');setTimeout(()=>{if(!S.sheet&&!S.ov.some(y=>y.k==='aday'))push({k:'aday',d:x.d,sel:aDaySel(x)})},380)}return}
  if(o.m==='col'||o.m==='cedit'){if(!its.length){toast('Elige al menos una prenda');return}const n=String(d.n||'').replace(/\s+/g,' ').trim().slice(0,40)||'Outfit '+(S.arm.out.length+1);
   if(o.m==='cedit'){const x=S.arm.out.find(y=>y.id===o.id);if(x){x.its=its;if(d.n!=null&&String(d.n).trim())x.n=n}}else S.arm.out.unshift({id:uid(),n,its,at:nowISO()});save();pop();toast(o.m==='cedit'?'Outfit guardado':'Outfit guardado en la colección');return}
  if(o.m==='add'){if(!its.length){pop();return}aWearAdd(its);save();pop();toast(its.length===1?aName(AI(its[0]))+': al outfit de hoy':its.length+' cosas más en el outfit de hoy');return}
  if(!its.length&&o.m!=='edit'){toast('Toca lo que te vas a poner');return}
- const t=today();let x=aDay(t);if(x)x.c=false;if(!x){x={d:t,its:[],c:false,homeId:o.hid};S.arm.days.push(x);S.arm.days=S.arm.days.slice(-400)}x.its=its;delete x.oid;
+ const t=today();let x=aDay(t);if(x)x.c=false;if(!x){x={d:t,its:[],c:false,homeId:o.hid};S.arm.days.push(x);S.arm.days=S.arm.days.slice(-400)}x.its=its;delete x.oid;delete x.pl;
  if(!its.length)S.arm.days=S.arm.days.filter(y=>y!==x);save();pop();toast(its.length?'Outfit de hoy listo':'Outfit de hoy quitado')},
 aSaveCol(){const x=aDay();if(!x||!x.its.length)return;ask('Guardar en la colección','Ej. Cena con amigos','',v=>{const n=String(v||'').replace(/\s+/g,' ').trim().slice(0,40)||'Outfit '+(S.arm.out.length+1);S.arm.out.unshift({id:uid(),n,its:x.its.filter(AI),at:nowISO()});save();toast('«'+n+'» guardado en la colección')})},
 aOut(a){push({k:'aout',id:a})},
 aOutRen(){const o=top();const x=S.arm.out.find(y=>y.id===o.id);if(!x)return;ask('Nombre del outfit','Ej. Cena con amigos',x.n,v=>{v=String(v||'').replace(/\s+/g,' ').trim().slice(0,40);if(v){x.n=v;save()}})},
 aOutEdit(){const o=top();const x=S.arm.out.find(y=>y.id===o.id);if(!x)return;const f=AI(x.its[0]);push({k:'apick',m:'cedit',id:x.id,d:{its:x.its.slice(),n:x.n},hid:f?f.homeId:(H()||{}).id,f:''})},
 aOutDel(){const o=top();const x=S.arm.out.find(y=>y.id===o.id);if(!x)return;sheet('¿Eliminar «'+x.n+'»?',[{l:'Eliminar outfit',dg:1,f:()=>{S.arm.out=S.arm.out.filter(y=>y!==x);save();S.ov=S.ov.filter(y=>!(y.k==='aout'&&y.id===x.id));toast('Outfit eliminado')}}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">La ropa se queda en el armario.</div>`)},
-aOutWear(){const o=top();const x=S.arm.out.find(y=>y.id===o.id);if(!x)return;const L=x.its.map(AI).filter(Boolean);const ok=L.filter(i=>i.st!=='sucia').map(i=>i.id);const nd=L.length-ok.length;
+aOutWear(){const o=top();const x=S.arm.out.find(y=>y.id===o.id);if(!x)return;const L=x.its.map(AI).filter(Boolean);const ok=L.filter(aIn).map(i=>i.id);const nd=L.length-ok.length;
  const put=rep=>{if(!ok.length){toast('Todo está en el cesto');return}let d=aDay();if(rep&&d)d.its=[];d=aWearAdd(ok);if(rep||d.its.length===ok.length)d.oid=x.id;save();S.ov=S.ov.filter(y=>y.k!=='aout'&&y.k!=='acol');freshMain=true;S.tab='home';S.ui.hsec='armario';render();scrollTo(0,0);toast(nd?'Puesto sin lo que está en el cesto':'«'+x.n+'» es tu outfit de hoy')};
  // si el día ya está cerrado se suma a lo de hoy (lo ya apuntado no se toca)
  const cur=aDay(),rp=!(cur&&cur.c);const items=[];if(cur&&cur.its.length&&!cur.c)items.push({l:'Sustituir el de hoy',f:()=>put(true)},{l:'Añadirlo al de hoy',f:()=>put(false)});else items.push({l:nd?'Ponérmelo sin '+(nd===1?'esa prenda':'esas '+nd):'Me lo pongo',f:()=>put(rp)});
@@ -2133,10 +2226,10 @@ aDayOpen(a){const x=aDay(a||today());if(!x)return;push({k:'aday',d:x.d,sel:aDayS
 adTog(a){const o=top();if(!o||o.k!=='aday')return;o.sel=o.sel||[];const i=o.sel.indexOf(a);if(i>=0)o.sel.splice(i,1);else o.sel.push(a);render()},
 aNop(){},
 aDayLater(){S.arm.snz=Date.now()+3*3600e3;save();pop();toast('Vale, te lo pregunto luego')},
-aDayOk(){const o=top();if(!o||o.k!=='aday')return;const x=aDay(o.d);if(!x){pop();return}const L=aDayNew(x);const sel=(o.sel||[]).filter(id=>{const i=AI(id);return i&&aWash(i)&&L.includes(i)});const t=today();const P={};
- L.forEach(it=>{P[it.id]=it.k==='j'?{w:it.w||0,lw:it.lw||null}:{u:it.u||0,w:it.w||0,lw:it.lw||null,st:it.st||'ok',ds:it.ds||null};it.w=(it.w||0)+1;if(!it.lw||it.lw<x.d)it.lw=x.d;if(it.k==='r'&&it.cnt&&it.st!=='sucia')it.u=(it.u||0)+1;if(sel.includes(it.id)&&it.st!=='sucia'){it.st='sucia';it.ds=t}});
+aDayOk(){const o=top();if(!o||o.k!=='aday')return;const x=aDay(o.d);if(!x){pop();return}const L=aDayNew(x);const sel=(o.sel||[]).filter(id=>{const i=AI(id);return i&&aWash(i)&&L.includes(i)});const t=today();const P={};const hh=homeOf(x.homeId)||H();const full0=aFull(hh).map(y=>y[0]);
+ L.forEach(it=>{P[it.id]=it.k==='j'?{w:it.w||0,lw:it.lw||null}:{u:it.u||0,w:it.w||0,lw:it.lw||null,st:it.st||'ok',ds:it.ds||null};it.w=(it.w||0)+1;if(!it.lw||it.lw<x.d)it.lw=x.d;if(it.k==='r'&&it.cnt&&aIn(it))it.u=(it.u||0)+1;if(sel.includes(it.id)&&aIn(it)){it.st='sucia';it.ds=t}});
  x.dn=[...(x.dn||[]),...L.map(i=>i.id)];x.cs=[...(x.cs||[]),...sel];x.c=true;x.res={s:sel,p:P};S.arm.snz=0;save();S.ov=S.ov.filter(y=>y!==o);render();
- const n=sel.length,r=L.length-n;toast(n?(n===1?'1 prenda':n+' prendas')+' al cesto'+(r?' · '+r+' con un uso más':''):'Todo suma un uso')},
+ const n=sel.length,r=L.length-n;const nf=aFull(hh).filter(y=>!full0.includes(y[0]));toast(n?(n===1?'1 prenda':n+' prendas')+' al cesto'+(nf.length?' · ¡la lavadora '+aLavN(nf[0][0]).toLowerCase()+' ya está llena!':r?' · '+r+' con un uso más':''):'Todo suma un uso')},
 aDayUndo(){const x=aDay();if(!x||!x.c)return;aDayRevert(x);save();render();toast('Deshecho: el día sigue abierto')},
 aEve(a){S.arm.eve=+a;save();render()},
 aLavNew(){ask('Nuevo tipo de lavadora','Ej. Ropa de bebé','',v=>{v=String(v||'').replace(/\s+/g,' ').trim().slice(0,24);if(!v)return;if(aLavKeys().some(k=>aLavN(k).toLowerCase()===v.toLowerCase())){toast('Ya tienes esa');return}
@@ -2147,6 +2240,408 @@ aCatDel(a){const [t,k]=a.split(':');const L=t==='j'?'jts':'cats';const used=S.ar
  if(!used){go();render();return}sheet('¿Quitar esta categoría?',[{l:'Quitar (pasan a «'+(t==='j'?'Broches':'Complemento')+'»)',dg:1,f:go}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">${used} ${used===1?'cosa la usa':'cosas la usan'}.</div>`)}
 });
 /* ==/ARM== */
+/* ==ARM2== */
+/* ============ Armario v25: tiempo, Vísteme, calendario, estadísticas, maleta, tintorería, deseos, recorte de fondo y fotos en Drive ============ */
+// ¿para qué tiempo es la prenda? (se deduce de la categoría y el tejido; se puede cambiar en cada prenda)
+const ASSN=[['calor','Calor'],['todo','Todo el año'],['frio','Frío']];
+const aSsnAuto=it=>['lana','cachemir'].includes(it.tej)?'frio':it.tej==='lino'?'calor':['corto','banador'].includes(it.cat)?'calor':['jersey','abrigo'].includes(it.cat)?'frio':'todo';
+const aSsn=it=>it.ssn||aSsnAuto(it);
+// hueco que ocupa en un outfit (para Vísteme y para los huecos del armario)
+const ASLOT={camiseta:'top',camisa:'top',polo:'top',top:'top',sudadera:'mid',jersey:'mid',pantalon:'bot',vaquero:'bot',corto:'bot',falda:'bot',vestido:'one',chaqueta:'out',abrigo:'out',calzado:'shoe'};
+const aSlot=it=>it.k==='j'?'joy':ASLOT[it.cat]||'';
+const ASLN={out:'Abrigo o chaqueta',mid:'Sudadera o jersey',top:'Arriba',one:'Vestido',bot:'Abajo',shoe:'Calzado',joy:'Joya'};
+const ASLS={out:'Por encima',mid:'Capa',top:'Arriba',one:'Vestido',bot:'Abajo',shoe:'Calzado'};
+const ANEU=['blanco','negro','gris','marino','beige','marron','caqui'];
+// color «fuerte»: todo lo que no es neutro (el vaquero azul cuenta como neutro)
+const aBold=x=>!ANEU.includes(x.col)&&!(x.cat==='vaquero'||x.tej==='vaquero');
+
+/* ---- el tiempo (Open-Meteo, sin cuenta ni clave). Se guarda aparte para no mover la copia de Google cada hora ---- */
+const WXK='acg.wx';
+let AWX=(()=>{try{return JSON.parse(localStorage.getItem(WXK))||{}}catch(e){return {}}})();
+const wxSave=()=>{try{localStorage.setItem(WXK,JSON.stringify(AWX))}catch(e){}};
+const aLoc=h=>h&&S.arm.loc[h.id]||null;
+const AWS={busy:{},fail:{}};
+function aWxGet(h){const L=aLoc(h);if(!L)return null;const c=AWX[h.id];const fresh=!!c&&c.lat===L.lat&&c.lon===L.lon&&c.d;
+ if((!fresh||Date.now()-c.at>3600e3)&&!AWS.busy[h.id]&&Date.now()-(AWS.fail[h.id]||0)>120e3&&navigator.onLine!==false)setTimeout(()=>aWxLoad(h),0);
+ return fresh?c:null}
+const aWxDay=(h,d=today())=>{const c=h&&aWxGet(h);return c&&c.d[d]||null};
+async function aWxLoad(h){const L=aLoc(h);if(!L||AWS.busy[h.id])return;AWS.busy[h.id]=1;
+ try{const u=`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max&timezone=auto&forecast_days=7`;
+  const r=await fetch(u);if(!r.ok)throw new Error('wx');const j=await r.json();const D=j.daily||{};const days={};const g=(k,i)=>D[k]&&D[k][i]!=null?D[k][i]:null;
+  (D.time||[]).forEach((d,i)=>{if(g('temperature_2m_max',i)==null)return;days[d]={c:g('weather_code',i)||0,mx:g('temperature_2m_max',i),mn:g('temperature_2m_min',i),fx:g('apparent_temperature_max',i),fn:g('apparent_temperature_min',i),pp:g('precipitation_probability_max',i),rs:g('precipitation_sum',i),wd:g('wind_speed_10m_max',i)}});
+  if(!Object.keys(days).length)throw new Error('wx');AWX[h.id]={at:Date.now(),lat:L.lat,lon:L.lon,d:days};wxSave();delete AWS.fail[h.id]}
+ catch(e){AWS.fail[h.id]=Date.now()}
+ delete AWS.busy[h.id];render()}
+// 0 calor · 1 templado · 2 fresco · 3 frío · 4 mucho frío (con la sensación térmica del día)
+function aTier(w){if(!w)return null;const mx=w.fx??w.mx,mn=w.fn??w.mn;const t=mx*.65+mn*.35;return t>=25?0:t>=19?1:t>=13?2:t>=7?3:4}
+const AWRAIN=[51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99],AWSNOW=[71,73,75,77,85,86];
+const aSnow=w=>!!w&&AWSNOW.includes(w.c);
+const aRain=w=>!!w&&!aSnow(w)&&((w.pp||0)>=50||(w.rs||0)>=1.5||AWRAIN.includes(w.c));
+const aWind=w=>!!w&&(w.wd||0)>=40;
+const aWxIc=c=>c<=1?'sun':c<=3?'cloud':c<=48?'fog':c>=95?'storm':AWSNOW.includes(c)?'snow':'rain';
+const AWXT={0:'Despejado',1:'Casi despejado',2:'Algunas nubes',3:'Nublado',45:'Niebla',48:'Niebla',51:'Llovizna',53:'Llovizna',55:'Llovizna fuerte',56:'Llovizna helada',57:'Llovizna helada',61:'Lluvia débil',63:'Lluvia',65:'Lluvia fuerte',66:'Lluvia helada',67:'Lluvia helada',71:'Nieve débil',73:'Nieve',75:'Nieve fuerte',77:'Granizo fino',80:'Chubascos',81:'Chubascos',82:'Chubascos fuertes',85:'Chubascos de nieve',86:'Chubascos de nieve',95:'Tormenta',96:'Tormenta con granizo',99:'Tormenta con granizo'};
+function aAdvice(w){const t=aTier(w);if(t==null)return '';
+ const T=['Hace calor: ropa fresquita, manga corta y algo ligero abajo.','Se está bien: manga corta o algo fino.','Fresquito: manga larga o una sudadera fina.','Hace frío: jersey o sudadera y chaqueta.','Mucho frío: abrigo y capas.'][t];
+ const x=[];if(aSnow(w))x.push('nieva: calzado que aguante');else if(aRain(w))x.push('va a llover: chaqueta y calzado que no cale');if(aWind(w))x.push('hace viento');if(t<=1&&w.mn!=null&&w.mn<14)x.push('por la noche refresca');
+ return T+(x.length?' '+cap(x.join(', '))+'.':'')}
+const aWxLine=w=>`${Math.round(w.mx)}° / ${Math.round(w.mn)}° · ${AWXT[w.c]||'—'}${(w.pp||0)>=20?' · '+w.pp+'% lluvia':''}`;
+function aWxStrip(h){const L=aLoc(h);const chev='<svg class="i chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+ if(!L)return `<button class="awx none" data-act="aWx">${I('sun')}<div class="sp"><b>¿Qué tiempo hace?</b><div class="xs mute">Dime dónde está «${esc(h.name)}» y te sugiero ropa según el tiempo</div></div>${chev}</button>`;
+ const w=aWxDay(h);if(!w)return `<button class="awx" data-act="aWx">${I('cloud')}<div class="sp"><b>${esc(L.n)}</b><div class="xs mute">${AWS.fail[h.id]?'Sin conexión: ahora no puedo ver el tiempo':'Mirando el tiempo…'}</div></div>${chev}</button>`;
+ return `<button class="awx" data-act="aWx">${I(aWxIc(w.c))}<div class="sp"><b>${esc(aWxLine(w))}</b><div class="xs mute">${esc(aAdvice(w))}</div></div>${chev}</button>`}
+
+/* ---- Vísteme: un outfit al azar con lo limpio, según el tiempo, con candado para lo que quieras sí o sí ---- */
+const aVisPool=hid=>S.arm.it.filter(x=>x.homeId===hid&&x.k==='r'&&aIn(x)&&aSlot(x));
+function aVisPick(L,bold){if(!L.length)return null;const t=today();
+ const W=L.map(x=>{const d=x.lw?Math.max(0,Math.min(30,diffDays(x.lw,t))):30;let w=1+d/4;if(aDue(x))w*=.35;if(bold&&aBold(x))w*=.15;if(x.lw===t)w*=.2;return w});
+ let r=Math.random()*W.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i]}return L[L.length-1]}
+function aVisGen(o,only){const h=homeOf(o.hid)||H();if(!h)return {};const P=aVisPool(h.id);const w=aWxDay(h),t=aTier(w),rain=aRain(w)||aSnow(w);
+ const sl={...(o.sl||{})},lk=o.lk||{};const by=s=>P.filter(x=>aSlot(x)===s);
+ const fits=x=>{const s=aSsn(x);return t==null?true:t===0?s!=='frio':t>=3?s!=='calor':true};
+ const keep=s=>!!(lk[s]&&sl[s]&&AI(sl[s])&&aIn(AI(sl[s])));
+ Object.keys(sl).forEach(s=>{if(!AI(sl[s])||!aIn(AI(sl[s])))delete sl[s]});
+ const out={};Object.keys(sl).forEach(s=>{if(keep(s)||(only&&s!==only))out[s]=sl[s]});
+ const bold=()=>Object.values(out).map(AI).filter(Boolean).some(aBold);
+ const pick=(s,pref)=>{if(keep(s))return;const cur=sl[s];let L=by(s).filter(x=>!Object.values(out).includes(x.id));if(only===s&&L.length>1)L=L.filter(x=>x.id!==cur);
+  let A=L.filter(fits);if(!A.length)A=L;if(pref){const B=A.filter(pref);if(B.length&&Math.random()<.75)A=B}const bd=bold();if(bd){const N=A.filter(x=>!aBold(x));if(N.length)A=N}const x=aVisPick(A,bd);if(x)out[s]=x.id;else delete out[s]};
+ if(only){pick(only);o.sl=out;return out}
+ const hasTB=by('top').length&&by('bot').length;const dress=keep('one')||(!keep('top')&&!keep('bot')&&by('one').some(fits)&&(t==null||t<=2)&&(!hasTB||Math.random()<.25));
+ if(dress){pick('one');delete out.top;delete out.bot}else{delete out.one;pick('top');pick('bot',t===0?x=>aSsn(x)==='calor'||x.cat==='falda':null)}
+ if(keep('mid')||(t!=null&&(t>=3||(t===2&&Math.random()<.5))))pick('mid');
+ if(keep('out')||(t!=null&&(t>=3||rain||(t===2&&aWind(w)))))pick('out',t>=4?x=>x.cat==='abrigo'||aSsn(x)==='frio':null);
+ pick('shoe');o.sl=out;return out}
+const AVORD=['out','mid','one','top','bot','shoe'];
+// ponerse una lista de cosas hoy (desde Vísteme, el calendario…)
+function aWearIds(ids,o={}){ids=ids.filter(id=>{const i=AI(id);return i&&aIn(i)});if(!ids.length){toast('No hay nada limpio de eso');return}
+ const put=rep=>{let d=aDay();if(rep&&d)d.its=[];d=aWearAdd(ids);if(o.oid&&(rep||d.its.length===ids.length))d.oid=o.oid;save();S.ov=S.ov.filter(y=>!['avis','aout','acol','acal'].includes(y.k));freshMain=true;S.tab='home';S.ui.hsec='armario';render();scrollTo(0,0);toast(o.msg||'Outfit de hoy listo')};
+ const cur=aDay();if(cur&&cur.its.length&&!cur.c){sheet('Ya tienes outfit hoy',[{l:'Sustituir el de hoy',f:()=>put(true)},{l:'Añadirlo al de hoy',f:()=>put(false)}]);return}put(!(cur&&cur.c))}
+
+/* ---- avisos del armario (tintorería, maleta, lavadora llena) ---- */
+const aFull=h=>{const n=S.arm.full;if(!n||!h)return [];const D=aDirty(h);return aLavKeys().map(k=>[k,D.filter(x=>aLav(x)===k).length]).filter(x=>x[1]>=n)};
+const aTripOpen=()=>S.arm.trips.find(x=>x.st==='open')||null;
+const aFxOut=h=>S.arm.it.filter(x=>x.st==='fuera'&&(!h||x.homeId===h.id));
+const AFXT={tinto:['Tintorería','la tintorería'],arreglo:['Arreglo','arreglar'],zapatero:['Zapatero','el zapatero']};
+function armAlerts(h){const A=[],t=today();if(!h)return A;
+ const tr=aTripOpen();if(tr&&(tr.from===h.id||tr.to===h.id)&&tr.d<=addDays(t,1)){const to=homeOf(tr.to);const left=aTripAll(tr).filter(x=>!x.ok).length;
+  A.push({act:'aTrip',ic:'suitcase',t:tr.d<t?'¿Ya has llegado a «'+(to?to.name:'la otra casa')+'»?':(tr.d===t?'Hoy':'Mañana')+' te vas a «'+(to?to.name:'la otra casa')+'»',s:tr.d<t?'Toca «He llegado» y muevo la ropa a ese armario':left?(left===1?'Te falta 1 cosa por meter en la maleta':'Te faltan '+left+' cosas por meter en la maleta'):'Todo metido en la maleta'})}
+ aFxOut(h).filter(x=>x.fx&&x.fx.d&&x.fx.d<=t).forEach(x=>A.push({act:'aItem',a:x.id,ic:'clock',t:'Recoge '+aName(x)+(x.fx.t==='tinto'?' de la tintorería':x.fx.t==='zapatero'?' del zapatero':' del arreglo'),s:x.fx.d===t?'Estaba lista para hoy':'Estaba lista '+(x.fx.d===addDays(t,-1)?'ayer':'el '+fmtD(x.fx.d))}));
+ aFull(h).forEach(([k,n])=>A.push({act:'aCesto',ic:'basket',t:'La lavadora '+aLavN(k).toLowerCase()+' ya está llena',s:n+' prendas esperando: ya merece la pena ponerla'}));
+ return A}
+function armAlertsC(h){const A=armAlerts(h);if(!A.length)return '';return `<div class="aalr">${A.map(x=>`<button class="warnc" data-act="${x.act}" ${x.a?`data-a="${esc(x.a)}"`:''}>${I(x.ic)}<div class="sp"><b>${esc(x.t)}</b><div class="xs mute">${esc(x.s)}</div></div></button>`).join('')}</div>`}
+
+/* ---- tarjetas nuevas de la vista principal ---- */
+function armCalC(){const m=today().slice(0,7);const n=S.arm.days.filter(x=>x.d.slice(0,7)===m&&x.d<=today()&&x.its.length).length;const pl=S.arm.days.filter(x=>x.d>today()&&x.its.length).length;
+ return aFover('aCal','cal','Calendario de outfits',n||pl?(n?n+(n===1?' día apuntado este mes':' días apuntados este mes'):'')+(pl?(n?' · ':'')+pl+(pl===1?' planeado':' planeados'):''):'Lo que te pones cada día y planear los próximos')}
+function armStatsC(h){const R=S.arm.it.filter(x=>x.k==='r'&&x.homeId===h.id);if(!R.length)return aFover('aStats','chart','Estadísticas','Lo que más te pones, lo que no y cuánto te sale cada puesta');
+ const t=today();const u=R.filter(x=>x.lw&&diffDays(x.lw,t)<=90).length;const idle=R.filter(x=>aAge(x)>=180&&!aKeepIdle(x)).length;
+ return aFover('aStats','chart','Estadísticas',`${Math.round(u*100/R.length)}% del armario usado en 3 meses${idle?' · '+idle+' sin ponerte en 6 meses':''}`)}
+function armTripC(h){if(S.homes.length<2)return '';const tr=aTripOpen();if(!tr)return aFover('aTrip','suitcase','Maleta entre casas','Prepara lo que te llevas a la otra casa y que no se te olvide nada');
+ const to=homeOf(tr.to),A=aTripAll(tr),ok=A.filter(x=>x.ok).length;return aFover('aTrip','suitcase','Maleta a «'+esc(to?to.name:'otra casa')+'»',`${esc(aWhen(tr.d))} · ${ok} de ${A.length} metidas`,'atr')}
+function armWishC(h){const n=S.arm.wish.length,g=aGaps(h).length;return aFover('aWish','heart','Lista de deseos',n||g?[n?n+(n===1?' cosa en la lista':' cosas en la lista'):'',g?g+(g===1?' hueco en el armario':' huecos en el armario'):''].filter(Boolean).join(' · '):'Lo que te falta o te apetece, y los huecos de tu armario')}
+const aWhen=d=>d===today()?'Hoy':d===addDays(today(),1)?'Mañana':d===addDays(today(),-1)?'Ayer':cap(fmtD(d));
+const aAge=x=>{const t=today();const d=x.lw||(x.at?String(x.at).slice(0,10):t);return Math.max(0,diffDays(d,t))};
+const aKeepIdle=x=>!!(x.ki&&diffDays(x.ki,today())<90);
+
+/* ---- maleta ---- */
+const aTripAll=tr=>[...tr.its.map(id=>({id,it:AI(id),ok:tr.pk.includes(id)})).filter(x=>x.it),...tr.x.map(x=>({id:x.id,t:x.t,ok:!!x.ok}))];
+function aTripSug(tr){const prev=S.arm.trips.filter(x=>x.st==='done'&&x.to===tr.to).slice(-4);const cnt={},txt={};
+ prev.forEach(p=>{p.its.forEach(id=>cnt[id]=(cnt[id]||0)+1);p.x.forEach(x=>{const k=x.t.toLowerCase();txt[k]=txt[k]||{t:x.t,n:0};txt[k].n++})});
+ const its=Object.keys(cnt).filter(id=>cnt[id]>=Math.min(2,prev.length)&&!tr.its.includes(id)&&AI(id)&&AI(id).homeId===tr.from).slice(0,6);
+ const xs=Object.values(txt).filter(x=>x.n>=Math.min(2,prev.length)&&!tr.x.some(y=>y.t.toLowerCase()===x.t.toLowerCase())).map(x=>x.t).slice(0,6);
+ // en la casa de destino no hay nada de esto (ni te lo llevas)
+ const need=[];const dest=S.arm.it.filter(x=>x.homeId===tr.to&&x.k==='r');const bring=tr.its.map(AI).filter(Boolean);
+ [['interior','ropa interior'],['calcetines','calcetines'],['pijama','pijama'],['calzado','calzado']].forEach(([c,n])=>{if(!dest.some(x=>x.cat===c&&aIn(x))&&!bring.some(x=>x.cat===c)&&S.arm.it.some(x=>x.homeId===tr.from&&x.cat===c))need.push([c,n])});
+ return {its,xs,need}}
+
+/* ---- huecos del armario ---- */
+function aGaps(h){if(!h)return [];const R=S.arm.it.filter(x=>x.homeId===h.id&&x.k==='r');if(R.length<3)return [];const n=s=>R.filter(x=>aSlot(x)===s).length,nc=c=>R.filter(x=>x.cat===c).length;const G=[];
+ const top=n('top'),bot=n('bot');
+ if(top>=4&&bot<=1)G.push({k:'bot',t:`${top} partes de arriba y ${bot?'solo 1':'ninguna'} de abajo`,s:'Un pantalón o una falda más combina con casi todo',w:{cat:'vaquero',col:'azul'}});
+ if(bot>=3&&top<bot)G.push({k:'top',t:`${bot} de abajo y solo ${top} de arriba`,s:'Una camiseta o camisa más te da muchos outfits nuevos',w:{cat:'camiseta',col:'blanco'}});
+ if(!n('shoe'))G.push({k:'shoe',t:'No hay calzado en este armario',s:'Apunta tus zapatillas y Vísteme las tendrá en cuenta',w:{cat:'calzado',col:'blanco'}});
+ if(!n('out'))G.push({k:'out',t:'Ni chaqueta ni abrigo',s:'Para los días de lluvia o de frío',w:{cat:'chaqueta',col:'negro'}});
+ const T=R.filter(x=>aSlot(x)==='top');if(T.length>=3&&!T.some(x=>['blanco','negro','gris'].includes(x.col)))G.push({k:'basic',t:'Te falta un básico',s:'Una camiseta blanca, negra o gris pega con todo',w:{cat:'camiseta',col:'blanco',n:'Camiseta básica'}});
+ const iu=nc('interior');if(iu&&iu<7)G.push({k:'interior',t:`Solo ${iu} de ropa interior`,s:`Te toca lavadora cada ${iu} ${iu===1?'día':'días'} como mucho`,w:{cat:'interior',col:'negro'}});
+ const cs=nc('calcetines');if(cs&&cs<7)G.push({k:'calcetines',t:`Solo ${cs} ${cs===1?'par':'pares'} de calcetines`,s:'Con 7 aguantas la semana',w:{cat:'calcetines',col:'blanco'}});
+ const t=aTier(aWxDay(h));if(t!=null&&t>=3&&!R.some(x=>aSsn(x)==='frio'))G.push({k:'frio',t:'Hace frío y no tienes nada de invierno',s:'Un jersey gordo o un abrigo',w:{cat:'jersey',col:'gris'}});
+ return G.filter(g=>!S.arm.gx.includes(g.k)&&!S.arm.wish.some(x=>x.cat===g.w.cat))}
+
+/* ---- recortar el fondo de la foto (en el móvil, sin subir la foto a ningún sitio) ---- */
+const CUT={};
+const cutLin=(()=>{const T=new Float32Array(256);for(let i=0;i<256;i++){const c=i/255;T[i]=c>.04045?Math.pow((c+.055)/1.055,2.4):c/12.92}return T})();
+function cutLab(px,n){const O=new Float32Array(n*3);const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;
+ for(let i=0;i<n;i++){const r=cutLin[px[i*4]],g=cutLin[px[i*4+1]],b=cutLin[px[i*4+2]];const fx=f((r*.4124+g*.3576+b*.1805)/.95047),fy=f(r*.2126+g*.7152+b*.0722),fz=f((r*.0193+g*.1192+b*.9505)/1.08883);
+  O[i*3]=116*fy-16;O[i*3+1]=500*(fx-fy);O[i*3+2]=200*(fy-fz)}return O}
+// distancia de color: la luz pesa menos que el tono (así las sombras del fondo no lo cortan)
+const cutD=(L,i,j)=>{const dl=(L[i*3]-L[j*3])*.55,da=L[i*3+1]-L[j*3+1],db=L[i*3+2]-L[j*3+2];return Math.sqrt(dl*dl+da*da+db*db)};
+const cutDc=(L,i,c)=>{const dl=(L[i*3]-c[0])*.55,da=L[i*3+1]-c[1],db=L[i*3+2]-c[2];return Math.sqrt(dl*dl+da*da+db*db)};
+// automático: mira los colores del borde de la foto (el fondo) y los va quitando hacia dentro mientras se parezcan
+function cutAuto(C){const {w,h}=C,n=w*h,L=C.lab,tol=C.tol;const B=[];for(let x=0;x<w;x+=2){B.push(x,(h-1)*w+x)}for(let y=0;y<h;y+=2){B.push(y*w,y*w+w-1)}
+ // k-medias del borde: hasta 4 colores de fondo
+ let K=[0,.33,.66,.99].map(f=>{const i=B[Math.floor(f*(B.length-1))];return [L[i*3],L[i*3+1],L[i*3+2]]});let as=new Int8Array(B.length);
+ for(let it=0;it<8;it++){const S0=K.map(()=>[0,0,0,0]);B.forEach((i,bi)=>{let bk=0,bd=1e9;K.forEach((c,k)=>{const d=cutDc(L,i,c);if(d<bd){bd=d;bk=k}});as[bi]=bk;const s=S0[bk];s[0]+=L[i*3];s[1]+=L[i*3+1];s[2]+=L[i*3+2];s[3]++});K=K.map((c,k)=>S0[k][3]?[S0[k][0]/S0[k][3],S0[k][1]/S0[k][3],S0[k][2]/S0[k][3]]:c)}
+ const share=K.map((_,k)=>{let c=0;for(let i=0;i<as.length;i++)if(as[i]===k)c++;return c/as.length});const BG=K.filter((_,k)=>share[k]>=.1);
+ const nd=i=>{let m=1e9;for(const c of BG){const d=cutDc(L,i,c);if(d<m)m=d}return m};
+ const bg=new Uint8Array(n),Q=new Int32Array(n);let qh=0,qt=0;
+ for(const i of B){if(!bg[i]&&nd(i)<tol*1.3){bg[i]=1;Q[qt++]=i}}
+ while(qh<qt){const p=Q[qh++],x=p%w,y=(p-x)/w;const nb=[x>0?p-1:-1,x<w-1?p+1:-1,y>0?p-w:-1,y<h-1?p+w:-1];
+  for(const q of nb){if(q<0||bg[q])continue;const dn=nd(q);if(dn<tol||(dn<tol*2.2&&cutD(L,p,q)<tol*.42)){bg[q]=1;Q[qt++]=q}}}
+ const m=new Uint8Array(n);for(let i=0;i<n;i++)m[i]=bg[i]?0:1;cutClean(m,w,h);
+ let fg=0;for(let i=0;i<n;i++)fg+=m[i];const ok=fg>n*.03&&fg<n*.97;if(!ok)m.fill(1);C.m=m;return ok}
+// quita manchitas sueltas y suaviza el borde
+function cutClean(m,w,h){const n=w*h,lab=new Int32Array(n).fill(-1),Q=new Int32Array(n);const comps=[];
+ for(let s=0;s<n;s++){if(!m[s]||lab[s]>=0)continue;let qh=0,qt=0;Q[qt++]=s;lab[s]=comps.length;while(qh<qt){const p=Q[qh++],x=p%w;const nb=[x>0?p-1:-1,x<w-1?p+1:-1,p-w,p+w];for(const q of nb){if(q<0||q>=n||!m[q]||lab[q]>=0)continue;lab[q]=comps.length;Q[qt++]=q}}comps.push(qt)}
+ const big=Math.max(0,...comps);for(let i=0;i<n;i++)if(m[i]&&comps[lab[i]]<Math.max(n*.004,big*.05))m[i]=0;
+ const c=m.slice();for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const p=y*w+x;let s=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)s+=c[p+dy*w+dx];m[p]=s>=5?1:0}}
+// varita: quita la zona de un color parecido al que tocas
+function cutWand(C,x,y){const {w,h}=C,n=w*h,L=C.lab,tol=C.tol;const s=y*w+x;if(s<0||s>=n)return;const seed=[L[s*3],L[s*3+1],L[s*3+2]];const v=new Uint8Array(n),Q=new Int32Array(n);let qh=0,qt=0;Q[qt++]=s;v[s]=1;
+ while(qh<qt){const p=Q[qh++],px=p%w,py=(p-px)/w;C.m[p]=0;const nb=[px>0?p-1:-1,px<w-1?p+1:-1,py>0?p-w:-1,py<h-1?p+w:-1];for(const q of nb){if(q<0||v[q])continue;if(cutDc(L,q,seed)<tol*1.1&&cutD(L,p,q)<tol*.6){v[q]=1;Q[qt++]=q}}}}
+function cutBrush(C,x0,y0,x1,y1,val){const {w,h}=C,r=C.br;const dist=Math.hypot(x1-x0,y1-y0),st=Math.max(1,Math.ceil(dist/(r*.4)));
+ for(let k=0;k<=st;k++){const cx=x0+(x1-x0)*k/st,cy=y0+(y1-y0)*k/st;for(let y=Math.max(0,Math.floor(cy-r));y<=Math.min(h-1,Math.ceil(cy+r));y++)for(let x=Math.max(0,Math.floor(cx-r));x<=Math.min(w-1,Math.ceil(cx+r));x++){if((x-cx)*(x-cx)+(y-cy)*(y-cy)<=r*r)C.m[y*w+x]=val}}}
+function cutDraw(){const cv=document.getElementById('aphc');if(!cv||!CUT.px)return;const {w,h}=CUT;if(cv.width!==w)cv.width=w;if(cv.height!==h)cv.height=h;const ctx=cv.getContext('2d');
+ const id=ctx.createImageData(w,h),d=id.data,px=CUT.px,m=CUT.m,orig=CUT.show==='orig';for(let i=0,n=w*h;i<n;i++){d[i*4]=px[i*4];d[i*4+1]=px[i*4+1];d[i*4+2]=px[i*4+2];d[i*4+3]=orig?255:m[i]?255:0}ctx.putImageData(id,0,0)}
+const cutHist=()=>{CUT.hist.push(CUT.m.slice());if(CUT.hist.length>20)CUT.hist.shift()};
+async function cutOpen(id,blob){let u;try{u=URL.createObjectURL(blob);const im=new Image();im.src=u;await im.decode();const M=720,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const w=Math.max(8,Math.round(im.naturalWidth*k)),h=Math.max(8,Math.round(im.naturalHeight*k));
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const px=x.getImageData(0,0,w,h).data;
+  Object.assign(CUT,{id,w,h,px,lab:cutLab(px,w*h),tol:CUT.tol||16,br:CUT.br||Math.round(Math.max(w,h)/28),tool:'wand',show:'',hist:[],orig:blob});const ok=cutAuto(CUT);return ok}
+ finally{if(u)URL.revokeObjectURL(u)}}
+async function cutExport(){const {w,h,px,m}=CUT;let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(m[y*w+x]){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return null;const pad=Math.round(Math.max(x1-x0,y1-y0)*.04);x0=Math.max(0,x0-pad);y0=Math.max(0,y0-pad);x1=Math.min(w-1,x1+pad);y1=Math.min(h-1,y1+pad);const W=x1-x0+1,Hh=y1-y0+1;
+ const c=document.createElement('canvas');c.width=W;c.height=Hh;const ctx=c.getContext('2d');const id=ctx.createImageData(W,Hh),d=id.data;
+ for(let y=0;y<Hh;y++)for(let x=0;x<W;x++){const sx=x+x0,sy=y+y0,p=sy*w+sx,o=(y*W+x)*4;let s=0,c9=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const qx=sx+dx,qy=sy+dy;if(qx<0||qy<0||qx>=w||qy>=h)continue;s+=m[qy*w+qx];c9++}
+  d[o]=px[p*4];d[o+1]=px[p*4+1];d[o+2]=px[p*4+2];d[o+3]=Math.round(255*s/c9)}
+ ctx.putImageData(id,0,0);return await new Promise(r=>c.toBlob(r,'image/png'))}
+// pincel y varita sobre el lienzo
+let CUTP=null;
+document.addEventListener('pointerdown',e=>{const cv=e.target;if(!cv||cv.id!=='aphc'||!CUT.px)return;e.preventDefault();const r=cv.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)*CUT.w/r.width),y=Math.floor((e.clientY-r.top)*CUT.h/r.height);
+ cutHist();if(CUT.show==='orig'){CUT.show='';render()}
+ if(CUT.tool==='wand'){cutWand(CUT,x,y);cutDraw();render();return}try{cv.setPointerCapture(e.pointerId)}catch(_){}CUTP={x,y,id:e.pointerId,r};cutBrush(CUT,x,y,x,y,CUT.tool==='keep'?1:0);cutDraw()},{passive:false});
+document.addEventListener('pointermove',e=>{if(!CUTP||e.pointerId!==CUTP.id)return;const r=CUTP.r;const x=(e.clientX-r.left)*CUT.w/r.width,y=(e.clientY-r.top)*CUT.h/r.height;cutBrush(CUT,CUTP.x,CUTP.y,x,y,CUT.tool==='keep'?1:0);CUTP.x=x;CUTP.y=y;if(!CUTP.raf)CUTP.raf=requestAnimationFrame(()=>{if(CUTP)CUTP.raf=0;cutDraw()})});
+const cutUp=e=>{if(CUTP&&e.pointerId===CUTP.id){CUTP=null;cutDraw();render()}};document.addEventListener('pointerup',cutUp);document.addEventListener('pointercancel',cutUp);
+
+/* ---- copia de las fotos en Google Drive (carpeta privada de la app, el mismo permiso que la copia de datos) ---- */
+const APS={st:'',n:0,tot:0,at:0,busy:false,t:0};
+const APV=(()=>{try{return JSON.parse(localStorage.getItem('acg.aphv'))||{}}catch(e){return {}}})();
+const apvSave=()=>{try{localStorage.setItem('acg.aphv',JSON.stringify(APV))}catch(e){}};
+const aphSoon=(ms=4000)=>{clearTimeout(APS.t);APS.t=setTimeout(()=>{if(gTok())aphSync()},ms)};
+async function aphUp(it,b,f){const meta=f?{appProperties:{v:String(it.ph)}}:{name:'aph-'+it.id,parents:['appDataFolder'],appProperties:{v:String(it.ph)}};
+ const body=new Blob(['--acgp\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--acgp\r\nContent-Type: '+(b.type||'image/jpeg')+'\r\n\r\n',b,'\r\n--acgp--']);
+ await gApi(f?`https://www.googleapis.com/upload/drive/v3/files/${f.id}?uploadType=multipart&fields=id`:'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',{method:f?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary=acgp'},body})}
+async function aphSync(){if(APS.busy||!S.arm.dph||!gIn()||!gTok())return;APS.busy=true;APS.st='sync';aphUi();
+ try{const q=encodeURIComponent("name contains 'aph-' and trashed=false");let F={},pt='';
+  do{const r=await gApi(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=1000&q=${q}&fields=nextPageToken,files(id,name,appProperties)${pt?'&pageToken='+encodeURIComponent(pt):''}`);const j=await r.json();(j.files||[]).forEach(f=>{const id=String(f.name||'').replace(/^aph-/,'');(F[id]=F[id]||[]).push(f)});pt=j.nextPageToken||''}while(pt);
+  const del=async f=>{try{await gApi(`https://www.googleapis.com/drive/v3/files/${f.id}`,{method:'DELETE'})}catch(e){if(e.st!==404)throw e}};
+  const gone=S.arm.phx.slice();for(const id of gone){if(AI(id)&&AI(id).ph)continue;for(const f of F[id]||[])await del(f);delete F[id]}
+  if(gone.length){S.arm.phx=S.arm.phx.filter(x=>!gone.includes(x));save()}
+  const L=S.arm.it.filter(x=>x.ph);let ok=0,chg=false;
+  for(const it of L){const fs=F[it.id]||[];for(const f of fs.slice(1))await del(f);const f=fs[0]||null;const rv=f&&f.appProperties?String(f.appProperties.v||''):'';const iv=String(it.ph);
+   if(String(APV[it.id]||'')===iv){if(rv!==iv){const b=await aphGet(it.id);if(b instanceof Blob)await aphUp(it,b,f);else{delete APV[it.id];apvSave();continue}}ok++;continue}
+   if(f&&rv===iv){const r=await gApi(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`);const b=await r.blob();await aphPut(it.id,b);APV[it.id]=iv;apvSave();if(APH.url[it.id]){URL.revokeObjectURL(APH.url[it.id]);delete APH.url[it.id]}delete APH.ld[it.id];chg=true;ok++;continue}
+   const b=await aphGet(it.id);if(b instanceof Blob){await aphUp(it,b,f);APV[it.id]=iv;apvSave();ok++}
+   else if(f){const r=await gApi(`https://www.googleapis.com/drive/v3/files/${f.id}?alt=media`);const b2=await r.blob();await aphPut(it.id,b2);APV[it.id]=iv;apvSave();delete APH.ld[it.id];chg=true;ok++}}
+  APS.n=ok;APS.tot=L.length;APS.at=Date.now();APS.st='ok';if(chg)render()}
+ catch(e){APS.st=e&&e.message==='notok'?'':'err'}
+ APS.busy=false;aphUi()}
+const aphUi=()=>{const o=top();if(o&&o.k==='aset')render()};
+function aphStatus(){if(!gIn())return 'Conecta tu cuenta de Google (Perfil › Ajustes) y las fotos se guardan también en tu Drive.';if(!S.arm.dph)return 'Las fotos solo están en este móvil.';
+ if(APS.st==='sync')return 'Guardando las fotos…';if(APS.st==='err')return navigator.onLine===false?'Sin conexión: lo intento luego.':'No se pudieron guardar las fotos: lo intento luego.';
+ if(APS.at)return (APS.tot?APS.n+' de '+APS.tot+(APS.tot===1?' foto guardada':' fotos guardadas'):'No hay fotos que guardar')+' · '+gSince(APS.at);return gTok()?'Listo para guardar.':'Se guardan en cuanto abras la app con Google conectado.'}
+
+/* ---- capas nuevas ---- */
+Object.assign(OV,{
+awx(o){const h=H();if(!h)return layerHead('El tiempo',back);const L=aLoc(h);const c=L&&aWxGet(h);const ds=c?Object.keys(c.d).filter(d=>d>=today()).sort().slice(0,7):[];
+ return layerHead('El tiempo',back)+`<div class="lb"><div class="in">${aHomeChips('aHome',h.id)}
+ <div class="card"><div class="row"><span class="fic">${I('pin')}</span><div class="sp"><b>${L?esc(L.n):'Sin ubicación'}</b><div class="xs mute">${L?'El tiempo para el armario de «'+esc(h.name)+'»':'¿Dónde está «'+esc(h.name)+'»?'}</div></div></div>
+ <div class="row tkb"><button class="btn g s" data-act="aWxHere">${I('pin')} Estoy aquí</button><button class="btn g s" data-act="aWxCity">${I('list')} Buscar ciudad</button></div>${L?`<button class="btn g w s" style="margin-top:8px" data-act="aWxOff">${I('trash')} Quitar ubicación</button>`:''}</div>
+ ${ds.map(d=>{const w=c.d[d];return `<div class="card awd"><div class="row"><span class="fic">${I(aWxIc(w.c))}</span><div class="sp"><b>${esc(aWhen(d))}</b><div class="xs mute">${esc(AWXT[w.c]||'')}${(w.pp||0)>=20?' · '+w.pp+'% lluvia':''}</div></div><b class="awt">${Math.round(w.mx)}°<span class="mute"> ${Math.round(w.mn)}°</span></b></div>${d<=addDays(today(),1)?`<p class="xs mute" style="margin:8px 2px 0">${esc(aAdvice(w))}</p>`:''}</div>`}).join('')}
+ ${L&&!c?`<div class="card"><div class="empty">${AWS.fail[h.id]?'No he podido ver el tiempo. ¿Tienes conexión?':'Mirando el tiempo…'}</div></div>`:''}
+ <p class="xs mute" style="margin:12px 6px 0">El tiempo lo da Open-Meteo, gratis y sin cuenta. Solo se le manda la ubicación aproximada de la casa.</p></div></div>`},
+avis(o){const h=homeOf(o.hid)||H();if(!h)return layerHead('Vísteme',back);const P=aVisPool(h.id);const sl=o.sl||{};const w=aWxDay(h);const lk=o.lk||{};
+ const ok=(P.some(x=>aSlot(x)==='top')&&P.some(x=>aSlot(x)==='bot'))||P.some(x=>aSlot(x)==='one');const ids=AVORD.filter(s=>sl[s]&&AI(sl[s]));
+ const miss=['out','mid','shoe'].filter(s=>!sl[s]&&P.some(x=>aSlot(x)===s));
+ return layerHead('Vísteme',back)+`<div class="lb"><div class="in">
+ ${aHomeChips('avHome',h.id)}
+ ${w?`<div class="awx sm2">${I(aWxIc(w.c))}<div class="sp"><b>${esc(aWxLine(w))}</b><div class="xs mute">${esc(aAdvice(w))}</div></div></div>`:aLoc(h)?'':`<button class="awx none sm2" data-act="aWx">${I('sun')}<div class="sp"><b>Sin el tiempo</b><div class="xs mute">Pon dónde está la casa y elijo según el tiempo</div></div></button>`}
+ ${!ok?`<div class="card"><div class="empty">Para que te vista necesito ropa limpia en «${esc(h.name)}»: al menos algo de arriba y algo de abajo (o un vestido).<br><button class="btn s" style="margin-top:12px" data-act="aNew" data-a="r">${I('plus')} Añadir prenda</button></div></div>`
+ :`<div class="card avl">${ids.map(s=>{const it=AI(sl[s]);return `<div class="avr" data-k="av-${s}"><button class="arm-in" data-act="aItem" data-a="${esc(it.id)}">${aTh(it,'md')}<div class="sp"><span class="xs mute">${esc(ASLS[s])}</span><b class="an">${esc(aName(it))}</b>${aDue(it)?`<div class="am">${aPill('Toca lavar','var(--warm)')}</div>`:''}</div></button>
+  <button class="ib" data-act="aVisOne" data-a="${s}" aria-label="Otra para ${esc(ASLN[s].toLowerCase())}" ${lk[s]?'disabled':''}>${I('refresh')}</button><button class="ib avlk ${lk[s]?'on':''}" data-act="aVisLock" data-a="${s}" aria-pressed="${lk[s]?'true':'false'}" aria-label="${lk[s]?'Quitar candado':'Fijar'} ${esc(aName(it))}">${I(lk[s]?'lock':'unlock')}</button>${['out','mid','shoe'].includes(s)?`<button class="ib" data-act="aVisRm" data-a="${s}" aria-label="Quitar ${esc(aName(it))}">${I('x')}</button>`:'<i class="ibx"></i>'}</div>`}).join('')}
+  ${miss.length?`<div class="chips" style="margin:10px 0 0">${miss.map(s=>`<button class="chip" data-act="aVisAdd" data-a="${s}">${I('plus')} ${esc(ASLN[s])}</button>`).join('')}</div>`:''}</div>
+ <button class="btn w" data-act="aVisGo">${I('refresh')} Otra combinación</button>
+ <div class="row tkb"><button class="btn g s" data-act="aVisWear">${I('tee')} Me lo pongo hoy</button><button class="btn g s" data-act="aVisSave">${I('hanger')} A la colección</button></div>
+ <p class="xs mute" style="margin:12px 6px 0">Uso lo limpio de este armario, mirando el tiempo y lo que hace más que no te pones. Con el candado se queda fijo y cambio lo demás.</p>`}</div></div>`},
+acal(o){const t=today();const base=parseDay(t.slice(0,8)+'01');base.setMonth(base.getMonth()+(o.m||0));const y=base.getFullYear(),mo=base.getMonth();const first=day(new Date(y,mo,1));const nd=new Date(y,mo+1,0).getDate();
+ const off=(new Date(y,mo,1).getDay()+6)%7;const sel=o.sel&&o.sel.slice(0,7)===first.slice(0,7)?o.sel:(t.slice(0,7)===first.slice(0,7)?t:null);
+ const cells=[];for(let i=0;i<off;i++)cells.push('<i></i>');
+ for(let dd=1;dd<=nd;dd++){const d=first.slice(0,8)+String(dd).padStart(2,'0');const x=aDay(d);const L=aDayItems(x).filter(i=>i.k==='r');const f=L.find(i=>['top','one'].includes(aSlot(i)))||L[0];
+  cells.push(`<button class="acd ${d===t?'tod':''} ${d===sel?'on':''} ${x&&d>t?'pl':''} ${x&&x.c?'cl':''}" data-act="aCalDay" data-a="${d}" aria-label="${esc(fmtD(d))}${L.length?': '+L.length+' cosas':''}"><span>${dd}</span>${f?aTh(f,'xs'):''}</button>`)}
+ const mon=base.toLocaleDateString('es-ES',{month:'long',year:'numeric'});const M=S.arm.days.filter(x=>x.d.slice(0,7)===first.slice(0,7)&&x.d<=t&&x.its.length);
+ const cnt={};M.forEach(x=>x.its.forEach(id=>{const i=AI(id);if(i&&i.k==='r')cnt[id]=(cnt[id]||0)+1}));const fav=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+ return layerHead('Calendario de outfits',back)+`<div class="lb"><div class="in">
+ <div class="card acalc"><div class="row"><button class="ib" data-act="aCalM" data-a="-1" aria-label="Mes anterior">${I('back')}</button><h3 class="sp" style="text-align:center;margin:0">${esc(cap(mon))}</h3><button class="ib" data-act="aCalM" data-a="1" aria-label="Mes siguiente" style="transform:scaleX(-1)">${I('back')}</button></div>
+ <div class="acg wk">${['L','M','X','J','V','S','D'].map(x=>`<b>${x}</b>`).join('')}</div><div class="acg">${cells.join('')}</div>
+ <p class="xs mute" style="margin:10px 2px 0">${M.length?M.length+(M.length===1?' día apuntado':' días apuntados')+(fav?' · lo que más: '+esc(aName(AI(fav)))+' ('+cnt[fav]+')':''):'Este mes aún no hay nada apuntado.'}</p></div>
+ ${sel?aCalDetail(sel):''}</div></div>`},
+astats(o){const h=H();const all=o.sc==='all'||!h;const R=S.arm.it.filter(x=>x.k==='r'&&(all||x.homeId===h.id));const t=today();
+ const sc=S.homes.length>1?`<div class="chips">${chip('aStSc','','Este armario',!all)}${chip('aStSc','all','Todos los armarios',all)}</div>`:'';
+ if(!R.length)return layerHead('Estadísticas',back)+`<div class="lb"><div class="in">${sc}<div class="card"><div class="empty">Cuando tengas ropa y te la vayas poniendo, aquí verás lo que más usas, lo que no y cuánto te sale cada puesta.</div></div></div></div>`;
+ const u90=R.filter(x=>x.lw&&diffDays(x.lw,t)<=90).length;const dm=S.arm.days.filter(x=>x.d.slice(0,7)===t.slice(0,7)&&x.d<=t&&x.its.length).length;
+ const mo=o.mo||6;const idle=R.filter(x=>aAge(x)>=mo*30&&!aKeepIdle(x)).sort((a,b)=>aAge(b)-aAge(a));const i6=R.filter(x=>aAge(x)>=180&&!aKeepIdle(x)).length;
+ const most=R.filter(x=>x.w).sort((a,b)=>b.w-a.w||String(b.lw).localeCompare(String(a.lw))).slice(0,5);
+ const least=R.filter(x=>aAge(x)>=21||!x.w).filter(x=>!most.includes(x)).sort((a,b)=>(a.w||0)-(b.w||0)||aAge(b)-aAge(a)).slice(0,5);
+ const cats={};R.forEach(x=>{const c=cats[x.cat]||(cats[x.cat]={n:0,w:0});c.n++;c.w+=x.w||0});const CK=Object.keys(cats).sort((a,b)=>cats[b].n-cats[a].n);const cmax=Math.max(...CK.map(k=>cats[k].n));
+ const cl={};let tw=0;R.forEach(x=>{if(!x.w)return;cl[x.col]=(cl[x.col]||0)+x.w;tw+=x.w});const CL=Object.keys(cl).sort((a,b)=>cl[b]-cl[a]).slice(0,6);
+ const P=R.filter(x=>x.pr>0);const cpw=x=>x.pr/Math.max(1,x.w||0);const val=P.reduce((a,x)=>a+x.pr,0);const wP=P.reduce((a,x)=>a+(x.w||0),0);
+ const best=P.filter(x=>x.w).sort((a,b)=>cpw(a)-cpw(b)).slice(0,3);const worst=P.filter(x=>!best.includes(x)).sort((a,b)=>cpw(b)-cpw(a)).slice(0,3);
+ const gone=S.arm.gone.filter(x=>x.d&&x.d.slice(0,4)===t.slice(0,4));const GN={don:'donadas',ven:'vendidas',tir:'recicladas'};
+ const row=(it,meta)=>aRow(it,{btn:false,meta:esc(meta)});
+ return layerHead('Estadísticas',back)+`<div class="lb"><div class="in">${sc}
+ <div class="card"><div class="stats ast"><div><div class="lab">Prendas</div><b data-count="${R.length}">${R.length}</b></div><div><div class="lab">Usado en 3 meses</div><b>${Math.round(u90*100/R.length)}%</b></div><div><div class="lab">Días este mes</div><b>${dm}</b></div><div><div class="lab">6 meses sin salir</div><b>${i6}</b></div></div></div>
+ ${most.length?`<div class="card"><div class="row agh"><h3 class="sp">Lo que más te pones</h3></div>${most.map(x=>row(x,'Puesta '+x.w+(x.w===1?' vez':' veces')+(x.lw?' · '+agoTxt(diffDays(x.lw,t)).toLowerCase():''))).join('')}</div>`:''}
+ ${least.length?`<div class="card"><div class="row agh"><h3 class="sp">Lo que menos</h3></div>${least.map(x=>row(x,(x.w?'Puesta '+x.w+(x.w===1?' vez':' veces'):'Sin estrenar')+' · '+(x.lw?'última '+agoTxt(diffDays(x.lw,t)).toLowerCase():'en el armario desde hace '+aAge(x)+(aAge(x)===1?' día':' días')))).join('')}</div>`:''}
+ <div class="card"><div class="row agh"><h3 class="sp">Sin ponerte desde hace…</h3></div><div class="seg">${[3,6,12].map(v=>`<button class="${mo===v?'on':''}" data-act="aStMo" data-a="${v}">${v} meses</button>`).join('')}</div>
+  ${idle.length?`<p class="sm mute" style="margin:10px 2px 4px">${idle.length} ${idle.length===1?'prenda lleva':'prendas llevan'} más de ${mo} meses sin salir (${Math.round(idle.length*100/R.length)}% del armario). ¿Le das una vuelta, la donas o la vendes?</p>${idle.slice(0,30).map(x=>`<div class="arow"><button class="arm-in" data-act="aItem" data-a="${esc(x.id)}">${aTh(x)}<div class="sp"><b class="an">${esc(aName(x))}</b><div class="am"><span class="xs mute">${esc(x.lw?'Última vez '+agoTxt(diffDays(x.lw,t)).toLowerCase():'Sin estrenar')}</span></div></div></button><button class="btn g s" data-act="aGone" data-a="${esc(x.id)}">Soltar</button></div>`).join('')}`:`<p class="sm mute" style="margin:10px 2px 0">Nada lleva tanto tiempo parado. ¡Bien!</p>`}</div>
+ <div class="card"><div class="row agh"><h3 class="sp">Por categoría</h3></div>${CK.map(k=>`<div class="abar"><span class="sp">${esc(aCat(k)[1])}</span><i><b style="width:${Math.max(4,Math.round(cats[k].n*100/cmax))}%"></b></i><span class="xs mute">${cats[k].n} · ${cats[k].w} ${cats[k].w===1?'puesta':'puestas'}</span></div>`).join('')}</div>
+ ${CL.length?`<div class="card"><div class="row agh"><h3 class="sp">Los colores que más llevas</h3></div>${CL.map(k=>{const c=ACOL.find(x=>x[0]===k);return `<div class="abar"><span class="sp"><i class="lvd" style="background:${esc(c?c[6]:'#8E8E93')}"></i>${esc(c?c[1]:'Otro')}</span><i><b style="width:${Math.max(4,Math.round(cl[k]*100/cl[CL[0]]))}%"></b></i><span class="xs mute">${Math.round(cl[k]*100/tw)}%</span></div>`}).join('')}</div>`:''}
+ <div class="card"><div class="row agh"><span class="fic">${I('tag')}</span><h3 class="sp">Coste por uso</h3></div>${P.length?`<div class="stats" style="grid-template-columns:1fr 1fr;margin-bottom:6px"><div><div class="lab">Lo que vale (${P.length})</div><b>${eur(val)}</b></div><div><div class="lab">Media por puesta</div><b>${wP?eur(val/wP):'—'}</b></div></div>
+  ${best.length?`<label class="fl" style="margin-top:8px">Las que mejor amortizas</label>${best.map(x=>row(x,eur(cpw(x))+' por puesta · '+x.w+(x.w===1?' vez':' veces'))).join('')}`:''}
+  ${worst.length?`<label class="fl" style="margin-top:8px">Aún te salen caras</label>${worst.map(x=>row(x,(x.w?eur(cpw(x))+' por puesta · '+x.w+(x.w===1?' vez':' veces'):'Sin estrenar · '+eur(x.pr)))).join('')}`:''}`
+  :`<p class="sm mute" style="margin:4px 2px 0">Pon el precio en tus prendas (Editar › Precio) y te digo cuánto te sale cada vez que te las pones. Cuanto más la uses, más barata.</p>`}</div>
+ ${gone.length?`<p class="xs mute" style="margin:12px 6px 0">Este año has soltado ${gone.length} ${gone.length===1?'prenda':'prendas'}: ${Object.keys(GN).map(k=>[k,gone.filter(x=>x.why===k).length]).filter(x=>x[1]).map(([k,n])=>n+' '+GN[k]).join(', ')}.</p>`:''}</div></div>`},
+atrip(o){const tr=aTripOpen();const h=H();if(!tr){const d=o.d||(o.d={to:(S.homes.find(x=>x.id!==(h||{}).id)||{}).id,from:(h||{}).id,d:today()});const ot=S.homes.filter(x=>x.id!==d.from);if(!homeOf(d.to))d.to=(ot[0]||{}).id;
+  return layerHead('Maleta',back)+`<div class="lb"><div class="in"><div class="obh" style="margin-top:4px"><h1>¿A dónde vas?</h1><p>Hago la lista de lo que te llevas y, al llegar, lo paso al armario de la otra casa.</p></div>
+  <label class="fl">Desde</label><div class="chips cw">${S.homes.map(x=>chip('aTrF','from|'+x.id,x.name,d.from===x.id)).join('')}</div>
+  <label class="fl">A</label><div class="chips cw">${ot.map(x=>chip('aTrF','to|'+x.id,x.name,d.to===x.id)).join('')}</div>
+  <label class="fl">¿Cuándo te vas?</label><div class="chips">${[[0,'Hoy'],[1,'Mañana'],[2,'Pasado']].map(([n,l])=>chip('aTrF','d|'+addDays(today(),n),l,d.d===addDays(today(),n))).join('')}</div>
+  <div class="card row" style="margin-top:10px"><div class="sp"><b>${esc(aWhen(d.d))}</b><div class="xs mute">O elige el día</div></div><input type="date" class="f dt" data-f="atr:d" value="${esc(d.d)}" min="${today()}" aria-label="Día del viaje"></div>
+  <button class="btn w" style="margin-top:16px" data-act="aTrStart">${I('suitcase')} Empezar la maleta</button></div></div>`}
+ const fr=homeOf(tr.from),to=homeOf(tr.to);const A=aTripAll(tr);const ok=A.filter(x=>x.ok).length;const sg=aTripSug(tr);const R=A.filter(x=>x.it),X=A.filter(x=>!x.it);
+ const prow=x=>x.it?`<div class="arow" data-k="tp-${esc(x.id)}"><button class="arm-in" data-act="aTrPk" data-a="${esc(x.id)}" aria-pressed="${x.ok?'true':'false'}"><span class="atk ${x.ok?'on':''}">${I('check')}</span>${aTh(x.it,'sm')}<div class="sp"><b class="an">${esc(aName(x.it))}</b><div class="am"><span class="xs mute">${x.it.st==='sucia'?'Sucia: la lavas allí':x.it.k==='j'?'Joya':esc(aCat(x.it.cat)[1])}</span></div></div></button><button class="ib" data-act="aTrRm" data-a="${esc(x.id)}" aria-label="Quitar ${esc(aName(x.it))}">${I('x')}</button></div>`
+  :`<div class="arow" data-k="tp-${esc(x.id)}"><button class="arm-in" data-act="aTrPk" data-a="${esc(x.id)}" aria-pressed="${x.ok?'true':'false'}"><span class="atk ${x.ok?'on':''}">${I('check')}</span><div class="sp"><b class="an">${esc(x.t)}</b></div></button><button class="ib" data-act="aTrRm" data-a="${esc(x.id)}" aria-label="Quitar ${esc(x.t)}">${I('x')}</button></div>`;
+ return layerHead('Maleta a «'+(to?to.name:'otra casa')+'»',back)+`<div class="lb"><div class="in">
+ <div class="card"><div class="row"><div class="sp"><b>${esc(aWhen(tr.d))} · de «${esc(fr?fr.name:'—')}» a «${esc(to?to.name:'—')}»</b><div class="xs mute">${A.length?ok+' de '+A.length+' metidas':'La maleta está vacía'}</div></div></div>${A.length?`<div class="prog" style="margin-top:10px"><i style="width:${Math.round(ok*100/A.length)}%"></i></div>`:''}</div>
+ ${sg.need.map(([c,n])=>`<button class="warnc" data-act="aTrAdd" data-a="${c}">${I('alert')}<div class="sp"><b>En «${esc(to?to.name:'la otra casa')}» no hay ${esc(n)}</b><div class="xs mute">¿Te llevas? Toca para elegir</div></div></button>`).join('')}
+ <div class="card"><div class="row agh"><h3 class="sp">Ropa y joyas</h3><span class="pill">${R.length}</span></div>${R.map(prow).join('')||'<p class="xs mute" style="margin:4px 2px 8px">Aún nada.</p>'}<button class="btn g w s" style="margin-top:6px" data-act="aTrAdd">${I('plus')} Elegir ropa y joyas</button></div>
+ <div class="card"><div class="row agh"><h3 class="sp">Otras cosas</h3><span class="pill">${X.length}</span></div>${X.map(prow).join('')}
+  <div class="row" style="gap:8px;margin-top:6px"><input id="atr-x" class="f sp" data-f="atr:x" data-enter="aTrX" value="${esc(o.xt||'')}" placeholder="Cargador, neceser, apuntes…" maxlength="40"><button class="btn s" data-act="aTrX">${I('plus')}</button></div></div>
+ ${sg.its.length||sg.xs.length?`<div class="card"><div class="row agh"><h3 class="sp">¿No se te olvida?</h3></div><p class="xs mute" style="margin:0 2px 8px">Lo que sueles llevarte a «${esc(to?to.name:'')}».</p><div class="chips cw">${sg.its.map(id=>`<button class="chip" data-act="aTrSg" data-a="i:${esc(id)}">${I('plus')} ${esc(aName(AI(id)))}</button>`).join('')}${sg.xs.map(t=>`<button class="chip" data-act="aTrSg" data-a="x:${esc(t)}">${I('plus')} ${esc(t)}</button>`).join('')}</div></div>`:''}
+ <button class="btn w" data-act="aTrDone">${I('home')} He llegado: pasar a «${esc(to?to.name:'')}»</button>
+ <button class="btn g w s" style="margin-top:8px" data-act="aTrDel">${I('trash')} Deshacer la maleta</button>
+ <p class="xs mute" style="margin:12px 6px 0">Ve marcando lo que metes. Al tocar «He llegado», la ropa y las joyas pasan al armario de «${esc(to?to.name:'')}» (lo sucio, a su cesto).</p></div></div>`},
+afx(o){const it=AI(o.id);if(!it)return layerHead('Tintorería',back);const d=o.d;
+ return layerHead(aName(it),back,`<button class="btn s" data-act="aFxSave">Guardar</button>`)+`<div class="lb"><div class="in">
+ <div class="obh" style="margin-top:4px"><h1>¿A dónde ${aV(it,'va','van')}?</h1><p>Mientras esté fuera no sale en el stock ni en Vísteme, y te aviso cuando toque recoger${aLo(it)}.</p></div>
+ <div class="seg">${Object.keys(AFXT).map(k=>`<button class="${d.t===k?'on':''}" data-act="aFxF" data-a="t|${k}">${AFXT[k][0]}</button>`).join('')}</div>
+ <label class="fl" for="afx-w">¿Dónde? (opcional)</label><input id="afx-w" class="f" data-f="afx:w" value="${esc(d.w||'')}" placeholder="Ej. La de la esquina" maxlength="40">
+ <label class="fl">¿Cuándo está lista?</label><div class="chips">${chip('aFxF','d|','Sin fecha',!d.d)}${[[2,'2 días'],[7,'1 semana'],[14,'2 semanas']].map(([n,l])=>chip('aFxF','d|'+addDays(today(),n),l,d.d===addDays(today(),n))).join('')}</div>
+ <div class="card row" style="margin-top:10px"><div class="sp"><b>${d.d?esc(aWhen(d.d)):'Sin fecha'}</b><div class="xs mute">O elige el día exacto</div></div><input type="date" class="f dt" data-f="afx:d" value="${esc(d.d||'')}" aria-label="Fecha de recogida"></div>
+ <label class="fl" for="afx-n">Nota (opcional)</label><input id="afx-n" class="f" data-f="afx:n" value="${esc(d.n||'')}" placeholder="${d.t==='tinto'?'Ej. Mancha en la manga':'Ej. Acortar el bajo 2 cm'}" maxlength="60"></div></div>`},
+awish(o){const h=H();const G=aGaps(h);const W=S.arm.wish;const need=W.filter(x=>x.pri!=='cap'),capr=W.filter(x=>x.pri==='cap');
+ const wrow=x=>{const pseudo={k:'r',cat:x.cat,col:x.col,n:x.n};return `<div class="arow" data-k="aw-${esc(x.id)}"><button class="arm-in" data-act="aWiEd" data-a="${esc(x.id)}">${aTh(pseudo)}<div class="sp"><b class="an">${esc(aName(pseudo))}</b><div class="am"><span class="xs mute">${esc([aCat(x.cat)[1],x.pr?'~'+eur(x.pr):'',x.nt||''].filter(Boolean).join(' · '))}</span></div></div></button><button class="ib arb ok" data-act="aWiGot" data-a="${esc(x.id)}" aria-label="Ya tengo ${esc(aName(pseudo))}">${I('check')}</button></div>`};
+ return layerHead('Lista de deseos',back,`<button class="ib" data-act="aWiNew" aria-label="Añadir a la lista">${I('plus')}</button>`)+`<div class="lb"><div class="in">
+ ${G.length?`<div class="card"><div class="row agh"><span class="fic">${I('bulb')}</span><h3 class="sp">Huecos en «${esc(h.name)}»</h3></div>${G.map(g=>`<div class="arow"><div class="arm-in" style="cursor:default"><div class="sp"><b class="an">${esc(g.t)}</b><div class="am"><span class="xs mute">${esc(g.s)}</span></div></div></div><button class="ib" data-act="aGapAdd" data-a="${esc(g.k)}" aria-label="Añadir a la lista">${I('plus')}</button><button class="ib" data-act="aGapNo" data-a="${esc(g.k)}" aria-label="No me hace falta">${I('x')}</button></div>`).join('')}</div>`:''}
+ ${need.length?`<div class="card"><div class="row agh"><h3 class="sp">Me hace falta</h3><span class="pill">${need.length}</span></div>${need.map(wrow).join('')}</div>`:''}
+ ${capr.length?`<div class="card"><div class="row agh"><h3 class="sp">Caprichos</h3><span class="pill">${capr.length}</span></div>${capr.map(wrow).join('')}</div>`:''}
+ ${!W.length?`<div class="card"><div class="empty">Apunta lo que te falta o te apetece. Cuando lo compres, toca ✓ y pasa directo al armario.<br><button class="btn s" style="margin-top:12px" data-act="aWiNew">${I('plus')} Añadir a la lista</button></div></div>`:''}
+ <p class="xs mute" style="margin:12px 6px 0">Los huecos los saco de lo que tienes en este armario: si algo no te hace falta, quítalo con la ✕.</p></div></div>`},
+awn(o){const d=o.d;const C=(f,v,l,dot)=>chip('aWiF',f+'|'+v,l,String(d[f]??'')===String(v),dot);const ph=aName({k:'r',cat:d.cat,col:d.col});
+ return layerHead(o.edit?'Editar deseo':'Nuevo deseo',back,`<button class="btn s" data-act="aWiSave">Guardar</button>`)+`<div class="lb"><div class="in">
+ <label class="fl" for="aw-n" style="margin-top:2px">¿Qué es?</label><input id="aw-n" class="f" data-f="aw:n" value="${esc(d.n||'')}" placeholder="${esc(ph)}" maxlength="40">
+ <div class="seg" style="margin-top:12px">${[['need','Me hace falta'],['cap','Capricho']].map(([v,l])=>`<button class="${(d.pri||'need')===v?'on':''}" data-act="aWiF" data-a="pri|${v}">${l}</button>`).join('')}</div>
+ <label class="fl">Categoría</label><div class="chips cw">${[...ACATS.map(x=>[x[0],x[1]]),...S.arm.cats.map(x=>[x.k,x.n])].map(([k,l])=>C('cat',k,l)).join('')}</div>
+ <label class="fl">Color</label><div class="chips cw acc">${ACOL.map(c=>C('col',c[0],c[1],c[6])).join('')}</div>
+ <label class="fl" for="aw-pr">Precio aproximado (opcional)</label><input id="aw-pr" class="f" data-f="aw:pr" inputmode="decimal" value="${d.pr!=null?esc(String(d.pr).replace('.',',')):''}" placeholder="Ej. 25" maxlength="8">
+ <label class="fl" for="aw-nt">Nota (opcional)</label><input id="aw-nt" class="f" data-f="aw:nt" value="${esc(d.nt||'')}" placeholder="Talla, tienda, para cuándo…" maxlength="60">
+ ${o.edit?`<button class="btn d w" style="margin-top:18px" data-act="aWiDel">${I('trash')} Quitar de la lista</button>`:''}</div></div>`},
+aphed(o){const ok=!!CUT.px&&CUT.id===o.id;const T=[['wand','wand','Varita'],['erase','eraser','Borrar'],['keep','brush','Recuperar']];
+ return layerHead('Quitar fondo',back,`<button class="btn s" data-act="aCutOk" ${ok?'':'disabled'}>Hecho</button>`)+`<div class="lb"><div class="in">
+ <div class="cutw noedge ${CUT.show==='orig'?'orig':''}">${ok?`<canvas id="aphc" width="${CUT.w}" height="${CUT.h}" aria-label="Foto: toca o pinta para quitar el fondo"></canvas>`:`<div class="empty">Preparando la foto…</div>`}</div>
+ <div class="seg cutt">${T.map(([k,ic,l])=>`<button class="${CUT.tool===k?'on':''}" data-act="aCutT" data-a="${k}">${I(ic)} ${l}</button>`).join('')}</div>
+ <div class="card cuts"><label class="row"><span class="sp xs mute">${CUT.tool==='wand'?'Parecido del color':'Tamaño del pincel'}</span><input type="range" class="noedge" data-f="cut:${CUT.tool==='wand'?'tol':'br'}" min="${CUT.tool==='wand'?4:3}" max="${CUT.tool==='wand'?48:60}" value="${CUT.tool==='wand'?CUT.tol||16:CUT.br||20}" aria-label="${CUT.tool==='wand'?'Parecido del color':'Tamaño del pincel'}"></label></div>
+ <div class="row tkb"><button class="btn g s" data-act="aCutUndo" ${ok&&CUT.hist&&CUT.hist.length?'':'disabled'}>${I('undo')} Deshacer</button><button class="btn g s" data-act="aCutAuto">${I('spark')} Automático</button><button class="btn g s" data-act="aCutOrig" aria-pressed="${CUT.show==='orig'?'true':'false'}">${I('camera')} ${CUT.show==='orig'?'Ver recorte':'Ver original'}</button></div>
+ <p class="xs mute" style="margin:12px 6px 0">${CUT.tool==='wand'?'Toca el fondo que quede para quitarlo.':CUT.tool==='erase'?'Pinta con el dedo lo que sobra.':'Pinta lo que se haya borrado de más.'} Sale mejor con la prenda sobre un fondo liso (la cama, el suelo, una pared). Todo se hace en el móvil.</p></div></div>`}
+});
+function aCalDetail(d){const t=today();const x=aDay(d);const L=aDayItems(x);const past=d<t,fut=d>t;
+ const head=`<div class="row"><h3 class="sp" style="margin:0">${esc(aWhen(d))}</h3>${x&&x.c?aPill('Cerrado','#34C759'):x&&fut?aPill('Planeado','var(--acc)'):''}</div>`;
+ if(!x||!L.length){if(fut)return `<div class="card">${head}<p class="sm mute" style="margin:6px 0 12px">Deja preparado lo que te vas a poner ese día.</p><button class="btn w s" data-act="aCalPlan" data-a="${d}">${I('plus')} Planear outfit</button></div>`;
+  if(d===t)return `<div class="card">${head}<p class="sm mute" style="margin:6px 0 12px">Aún no has elegido qué ponerte hoy.</p><div class="row tkb"><button class="btn s" data-act="aPick" data-a="hoy">${I('tee')} Outfit de hoy</button><button class="btn g s" data-act="aVis">${I('spark')} Vísteme</button></div></div>`;
+  return `<div class="card">${head}<p class="sm mute" style="margin:6px 0 12px">No apuntaste nada. ¿Te acuerdas de lo que llevabas?</p><button class="btn g w s" data-act="aCalPast" data-a="${d}">${I('plus')} Apuntar lo que llevé</button></div>`}
+ return `<div class="card">${head}<div class="ahs" style="margin-top:10px">${L.map(it=>`<button class="ahi" data-act="aItem" data-a="${esc(it.id)}">${aTh(it,'md')}<span>${esc(aName(it))}</span></button>`).join('')}</div>
+ <div class="row tkb">${fut?`<button class="btn g s" data-act="aCalPlan" data-a="${d}">${I('edit')} Cambiar</button><button class="btn g s" data-act="aCalUnplan" data-a="${d}">${I('trash')} Quitar</button>`:d!==t?`<button class="btn g s" data-act="aCalAgain" data-a="${d}">${I('tee')} Repetir hoy</button>`:''}<button class="btn g s" data-act="aCalCol" data-a="${d}">${I('hanger')} A la colección</button></div></div>`}
+
+/* ---- acciones nuevas ---- */
+const aNum=v=>{const n=parseFloat(String(v||'').replace(/[^\d.,]/g,'').replace(',','.'));return Number.isFinite(n)&&n>0?Math.round(n*100)/100:null};
+Object.assign(ACT,{
+aWx(){if(H())push({k:'awx'})},
+aWxHere(){const h=H();if(!h)return;if(!navigator.geolocation){toast('Este móvil no deja ver la ubicación: busca la ciudad');return}toast('Buscando dónde estás…');
+ navigator.geolocation.getCurrentPosition(p=>{S.arm.loc[h.id]={n:'Aquí ('+h.name+')',lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)};delete AWX[h.id];delete AWS.fail[h.id];save();render();aWxLoad(h)},
+  ()=>toast('No me has dejado ver la ubicación: busca la ciudad'),{timeout:12000,maximumAge:3600e3})},
+aWxCity(){const h=H();if(!h)return;ask('¿Dónde está «'+h.name+'»?','Ej. Ourense','',v=>{v=String(v||'').trim();if(v)aWxFind(h,v)})},
+aWxOff(){const h=H();if(!h)return;delete S.arm.loc[h.id];delete AWX[h.id];wxSave();save();render()},
+aVis(){const h=H();if(!h){ACT.hNew();return}const o={k:'avis',hid:h.id,sl:{},lk:{}};aVisGen(o);push(o)},
+avHome(a){const o=top();if(!homeOf(a))return;o.hid=a;o.sl={};o.lk={};aVisGen(o);render()},
+aVisGo(){const o=top();if(!o||o.k!=='avis')return;aVisGen(o);render();if(!RM)document.querySelectorAll('.avr .ath').forEach((t,i)=>{const r=t.closest('.avr');const s=r&&r.dataset.k.slice(3);if(!(o.lk||{})[s])anim(t,[{transform:'scale(.82) rotate(-6deg)',opacity:.3},{transform:'scale(1.05)',opacity:1,offset:.6},{transform:'none'}],{duration:380,delay:i*45,easing:'ease-out'})})},
+aVisOne(a){const o=top();if(!o||o.k!=='avis')return;aVisGen(o,a);render()},
+aVisLock(a){const o=top();if(!o||o.k!=='avis')return;o.lk=o.lk||{};o.lk[a]=!o.lk[a];render()},
+aVisRm(a){const o=top();if(!o||o.k!=='avis')return;delete o.sl[a];if(o.lk)delete o.lk[a];render()},
+aVisAdd(a){const o=top();if(!o||o.k!=='avis')return;aVisGen(o,a);render()},
+aVisWear(){const o=top();if(!o||o.k!=='avis')return;aWearIds(AVORD.map(s=>o.sl[s]).filter(Boolean),{msg:'Vestido: outfit de hoy listo'})},
+aVisSave(){const o=top();if(!o||o.k!=='avis')return;const its=AVORD.map(s=>o.sl[s]).filter(id=>id&&AI(id));if(!its.length)return;ask('Guardar en la colección','Ej. Clase','',v=>{const n=String(v||'').replace(/\s+/g,' ').trim().slice(0,40)||'Outfit '+(S.arm.out.length+1);S.arm.out.unshift({id:uid(),n,its,at:nowISO()});save();toast('«'+n+'» guardado en la colección')})},
+aCal(){push({k:'acal',m:0,sel:today()})},
+aCalM(a){const o=top();o.m=(o.m||0)+ +a;const b=parseDay(today().slice(0,8)+'01');b.setMonth(b.getMonth()+o.m);o.sel=o.m===0?today():day(b);render()},
+aCalDay(a){const o=top();if(o&&o.k==='acal'){o.sel=a;render()}},
+aCalPlan(a){if(a<=today())return;const x=aDay(a);push({k:'apick',m:'plan',date:a,d:{its:x?x.its.filter(AI):[],n:''},hid:(x&&homeOf(x.homeId)?x.homeId:(H()||{}).id),f:''})},
+aCalPast(a){if(a>=today())return;push({k:'apick',m:'past',date:a,d:{its:[],n:''},hid:(H()||{}).id,f:''})},
+aCalUnplan(a){const x=aDay(a);if(!x||a<=today())return;S.arm.days=S.arm.days.filter(y=>y!==x);save();render();toast('Plan quitado')},
+aCalAgain(a){const x=aDay(a);if(!x)return;aWearIds(x.its,{msg:'Repetido: outfit de hoy listo'})},
+aCalCol(a){const x=aDay(a);if(!x||!x.its.length)return;ask('Guardar en la colección','Ej. Cena con amigos','',v=>{const n=String(v||'').replace(/\s+/g,' ').trim().slice(0,40)||'Outfit '+(S.arm.out.length+1);S.arm.out.unshift({id:uid(),n,its:x.its.filter(AI),at:nowISO()});save();toast('«'+n+'» guardado en la colección')})},
+aStats(){push({k:'astats',sc:'',mo:6})},
+aStSc(a){top().sc=a;render()},aStMo(a){top().mo=+a;render()},
+aGone(a){const it=AI(a);if(!it)return;const go=why=>{S.arm.gone.push({n:aName(it),cat:it.cat,col:it.col,why,d:today(),w:it.w||0});S.arm.gone=S.arm.gone.slice(-300);S.arm.it=S.arm.it.filter(x=>x.id!==a);S.arm.out.forEach(x=>x.its=x.its.filter(y=>y!==a));if(it.ph)aphDel(a);S.ov=S.ov.filter(o=>!(o.k==='aitem'&&o.id===a));save();toast(aName(it)+': '+({don:'¡para quien '+aLo(it)+' necesite!',ven:aG(it,'¡vendid')+'!',tir:'al contenedor de ropa'})[why])};
+ sheet('¿Qué haces con '+(aGN(it)[0]?'la ':'el ')+aName(it).toLowerCase()+'?',[{l:cap(aLo(it))+' dono',f:()=>go('don')},{l:cap(aLo(it))+' vendo',f:()=>go('ven')},{l:'Al contenedor de reciclaje',f:()=>go('tir')},{l:'Me '+aLo(it)+' quedo (no me avises en 3 meses)',f:()=>{it.ki=today();save()}}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">Sale del armario. Lo apunto para tus estadísticas.</div>`)},
+aTrip(){if(S.homes.length<2){toast('Necesitas dos casas para la maleta');return}push({k:'atrip'})},
+aTrF(a){const o=top();const i=a.indexOf('|');const f=a.slice(0,i),v=a.slice(i+1);o.d[f]=v;if(f==='from'&&o.d.to===v)o.d.to=(S.homes.find(x=>x.id!==v)||{}).id;render()},
+aTrStart(){const o=top();const d=o.d;if(!homeOf(d.from)||!homeOf(d.to)||d.from===d.to)return;S.arm.trips.push({id:uid(),from:d.from,to:d.to,d:d.d||today(),its:[],pk:[],x:[],st:'open',at:nowISO()});S.arm.trips=S.arm.trips.slice(-30);delete o.d;save();render()},
+aTrAdd(a){const tr=aTripOpen();if(!tr)return;push({k:'apick',m:'trip',d:{its:tr.its.filter(AI),n:''},hid:tr.from,f:a&&ACATS.some(x=>x[0]===a)?a:''})},
+aTrPk(a){const tr=aTripOpen();if(!tr)return;const x=tr.x.find(y=>y.id===a);if(x)x.ok=!x.ok;else{const i=tr.pk.indexOf(a);if(i>=0)tr.pk.splice(i,1);else tr.pk.push(a)}save();render()},
+aTrRm(a){const tr=aTripOpen();if(!tr)return;tr.its=tr.its.filter(x=>x!==a);tr.pk=tr.pk.filter(x=>x!==a);tr.x=tr.x.filter(x=>x.id!==a);save();render()},
+aTrX(){const o=top();const tr=aTripOpen();if(!tr)return;const el=$('#atr-x');const v=String((el&&el.value)||o.xt||'').replace(/\s+/g,' ').trim().slice(0,40);if(!v)return;if(!tr.x.some(x=>x.t.toLowerCase()===v.toLowerCase()))tr.x.push({id:uid(),t:v,ok:false});o.xt='';if(el)el.value='';save();render()},
+aTrSg(a){const tr=aTripOpen();if(!tr)return;if(a.startsWith('i:')){const id=a.slice(2);if(AI(id)&&!tr.its.includes(id))tr.its.push(id)}else{const t=a.slice(2);if(!tr.x.some(x=>x.t.toLowerCase()===t.toLowerCase()))tr.x.push({id:uid(),t,ok:false})}save();render()},
+aTrDel(){const tr=aTripOpen();if(!tr)return;sheet('¿Deshacer la maleta?',[{l:'Deshacer',dg:1,f:()=>{S.arm.trips=S.arm.trips.filter(x=>x!==tr);save();S.ov=S.ov.filter(o=>o.k!=='atrip');toast('Maleta deshecha: todo sigue donde estaba')}}])},
+aTrDone(){const tr=aTripOpen();if(!tr)return;const to=homeOf(tr.to);if(!to)return;const A=aTripAll(tr);const left=A.filter(x=>!x.ok);
+ const go=all=>{const mv=tr.its.filter(id=>AI(id)&&(all||tr.pk.includes(id)));mv.forEach(id=>{AI(id).homeId=tr.to});if(all){tr.pk=tr.its.slice();tr.x.forEach(x=>x.ok=true)}tr.st='done';tr.dn=today();S.cur=tr.to;save();S.ov=S.ov.filter(o=>o.k!=='atrip');freshMain=true;render();
+  const lf=all?[]:left.map(x=>x.it?aName(x.it):x.t);toast(mv.length?(mv.length===1?'1 cosa pasa':mv.length+' cosas pasan')+' a «'+to.name+'»'+(lf.length?' · se quedan: '+lf.slice(0,2).join(', ')+(lf.length>2?'…':''):''):'Ya estás en «'+to.name+'»')};
+ if(!left.length){go(true);return}sheet(left.length===1?'1 cosa sin marcar':left.length+' cosas sin marcar',[{l:'Pasar solo lo marcado',f:()=>go(false)},{l:'Lo he metido todo',f:()=>go(true)}],`<div class="xs mute" style="text-align:center;margin:-4px 12px 10px">${esc(left.slice(0,4).map(x=>x.it?aName(x.it):x.t).join(', '))}${left.length>4?'…':''}</div>`)},
+aFx(a){const it=AI(a);if(!it||it.k!=='r')return;push({k:'afx',id:a,d:{t:'tinto',w:'',d:addDays(today(),7),n:''}})},
+aFxF(a){const o=top();const i=a.indexOf('|');o.d[a.slice(0,i)]=a.slice(i+1);render()},
+aFxSave(){const o=top();const it=AI(o.id);if(!it){pop();return}const d=o.d;it.fx={t:d.t,w:String(d.w||'').trim().slice(0,40),d:d.d||null,n:String(d.n||'').trim().slice(0,60),s:today(),p:it.st==='sucia'?'sucia':'ok'};it.st='fuera';delete it.ds;
+ save();pop();toast(aName(it)+': '+(d.t==='tinto'?'a la tintorería':d.t==='zapatero'?'al zapatero':'a arreglar'))},
+aFxBack(a,el){const it=AI(a);if(!it||it.st!=='fuera')return;const go=()=>{const f=it.fx||{};if(f.t==='tinto'||f.p!=='sucia'){it.st='ok';if(f.t==='tinto'){it.u=0;it.wa=today()}}else{it.st='sucia';it.ds=today()}delete it.fx;save();render();toast(aName(it)+': '+(it.st==='ok'?'de vuelta en el armario':'de vuelta, al cesto'))};const o=top();if(o&&o.k==='aitem'){go();return}aOutAt(0,el).then(go)},
+aWish(){push({k:'awish'})},
+aWiNew(a){push({k:'awn',d:{id:uid(),n:'',cat:'camiseta',col:'blanco',pri:'need',pr:null,nt:''}})},
+aWiEd(a){const x=S.arm.wish.find(y=>y.id===a);if(x)push({k:'awn',edit:true,d:JSON.parse(JSON.stringify(x))})},
+aWiF(a){const o=top();const i=a.indexOf('|');o.d[a.slice(0,i)]=a.slice(i+1);render()},
+aWiSave(){const o=top();const d=o.d;d.n=String(d.n||'').replace(/\s+/g,' ').trim().slice(0,40);d.nt=String(d.nt||'').trim().slice(0,60);const i=S.arm.wish.findIndex(x=>x.id===d.id);if(i>=0)S.arm.wish[i]=d;else{d.at=nowISO();S.arm.wish.push(d)}save();pop();toast(i>=0?'Guardado':'A la lista de deseos')},
+aWiDel(){const o=top();S.arm.wish=S.arm.wish.filter(x=>x.id!==o.d.id);save();pop();toast('Quitado de la lista')},
+aWiGot(a){const x=S.arm.wish.find(y=>y.id===a);if(!x)return;if(!H()){ACT.hNew();return}const d=aDraft('r');Object.assign(d,{cat:x.cat,col:x.col,n:x.n||'',pr:x.pr||null});const c=aCat(x.cat);if(c[3]===0){d.temp='no';d.cnt=false}push({k:'anew',d,wid:x.id})},
+aGapAdd(a){const g=aGaps(H()).find(x=>x.k===a);if(!g)return;S.arm.wish.push({id:uid(),n:g.w.n||'',cat:g.w.cat,col:g.w.col,pri:'need',pr:null,nt:'',at:nowISO()});save();render();toast('A la lista de deseos')},
+aGapNo(a){if(!S.arm.gx.includes(a))S.arm.gx.push(a);save();render()},
+aCut(){const o=top();if(!o||o.k!=='anew')return;const d=o.d;const id=d.id;
+ const get=async()=>APH.tmpo[id]||(APH.tmp[id]&&!d.phc?APH.tmp[id]:null)||await aphGet(id+':o')||APH.tmp[id]||await aphGet(id);
+ CUT.px=null;CUT.id=id;push({k:'aphed',id});get().then(async b=>{if(!(b instanceof Blob)){toast('No encuentro la foto');pop();return}let ok=false;try{ok=await cutOpen(id,b)}catch(e){toast('No se pudo abrir la foto');pop();return}
+  render();requestAnimationFrame(cutDraw);if(!ok)toast('No he sabido separar el fondo solo: toca el fondo con la varita')})},
+aCutT(a){CUT.tool=a;render();requestAnimationFrame(cutDraw)},
+aCutUndo(){if(!CUT.hist||!CUT.hist.length)return;CUT.m=CUT.hist.pop();render();cutDraw()},
+aCutAuto(){if(!CUT.px)return;cutHist();const ok=cutAuto(CUT);CUT.show='';render();cutDraw();if(!ok)toast('No he sabido separar el fondo solo: usa la varita o el pincel')},
+aCutOrig(){CUT.show=CUT.show==='orig'?'':'orig';render();cutDraw()},
+async aCutOk(){const o=top();if(!CUT.px||!o||o.k!=='aphed')return;const b=await cutExport();if(!b){toast('Has borrado toda la foto: deshaz un poco');return}
+ const nw=S.ov.find(x=>x.k==='anew'&&x.d.id===CUT.id);if(!nw){pop();return}const d=nw.d;APH.tmpo[d.id]=CUT.orig;const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=b;APH.url[k]=URL.createObjectURL(b);d.ph=Date.now();d.phc=1;delete d._rm;
+ Object.assign(CUT,{px:null,lab:null,m:null,hist:[],orig:null});pop();toast('Fondo quitado')},
+aPhSyncNow(){if(!gIn()){toast('Conecta Google en Perfil › Ajustes');return}if(gTok())aphSync();else gAuth(false)}
+});
+async function aWxFind(h,q){try{const r=await fetch('https://geocoding-api.open-meteo.com/v1/search?count=6&language=es&format=json&name='+encodeURIComponent(q));if(!r.ok)throw 0;const j=await r.json();const R=j.results||[];if(!R.length){toast('No encuentro «'+q+'»');return}
+ const set=x=>{S.arm.loc[h.id]={n:x.name,lat:+(+x.latitude).toFixed(2),lon:+(+x.longitude).toFixed(2)};delete AWX[h.id];delete AWS.fail[h.id];save();render();aWxLoad(h)};
+ if(R.length===1){set(R[0]);return}sheet('¿Cuál es?',R.map(x=>({l:[x.name,x.admin1,x.country].filter(Boolean).join(', '),f:()=>set(x)})))}catch(e){toast('Sin conexión: prueba luego')}}
+/* ==/ARM2== */
 function shDone(x,by,quiet){x.done=!x.done;x.by=x.done?by:null;const p=x.stockId&&S.stock.find(s=>s.id===x.stockId);
  if(p){if(x.done){p.qty+=x.qty||1;(p.ev=p.ev||[]).push({d:nowISO(),t:'c',q:x.qty||1,sh:x.id});toast('+'+(x.qty||1)+' '+p.unit+' de '+p.name+' al stock')}else{p.qty=Math.max(0,p.qty-(x.qty||1));p.ev=(p.ev||[]).filter(e=>e.sh!==x.id)}}
  const fp=x.foodId&&S.food.find(s=>s.id===x.foodId);
@@ -2171,6 +2666,12 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
  if(f.startsWith('t:')){o.d[f.slice(2)]=v;const pv=document.querySelector('.layer:last-child .tprev b');if(pv)pv.textContent=taskTxt(o.d,homeOf(o.d.homeId));return}
  if(f==='p:name'){o.d.name=v;return}
  if(f==='a:n'||f==='ap:n'){o.d.n=v;return}
+ if(f==='a:pr'){o.d.pr=v;return}
+ if(f==='afx:w'||f==='afx:n'){o.d[f.slice(4)]=v;return}
+ if(f==='aw:n'||f==='aw:nt'){o.d[f.slice(3)]=v;return}
+ if(f==='aw:pr'){o.d.pr=aNum(v);return}
+ if(f==='atr:x'){o.xt=v;return}
+ if(f==='cut:tol'||f==='cut:br'){CUT[f.slice(4)]=+v;return}
  if(f==='f:name'){o.d.name=v;const b=document.querySelector('.layer:last-child .tprev b');if(b)b.textContent=v||'Tupper';return}
  if(f.startsWith('ob:')){top().d[f.slice(3)]=v;if(f==='ob:birth'){const o=top(),el=document.querySelector('.layer:last-child .obp p.sm');if(el&&o.d.birth){const b=parseDay(o.d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;el.textContent=y>=0?y+' años':''}}if(f==='ob:name'){const b=document.querySelector('.layer:last-child .obf .btn');if(b)b.disabled=!v.trim()}return}
  if(f==='s:name'){S.settings.name=v.trim();save();clearTimeout(salNT);salNT=setTimeout(()=>salSet('name',S.settings.name),300);return}});let salNT=0;
@@ -2182,6 +2683,9 @@ document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!
  if(f==='tdue'){o.d.due=t.value||'';if(o.d.due)o.d.freq=0;t.blur();render();return}
  if(f==='pc:auto'){o.d.auto=t.checked;return}
  if(f==='ac:cnt'||f==='ac:wet'){o.d[f.slice(3)]=t.checked;render();return}
+ if(f==='afx:d'){o.d.d=t.value||'';t.blur();render();return}
+ if(f==='atr:d'){if(t.value&&t.value>=today()&&o.d)o.d.d=t.value;t.blur();render();return}
+ if(f==='ac2:dph'){S.arm.dph=t.checked;save();if(t.checked)aphSoon(300);render();return}
  if(f==='aph'){const fl=t.files&&t.files[0];t.value='';if(fl)armPhoto(fl,o);return}
  if(f.startsWith('alav:')){const k=f.slice(5),on=aLavKeys();if(!t.checked&&on.length<=1){t.checked=true;toast('Deja al menos un tipo de lavadora');return}
   S.arm.lav=[...ALAV.map(x=>x[0]).filter(x=>x===k?t.checked:on.includes(x)),...S.arm.lav.filter(x=>typeof x==='object')];save();render();return}
@@ -2246,7 +2750,7 @@ async function gSync(){if(gSync.busy||!gTok())return '';gSync.busy=true;G.state=
    else{await gPush();out='pushed'}}
   else if(S.settings.onb){await gPush();out='pushed'}else out='none';
   G.state=out==='conflict'?'':'ok';G.err=''}catch(e){gFail(e);out='err'}
- gSync.busy=false;gSave();gUi();return out}
+ gSync.busy=false;gSave();gUi();if(out!=='err'&&out!=='conflict'&&S.arm&&S.arm.dph)aphSoon(1500);return out}
 let gT=0;gTouchV=gTouch;function gTouch(){if(!gIn())return;clearTimeout(gT);gT=setTimeout(()=>{if(gTok())gSync()},2500)}
 // ¿Merece la pena pedir un token nuevo ahora (al abrir la app)? Solo si hay cambios sin subir o hace rato que no se mira Google.
 const gWantBounce=()=>gIn()&&gCid()&&!G.need&&!gTok()&&Date.now()-(G.bounce||0)>180000&&navigator.onLine!==false&&(gDirty()||Date.now()-(G.at||0)>6*3600e3||(shHomes().length&&!FBS.rt));
@@ -2256,7 +2760,7 @@ function gCard(){const cid=gCid();let st='Sin conectar',body='';
  else if(!gIn()){body=`<p class="sm mute" style="margin:8px 0 0">Inicia sesión y todo (Hogar y Salud) se guarda solo en tu Google Drive. Si cambias de móvil, entras con Google y lo tienes todo.</p><button class="btn w gbtn" style="margin-top:12px" data-act="gLogin">${GLOGO} Continuar con Google</button>`}
  else{const sy=G.state==='sync';st=sy?'Guardando…':G.need?'Hay que reconectar':G.state==='err'?G.err||'Error':gDirty()?(gTok()?'Guardando…':'Cambios sin subir'):G.at?'Guardado '+gSince(G.at):'Conectado';
   body=`<div class="gacc"><span class="gav">${G.pic?`<img src="${esc(G.pic)}" alt="" referrerpolicy="no-referrer">`:esc((G.name||G.email||'?').charAt(0).toUpperCase())}</span><div class="sp"><b>${esc(G.name||'Tu cuenta')}</b><div class="xs mute">${esc(G.email)}</div></div></div>
-  <p class="xs mute" style="margin:10px 2px 0">Se guarda solo cada vez que cambias algo. Las fotos de los entrenos se quedan en el móvil.</p>
+  <p class="xs mute" style="margin:10px 2px 0">Se guarda solo cada vez que cambias algo, también las fotos del armario. Las fotos de los entrenos se quedan en el móvil.</p>
   ${G.need?`<button class="btn w gbtn" style="margin-top:12px" data-act="gLogin">${GLOGO} Reconectar con Google</button>`:`<button class="btn g w s" style="margin-top:12px" data-act="gNow" ${sy?'disabled':''}>${I('refresh')} Sincronizar ahora</button>`}
   <button class="btn g w s" style="margin-top:8px" data-act="gOut">${I('out')} Cerrar sesión</button>`}
  return `<div class="card setc"><div class="sh"><span class="si gsi">${GLOGO}</span><h3 class="sp">Google</h3><span class="xs ${G.need||G.state==='err'?'gwarn':'mute'}">${esc(st)}</span></div>${body}</div>`}
@@ -2532,7 +3036,7 @@ const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getIt
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
-let hidAt=0,swOld='';const APPV="acougo-v24",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
+let hidAt=0,swOld='';const APPV="acougo-v25",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();armAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync();if(swOld)setTimeout(()=>{if(document.visibilityState==='hidden'&&!gSync.busy)swGo(swOld)},1500)}});
 setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:3000}),2500);
 // Actualización sin parpadeos: si la página ya es la versión nueva (primero la red), no se recarga; si es una copia vieja, se recarga ya (sin nada abierto) o al salir de la app
