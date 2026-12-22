@@ -650,6 +650,11 @@ button.awx:active{transform:scale(.97);transition-duration:.12s}
 .fitb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .fitb .btn{min-width:0;white-space:nowrap}
 .fitb .el{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fitb .fw{grid-column:1/-1}
+.fitw.wh .fsil{filter:drop-shadow(0 0 1px rgba(255,255,255,.9))}
+.fitw.wh .fsil .f{fill:rgba(40,46,60,.07);stroke:#3a4150}
+.fitw.wh .fsil .l{stroke:rgba(40,46,60,.75)}
+.fitw.wh .fsil .d{fill:rgba(40,46,60,.8)}
 </style>
 </head>
 <body>
@@ -2706,7 +2711,7 @@ const ASB={};function aSilBox(k){if(ASB[k])return ASB[k];let b={x:-120,y:30,w:24
  const g=document.createElementNS(ns,'g');(ASIL[k]||ASIL.tee).p.forEach(([d,f])=>{if(!f)return;const p=document.createElementNS(ns,'path');p.setAttribute('d',d);g.appendChild(p)});sv.appendChild(g);document.body.appendChild(sv);const r=g.getBBox();sv.remove();if(r.width>0)b={x:r.x,y:r.y,w:r.width,h:r.height}}catch(e){}return ASB[k]=b}
 
 // estado del editor
-const FIT={id:null,img:null,iw:0,ih:0,T:null,bg:'#eee',cut:false,box:null,show:true,src:null,kind:''};
+const FIT={id:null,img:null,imgW:null,iw:0,ih:0,T:null,bg:'#eee',cut:false,box:null,show:true,src:null,kind:'',wOk:false,white:true};
 const fitR=v=>Math.round(v*100)/100;
 function fitAuto(){const {iw,ih}=FIT;const k=aSilK(fitDraft()||{});const sb=aSilBox(k);const b=FIT.box;
  if(!b){const z=Math.min(400/iw,400/ih)*.92;FIT.T={x:200,y:200,s:iw*z,r:0};return}
@@ -2717,15 +2722,28 @@ function fitFindBox(im,iw,ih,cut){const M=cut?320:200,k=Math.min(1,M/Math.max(iw
  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const px=x.getImageData(0,0,w,h).data;
  let r=0,g=0,bb=0,nb=0;for(let i=0;i<w;i++)for(const j of [0,h-1]){const o=(j*w+i)*4;if(px[o+3]>200){r+=px[o];g+=px[o+1];bb+=px[o+2];nb++}}for(let j=0;j<h;j++)for(const i of [0,w-1]){const o=(j*w+i)*4;if(px[o+3]>200){r+=px[o];g+=px[o+1];bb+=px[o+2];nb++}}
  const bg=nb?`rgb(${Math.round(r/nb)},${Math.round(g/nb)},${Math.round(bb/nb)})`:'#eee';
- let m;if(cut){m=new Uint8Array(w*h);for(let i=0;i<w*h;i++)m[i]=px[i*4+3]>110?1:0}else{const C={w,h,px,lab:cutLab(px,w*h),tol:16};if(!cutAuto(C))return {bg,box:null};m=C.m}
+ // ¿fondo blanco o casi? (claro y sin apenas color: sábana, pared, papel)
+ let white=false;if(!cut&&nb){const l=cutLab(new Uint8ClampedArray([r/nb,g/nb,bb/nb,255]),1);white=l[0]>=72&&Math.hypot(l[1],l[2])<=16}
+ let m;if(cut){m=new Uint8Array(w*h);for(let i=0;i<w*h;i++)m[i]=px[i*4+3]>110?1:0}else{const C={w,h,px,lab:cutLab(px,w*h),tol:16};if(!cutAuto(C))return {bg,white,box:null};m=C.m}
  let x0=w,y0=h,x1=-1,y1=-1;for(let y=0;y<h;y++)for(let xx=0;xx<w;xx++)if(m[y*w+xx]){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(y<y0)y0=y;if(y>y1)y1=y}
- if(x1<0)return {bg,box:null};const f=iw/w;return {bg,box:{x:x0*f,y:y0*f,w:(x1-x0+1)*f,h:(y1-y0+1)*f}}}
+ if(x1<0)return {bg,white,box:null};const f=iw/w;return {bg,white,box:{x:x0*f,y:y0*f,w:(x1-x0+1)*f,h:(y1-y0+1)*f}}}
 async function fitOpen(id,blob,T0,cut){let u;try{u=URL.createObjectURL(blob);const im=new Image();im.src=u;await im.decode();
   const M=1400,k=Math.min(1,M/Math.max(im.naturalWidth,im.naturalHeight));const iw=Math.max(8,Math.round(im.naturalWidth*k)),ih=Math.max(8,Math.round(im.naturalHeight*k));
   const c=document.createElement('canvas');c.width=iw;c.height=ih;c.getContext('2d').drawImage(im,0,0,iw,ih);
-  const f=fitFindBox(c,iw,ih,cut);Object.assign(FIT,{id,img:c,iw,ih,cut,bg:f.bg,box:f.box,show:true});
+  const f=fitFindBox(c,iw,ih,cut);const imgW=f.white?fitWhiten(c,iw,ih):null;Object.assign(FIT,{id,img:c,imgW,iw,ih,cut,bg:f.bg,box:f.box,show:true,wOk:!!imgW});
   if(T0&&T0.s>0)FIT.T={...T0};else fitAuto();return true}finally{if(u)URL.revokeObjectURL(u)}}
-function fitPaint(ctx,size,clear){const {img,iw,ih,T}=FIT;const z=size/400;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,size,size);if(!FIT.cut&&!clear){ctx.fillStyle=FIT.bg;ctx.fillRect(0,0,size,size)}
+// fondo blanco: separa la prenda del fondo y pinta el fondo de blanco puro, con el borde suave
+function fitWhiten(src,iw,ih){try{const M=720,k=Math.min(1,M/Math.max(iw,ih)),w=Math.max(8,Math.round(iw*k)),h=Math.max(8,Math.round(ih*k));
+ const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(src,0,0,w,h);const px=x.getImageData(0,0,w,h).data;
+ const C={w,h,px,lab:cutLab(px,w*h),tol:16};const ok=cutAuto(C);
+ const mk=document.createElement('canvas');mk.width=w;mk.height=h;const mx=mk.getContext('2d');const id=mx.createImageData(w,h);
+ // si no encuentra la prenda (p. ej. camisa blanca sobre sábana blanca) no blanquea: se perdería la prenda
+ if(!ok)return null;let fg=0;for(let i=0,n=w*h;i<n;i++){id.data[i*4+3]=C.m[i]?255:0;fg+=C.m[i]}if(fg<w*h*.02)return null;
+ mx.putImageData(id,0,0);
+ const o=document.createElement('canvas');o.width=iw;o.height=ih;const ox=o.getContext('2d');ox.drawImage(src,0,0);ox.globalCompositeOperation='destination-in';ox.filter=`blur(${Math.max(.6,iw/w*.9)}px)`;ox.imageSmoothingQuality='high';ox.drawImage(mk,0,0,iw,ih);ox.filter='none';
+ ox.globalCompositeOperation='destination-over';ox.fillStyle='#fff';ox.fillRect(0,0,iw,ih);ox.globalCompositeOperation='source-over';return o}catch(e){return null}}
+const fitW=()=>FIT.wOk&&FIT.white;
+function fitPaint(ctx,size,clear){const {iw,ih,T}=FIT;const img=fitW()&&FIT.imgW||FIT.img;const z=size/400;ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,size,size);if(!FIT.cut&&!clear){ctx.fillStyle=fitW()?'#fff':FIT.bg;ctx.fillRect(0,0,size,size)}
  ctx.setTransform(z,0,0,z,0,0);ctx.translate(T.x,T.y);ctx.rotate(T.r);const h=T.s*ih/iw;ctx.imageSmoothingQuality='high';ctx.drawImage(img,-T.s/2,-h/2,T.s,h);ctx.setTransform(1,0,0,1,0,0)}
 function fitDraw(){const cv=document.getElementById('afc');if(!cv||!FIT.img)return;const W=Math.round(cv.clientWidth*(window.devicePixelRatio||1))||400;if(cv.width!==W){cv.width=W;cv.height=W}fitPaint(cv.getContext('2d'),W);
  const rg=document.querySelector('input[data-f="fit:s"]');if(rg)rg.value=String(Math.round(Math.log2(FIT.T.s/400)*100))}
@@ -2750,9 +2768,9 @@ document.addEventListener('wheel',e=>{const st=e.target.closest&&e.target.closes
 Object.assign(OV,{
 afit(o){const ok=!!FIT.img&&FIT.id===o.id;const d=fitDraft()||{};const k=aSilK(d);const s=ASIL[k]||ASIL.tee;
  return layerHead('Encuadrar',back,`<button class="btn s" data-act="aFitOk" ${ok?'':'disabled'}>Hecho</button>`)+`<div class="lb"><div class="in">
- <div class="fitw noedge ${FIT.cut?'cut':''}" id="afst" role="img" aria-label="Foto con la silueta de ${esc(s.n.toLowerCase())} encima: arrastra para moverla y pellizca para cambiar el tamaño">${ok?`<canvas id="afc" width="400" height="400"></canvas>${FIT.show?aSilSvg(k,'fsil'):''}`:`<div class="empty">Preparando la foto…</div>`}</div>
+ <div class="fitw noedge ${FIT.cut?'cut wh':''} ${!FIT.cut&&fitW()?'wh':''}" id="afst" role="img" aria-label="Foto con la silueta de ${esc(s.n.toLowerCase())} encima: arrastra para moverla y pellizca para cambiar el tamaño">${ok?`<canvas id="afc" width="400" height="400"></canvas>${FIT.show?aSilSvg(k,'fsil'):''}`:`<div class="empty">Preparando la foto…</div>`}</div>
  <div class="card cuts"><label class="row"><span class="sp xs mute">Tamaño</span><input type="range" class="noedge" data-f="fit:s" min="-250" max="300" value="${FIT.T?Math.round(Math.log2(FIT.T.s/400)*100):0}" aria-label="Tamaño de la foto"></label></div>
- <div class="fitb"><button class="btn g s" data-act="aFitSil" aria-label="Cambiar silueta: ${esc(s.n)}">${I('shirt')} <span class="el">${esc(s.n)}</span></button><button class="btn g s" data-act="aFitAuto">${I('spark')} Colocar sola</button><button class="btn g s" data-act="aFitRot">${I('undo')} Girar</button><button class="btn g s" data-act="aFitShow" aria-pressed="${FIT.show?'false':'true'}">${FIT.show?'Ocultar silueta':'Ver silueta'}</button></div>
+ <div class="fitb">${FIT.wOk&&ok?`<button class="btn g s fw" data-act="aFitW" aria-pressed="${FIT.white?'true':'false'}">${FIT.white?I('check'):I('x')} ${FIT.white?'Fondo blanco':'Fondo original'}</button>`:''}<button class="btn g s" data-act="aFitSil" aria-label="Cambiar silueta: ${esc(s.n)}">${I('shirt')} <span class="el">${esc(s.n)}</span></button><button class="btn g s" data-act="aFitAuto">${I('spark')} Colocar sola</button><button class="btn g s" data-act="aFitRot">${I('undo')} Girar</button><button class="btn g s" data-act="aFitShow" aria-pressed="${FIT.show?'false':'true'}">${FIT.show?'Ocultar silueta':'Ver silueta'}</button></div>
  <p class="xs mute" style="margin:6px 4px 0">Arrastra para moverla y pellizca con dos dedos para hacerla más grande, más pequeña o girarla, hasta que la prenda encaje en la silueta. ${s.b?'Toda la ropa va a la misma escala: así un abrigo sale más largo que una camiseta.':''}</p>
  </div></div>`}
 });
@@ -2763,17 +2781,18 @@ async aFit(){const o=top();if(!o||o.k!=='anew')return;const d=o.d,id=d.id;
  if(!(b instanceof Blob)&&!cut&&!d.fit){b=APH.tmp[id]||await aphGet(id)}
  if(b instanceof Blob)T0=d.fit||null;else{b=APH.tmp[id]||await aphGet(id);kind='final';T0=d.fit?{x:200,y:200,s:400,r:0}:null}
  if(!(b instanceof Blob)){toast('No encuentro la foto');return}
- FIT.img=null;FIT.id=id;FIT.src=b;FIT.kind=kind;if(!S.ov.some(x=>x.k==='afit'))push({k:'afit',id});else render();try{await fitOpen(id,b,T0,cut)}catch(e){toast('No se pudo abrir la foto');if(top().k==='afit')pop();return}
+ FIT.img=null;FIT.imgW=null;FIT.id=id;FIT.src=b;FIT.kind=kind;FIT.white=d.fw!==false;if(!S.ov.some(x=>x.k==='afit'))push({k:'afit',id});else render();try{await fitOpen(id,b,T0,cut)}catch(e){toast('No se pudo abrir la foto');if(top().k==='afit')pop();return}
  render();requestAnimationFrame(fitDraw)},
 aFitSil(){const d=fitDraft();if(!d)return;const j=d.k==='j';const ks=Object.keys(ASIL).filter(k=>j?!ASIL[k].b&&['neck','ear','band','ring','watch','hoop','gem','brooch'].includes(k):!['neck','ear','band','ring','watch','hoop','gem','brooch'].includes(k));const cur=aSilK(d);
  sheet('Silueta',ks.map(k=>({l:(k===cur?'✓ ':'')+ASIL[k].n,f:()=>{const def=ASILC[j?d.jt:d.cat]||(j?'gem':'tee');if(k===def)delete d.sil;else d.sil=k;render();requestAnimationFrame(fitDraw)}})))},
 aFitRot(){const T=FIT.T;if(!T)return;const q=Math.PI/2;FIT.T={...T,r:Math.round((T.r+q)/q)*q%(2*Math.PI)};fitDraw()},
 aFitAuto(){if(!FIT.img)return;fitAuto();fitDraw();if(!FIT.box)toast('No he encontrado bien la prenda: colócala tú')},
 aFitShow(){FIT.show=!FIT.show;render();requestAnimationFrame(fitDraw)},
+aFitW(){FIT.white=!FIT.white;render();requestAnimationFrame(fitDraw)},
 async aFitOk(){const o=top();if(!FIT.img||!o||o.k!=='afit')return;const d=fitDraft();if(!d){pop();return}const b=await fitExport();if(!b){toast('No se pudo guardar');return}
  if(FIT.kind==='orig'&&!APH.tmpo[d.id])APH.tmpo[d.id]=FIT.src;
- const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=b;APH.url[k]=URL.createObjectURL(b);const T=FIT.T;d.fit={x:fitR(T.x),y:fitR(T.y),s:fitR(T.s),r:fitR(T.r)};d.ph=Date.now();delete d._rm;
- FIT.img=null;FIT.src=null;pop();toast('Foto encuadrada')}
+ const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=b;APH.url[k]=URL.createObjectURL(b);const T=FIT.T;d.fit={x:fitR(T.x),y:fitR(T.y),s:fitR(T.s),r:fitR(T.r)};if(FIT.wOk&&!FIT.white)d.fw=false;else delete d.fw;d.ph=Date.now();delete d._rm;
+ FIT.img=null;FIT.imgW=null;FIT.src=null;pop();toast(fitW()?'Foto encuadrada con fondo blanco':'Foto encuadrada')}
 });
 // después del recorte: si ya estaba encuadrada, se vuelve a encuadrar igual; si no, se abre el encuadre
 async function fitAfterCut(d){const b=APH.tmpc[d.id];if(!(b instanceof Blob))return;if(d.fit){try{await fitOpen(d.id,b,d.fit,true);const o=await fitExport();const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=o;APH.url[k]=URL.createObjectURL(o);FIT.img=null;d.ph=Date.now();render()}catch(e){}return}
@@ -3174,7 +3193,7 @@ const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getIt
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
-let hidAt=0,swOld='';const APPV="acougo-v26",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
+let hidAt=0,swOld='';const APPV="acougo-v27",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();armAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync();if(swOld)setTimeout(()=>{if(document.visibilityState==='hidden'&&!gSync.busy)swGo(swOld)},1500)}});
 setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:3000}),2500);
 // Actualización sin parpadeos: si la página ya es la versión nueva (primero la red), no se recarga; si es una copia vieja, se recarga ya (sin nada abierto) o al salir de la app
