@@ -3193,7 +3193,7 @@ const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getIt
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
-let hidAt=0,swOld='';const APPV="acougo-v31",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
+let hidAt=0,swOld='';const APPV="acougo-v32",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();armAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync();if(swOld)setTimeout(()=>{if(document.visibilityState==='hidden'&&!gSync.busy)swGo(swOld)},1500)}});
 setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:3000}),2500);
 // Actualización sin parpadeos: si la página ya es la versión nueva (primero la red), no se recarga; si es una copia vieja, se recarga ya (sin nada abierto) o al salir de la app
