@@ -1509,7 +1509,7 @@ function upload(G){const P=new Float32Array(G.P),I=G.n>65535?new Uint32Array(G.I
  o.I=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.I);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,I,gl.STATIC_DRAW);
  if(o.big&&!gl.getExtension('OES_element_index_uint'))throw new Error('uint');return o}
 function bodyPts(G){const out=[];for(let i=0;i<G.n;i+=17){let bi=0,bw=-1;for(let j=0;j<4;j++)if(G.W[i*4+j]>bw){bw=G.W[i*4+j];bi=G.B[i*4+j]}out.push([G.P[i*3],G.P[i*3+1],G.P[i*3+2],bi])}return out}
-function bodyOf(fe){const k=fe?'f':'m';if(!BODY[k]){const b=body(fe);BODY[k]={SK:b.SK,buf:gl?upload(b.G):null,nv:b.G.n,pts:bodyPts(b.G)}}else if(!BODY[k].buf&&gl){const b=body(fe);BODY[k].buf=upload(b.G)}return BODY[k]}
+function bodyOf(fe){const k=fe?'f':'m';if(!BODY[k]){const b=body(fe);const pts=bodyPts(b.G);b.SK.hp=pts.filter((q,i)=>BN[q[3]]==='head'&&i%3===0).map(q=>[q[0],q[1],q[2]]);BODY[k]={SK:b.SK,buf:gl?upload(b.G):null,nv:b.G.n,pts}}else if(!BODY[k].buf&&gl){const b=body(fe);BODY[k].buf=upload(b.G)}return BODY[k]}
 function skinPts(B,S){const SK=B.SK,J=SK.J,o=[];for(const q of B.pts){const n=BN[q[3]],R=S.R[n]||I3,p=S.Pp[n]||[0,0,0],j=J[n]||[0,0,0];o.push(add(p,mv(R,sub(q,j))))}return o}
 function bind(o){for(const [a,n,buf] of [['aP',3,o.P],['aN',3,o.N],['aS',3,o.S],['aB',4,o.B],['aW',4,o.W],['aM',4,o.M]]){const l=LOC[a];if(l<0)continue;gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,0,0)}
  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,o.I)}
@@ -1527,7 +1527,10 @@ function solve(SK,P){const J=SK.J,k=SK.k,R={},Pp={};
  const ch=(par,n,rot)=>{set(n,mm(R[par],rot),add(Pp[par],mv(R[par],sub(J[n],J[par]))))};
  ch('pelvis','lumbar',mm(RX(sp[0]),mm(RZ(-sb*.5),RY(st*.5))));
  ch('lumbar','chest',mm(RX(sp[1]),mm(RZ(-sb*.5),RY(st*.5))));
- const hd=P.hd||[0,0];ch('chest','neck',mm(RX(hd[0]*.45),RY((hd[1]||0)*.5)));ch('neck','head',mm(RX(hd[0]*.55),RY((hd[1]||0)*.5)));
+ const hd=P.hd||[0,0];const setH=a=>{ch('chest','neck',mm(RX((hd[0]+a)*.45),RY((hd[1]||0)*.5)));ch('neck','head',mm(RX((hd[0]+a)*.55),RY((hd[1]||0)*.5)))};setH(0);
+ // la cabeza (y el moño) nunca atraviesa el suelo: si al tumbarse se fuese a meter, el cuello se flexiona lo justo
+ if(SK.hp&&Pp.head[1]<.35*K_){const fy=a=>{setH(a);let m=1e9;for(const q of SK.hp){const y=add(Pp.head,mv(R.head,sub(q,J.head)))[1];if(y<m)m=y}return m};const F0=.016;
+  if(fy(0)<F0){const sg=fy(4)>fy(-4)?1:-1;let lo=0,hi=sg*60;if(fy(hi)>=F0){for(let i=0;i<12;i++){const m=(lo+hi)/2;if(fy(m)<F0)lo=m;else hi=m}setH(hi)}else setH(0)}else setH(0)}
  R.eq=I3;Pp.eq=[0,0,0];
  const info={};
  const mir=(v,sd)=>[sd*v[0],v[1],v[2]];
@@ -1541,8 +1544,9 @@ function solve(SK,P){const J=SK.J,k=SK.k,R={},Pp={};
   else if(A.ikc){const q=sc(mir(A.ikc,sd));T0=add(Pp.chest,mv(R.chest,sub(q,J.chest)))}
   else if(A.ikp){const q=sc(mir(A.ikp,sd));T0=add(Pp.pelvis,mv(R.pelvis,sub(q,J.pelvis)))}
   else if(A.iks)T0=add(sh,sc(mir(A.iks,sd)));
-  const pol=A.pow?A.pow:A.po?mir(A.po,sd):null;
-  const HF=(A.fl&&T0)?frm(hd0,[0,0,1],nrm(mir(A.fl,sd)),nrm(mir(A.pal||[0,-1,0],sd))):null;
+  const Rl=A.crel?(A.ikp?R.pelvis:R.chest):null,rv=v=>Rl?mv(Rl,v):v;
+  const pol=A.pow?A.pow:A.po?rv(mir(A.po,sd)):null;
+  const HF=(A.fl&&T0)?frm(hd0,[0,0,1],nrm(rv(mir(A.fl,sd))),nrm(rv(mir(A.pal||[0,-1,0],sd)))):null;
   const arm=T=>{let du,df,fu,El;
    if(T){const po=nrm(pol||mv(Rc,[sd*.3,-.4,-1]));const b=(HF||A.wk)?lf:lf+lh;const v=sub(T,sh),d=len(v),u=nrm(v);const Lm=Math.sqrt(la*la+b*b+2*la*b*Math.cos(5*DG)),dd=cl(soft(d,Lm,.025*(la+b)),Math.abs(la-b)+1e-4,Lm);
     const ca=(la*la+dd*dd-b*b)/(2*la*dd),sa=Math.sqrt(Math.max(0,1-ca*ca));const pv=nrm(prp(po,u));
@@ -1554,7 +1558,7 @@ function solve(SK,P){const J=SK.J,k=SK.k,R={},Pp={};
    const fr=nrm(add(prp(mul(du,-1),df),mul(prp(fu,df),.06)));const Rf=frm(e0,[0,0,1],df,fr);
    const hn=A.pr??80,wp=q=>{if(A.pr==null){if(q<-40)q+=360;if(q>220)q-=360;return q}while(q-hn>180)q-=360;while(q-hn<-180)q+=360;return q};
    let pr;if(HF){const a=nrm(prp(mv(Rf,[1,0,0]),df)),bb=nrm(prp(mv(HF,[1,0,0]),df));pr=wp(Math.atan2(dot(df,crs(a,bb)),dot(a,bb))/DG*sd)*sd}
-   else if(A.pal){const z0=nrm(prp(mv(Rf,[0,0,1]),df)),pp=prp(mir(A.pal,sd),df),m=len(pp),pd=nrm(pp);let q=wp(Math.atan2(dot(df,crs(z0,pd)),dot(z0,pd))/DG*sd);
+   else if(A.pal){const z0=nrm(prp(mv(Rf,[0,0,1]),df)),pp=prp(rv(mir(A.pal,sd)),df),m=len(pp),pd=nrm(pp);let q=wp(Math.atan2(dot(df,crs(z0,pd)),dot(z0,pd))/DG*sd);
      if(A.pr!=null){const w=cl((m-.12)/.5,0,1),ws=w*w*(3-2*w);q=hn+(q-hn)*ws}pr=q*sd}else pr=hn*sd;
    const Rt=mm(rax(df,pr),Rf);const W=add(E,mul(df,lf));const Hh=HF||mm(rax(mv(Rt,[1,0,0]),-(A.w||0)),Rt);
    const grip=add(W,mv(Hh,add(mul(hd0,lh),[0,0,.017*k])));return {du,df,Ru,Rf,Hh,E,W,pr,grip}};
@@ -1570,7 +1574,7 @@ function solve(SK,P){const J=SK.J,k=SK.k,R={},Pp={};
   if(Lg.ik||Lg.ikw){const fp=Lg.fp||[0,0];const yaw=(r[1]||0)+(fp[1]||0)*sd;const Rf=mm(RY(yaw),mm(RX(fp[0]||0),RZ(-sd*(fp[2]||0))));
    const ball=Lg.ikw?sc(Lg.ikw):Lg.ik.length===3?sc(mir(Lg.ik,sd)):[sd*Lg.ik[0]*K_,J['toes'+S][1]+(Lg.y||0)*K_,Lg.ik[1]*K_];
    ankle=add(ball,mv(Rf,sub(J['foot'+S],J['toes'+S])));Rfoot=Rf;
-   const po=nrm(Lg.pow||(Lg.po?mir(Lg.po,sd):mv(RY(yaw),[sd*.25,0,1])));const v=sub(ankle,hip),d=len(v),u=nrm(v);const Lm=Math.sqrt(lt*lt+ls*ls+2*lt*ls*Math.cos(3.5*DG)),dd=cl(soft(d,Lm,.015*(lt+ls)),Math.abs(lt-ls)+1e-4,Lm);
+   const po=nrm(Lg.pow||(Lg.po?mir(Lg.po,sd):mv(RY(yaw),[sd*.08,0,1])));const v=sub(ankle,hip),d=len(v),u=nrm(v);const Lm=Math.sqrt(lt*lt+ls*ls+2*lt*ls*Math.cos(3.5*DG)),dd=cl(soft(d,Lm,.015*(lt+ls)),Math.abs(lt-ls)+1e-4,Lm);
    const ca=(lt*lt+dd*dd-ls*ls)/(2*lt*dd),sa=Math.sqrt(Math.max(0,1-ca*ca));const pv=nrm(prp(po,u));
    const K=add(hip,mul(add(mul(u,ca),mul(pv,sa)),lt));dt=nrm(sub(K,hip));ds=nrm(sub(add(hip,mul(u,dd)),K));
    ft=nrm(add(mul(prp(ds,dt),-1),mul(pv,.06)));info['kn'+S]=K;info['an'+S]=ankle;
@@ -1583,7 +1587,7 @@ function solve(SK,P){const J=SK.J,k=SK.k,R={},Pp={};
   if(!Rfoot){const a=Lg.a||0;Rfoot=mm(rax(mv(Rs,[1,0,0]),a),Rs);set('foot'+S,Rfoot,An);
    set('toes'+S,mm(rax(mv(Rfoot,[1,0,0]),-(Lg.tp||0)),Rfoot),add(An,mv(Rfoot,sub(J['toes'+S],J['foot'+S]))))}
   else set('foot'+S,Rfoot,An);
-  {const Rt2=R['toes'+S],bp=Pp['toes'+S],tv=[0,-.016*K_,.05*K_],ax=nrm(mv(R['foot'+S],[1,0,0]));const fy=a=>add(bp,mv(mm(rax(ax,a),Rt2),tv))[1];
+  {const Rt2=R['toes'+S],bp=Pp['toes'+S],tv=[0,-.018*K_,.035*K_],tw=[0,-.014*K_,.062*K_],ax=nrm(mv(R['foot'+S],[1,0,0]));const fy=a=>{const M=mm(rax(ax,a),Rt2);return Math.min(add(bp,mv(M,tv))[1],add(bp,mv(M,tw))[1])};
    if(fy(0)<0){const sg=fy(4)>fy(-4)?1:-1;let lo=0,hi=sg*95;if(fy(hi)>=0){for(let i=0;i<14;i++){const m=(lo+hi)/2;if(fy(m)<0)lo=m;else hi=m}set('toes'+S,mm(rax(ax,hi),Rt2),bp)}}}// los dedos se doblan al apoyar en el suelo
   info['ft'+S]=An;info['an'+S]=An;info['hp'+S]=hip;info['kn'+S]=K;info['ball'+S]=add(An,mv(R['foot'+S],sub(J['toes'+S],J['foot'+S])));info['fz'+S]=mv(R['foot'+S],[0,0,1]);info['fy'+S]=mv(R['foot'+S],[0,1,0])}
  return {R,Pp,info}}
@@ -1650,6 +1654,8 @@ const ez=x=>{x=cl(x,0,1);return x*x*x*(10+x*(6*x-15))};
 let SK0=null;
 // la pronación de cada pose clave se fija una vez y sirve de guía continua entre poses (sin giros bruscos de mano)
 function prep(sp){if(sp._pp)return;sp._pp=1;SK0=SK0||skel(0);
+ for(const key of sp.k||[])if(key._pn){const a=key._pn,S=solve(SK0,key);if(len(sub(add(S.Pp[a.b],mv(S.R[a.b],sub(a.q,SK0.J[a.b]))),a.C))>.003)key._pn=null}
+ if(sp.k)sp._pin=sp.k.length>1&&sp.k.every(k=>k._pn&&k._pn.b===sp.k[0]._pn.b);
  for(const S of ['L','R']){let pv=null;for(const key of sp.k){const A=key['a'+S];if(!A||!(A.pal||A.fl)){pv=null;continue}if(A._h){pv=A.pr;continue}
   let q=solve(SK0,key).info['tw'+S][2]/DG*(S==='L'?1:-1);if(pv!=null){while(q-pv>180)q-=360;while(q-pv<-180)q+=360}
   key['a'+S]=Object.assign({},A,{pr:q,_h:1});pv=q}}}
@@ -1661,10 +1667,12 @@ function poseAt(sp,t){prep(sp);const K=sp.k;t=((t%1)+1)%1;
   const U=t=>{t=((t%1)+1)%1;return t<a?0:t<b?ez((t-a)/up):t<d?1:t<1-h[0]/2?1-ez((t-d)/(1-h[0]/2-d)):0};
   const u=U(t),P=plerp(K[0],K[1],u),ul=U(t-LAG);
   if(ul!==u&&!sp.nolag&&K.every(k=>Math.abs((k.r||[0])[0])<50)){const Q=plerp(K[0],K[1],ul);if(Q.hd)P.hd=Q.hd;for(const S of ['aL','aR'])if(K[0][S]&&K[1][S]&&!hasIK(K[0][S])&&!hasIK(K[1][S]))P[S]=Q[S]}
-  return P}
+  return pinFix(sp,P)}
  const ts=sp.ts||K.map((_,i)=>i/K.length),P=mkey(K,ts,t,x=>x);
  if(K.some(k=>k.hd)&&!sp.nolag&&K.every(k=>Math.abs((k.r||[0])[0])<50)){const Q=mkey(K,ts,((t-LAG)%1+1)%1,k=>k.hd?{hd:k.hd}:{});if(Q.hd)P.hd=Q.hd}
- return P}
+ return pinFix(sp,P)}
+// punto de apoyo fijo (rodillas, pies, manos en el suelo): al interpolar entre poses la pelvis describe un arco y el apoyo se despegaba o se hundía; se recoloca en cada fotograma
+function pinFix(sp,P){const a=P._pn;if(!a||!sp._pin)return P;SK0=SK0||skel(0);const S=solve(SK0,P),b=a.b;const w=add(S.Pp[b],mv(S.R[b],sub(a.q,SK0.J[b])));P.p=add(P.p,sub(a.C,w));return P}
 
 // ---------- render ----------
 const UB=new Float32Array(72*4);
@@ -1772,7 +1780,7 @@ def('encogimientos_barra',{k:[O(ST,both({d:[13,8],e:2,pr:175,g:1})),O(ST,both({d
 def('remo_al_menton',{k:[O(ST,both({ik:[.12,.8,.14],po:[1,0,-.2],fl:[0,-1,.05],pal:[0,0,-1],g:1})),O(ST,both({ik:[.11,1.38,.15],po:[1,.8,-.3],fl:[-.3,-.92,-.25],pal:[0,.25,-1],g:1}))],eq:BAR(),az:40});
 def('press_militar',{k:[O(ST,both({ik:[.25,1.49,.13],po:[.15,-1,.35],fl:[-.15,.98,-.22],pal:[0,.2,1],g:1}),{hd:[-6,0]}),O(ST,both({ik:[.25,2.03,.0],po:[.4,-.8,.2],fl:[-.12,1,0],pal:[0,0,1],g:1}))],eq:BAR(),az:55,el:6});
 // =================== BANCO PLANO / INCLINADO ===================
-const legsLie={lL:{ik:[.3,.6],fp:[0,10],po:[.4,1,.3]},lR:{ik:[.3,.6],fp:[0,10],po:[.4,1,.3]}};
+const legsLie={lL:{ik:[.3,.6],fp:[0,25],po:[.4,1,.3]},lR:{ik:[.3,.6],fp:[0,25],po:[.4,1,.3]}};
 const LIE=O({p:[0,.587,0],r:[-90,0,0],sp:[-3.5,-3.5],hd:[12,0]},legsLie);
 const shLIE=W(LIE,'clavL',SKM.J.uarmL),chLIE=W(LIE,'chest',[0,1.27,.14]);
 const pressK=(B,sh,ch,o)=>{o=o||{};const x=o.x??.4,xb=o.xb??x;return [O(B,both({ik:[x,sh[1]+(o.ext??.6),sh[2]+(o.dz??.04)],po:o.po||[1,-.9,.45],pal:[0,0,1],g:1})),O(B,both({ik:[xb,ch[1]+(o.dy??.035),ch[2]+(o.cz??.0)],po:o.po||[1,-.9,.45],pal:[0,0,1],g:1}))]};
@@ -1847,7 +1855,7 @@ const S0=O({p:[0,.565,0]},{lL:FT(.2,.6),lR:FT(.2,.6)});
 def('pullover_polea',{k:[O(HGk([0,.9,-.06],[18,0,0]),{hd:[-12,0]},both({d:[128,4],e:8,pr:170,g:1})),O(HGk([0,.9,-.06],[22,0,0]),{hd:[-12,0]},both({d:[18,4],e:6,pr:170,g:1}))],c:.42,az:60,el:6,
  eq:(E,I,k)=>{const c=mid(I.hdL,I.hdR);bar(E,c,nrm(sub(I.hdL,I.hdR)),{L:.55,sl:.02,np:0});cab(E,c,K([0,2.05,.85],k));pulley(E,K([0,2.05,.85],k),k);tower(E,k,0,.92,2.2)}});
 // =================== SENTADILLAS ===================
-const bkA=both({ikc:[.42,1.455,-.125],po:[.5,-1,-.6],fl:[.1,1,0],pal:[0,.3,1],g:1});
+const bkA=both({ikc:[.42,1.455,-.125],po:[.5,-1,-.6],fl:[.1,1,0],pal:[0,.3,1],g:1,crel:1});
 def('sentadilla',{k:[SQ([0,.92,-.04],[8,0,0],O({sp:[-3,0],hd:[-6,0]},bkA)),SQ([0,.48,-.2],[46,0,0],O({sp:[-4,0],hd:[-30,0]},bkA))],c:.45,h:[.05,.1],eq:BAR(),az:50,el:8});
 {const fr=both({d:[74,11],r:-90,e:157,pr:170,w:-70,g:.55});
  def('sentadilla_frontal',{k:[SQ([0,.92,-.02],[2,0,0],O({hd:[-4,0]},fr)),SQ([0,.46,-.12],[26,0,0],O({sp:[-3,-2],hd:[-16,0]},fr))],c:.45,h:[.05,.1],eq:BAR(),az:55,el:8});}
@@ -1868,7 +1876,7 @@ def('sentadilla_sissy',{k:[O({p:[0,.92,0],r:[0,0,0],lL:FT(.12,.2,{fp:[0,8],po:[0
 {const L={lL:FT(.12,.1,{fp:[0,8],po:[.3,0,1]}),lR:FT(.12,.1,{fp:[0,8],po:[.3,0,1]})};const G=(y,z)=>both({ik:[.25,y,z],po:[1,0,-.2],pal:[0,0,-1],g:1});
  const Bk=O({p:[0,.58,-.3],r:[62,0,0],sp:[1,0],hd:[-22,0]},L,G(.225,.1)),Mk=O({p:[0,.78,-.26],r:[52,0,0],sp:[0,0],hd:[-16,0]},L,G(.52,.13)),Tk=O({p:[0,.92,-.02],r:[-3,0,0],sp:[-1,-2],hd:[-3,0],cL:[2,-6],cR:[2,-6]},L,G(.795,.095));
  def('peso_muerto',{k:[Bk,Mk,Tk,Tk,Mk,Bk],ts:[0,.17,.36,.5,.7,.86],eq:BAR(),az:62,el:6});}
-{const L={lL:FT(.33,.12,{fp:[0,38],po:[1,0,.6]}),lR:FT(.33,.12,{fp:[0,38],po:[1,0,.6]})};const G=(y,z)=>both({ik:[.15,y,z],po:[.4,0,-.2],pal:[0,0,-1],g:1});
+{const L={lL:FT(.33,.12,{fp:[0,38],po:[.68,0,.73]}),lR:FT(.33,.12,{fp:[0,38],po:[.68,0,.73]})};const G=(y,z)=>both({ik:[.15,y,z],po:[.4,0,-.2],pal:[0,0,-1],g:1});
  const Bk=O({p:[0,.51,-.17],r:[46,0,0],sp:[0,0],hd:[-20,0]},L,G(.225,.09)),Tk=O({p:[0,.88,-.02],r:[-3,0,0],sp:[-1,-2],hd:[-3,0]},L,G(.745,.088));
  def('peso_muerto_sumo',{k:[Bk,Tk],c:.42,h:[.12,.1],eq:BAR(),az:40,el:6});}
 {const L=o=>O({lL:FT(.11,.12,{fp:[0,6],po:[.2,0,1]}),lR:FT(.11,.12,{fp:[0,6],po:[.2,0,1]})},o);
@@ -1883,7 +1891,7 @@ def('sentadilla_sissy',{k:[O({p:[0,.92,0],r:[0,0,0],lL:FT(.12,.2,{fp:[0,8],po:[0
  const lo=(s)=>{const F=s>0?'lL':'lR',Bk=s>0?'lR':'lL';return O(St,{p:[0,.5,.44],r:[8,0,0],hd:[-8,0],[F]:lg(.12,0,.92,[0,7,0]),[Bk]:lg(.1,0,.15,[62,7,0])})};
  def('zancadas_manc',{k:[St,sw(1),lo(1),lo(1),sw(1),St,sw(-1),lo(-1),lo(-1),sw(-1)],ts:[0,.08,.17,.23,.36,.46,.54,.63,.69,.82],eq:DB(),az:72,el:8,d:4.4});}
 // fija un punto del cuerpo (reposo q en hueso b) a la posición del mundo C moviendo la pelvis
-const pin=(P,b,q,C)=>O(P,{p:add(P.p,sub(C,W(P,b,q)))});
+const pin=(P,b,q,C)=>O(P,{p:add(P.p,sub(C,W(P,b,q))),_pn:{b,q,C}});
 const bx=(E,k,zc,y,w,L)=>{y=(y??.43)*k;w=(w??.3)*k;L=(L??1.2)*k;zc*=k;ePad(E,[0,y-.035*k,zc],L,.07*k,w,I3,3);eBox(E,[0,y-.09*k,zc],L*.9,.04*k,.06*k,I3,4);
  for(const s of [-1,1]){eBox(E,[s*L*.4,(y-.11*k)/2,zc],.05*k,y-.11*k,.05*k,I3,4);eBox(E,[s*L*.4,.02*k,zc],.06*k,.04*k,w*.95,I3,4)}};
 // =================== PRENSA / HACK ===================
@@ -1918,7 +1926,7 @@ const bx=(E,k,zc,y,w,L)=>{y=(y??.43)*k;w=(w??.3)*k;L=(L??1.2)*k;zc*=k;ePad(E,[0,
  def('curl_nordico',{k:[P(0,HN(.2,.77,.22,...RD)),P(18,HN(.2,.668,.424,...RD)),P(38,HN(.2,.487,.601,...RD)),P(56,HN(.25,.08,.95,[.05,.3,.95],[0,-.95,.3])),P(64,HN(.25,0,.95,[.05,0,1],[0,-1,0])),P(30,HN(.2,.567,.538,...RD))],ts:[0,.16,.33,.5,.58,.78],az:-72,el:8,eq:(E,I,k)=>{ePad(E,K([0,.03,-.12],k),.44*k,.06*k,.5*k,I3,3);
   const a=mid(I.anL,I.anR);eCyl(E,add(a,[-.2*k,.08*k,0]),add(a,[.2*k,.08*k,0]),.04*k,3,14);eBox(E,[0,.06*k,a[2]],.06*k,.12*k,.06*k,I3,4)}});}
 // =================== HIP THRUST / PUENTE ===================
-{const C=[0,.43,-.36],q=[0,1.31,-.165];const T=(r,o)=>pin(O({p:[0,.57,.05],r:[r,0,0],sp:[0,0],hd:[r<-80?28:8,0],lL:FT(.17,.6,{fp:[0,10],po:[.4,1,.6]}),lR:FT(.17,.6,{fp:[0,10],po:[.4,1,.6]})},o),'chest',q,C);
+{const C=[0,.43,-.36],q=[0,1.31,-.165];const T=(r,o)=>pin(O({p:[0,.57,.05],r:[r,0,0],sp:[0,0],hd:[r<-80?28:8,0],lL:FT(.17,.6,{fp:[0,14],po:[.2,1,.6]}),lR:FT(.17,.6,{fp:[0,14],po:[.2,1,.6]})},o),'chest',q,C);
  const hb=both({ikp:[.38,.9,.15],po:[1,0,-.5],pal:[0,-1,0],g:1});
  def('hip_thrust',{k:[T(-56,hb),T(-90,hb)],c:.42,h:[.06,.14],az:-70,el:10,eq:(E,I,k)=>{bx(E,k,-.5,.43);bar(E,mid(I.hdL,I.hdR),nrm(sub(I.hdL,I.hdR)))}});
  def('hip_thrust_manc',{k:[T(-56,both({ikp:[.14,.93,.16],po:[1,0,-.3],pal:[0,-1,0],g:1})),T(-90,both({ikp:[.14,.93,.16],po:[1,0,-.3],pal:[0,-1,0],g:1}))],c:.42,h:[.06,.14],az:-70,el:10,
@@ -1927,7 +1935,7 @@ const bx=(E,k,zc,y,w,L)=>{y=(y??.43)*k;w=(w??.3)*k;L=(L??1.2)*k;zc*=k;ePad(E,[0,
   eq:(E,I,k,t,S)=>{ePad(E,K([0,.43,-.52],k),.5*k,.07*k,.3*k,RX(-20),3);eBox(E,K([0,.2,-.55],k),.4*k,.4*k,.3*k,I3,4);const hp=att(S,'pelvis',[0,.92,.18]);ePad(E,hp,.42*k,.05*k,.14*k,S.R.pelvis,3);
    for(const s of [-1,1]){const a=add(hp,[s*.28*k,0,0]);eBox(E,mid(a,K([s*.28,.2,-.4],k)),.05*k,len(sub(a,K([s*.28,.2,-.4],k))),.05*k,rax([1,0,0],-Math.atan2(a[2]+.4*k,a[1]-.2*k)*180/Math.PI),4)}
    eBox(E,K([0,.02,.1],k),.8*k,.04*k,1.3*k,I3,4)}});}
-{const C=[0,0,-.42],q=[0,1.32,-.17];const T=(r,o,dy,dz)=>pin(O({p:[0,.16,0],r:[r,0,0],sp:[-1,-1],hd:[r<-100?30:14,0],lL:FT(.15,.42,{fp:[0,8],po:[.3,1,.6]}),lR:FT(.15,.42,{fp:[0,8],po:[.3,1,.6]})},o),'chest',q,[C[0],C[1]+(dy||0),C[2]+(dz||0)]);
+{const C=[0,0,-.42],q=[0,1.32,-.17];const T=(r,o,dy,dz)=>pin(O({p:[0,.16,0],r:[r,0,0],sp:[-1,-1],hd:[r<-100?30:-6,0],lL:FT(.15,.42,{fp:[0,14],po:[.2,1,.6]}),lR:FT(.15,.42,{fp:[0,14],po:[.2,1,.6]})},o),'chest',q,[C[0],C[1]+(dy||0),C[2]+(dz||0)]);
  const ar=both({ik:[.27,.02,.08],fl:[0,0,1],pal:[0,-1,0],po:[.4,-1,0],g:0});
  def('puente_gluteo',{k:[T(-90,ar),T(-117,O(ar,{hd:[44,0]}),.045,.05)],c:.42,h:[.06,.16],az:-70,el:14,eq:(E,I,k)=>ePad(E,K([0,.008,-.05],k),.7*k,.016*k,1.9*k,I3,3)});}
 // =================== POLEA GLÚTEO / KB SWING ===================
@@ -1965,7 +1973,7 @@ const bx=(E,k,zc,y,w,L)=>{y=(y??.43)*k;w=(w??.3)*k;L=(L??1.2)*k;zc*=k;ePad(E,[0,
  const ar=s=>({aL:{d:[s?22:4,s?-10:90],e:s?60:6,pr:85,g:1},aR:{d:[s?4:16,s?90:10],e:s?6:40,pr:85,g:1}});
  def('step_up',{k:[O(K0,ar(0)),O(K1,ar(1))],c:.48,h:[.06,.1],az:-72,el:8,eq:(E,I,k)=>caja(E,k,[0,.2,.5],.62,.4,.42,4)});}
 {const T={p:[0,1.0,0],r:[45,0,0],sp:[-2,-2],hd:[-6,0],lL:{d:[0,3],k:0,a:0},lR:{d:[0,3],k:0,a:0}};const S0=X.solve(SKM,T).info;
- const L=(o)=>O(o,{lL:{ik:S0.ballL,fp:[45,3],po:[0,1,1]},lR:{ik:[-S0.ballR[0],S0.ballR[1],S0.ballR[2]],fp:[45,3],po:[0,1,1]}});
+ const L=(o)=>O(o,{lL:{ik:[S0.ballL[0]+.045,S0.ballL[1],S0.ballL[2]],fp:[45,3],po:[0,-1,1]},lR:{ik:[-S0.ballR[0]+.045,S0.ballR[1],S0.ballR[2]],fp:[45,3],po:[0,-1,1]}});
  const arm=both({d:[34,-30],e:128,pr:90});
  def('hiperextension',{k:[L(O(T,arm)),L(O(T,{r:[122,0,0],sp:[6,8],hd:[6,0]},arm))],c:.55,h:[.08,.08],az:-72,el:8,eq:(E,I,k)=>{const lg=[0,-.7071,-.7071],fr=[0,-.7071,.7071];
   const hp=K([0,1.0,0],k);const pc=add(add(hp,mul(lg,.17*k)),mul(fr,.13*k));ePad(E,pc,.46*k,.07*k,.3*k,RX(-45),3);
@@ -1974,14 +1982,14 @@ const bx=(E,k,zc,y,w,L)=>{y=(y??.43)*k;w=(w??.3)*k;L=(L??1.2)*k;zc*=k;ePad(E,[0,
   const base=[0,.03*k,0];eBox(E,mid(add(pc,mul(fr,.05*k)),[0,.03*k,pc[2]]),.07*k,pc[1],.07*k,I3,4);eBox(E,mid(rb,[0,.03*k,rb[2]]),.07*k,rb[1],.07*k,I3,4);eBox(E,[0,.02*k,(pc[2]+rb[2])/2],.5*k,.04*k,Math.abs(pc[2]-rb[2])+.3*k,I3,4)}});}
 // =================== MARCHA / CARRERA (en el sitio, como en cinta) ===================
 const gait=(o)=>{const N=o.n||16,K=[],ts=[];const st=o.st??.6,sl=o.sl??.3,lift=o.lift??.09;
- const vs=-2*sl/st;// el pie apoyado se desplaza hacia atrás a velocidad constante; en el aire vuelve con una curva que enlaza esa velocidad (sin tirones al pisar)
+ const vs=-2*sl/st,hl=f=>f<0?.17*Math.sin(-f*Math.PI/180):0;// el pie apoyado se desplaza hacia atrás a velocidad constante; en el aire vuelve con una curva que enlaza esa velocidad (sin tirones al pisar)
  const foot=(ph)=>{ph=((ph%1)+1)%1;if(ph<st){const u=ph/st;return {z:sl+vs*ph,y:0,fp:-12*Math.max(0,1-u/.25)+(u>.7?(u-.7)/.3*o.toe:0)}}
   const u=(ph-st)/(1-st),m=vs*(1-st)*(o.ret??.5),u2=u*u,u3=u2*u;
   return {z:(2*u3-3*u2+1)*(-sl)+(u3-2*u2+u)*m+(-2*u3+3*u2)*sl+(u3-u2)*m,y:lift*Math.sin(Math.PI*u)*(1+.3*(1-u)),fp:o.toe*(1-u)-12*u}};
  for(let i=0;i<N;i++){const t=i/N;const fl=foot(t),fr=foot(t+.5);
   const bob=o.bob*Math.cos(4*Math.PI*(t-(o.bph??.15)));const sw=Math.sin(2*Math.PI*(t+.03));
   const P={p:[0,o.y+bob,o.z||0],r:[o.lean||0,sw*(o.yaw||4),0],st:-sw*(o.tw||5),hd:[o.hd||-4,-sw*(o.yaw||4)*.6],
-   lL:{ik:[.1,fl.z],y:fl.y,fp:[fl.fp,6],po:[.15,0,1]},lR:{ik:[.1,fr.z],y:fr.y,fp:[fr.fp,6],po:[.15,0,1]}};
+   lL:{ik:[.1,fl.z],y:fl.y+hl(fl.fp),fp:[fl.fp,6],po:[.15,0,1]},lR:{ik:[.1,fr.z],y:fr.y+hl(fr.fp),fp:[fr.fp,6],po:[.15,0,1]}};
   if(o.arms)Object.assign(P,o.arms(sw));K.push(P);ts.push(t)}return {k:K,ts}};
 {const g=gait({y:.905,bob:.012,sl:.26,lift:.075,toe:24,st:.62,tw:3,yaw:2,arms:sw=>({aL:{d:[4+sw*3,90],e:5,pr:85,g:1},aR:{d:[4-sw*3,90],e:5,pr:85,g:1}})});
  def('paseo_granjero',O(g,{az:-60,el:8,eq:DB(null,{r:.07,hl:.065,t:.08})}));}
@@ -2053,7 +2061,7 @@ def('curl_inclinado',{k:[O(INC,both({d:[52,176],e:4,pr:8,g:1})),O(INC,both({d:[4
   for(const S of ['L','R']){const sd=S==='L'?1:-1;const e2=add(I['hd'+S],mul(ax,sd*.07*k)),pv=add(I['el'+S],[sd*.13*k,0,0]),h=add(I['hd'+S],[sd*.13*k,0,0]);eCyl(E,e2,h,.015*k,4,8);eCyl(E,h,pv,.02*k,4,8);eCyl(E,pv,add(pv,[sd*.05*k,0,0]),.045*k,4,12)}}});}
 def('curl_polea',{k:curlK(8,1,-16,-24),c:.42,az:40,eq:(E,I,k)=>{const ax=nrm(sub(I.hdL,I.hdR)),c=mid(I.hdL,I.hdR);eCyl(E,add(I.hdR,mul(ax,-.07*k)),add(I.hdL,mul(ax,.07*k)),.014*k,5,10);
  const p=K([0,.12,.55],k);cab(E,c,p);pulley(E,p,k);tower(E,k,0,.62,1.9)}});
-{const P=O({p:[0,.565,0],r:[34,0,0],sp:[8,10],hd:[-15,0]},{lL:FT(.3,.42,{fp:[0,22]}),lR:FT(.3,.42,{fp:[0,22]})});
+{const P=O({p:[0,.565,0],r:[34,0,0],sp:[8,10],hd:[-15,0]},{lL:FT(.3,.42,{fp:[0,32],po:[.6,0,.83]}),lR:FT(.3,.42,{fp:[0,32],po:[.6,0,.83]})});
  const R={ik:[.32,.565,.34],fl:[.3,-.3,1],pal:[0,-1,0],po:[1,0,-.4],g:.3};
  def('curl_concentrado',{k:[O(P,{aL:{ik:[.17,.273,.305],po:[.2,.16,-.97],pal:[-1,0,.1],g:1},aR:R}),O(P,{aL:{ik:[.126,.756,.55],po:[.2,.16,-.97],pal:[-.4,.3,-.85],g:1},aR:R})],c:.42,az:-30,el:14,
   eq:(E,I,k)=>{DB(['L'])(E,I);bench(E,k,{y:.43,z0:-.9,z1:.18})}});}
@@ -2068,7 +2076,7 @@ def('ext_triceps_overhead',{k:[O(ST,both({ik:[.035,2.0,.03],po:[.4,0,1],pal:[-1,
 {const P={p:[0,.9,0],r:[75,0,0],sp:[5,5],hd:[-25,0],lL:FT(.2,.12),lR:{d:[75,0],k:90,a:30},aR:{ik:[.2,.42,.5],fl:[0,0,1],pal:[0,-1,0],po:[1,0,-.3],g:.2}};
  def('patada_triceps',{k:[O(P,{aL:{d:[5,180],e:92,pr:85,g:1}}),O(P,{aL:{d:[8,180],e:3,pr:85,g:1}})],c:.42,az:-75,el:14,eq:(E,I,k)=>{DB(['L'])(E,I);bench(E,k,{x:-.14,y:.42,z0:-.55,z1:.68})}});}
 {const H=y=>({ik:[.2,.45,-.17],po:[.15,.3,-1],fl:[0,0,1],pal:[0,-1,0],g:.15});
- const P=(py,pz,r)=>O({p:[0,py,pz],r:[r,0,0],sp:[0,0],hd:[-4,0],lL:FT(.14,.62,{fp:[0,6]}),lR:FT(.14,.62,{fp:[0,6]})},both(H()));
+ const P=(py,pz,r)=>O({p:[0,py,pz],r:[r,0,0],sp:[0,0],hd:[-4,0],lL:FT(.14,.62,{fp:[0,6],po:[.1,.5,1]}),lR:FT(.14,.62,{fp:[0,6],po:[.1,.5,1]})},both(H()));
  def('fondos_banco',{k:[P(.525,.06,-4),P(.3,.11,6)],c:.5,az:-62,el:10,eq:(E,I,k)=>bx(E,k,-.3,.45,.3,1.1)});}
 {const P=O({p:[0,.565,0],r:[22,0,0],sp:[6,8],hd:[-12,0]},{lL:FT(.17,.42),lR:FT(.17,.42)});const A=w=>both({ik:[.13,.585,.43],wk:1,po:[.3,-1,-.6],pal:[0,1,0],w,g:1});
  def('curl_muneca',{k:[O(P,A(-48)),O(P,A(52))],c:.45,az:-60,el:16,eq:(E,I,k)=>{bar(E,mid(I.hdL,I.hdR),nrm(sub(I.hdL,I.hdR)),{L:.5,sl:.16,pr:.1,np:1});bench(E,k,{y:.43,z0:-.95,z1:.12})}});}
@@ -2078,7 +2086,7 @@ const MAT=(E,k,zc,L)=>ePad(E,K([0,.008,zc??0],k),.62*k,.016*k,(L??1.9)*k,I3,3);
  const FA=both({ik:[.17,0,.9],fl:[-.12,0,1],pal:[0,-1,0],po:[0,-1,.1],g:.25});
  def('plancha',{k:[pin(base(82.7,FA),'toesL',SKM.J.toesL,[.104,.02,-.75]),pin(base(81.9,O(FA,{sp:[-1,0],hd:[-13,0]})),'toesL',SKM.J.toesL,[.104,.02,-.75])],loop:1,ts:[0,.5],az:-70,el:10,eq:(E,I,k)=>MAT(E,k,.05,2.1)});}
 {const P=(rl,o)=>pin(O({p:[0,.5,0],r:[0,-90,rl],sp:[0,0],hd:[0,0],lL:{d:[0,0],k:0,a:5},lR:{d:[2,-90],k:0,a:5},
-   aL:{ikw:[-.3,0,.585],fl:[-1,0,.1],pal:[0,-1,0],po:[0,-1,.15],g:.25},aR:{d:[88,92],e:4,pr:85,g:0}},o),'footL',SKM.J.footL,[0,.06,-.75]);
+   aL:{ikw:[-.3,0,.585],fl:[-1,0,.1],pal:[0,-1,0],po:[0,-1,.15],g:.25},aR:{d:[88,92],e:4,pr:85,g:0}},o),'footL',SKM.J.footL,[0,.082,-.75]);
  def('plancha_lateral',{k:[P(-71.8),P(-72.8,{hd:[0,-4]})],loop:1,ts:[0,.5],az:-115,el:12,eq:(E,I,k)=>ePad(E,K([-.05,.008,-.05],k),.9*k,.016*k,2.0*k,I3,3)});}
 {const CR=(r,sp,hd)=>pin(O({p:[0,.5,0],r:[r,0,0],sp,hd:[hd,0],lL:{ik:[.12,.02,.42],fp:[0,6],po:[.1,1,0]},lR:{ik:[.12,.02,.42],fp:[0,6],po:[.1,1,0]}},both({ikc:[.1,1.6,.02],po:[1,.2,-.2],pal:[-1,0,0],g:.5})),'pelvis',[0,.93,-.12],[0,.059,0]);
  def('crunch',{k:[CR(-88,[-5,-4],10),CR(-88,[9,22],26)],c:.42,h:[.06,.1],az:-72,el:14,eq:(E,I,k)=>MAT(E,k,-.2)});}
@@ -2104,13 +2112,13 @@ const MAT=(E,k,zc,L)=>ePad(E,K([0,.008,zc??0],k),.62*k,.016*k,(L??1.9)*k,I3,3);
 // =================== CARDIO / CUERPO COMPLETO ===================
 {const pl=pin({p:[0,.5,0],r:[74,0,0],sp:[0,0],hd:[-18,0],lL:{d:[0,4],k:0,a:-8},lR:{d:[0,4],k:0,a:-8}},'toesL',SKM.J.toesL,[.104,.02,-.86]);
  const HF=(x,y,z,fl,pal,po)=>both({ik:[x,y,z],fl,pal,po,g:.15});
- const L=(x,z,y,f0,po)=>({ik:[x,z],y,fp:[f0,4],po});const LL=(x,z,y,f0,po)=>({lL:L(x,z,y,f0,po),lR:L(x,z,y,f0,po)});
+ const L=(x,z,y,f0,po)=>({ik:[x,z],y,fp:[f0,16],po});const LL=(x,z,y,f0,po)=>({lL:L(x,z,y,f0,po),lR:L(x,z,y,f0,po)});
  const avg=(a,b)=>Array.isArray(a)?a.map((v,i)=>avg(v,b[i])):typeof a==='object'?Object.fromEntries(Object.keys(a).map(q=>[q,avg(a[q],b[q])])):typeof a==='number'?(a+b)/2:a;
  const fl0=HF(.19,0,.44,[.05,0,1],[0,-1,0],[.3,.3,-1]);
  const Sd=O({p:[0,.93,0],r:[0,0,0],sp:[0,0],hd:[0,0]},LL(.1,.08,0,7,[.3,0,1]),HF(.2,.87,.05,[0,-1,.15],[-1,0,0],[1,0,-.4]));
- const Sq=O({p:[0,.46,-.08],r:[55,0,0],sp:[12,18],hd:[-20,0]},LL(.16,.1,0,14,[.62,0,1]),fl0);
+ const Sq=O({p:[0,.46,-.08],r:[55,0,0],sp:[12,18],hd:[-20,0]},LL(.16,.1,0,14,[.55,0,1]),fl0);
  const Pl=O({p:pl.p,r:[74,0,0],sp:[0,0],hd:[-18,0]},LL(.104,-.86,0,62,[0,-1,0]),fl0);
- const Md=O(avg(Sq,Pl),LL(.12,-.42,.09,45,[.2,-.6,.6]));
+ const Md=O(avg(Sq,Pl),LL(.12,-.42,.14,66,[.2,-.4,.8]));
  const Jp=O({p:[0,1.07,0],r:[0,0,0],sp:[0,0],hd:[-6,0]},LL(.12,.08,.13,32,[.3,0,1]),HF(.22,2.12,.06,[0,1,0],[-1,0,0],[1,0,-.2]));
  const Dn=O(avg(Jp,Sd),HF(.22,1.42,.4,[0,.05,1],[-1,0,0],[.45,-.85,-.25]));
  const Up=O(avg(Sq,Jp),HF(.2,1.44,.74,[0,.5,.86],[-1,0,0],[.5,-.8,-.3]));
@@ -2118,8 +2126,8 @@ const MAT=(E,k,zc,L)=>ePad(E,K([0,.008,zc??0],k),.62*k,.016*k,(L??1.9)*k,I3,3);
  const M1=O(avg(Sd,Sq),{p:[0,.72,-.03],r:[26,0,0]},HF(.25,.53,.43,[0,-.55,.85],[-.5,-.85,0],[.9,.1,-.5]));
  def('burpees',{k:[Sd,M1,Sq,Md,Pl,O(Pl,{p:add(pl.p,[0,-.015,0])}),Md,Sq,M2,Up,Jp,Dn],loop:1,ts:[0,.07,.13,.2,.27,.42,.5,.58,.625,.67,.76,.88],az:-62,el:10,d:3});
  const FH0=both({ik:[.3,0,.48],po:[.3,.3,-1],fl:[.05,0,1],pal:[0,-1,0],g:0});
- const Mc=(a,b)=>O(pl,{p:add(pl.p,[0,.035,.06])},{lL:a,lR:b},FH0);
- const IN={ik:[.11,-.12],y:.1,fp:[48,4],po:[0,-1,0]},OUT={ik:[.104,-.78],y:0,fp:[58,4],po:[0,-1,0]};
+ const SH=W(O(pl,{p:add(pl.p,[0,.035,.06])}),'uarmL',SKM.J.uarmL),Mc=(a,b)=>pin(O(pl,{r:[82,0,0]},{lL:a,lR:b},FH0),'uarmL',SKM.J.uarmL,SH);// caderas a la altura de una plancha alta: la rodilla pasa sin rozar el suelo
+ const IN={ik:[.11,0],y:.1,fp:[40,4],po:[0,-.2,1]},OUT={ik:[.104,-.72],y:0,fp:[58,4],po:[0,-1,0]};
  def('escaladora',{k:[Mc(IN,OUT),Mc(OUT,IN)],loop:1,ts:[0,.5],az:-72,el:10});}
 {const C=[0,.3,.2],Rc=.17,N=12,K0=[],ts=[];
  for(let i=0;i<N;i++){const a=2*Math.PI*i/N;const pL=[.13,C[1]+Rc*Math.sin(a),C[2]+Rc*Math.cos(a)],pR=[.13,C[1]-Rc*Math.sin(a),C[2]-Rc*Math.cos(a)];
@@ -2138,7 +2146,7 @@ const MAT=(E,k,zc,L)=>ePad(E,K([0,.008,zc??0],k),.62*k,.016*k,(L??1.9)*k,I3,3);
   for(const S2 of ['L','R']){const sd=S2==='L'?1:-1;const b=I['ball'+S2],h=I['hd'+S2];eBox(E,[sd*.12*k,b[1]-.035*k,b[2]-.05*k],.12*k,.03*k,.32*k,I3,3);
    eCyl(E,[sd*.12*k,b[1]-.05*k,b[2]-.05*k],K([sd*.12,.42,-.72],k),.02*k,4,8);eCyl(E,add(h,[0,-.08*k,0]),add(h,[0,.1*k,0]),.016*k,5,8);eCyl(E,add(h,[0,-.08*k,0]),K([sd*.15,.75,.62],k),.022*k,4,8)}}});}
 {const B=(pz,r,sp,hz,hy,po)=>({p:[0,.485,pz],r:[r,0,0],sp,hd:[-8,0],lL:{ik:[.1,.33,.8],fp:[-42,4],po:[.3,1,.2]},lR:{ik:[.1,.33,.8],fp:[-42,4],po:[.3,1,.2]},aL:{ik:[.13,hy,hz],po,pal:[0,-1,.2],g:1},aR:{ik:[.13,hy,hz],po,pal:[0,-1,.2],g:1}});
- def('remo_ergometro',{k:[B(.3,26,[6,6],1.0,.62,[1,-.6,-.2]),B(.06,12,[3,3],.76,.65,[1,-.6,-.2]),B(-.2,-18,[-2,-2],.16,.84,[1,0,-1]),B(.04,14,[3,3],.72,.62,[1,-.6,-.2])],loop:1,ts:[0,.16,.36,.68],az:-72,el:12,
+ def('remo_ergometro',{k:[B(.25,21,[6,6],1.0,.62,[1,-.6,-.2]),B(.06,12,[3,3],.76,.65,[1,-.6,-.2]),B(-.2,-18,[-2,-2],.16,.84,[1,0,-1]),B(.04,14,[3,3],.72,.62,[1,-.6,-.2])],loop:1,ts:[0,.16,.36,.68],az:-72,el:12,
   eq:(E,I,k)=>{const c=mid(I.hdL,I.hdR);eCyl(E,add(I.hdR,[-.05*k,0,0]),add(I.hdL,[.05*k,0,0]),.015*k,5,8);cab(E,c,K([0,.5,1.25],k));eBox(E,K([0,.22,.25],k),.14*k,.06*k,2.0*k,I3,4);
    const hp=mid(I.hpL,I.hpR);ePad(E,[0,.385*k,hp[2]],.3*k,.05*k,.3*k,I3,3);eBox(E,[0,.3*k,hp[2]],.1*k,.11*k,.2*k,I3,4);
    for(const s of [-1,1])ePad(E,K([s*.1,.33,.84],k),.1*k,.03*k,.26*k,RX(-42),3);eCyl(E,K([-.12,.5,1.32],k),K([.12,.5,1.32],k),.26*k,4,24);
