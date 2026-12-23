@@ -677,6 +677,127 @@ button.awx:active{transform:scale(.97);transition-duration:.12s}
 .aunb{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .2s,color .2s,box-shadow .2s}
 .aunb .i{width:18px;height:18px}.aunb.on{background:var(--acc);color:#fff;box-shadow:none}
 .atrret{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+/* ===== Mente ===== */
+.mn-f{display:block;flex:none;width:34px;height:34px;color:rgba(0,0,0,.62)}
+.mn-p{margin:6px 2px 0;line-height:1.45}
+.mn-faces{display:flex;justify-content:space-between;gap:4px;margin-top:14px}
+.mn-fb{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0 4px;border-radius:18px;font-size:12px;font-weight:600;color:var(--mute);touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .38s cubic-bezier(.34,1.56,.64,1),opacity .2s,filter .2s}
+.mn-fb .mn-f{width:48px;height:48px;transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
+.mn-faces.big .mn-f{width:54px;height:54px}
+.mn-fb:active{transform:scale(.9);transition-duration:.12s}
+.mn-faces.pick .mn-fb:not(.on){opacity:.42;filter:saturate(.35)}
+.mn-faces.pick .mn-fb.on{color:var(--ink)}
+.mn-faces.pick .mn-fb.on .mn-f{transform:scale(1.14)}
+.mn-hero h2{margin:0;font-size:24px;letter-spacing:-.01em}
+.mn-hero .row .xs{margin-bottom:2px}
+.mn-tl{display:flex;gap:12px;overflow-x:auto;margin:14px -4px 0;padding:2px 4px 4px;scrollbar-width:none}
+.mn-te{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12px;font-weight:600;color:var(--mute);transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
+.mn-te .mn-f{width:40px;height:40px}.mn-te:active{transform:scale(.9);transition-duration:.12s}
+.mn-sep{height:1px;background:var(--line);margin:16px 0 14px}
+.mn-h0{margin:0;font-size:16px}
+.mn-li{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.mn-li .i{width:19px;height:19px}.mn-li .mn-f{width:26px;height:26px}
+.mn-q{margin:14px 2px 4px;font-size:19px;font-weight:650;line-height:1.32;letter-spacing:-.01em;text-wrap:pretty}
+.mn-lnk{display:block;margin:12px auto 0;padding:6px 12px;color:var(--acc);font-weight:600;font-size:14px}
+.mn-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin:2px 0 4px}
+.mn-wd{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 0;font-size:12px;font-weight:600;color:var(--mute)}
+.mn-wd .mn-f{width:32px;height:32px}.mn-wd i{display:block;width:32px;height:32px;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--mute) 45%,transparent)}
+.mn-wd.td span{color:var(--acc)}.mn-wd.fu{opacity:.4}
+.mn-mot{margin:12px 2px 6px;font-weight:600;font-size:15px;line-height:1.4}
+.mn-ln{display:flex;align-items:center;gap:12px;padding:11px 2px;border-top:1px solid var(--line)}
+.mn-ln b{font-size:15px}.mn-ln .xs{margin-top:2px;line-height:1.35}
+.mn-sh{margin:12px 2px 2px;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.mn-in{padding:12px 2px;border-top:1px solid var(--line)}.mn-sh+.mn-in{border-top:0}
+.mn-in b{font-size:15px}
+.mn-dif{flex:none;font-size:13px;font-weight:700;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.mn-cmp{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:7px;font-size:13px;color:var(--mute)}
+.mn-cmp span{display:inline-flex;align-items:center;gap:6px}.mn-cmp .mn-f{width:20px;height:20px}
+.mn-cal{margin:4px 0 2px}
+.mn-g7{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.mn-g7.hd{margin-bottom:6px}.mn-g7.hd span{text-align:center;font-size:11px;font-weight:700;color:var(--mute)}
+.mn-cd{position:relative;aspect-ratio:1;max-width:44px;width:100%;justify-self:center;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--ink);background:var(--field);transition:transform .38s cubic-bezier(.34,1.56,.64,1)}
+.mn-cd:active{transform:scale(.88);transition-duration:.12s}
+.mn-cd.on{background:var(--c);color:rgba(0,0,0,.72)}
+.mn-cd.td{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.mn-cd.fu{background:transparent;opacity:.35}
+.mn-cd.ch::after{content:'';position:absolute;bottom:12%;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:currentColor;opacity:.75}
+.mn-foot{text-align:center;margin:28px 10px 4px}
+.mn-foot p{margin:0 0 12px;line-height:1.5}.mn-foot a{color:var(--acc);font-weight:700}
+.mn-sos{border:1px solid color-mix(in srgb,#F2453D 40%,transparent)!important}
+.mn-sos b{font-size:16px}
+.mn-when{text-align:center;margin:0 0 2px}
+.mn-chk .mn-faces{margin-top:10px}
+.mn-h{margin:26px 2px 6px;font-size:17px}
+.mn-chk .mn-p{margin:0 2px 8px}
+.mn-eg{margin:12px 0 2px}
+.mn-egl{display:flex;align-items:center;gap:7px;margin:0 2px 8px;font-size:12px;font-weight:700;color:var(--mute)}
+.mn-egl::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--c)}
+.mn-chk .chip.mn-ec.on{background:var(--c);color:#fff;border-color:transparent}
+.mn-chk .chip.mn-ec.y.on{color:#2a1c00}
+.mn-auto{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 8px}
+.mn-af{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:var(--field);font-size:13px;font-weight:600}
+.mn-af .i{width:16px;height:16px;color:var(--acc)}
+.mn-ta{min-height:112px;line-height:1.45}
+.mn-done{text-align:center;padding-top:14px}
+.mn-big .mn-f{width:100px;height:100px;margin:4px auto 16px;animation:mnpop .55s cubic-bezier(.34,1.56,.64,1) both}
+.mn-done h2{margin:0 0 8px;font-size:24px}
+.mn-sub{max-width:420px;margin:0 auto 18px;line-height:1.45}
+.mn-da{display:flex;flex-direction:column;gap:10px;max-width:440px;margin:0 auto}
+.mn-da .btn{margin:0}
+.mn-nud{text-align:left;margin:4px 0 2px}.mn-nud p{margin:0 0 10px;line-height:1.45}.mn-nud p:last-child{margin:0}
+.mn-ems{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mn-ems.mn-c{justify-content:center;margin:0 0 18px}
+.mn-em{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 17%,transparent);color:color-mix(in srgb,var(--c) 68%,var(--ink))}
+.mn-ent .mn-f{width:42px;height:42px}
+.mn-tx{margin:12px 2px 0;white-space:pre-wrap;line-height:1.5;font-size:15px;overflow-wrap:anywhere}
+.mn-chat{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.mn-b{max-width:86%;padding:10px 14px;border-radius:20px;line-height:1.42;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+.mn-b.ap{align-self:flex-start;background:var(--glass2);border:1px solid var(--edge);border-bottom-left-radius:7px;box-shadow:inset 0 1px 0 var(--hi)}
+.mn-b.ap.q{font-weight:650;font-size:17px}
+.mn-b.me{align-self:flex-end;background:var(--acc);color:#fff;border-bottom-right-radius:7px}
+.mn-b.nw{animation:mnin .34s cubic-bezier(.2,.9,.3,1.15) both}
+.mn-b.me.nw{transform-origin:100% 100%}.mn-b.ap.nw{transform-origin:0 100%}
+.mn-b .btn.mn-hb{display:flex;width:100%;margin-top:10px;white-space:normal}
+.mn-chat.sm{margin:12px 0 0}.mn-chat.sm .mn-b{font-size:14px;padding:8px 12px}.mn-chat.sm .mn-b.ap.q{font-size:15px}
+.mn-typ{align-self:flex-start;display:flex;gap:5px;padding:15px 16px;border-radius:20px;border-bottom-left-radius:7px;background:var(--glass2);border:1px solid var(--edge)}
+.mn-typ i{width:7px;height:7px;border-radius:50%;background:var(--mute);animation:mntyp 1.1s infinite}
+.mn-typ i:nth-child(2){animation-delay:.15s}.mn-typ i:nth-child(3){animation-delay:.3s}
+.mn-comp{display:flex;gap:8px;align-items:flex-end}
+.mn-comp textarea.f{flex:1;min-height:48px;max-height:190px;height:48px;resize:none;border-radius:24px;padding:13px 16px;line-height:1.35}
+.mn-send{width:48px!important;height:48px!important;background:var(--acc)!important;color:#fff!important;border:0!important}
+.mn-send .i{width:22px;height:22px;stroke-width:2.4}
+.mn-acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.mn-note p{margin:0 0 8px;white-space:pre-wrap;line-height:1.5;overflow-wrap:anywhere}
+.mn-nt1{text-align:center;padding:22px 18px}
+.mn-nt1 blockquote{margin:14px 4px 6px;font-size:20px;line-height:1.42;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;text-wrap:pretty}
+.mn-qi{margin:2px 0 4px}
+.mn-flip .i{transform:scaleX(-1)}.mn-flip[disabled]{opacity:.3}
+.mn-ms{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mn-ms .mn-f{width:36px;height:36px}
+.mn-res{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 2px;border-top:1px solid var(--line)}
+.mn-res:first-child{border-top:0;padding-top:2px}.mn-res:last-child{padding-bottom:2px}
+.mn-res .mn-f{width:34px;height:34px}.mn-res .sp{min-width:0}
+.mn-res .xs{white-space:normal;line-height:1.35;margin-top:2px}
+.mn-sn{color:var(--ink)!important;opacity:.78}
+.mn-res mark{background:color-mix(in srgb,var(--acc) 30%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.mn-help{text-align:center;padding-top:18px}
+.mn-help h2{margin:0 0 8px}.mn-help>p{line-height:1.5}
+.mn-help .btn{margin-top:16px}.mn-help p.xs{margin:7px 0 0}
+.mn-opr{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.mn-tgr{padding:4px 2px}
+@keyframes mnin{from{opacity:0;transform:translateY(10px) scale(.94)}}
+@keyframes mnpop{from{opacity:0;transform:scale(.4)}}
+@keyframes mntyp{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.mn-b.nw,.mn-big .mn-f{animation:none}.mn-typ i{animation-duration:2.4s}}
+.mn-sos a.btn,.mn-help a.btn,.mn-b a.btn{text-decoration:none}
+.mn-help .oblogo,.mn-nt1 .oblogo{margin:0 auto 16px}
+.mn-lnk .i{width:17px;height:17px;vertical-align:-3px;margin-right:4px}
+.mn-br{text-align:center;padding-top:10px}
+.mn-brc{position:relative;width:min(230px,62vw);aspect-ratio:1;margin:22px auto 18px}
+.mn-bro{position:absolute;inset:0;border-radius:50%;border:2px dashed color-mix(in srgb,var(--acc) 38%,transparent)}
+.mn-brb{position:absolute;inset:0;border-radius:50%;transform:scale(.5);background:radial-gradient(circle at 36% 30%,color-mix(in srgb,var(--acc) 45%,#fff),var(--acc) 72%);box-shadow:0 18px 46px color-mix(in srgb,var(--acc) 38%,transparent)}
+.mn-brl{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;min-height:32px}
+.mn-brn{margin:6px 0 22px;min-height:18px}
+.mn-mt{text-align:center;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(16px,4.6vw,19px)}
 </style>
 </head>
 <body>
@@ -809,8 +930,8 @@ const KEY='vida.v1';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const S={settings:{...DEF},homes:[],tasks:[],log:[],shop:[],stock:[],food:[],gastos:[],market:null,day:null,cur:null,ui:{},durs:{},run:null,
  tab:'home',ov:[],sheet:null};
-(()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null;S.durs=c.durs||{};S.run=c.run||null}S.arm=armNorm(c&&c.arm)})();
-function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run,arm:S.arm});gTouchV&&gTouchV()}
+(()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null;S.durs=c.durs||{};S.run=c.run||null}S.arm=armNorm(c&&c.arm);S.mente=menNorm(c&&c.mente)})();
+function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run,arm:S.arm,mente:S.mente});gTouchV&&gTouchV()}
 function applyPal(){const r=document.documentElement,st=S.settings;const v=st.pal==='pp'?'pp':'';if((r.dataset.pal||'')!==v){if(v)r.dataset.pal=v;else delete r.dataset.pal}const t=['light','dark'].includes(st.theme)?st.theme:'';if((r.dataset.theme||'')!==t){if(t)r.dataset.theme=t;else delete r.dataset.theme}}
 applyPal();
 
@@ -1380,7 +1501,7 @@ const VIEWS={
 home(){const sec=SECS.find(x=>x[0]===S.ui.hsec)||SECS[1];
  const head=`<div class="top htop">${sec[0]==='armario'&&S.homes.length?`<div class="sp htl"><h1>${sec[1]}</h1><button class="ib tadd" data-act="aAdd" data-a="t" aria-label="Añadir ropa, accesorio o joya">${I('plus')}</button></div>`:`<h1 class="sp">${sec[1]}</h1>`}<div class="hsec">${SECS.map(([k,l,i])=>`<button class="ib ${k===sec[0]?'on':''}" data-act="hSec" data-a="${k}" aria-label="${l}">${I(i)}${k==='stock'&&fAlerts(H()).length||k==='armario'&&(armPend()||armAlerts(H()).length)?'<i class="bdg"></i>':''}</button>`).join('')}</div></div>`;
  return head+(sec[0]==='tareas'?tareasView():sec[0]==='stock'?homeSec('Stock','box','El stock va por hogares: crea uno y apunta la lista de la compra y lo que tienes en la nevera, en la despensa y en casa.',h=>ordSecs('stock',{shop:()=>shopCard(h),cuentas:()=>cuentasCard(h),...alimCards(h),casa:()=>stockCard(h)})+ordBtn('stock')):sec[0]==='armario'?homeSec('Armario','hanger','Cada casa tiene su armario: crea tu primer hogar y empieza a meter tu ropa, tus accesorios y tus joyas.',armView):secBlank(sec))},
-salud(){if(ssec()!=='mente')return '';return salHead()+secBlank(['mente','Mente','brain'])},
+salud(){if(ssec()!=='mente')return '';return menteView()},
 perfil:()=>perfilView(),
 prod:()=>soon('Productividad','bolt','Aquí irá tu productividad. De momento está en blanco.'),
 ges:()=>soon('Gestión','brief','Aquí irá la gestión. De momento está en blanco.')};
@@ -1469,7 +1590,7 @@ function salPend(){const A=SAL(),p=S.settings.pend;if(!A||!p)return;for(const k 
 // siguiente sincronización junte (sin borrar nada) en vez de tomar lo que falta en la copia por borrado.
 function shDropBases(){try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('acg.fbb.'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function moveRestore(t){let o=null;try{o=JSON.parse(t)}catch(e){}if(!o||o.app!=='acougo-move'||!o.ls)return false;const sf=document.querySelector('#salf');if(sf)sf.remove();for(const k in o.ls)if(/^(vida|ferro)\./.test(k))localStorage.setItem(k,o.ls[k]);const v=JSON.parse(localStorage.getItem('vida.v1')||'{}');v.settings={...(v.settings||{}),onb:true};localStorage.setItem('vida.v1',JSON.stringify(v));shDropBases();toast('Datos recuperados');setTimeout(()=>location.reload(),700);return true}
-function vidaRestore(o){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=Array.isArray(o[k])?o[k]:[];S.durs=o.durs&&typeof o.durs==='object'?o.durs:{};S.cur=S.homes[0]?S.homes[0].id:null;S.day=null;S.arm=armNorm(o.arm);shDropBases()}
+function vidaRestore(o){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=Array.isArray(o[k])?o[k]:[];S.durs=o.durs&&typeof o.durs==='object'?o.durs:{};S.cur=S.homes[0]?S.homes[0].id:null;S.day=null;S.arm=armNorm(o.arm);if(o.mente)S.mente=menNorm(o.mente);shDropBases()}
 const OBN=6;
 const OV={
 pf(o){const x=PFS.find(y=>y[0]===o.s)||PFS[0];return layerHead(x[1],back)+`<div class="lb"><div class="in">${pfBody(o.s)}</div></div>`},
@@ -1505,7 +1626,7 @@ run(o){const t=runTask();if(!t)return layerHead('Tarea en vivo',back)+'<div clas
  <button class="btn g w" style="margin-top:8px" data-act="back">Reducir y seguir con la app</button>
  <p class="xs mute" style="margin:12px 4px 0;text-align:center">El cronómetro sigue aunque cierres la app o cambies de sección.</p></div></div>`},
 ord(o){const pg=o.pg,l=secOrder(pg);
- return layerHead('Ordenar secciones',back)+`<div class="lb"><div class="in"><p class="sm mute" style="margin:0 4px 12px">Cambia el orden en el que aparecen en ${({tareas:'Tareas',stock:'Stock',armario:'Armario'})[pg]||''}. Se guarda al momento.</p>
+ return layerHead('Ordenar secciones',back)+`<div class="lb"><div class="in"><p class="sm mute" style="margin:0 4px 12px">Cambia el orden en el que aparecen en ${({tareas:'Tareas',stock:'Stock',armario:'Armario',mente:'Mente'})[pg]||''}. Se guarda al momento.</p>
  <div class="card ordl">${l.map((k,i)=>`<div class="ordr"><span class="ordn">${i+1}</span><b class="sp">${SECN[pg][k]}</b><button class="ib" data-act="ordMv" data-a="${pg}:${k}:-1" aria-label="Subir" ${i?'':'disabled'}>${I('back')}</button><button class="ib" data-act="ordMv" data-a="${pg}:${k}:1" aria-label="Bajar" ${i<l.length-1?'':'disabled'}>${I('back')}</button></div>`).join('')}</div>
  <button class="btn g w" data-act="ordReset" data-a="${pg}">Restablecer orden</button></div></div>`},
 
@@ -1940,13 +2061,13 @@ dNext(){const o=top();if(o.step===1&&o.sel.every(id=>!o.mins[id])){dRemember(o);
  dRemember(o);S.day={date:today(),mins:o.mins,plan:Object.fromEntries(o.sel.map(id=>[id,o.plans[id]||buildPlan(homeOf(id),o.mins[id])]))};if(o.sel.length===1)S.cur=o.sel[0];S.tab='home';S.ui.hsec='tareas';save();freshMain=true;S.ov=S.ov.filter(x=>x!==o);render();scrollTo(0,0);toast('¡Lista lista! 💪');setTimeout(armAsk,900)},
 dSkip(){const o=top();if(o.step===0&&(!S.day||S.day.date!==today())){S.day={date:today(),skip:true,plan:{},mins:{}};save()}S.ov=S.ov.filter(x=>x!==o);freshMain=true;render();setTimeout(armAsk,700)},
 sTheme(a){S.settings.theme=a;save();salSet('theme',a);render()},sPal(a){S.settings.pal=a;save();salSet('pal',a);render()},
-bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,durs:S.durs,arm:S.arm});
+bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,durs:S.durs,arm:S.arm,mente:S.mente});
  try{navigator.clipboard&&navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
  try{const f=new File([txt],'acougo-copia-'+today()+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='acougo-copia-'+today()+'.json';a.click();toast('Copia guardada y copiada')},
 bkIn(){push({k:'restore'})},
 bkDo(){if(moveRestore($('#bkT').value))return;try{const o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.homes))throw 0;vidaRestore(o);if(o.settings)S.settings={...DEF,...o.settings,onb:true};save();S.ov=[];freshMain=true;render();toast('Copia restaurada')}catch(e){toast('Ese texto no es una copia válida')}},
-wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=[];S.arm.it.forEach(x=>x.ph&&aphDel(x.id));S.arm=armNorm();S.day=null;S.cur=null;S.market=null;save();S.ov=[];freshMain=true}}])},
+wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=[];S.arm.it.forEach(x=>x.ph&&aphDel(x.id));S.arm=armNorm();S.mente=menNorm();S.day=null;S.cur=null;S.market=null;save();S.ov=[];freshMain=true}}])},
 shItem(a){const it=S.sheet.items[+a];S.sheet=null;it.f&&it.f();render()},shClose(){S.sheet=null;render()},
 shOk(){const v=$('#shIn').value;const cb=S.sheet.cb;S.sheet=null;cb&&cb(v);render()}};
 /* ==ARM== */
@@ -2970,7 +3091,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.targ
 document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('dmr'))return;const o=top();if(!o||o.k!=='day')return;const id=t.dataset.dm,v=DMV[+t.value]??0;o.mins[id]=v;if(o.pre)delete o.pre[id];
  const L=liveLayers().pop();if(!L)return;const b=L.querySelector('[data-dmv="'+CSS.escape(id)+'"]');if(b){b.textContent=dmTxt(v);b.classList.remove('none')}const nb=L.querySelector('[data-act=dNext]');if(nb)nb.disabled=!o.sel.every(x=>o.mins[x]!=null)});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('dmr')&&top()&&top().k==='day')render()});
-document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f||t.type==='checkbox'||t.type==='file')return;const v=t.value;const o=top();
+document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f||t.type==='checkbox'||t.type==='file')return;const v=t.value;const o=top();if(f.startsWith('mn:')){mnInput(f,v,t);return}
  if(f==='d:name'){o.d.name=v;return}
  if(f.startsWith('rn:')){const r=roomIn(o.d,f.slice(3));if(r)r.name=v.trim();return}
  if(f.startsWith('fl:')){const x=(o.d.floors||[]).find(q=>q.id===f.slice(3));if(x)x.name=v.trim()||x.name;return}
@@ -2989,7 +3110,7 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
  if(f==='f:name'){o.d.name=v;const b=document.querySelector('.layer:last-child .tprev b');if(b)b.textContent=v||'Tupper';return}
  if(f.startsWith('ob:')){top().d[f.slice(3)]=v;if(f==='ob:birth'){const o=top(),el=document.querySelector('.layer:last-child .obp p.sm');if(el&&o.d.birth){const b=parseDay(o.d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;el.textContent=y>=0?y+' años':''}}if(f==='ob:name'){const b=document.querySelector('.layer:last-child .obf .btn');if(b)b.disabled=!v.trim()}return}
  if(f==='s:name'){S.settings.name=v.trim();save();clearTimeout(salNT);salNT=setTimeout(()=>salSet('name',S.settings.name),300);return}});let salNT=0;
-document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!f)return;const o=top();
+document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!f)return;const o=top();if(f.startsWith('mn:')){mnChange(f,t);return}
  if(f.startsWith('tab:')){const k=f.slice(4),n=TABS.find(x=>x[0]===k);S.settings.tabsOff={...(S.settings.tabsOff||{}),[k]:!t.checked};save();setTimeout(render,120);renderTabs();toast(t.checked?n[1]+' vuelve a la barra':n[1]+' fuera de la barra');return}
  if(f==='dc:student'){o.d.student=t.checked;render();return}
  if(f==='ro:on'){o.d.on=t.checked;render();return}
@@ -3025,7 +3146,7 @@ const gIn=()=>!!G.email;
 function gLs(){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(vida|ferro)\./.test(k)&&k!=='vida.forceOnb')ks.push(k)}ks.sort();const o={};for(const k of ks)o[k]=localStorage.getItem(k);return o}
 function gHash(o){const s=JSON.stringify(o);let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length.toString(36)}
 const gDirty=()=>gHash(gLs())!==G.h;
-function gHasData(){if(S.homes.length||S.tasks.length||S.log.length||S.stock.length||S.food.length)return true;try{const c=JSON.parse(localStorage.getItem('vida.salud.cache.v1')||'{}');return ['workouts','runs','measures'].some(k=>Array.isArray(c[k])&&c[k].length)}catch(e){return false}}
+function gHasData(){if(S.homes.length||S.tasks.length||S.log.length||S.stock.length||S.food.length||S.mente.e.length||S.mente.c.length||S.mente.n.length)return true;try{const c=JSON.parse(localStorage.getItem('vida.salud.cache.v1')||'{}');return ['workouts','runs','measures'].some(k=>Array.isArray(c[k])&&c[k].length)}catch(e){return false}}
 function gVeil(t){let v=$('#gveil');if(!t){if(v){v.classList.remove('on');setTimeout(()=>v.remove(),300)}return}if(!v){v=document.createElement('div');v.id='gveil';document.body.appendChild(v)}v.innerHTML=`<div>${GLOGO}<p>${esc(t)}</p></div>`;void v.offsetWidth;v.classList.add('on')}
 function gAuth(silent){const cid=gCid();if(!cid){toast('Falta configurar Google');return}const st=Math.random().toString(36).slice(2)+Date.now().toString(36);
  G.st=st;G.silent=!!silent;G.bounce=Date.now();gSave();
@@ -3341,6 +3462,405 @@ Object.assign(ACT,{
  svLeave(a){svLeaveAsk(a)}
 });
 
+/* ============ Mente: cómo estás, hablar contigo y lo que te sienta bien ============ */
+// Es tuyo: va en tus datos (este móvil y tu copia de Google Drive). No pasa por ningún servidor ni por ninguna IA:
+// las preguntas, las respuestas y las pistas salen de reglas que viven aquí dentro.
+function menNorm(x){x=x&&typeof x==='object'?x:{};const A=v=>Array.isArray(v)?v:[];
+ return {e:A(x.e).filter(r=>r&&r.id&&r.d&&r.m>=1&&r.m<=5).map(r=>({...r,w:A(r.w),t:A(r.t)})),c:A(x.c).filter(c=>c&&c.id&&c.d&&Array.isArray(c.msgs)),
+  n:A(x.n).filter(n=>n&&n.id&&n.t),q:A(x.q).filter(q=>q&&q.id&&q.t),tg:A(x.tg).filter(t=>t&&t.k&&t.l),qa:x.qa&&typeof x.qa==='object'?x.qa:{},
+  qd:x.qd&&typeof x.qd==='object'?x.qd:null,o:{sl:true,hide:false,th:[],...(x.o&&typeof x.o==='object'?x.o:{})}}}
+IC.phone='<path d="M7.2 3.6h2.4l1.5 4-2 1.4a11.5 11.5 0 0 0 5.9 5.9l1.4-2 4 1.5v2.4a2.2 2.2 0 0 1-2.4 2.2A16.4 16.4 0 0 1 5 6a2.2 2.2 0 0 1 2.2-2.4z"/>';
+IC.send='<path d="M12 19.5V5.2M5.9 11.1 12 5l6.1 6.1"/>';
+IC.wind='<path d="M3.5 9h11a2.8 2.8 0 1 0-2.8-2.8M3.5 14.5h15a2.8 2.8 0 1 1-2.8 2.8M3.5 12h7"/>';
+SECN.mente={hoy:'¿Cómo estás?',habla:'Habla contigo',semana:'Tu semana',bien:'Lo que te sienta bien',notas:'Para los días grises',diario:'Tu diario'};
+const MCOL=[null,'#F2545B','#FF8A1F','#FFC300','#9ACD32','#30C25A'];
+const MLAB=[null,'Fatal','Mal','Normal','Bien','Genial'];
+const MSL=[null,'mal','regular','bien'];
+// emociones en cuatro grupos según la energía y lo agradables que son (como el «mood meter» de Yale que usa How We Feel)
+const MEG={y:['Con energía y a gusto','#F5A700'],g:['En calma y a gusto','#2FB457'],r:['Con tensión','#F2453D'],b:['Sin energía','#3D8BFF']};
+const MEMO=[['alegria','Alegría','y'],['ilusion','Ilusión','y'],['motivacion','Motivación','y'],['energia','Energía','y'],['orgullo','Orgullo','y'],['diversion','Diversión','y'],['confianza','Confianza','y'],['curiosidad','Curiosidad','y'],['esperanza','Esperanza','y'],
+ ['calma','Calma','g'],['paz','Paz','g'],['gratitud','Gratitud','g'],['satisfaccion','Satisfacción','g'],['alivio','Alivio','g'],['amor','Amor','g'],['seguridad','Seguridad','g'],['ternura','Ternura','g'],
+ ['estres','Estrés','r'],['agobio','Agobio','r'],['nervios','Nervios','r'],['ansiedad','Ansiedad','r'],['enfado','Enfado','r'],['frustracion','Frustración','r'],['miedo','Miedo','r'],['preocupacion','Preocupación','r'],['celos','Celos','r'],
+ ['tristeza','Tristeza','b'],['cansancio','Cansancio','b'],['agotamiento','Agotamiento','b'],['soledad','Soledad','b'],['desmotivacion','Desmotivación','b'],['aburrimiento','Aburrimiento','b'],['vacio','Vacío','b'],['culpa','Culpa','b'],['decepcion','Decepción','b'],['nostalgia','Nostalgia','b'],['inseguridad','Inseguridad','b'],['verguenza','Vergüenza','b']];
+const MEO=k=>MEMO.find(x=>x[0]===k);
+const mEOrder=m=>m>=4?['y','g','r','b']:m===3?['g','y','b','r']:['b','r','g','y'];
+// etiquetas: [clave, nombre, cómo se dice en «Lo que te sienta bien»]
+const MTAG=[['clase','Clase','Los días de clase'],['estudio','Estudiar','Los días que estudias'],['entrega','Entrega','Los días de entrega'],['examen','Examen','Los días de examen'],['dibujo','Dibujar','Los días que dibujas'],['maqueta','Maquetas','Los días de maquetas'],
+ ['amigos','Amigos','Los días con amigos'],['familia','Familia','Los días con la familia'],['pareja','Pareja','Los días con tu pareja'],['fiesta','Salir de fiesta','Los días que sales'],
+ ['descanso','Descansar','Los días que descansas'],['paseo','Pasear','Los días que paseas'],['deporte','Otro deporte','Los días que haces deporte'],['leer','Leer','Los días que lees'],['musica','Música','Los días con música'],
+ ['movil','Mucho móvil','Los días de mucho móvil'],['comida','Comer bien','Los días que comes bien'],['dinero','Dinero','Los días con líos de dinero'],['malestar','Malestar','Los días con malestar']];
+const mTags=()=>[...MTAG,...S.mente.tg.map(t=>[t.k,t.l,'Los días con «'+t.l+'»'])];
+const mTagO=k=>mTags().find(x=>x[0]===k);
+const MUNI=['clase','estudio','entrega','examen','maqueta','dibujo'];
+// día de Mente: lo que apuntas antes de las 4 de la mañana cuenta para el día anterior
+const mDayOf=at=>{const d=new Date(at);if(d.getHours()<4)d.setDate(d.getDate()-1);return day(d)};
+const mToday=()=>mDayOf(Date.now());
+const mHM=at=>new Date(at).toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+const avgN=L=>L.length?L.reduce((a,b)=>a+b,0)/L.length:null;
+const mNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const MRISK=/suicid|quitarme la vida|no quiero vivir|no quiero seguir viviendo|quiero morirme|me quiero morir|ganas de morir|hacerme dano|autolesi|matarme|no merece la pena vivir/;
+const mRisk=s=>MRISK.test(mNorm(s));
+const MHELPT='Gracias por contármelo. Lo que sientes importa, y no tienes por qué pasarlo a solas: hay gente preparada para escucharte ahora mismo.';
+let mV=0;const mSave=()=>{mV++;save()};
+function mFace(m,cls=''){const r=Math.max(1,Math.min(5,Math.round(+m)||3));
+ const mo={5:'M7.3 13.3q4.7 5.2 9.4 0',4:'M7.9 14q4.1 3 8.2 0',3:'M8.2 15.1h7.6',2:'M8 16.3q4-2.6 8 0',1:'M7.6 17q4.4-4.4 8.8 0'}[r];
+ const ey=r===5?'<path d="M7.3 10.3q1.6-1.9 3.2 0M13.5 10.3q1.6-1.9 3.2 0"/>':'<circle cx="8.9" cy="9.9" r="1.3" fill="currentColor" stroke="none"/><circle cx="15.1" cy="9.9" r="1.3" fill="currentColor" stroke="none"/>';
+ const br=r===1?'<path d="M6.8 7.7l3.1-1.2M17.2 7.7l-3.1-1.2"/>':'';
+ return `<svg class="mn-f ${cls}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.3" fill="${MCOL[r]}"/><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">${ey}${br}<path d="${mo}"/></g></svg>`}
+let mBD={v:-1};function mByDay(){if(mBD.v===mV&&mBD.s===S.mente)return mBD.m;const m={};for(const x of S.mente.e)(m[x.d]=m[x.d]||[]).push(x);for(const k in m)m[k].sort((a,b)=>a.at<b.at?-1:1);mBD={v:mV,s:S.mente,m};return m}
+const mOfDay=d=>mByDay()[d]||[];
+const mDayAvg=d=>{const L=mOfDay(d);return L.length?avgN(L.map(x=>x.m)):null};
+/* ---- lo que ya sabe la app de otros apartados ---- */
+let mSC={raw:null,v:{workouts:[],runs:[],settings:{}}};
+function mSal(){let raw=null;try{raw=localStorage.getItem('vida.salud.cache.v1')}catch(e){}if(raw===mSC.raw)return mSC.v;let v={workouts:[],runs:[],settings:{}};
+ try{const c=JSON.parse(raw||'{}');v={workouts:Array.isArray(c.workouts)?c.workouts.filter(w=>w&&w.start):[],runs:Array.isArray(c.runs)?c.runs.filter(r=>r&&r.start):[],settings:c.settings&&typeof c.settings==='object'?c.settings:{}}}catch(e){}
+ mSC={raw,v};return v}
+function mSalDays(){const v=mSal();if(mSC.dd&&mSC.ddv===v)return mSC.dd;const g={},r={};for(const w of v.workouts){const d=mDayOf(w.start);(g[d]=g[d]||[]).push(w)}for(const x of v.runs){const d=mDayOf(x.start);(r[d]=r[d]||[]).push(x)}mSC.dd={g,r};mSC.ddv=v;return mSC.dd}
+let mLD={k:null};function mLogDays(){const k=S.log.length+'|'+(S.log[0]&&S.log[0].id);if(mLD.k===k&&mLD.s===S.log)return mLD.m;const m={};
+ for(const l of S.log){if(!l||!l.date)continue;const h=homeOf(l.homeId);if(l.who&&h&&h.student&&h.me&&l.who!==h.me)continue;const d=mDayOf(l.date);const x=m[d]||(m[d]={n:0,mins:0});x.n++;x.mins+=+l.mins||0}
+ mLD={k,s:S.log,m};return m}
+// récords de peso de esta semana (lo máximo que has levantado en cada ejercicio comparado con todo lo anterior)
+let mPRc={};function mPRs(wk0){const v=mSal();if(mPRc.v===v&&mPRc.w===wk0)return mPRc.r;const best={},pr=[];
+ const ws=[...v.workouts].sort((a,b)=>String(a.start).localeCompare(String(b.start)));
+ for(const w of ws){const d=mDayOf(w.start);for(const e of w.exercises||[]){let mx=0;for(const s of e.sets||[]){if(!s||s.done===false||s.type==='warmup')continue;if(+s.kg>mx)mx=+s.kg}if(!mx)continue;
+  const k=e.exId||e.name;const b=best[k];if(d>=wk0&&b!=null&&mx>b){const p=pr.find(x=>x.k===k);if(p)p.kg=Math.max(p.kg,mx);else pr.push({k,n:e.name||'Ejercicio',kg:mx})}best[k]=Math.max(b||0,mx)}}
+ mPRc={v,w:wk0,r:pr};return pr}
+function mFacts(d){const SD=mSalDays(),out=[];const W=SD.g[d]||[];if(W.length)out.push({ic:'lift',t:W.length>1?W.length+' entrenos':String(W[0].title||'Entreno').slice(0,40)});
+ const R=SD.r[d]||[];if(R.length){const run=R.filter(r=>r.type!=='descanso');const km=run.reduce((a,r)=>a+(+r.km||0),0);
+  if(run.length)out.push({ic:'run',t:km?fmtN(km,1)+' km corriendo':run.length===1?'Saliste a correr':run.length+' carreras'});
+  else out.push({ic:'run',t:R[0].activity||'Descanso activo'})}
+ const T=mLogDays()[d];if(T)out.push({ic:'broom',t:T.n+(T.n===1?' tarea de casa':' tareas de casa')});
+ if(d===today()){const tr=aTripOpen();if(aTrV(tr)&&tr.d<=d)out.push({ic:'suitcase',t:tr.dst?'De viaje en '+String(tr.dst).slice(0,30):'De viaje'});
+  else{const w=aWxDay(H(),d);if(w)out.push({ic:aWxIc(w.c),t:(AWXT[w.c]||'Tiempo')+(w.mx!=null?' · '+Math.round(w.mx)+'°':'')})}}
+ return out}
+function mWeekData(mon){const wk=Array.from({length:7},(_,i)=>addDays(mon,i));const SD=mSalDays(),LD=mLogDays(),v=mSal();
+ let gym=0,runs=0,km=0,tasks=0,mins=0;for(const d of wk){gym+=(SD.g[d]||[]).length;const R=(SD.r[d]||[]).filter(r=>r.type!=='descanso');runs+=R.length;km+=R.reduce((a,r)=>a+(+r.km||0),0);const T=LD[d];if(T){tasks+=T.n;mins+=T.mins}}
+ let prev=0,had=false;for(let i=1;i<=28;i++){const n=(SD.g[addDays(mon,-i)]||[]).length;prev+=n;if(n)had=true}
+ const da=L=>avgN(L.map(mDayAvg).filter(x=>x!=null));
+ return {wk,gym,runs,km,tasks,mins,prev:had?prev/4:0,goal:+v.settings.goal||4,rg:+v.settings.runGoal||20,mood:da(wk),pm:da(wk.map(d=>addDays(d,-7))),pr:mPRs(mon),lb:v.settings.unit==='lb'}}
+function mMotiv(W,td){const dw=(parseDay(td).getDay()+6)%7;
+ if(W.gym>=W.goal)return '¡Objetivo de gym cumplido esta semana! Bien hecho.';
+ if(W.pr.length)return W.pr.length===1?'Has batido un récord esta semana: te estás haciendo más fuerte.':'Has batido '+W.pr.length+' récords esta semana: te estás haciendo más fuerte.';
+ if(W.gym&&W.prev&&W.gym>W.prev)return 'Vas por encima de tu media de entrenos. Sigue así.';
+ if(W.runs&&W.km>=W.rg)return '¡Objetivo de kilómetros cumplido!';
+ if(W.gym||W.runs||W.tasks)return 'Cada cosa que haces suma. Vas bien.';
+ return dw<=1?'Semana nueva: sin prisa, poco a poco.':'Esta semana va tranquila. Descansar también cuenta.'}
+/* ---- lo que te sienta bien: compara tu ánimo los días con y sin cada cosa (mínimo 3 de cada) ---- */
+let mINc={};function mInsights(){const BD=mByDay(),td=mToday(),SD=mSalDays(),LD=mLogDays();const key=mV+'|'+td+'|'+S.log.length;if(mINc.k===key&&mINc.sd===SD&&mINc.s===S.mente)return mINc.r;
+ const from=addDays(td,-120);const days=Object.keys(BD).filter(d=>d>=from&&d<=td).sort();const avg={};for(const d of days)avg[d]=avgN(BD[d].map(x=>x.m));
+ const F={};const add=(k,l,d)=>{(F[k]=F[k]||{l,s:new Set()}).s.add(d)};
+ for(const d of days){const L=BD[d];
+  if(SD.g[d])add('gym','Los días que entrenas',d);
+  if((SD.r[d]||[]).some(r=>r.type!=='descanso'))add('run','Los días que corres',d);
+  if(LD[d])add('casa','Los días que haces cosas de casa',d);
+  const sl=(L.find(x=>x.sl)||{}).sl;if(sl===3)add('sl3','Cuando duermes bien',d);if(sl===1)add('sl1','Cuando duermes mal',d);
+  for(const x of L){for(const t of x.t||[]){const o=mTagO(t);if(o)add('t:'+t,o[2],d)}if(x.vj)add('viaje','Los días de viaje',d);if(x.wx!=null){if(x.rn)add('lluvia','Los días de lluvia',d);else if(x.wx<=1)add('sol','Los días de sol',d)}}}
+ const list=[];for(const k in F){const s=F[k].s;const w=days.filter(d=>s.has(d)),wo=days.filter(d=>!s.has(d));if(w.length<3||wo.length<3)continue;
+  const a=avgN(w.map(d=>avg[d])),b=avgN(wo.map(d=>avg[d]));if(Math.abs(a-b)<.3)continue;list.push({k,l:F[k].l,a,b,df:a-b,n:w.length})}
+ list.sort((x,y)=>Math.abs(y.df)-Math.abs(x.df));
+ const wd=Array.from({length:7},()=>[]);for(const d of days)wd[(parseDay(d).getDay()+6)%7].push(avg[d]);
+ const W=wd.map((L,i)=>L.length>=2?{i,a:avgN(L)}:null).filter(Boolean).sort((a,b)=>b.a-a.a);
+ const best=W.length>=3&&W[0].a-W[W.length-1].a>=.3?{hi:W[0],lo:W[W.length-1]}:null;
+ const r={n:days.length,list,wd:best};mINc={k:key,sd:SD,s:S.mente,r};return r}
+const mIns=k=>mInsights().list.find(x=>x.k===k&&x.df>0);
+/* ---- preguntas para hablar contigo: [id, pregunta, condiciones] ---- */
+const MQ=[['g1','¿Qué tal estás de verdad, sin el «bien» automático?',[]],['g2','¿Qué ocupa más espacio en tu cabeza ahora mismo?',[]],['g3','¿Qué necesitas hoy que no te estás dando?',[]],
+ ['g4','¿Qué has hecho últimamente que te enorgullezca, aunque sea pequeño?',[]],['g5','¿Qué te ha hecho reír últimamente?',[]],['g6','¿Hay algo que te estés guardando y te gustaría soltar?',[]],
+ ['g7','¿A quién te apetece ver o escribir estos días?',[]],['g8','¿Qué le contarías de ti ahora a tu yo de dentro de un año?',[]],['g9','¿Qué cosa pequeña te ha gustado hoy?',[]],
+ ['g10','Si hoy fuera una canción, ¿cuál sería y por qué?',[]],['g11','¿Qué te está costando más estos días?',[]],['g12','¿Qué te dirías si fueras tu mejor amigo?',[]],
+ ['g13','¿Qué has aprendido de ti esta semana?',[]],['g14','¿Qué te da energía estos días y qué te la quita?',[]],['g15','¿Qué estás esperando con ganas?',[]],
+ ['g16','¿Hay algo de tu rutina que te gustaría cambiar?',[]],['g17','¿Cuándo fue la última vez que estuviste en paz? ¿Qué estabas haciendo?',[]],['g18','Escribe tres cosas buenas de hoy, aunque sean pequeñas.',[]],
+ ['g19','¿Qué dependía de ti hoy y qué no?',[]],['g20','¿Qué te preocupa que en realidad no puedes controlar?',[]],
+ ['m1','¿Cómo te has despertado hoy?',['man']],['m2','¿Qué es lo más importante que quieres hacer hoy?',['man']],['m3','¿Qué haría que hoy mereciera la pena?',['man']],
+ ['m4','¿Hay algo de hoy que te dé pereza o te preocupe? ¿Cómo lo vas a afrontar?',['man']],['m5','¿Cómo te quieres sentir esta noche, cuando acabe el día?',['man']],
+ ['t1','¿Qué tal va el día hasta ahora?',['tar']],['t2','¿Qué ha sido lo mejor de la mañana?',['tar']],['t3','¿Te estás tomando algún descanso hoy?',['tar']],
+ ['n1','¿Qué fue lo mejor de hoy?',['noc']],['n2','¿Qué te llevas de hoy?',['noc']],['n3','¿Hay algo de hoy que te gustaría haber hecho de otra forma?',['noc']],
+ ['n4','¿De qué tienes ganas mañana?',['noc']],['n5','¿Qué te quitarías de la cabeza antes de dormir?',['noc']],['n6','¿A quién le darías las gracias hoy?',['noc']],
+ ['b1','¿Qué es lo que más te pesa ahora mismo? Escríbelo tal cual.',['baj']],['b2','Si un amigo estuviera como tú ahora, ¿qué le dirías?',['baj']],
+ ['b3','¿Qué necesitarías ahora mismo para estar un poco mejor?',['baj']],['b4','¿Hay algo pequeño que puedas hacer en los próximos 10 minutos para cuidarte?',['baj']],
+ ['b5','¿Esto que sientes viene de algo concreto o es más general?',['baj']],['b6','¿Con quién podrías hablar de esto?',['baj']],['b7','Otras veces que estuviste así, ¿qué te ayudó?',['baj']],
+ ['a1','¿Qué ha hecho que hoy sea un buen día?',['alt']],['a2','¿Cómo podrías tener más días así?',['alt']],['a3','¿Qué parte de este buen momento depende de ti?',['alt']],
+ ['a4','Cuéntate algo bueno de hoy para cuando lo necesites.',['alt']],
+ ['gy1','Hoy entrenaste. ¿Cómo te sentiste después?',['gym']],['gy2','Llevas unos días sin entrenar. ¿Te apetece volver o tu cuerpo te pide descanso?',['nogym']],
+ ['pr1','Esta semana has batido récords en el gym. ¿Qué crees que lo ha hecho posible?',['pr']],['rn1','Hoy saliste a correr. ¿En qué pensabas mientras corrías?',['run']],
+ ['cs1','Hoy hiciste cosas de casa. ¿Cómo te sientes con tu espacio?',['casa']],['vj1','¿Qué tal el viaje? ¿Qué es lo que más te está gustando?',['viaje']],
+ ['vj2','¿Qué echas de menos de casa y qué no?',['viaje']],['dm1','¿Qué tal la semana? ¿Qué te llevas de ella?',['dom']],['dm2','¿Qué quieres hacer distinto la semana que viene?',['dom']],
+ ['ln1','¿Qué te gustaría conseguir esta semana?',['lun']],['un1','¿Cómo llevas la uni estos días?',['uni']],['un2','¿Qué parte del proyecto te engancha más y cuál te agobia?',['uni']],
+ ['un3','¿Qué has aprendido hoy que ayer no sabías?',['uni']],['ll1','Hoy llueve. ¿Te afecta el tiempo en cómo estás?',['lluvia']]];
+const MQD=['gym','nogym','run','casa','viaje','dom','lun','uni','lluvia','pr'];
+function mCtx(){const td=mToday(),h=new Date().getHours(),L=mOfDay(td),lm=L.length?L[L.length-1].m:null,SD=mSalDays();
+ const c={man:h>=5&&h<12,tar:h>=12&&h<20,noc:h>=20||h<5,baj:lm!=null&&lm<=2,alt:lm!=null&&lm>=4,gym:!!SD.g[td],run:(SD.r[td]||[]).some(r=>r.type!=='descanso'),casa:!!mLogDays()[td]};
+ let last=null;for(const d in SD.g)if(d<=td&&(!last||d>last))last=d;c.nogym=!!last&&diffDays(last,td)>=6;
+ const tr=aTripOpen();c.viaje=aTrV(tr)&&tr.d<=today();const dw=(parseDay(td).getDay()+6)%7;c.dom=dw===6;c.lun=dw===0;
+ c.uni=L.some(x=>(x.t||[]).some(k=>MUNI.includes(k)));const w=!c.viaje&&H()?aWxDay(H(),today()):null;c.lluvia=!!w&&aRain(w);
+ c.pr=mPRs(day(monday(parseDay(td)))).length>0;return c}
+const mHash=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0)/4294967296};
+function mPickQ(ex,r,pref){const td=mToday(),c=mCtx(),qa=S.mente.qa;let C=MQ.filter(q=>!ex.includes(q[0])&&q[2].every(g=>c[g]));if(!C.length)C=MQ.filter(q=>!q[2].length);
+ const fresh=C.filter(q=>!qa[q[0]]||diffDays(qa[q[0]],td)>=14);C=fresh.length?fresh:[...C].sort((a,b)=>String(qa[a[0]]||'').localeCompare(String(qa[b[0]]||''))).slice(0,6);if(pref){const P=C.filter(q=>q[2].includes(pref));if(P.length)C=P}
+ const W=C.map(q=>q[2].some(g=>MQD.includes(g))?5:q[2].some(g=>g==='baj'||g==='alt')?3:q[2].length?2:1);let x=(r==null?Math.random():r)*W.reduce((a,b)=>a+b,0);
+ for(let i=0;i<C.length;i++){x-=W[i];if(x<0)return C[i]}return C[C.length-1]}
+function mQDay(){const td=mToday(),qd=S.mente.qd;if(qd&&qd.d===td){const q=MQ.find(x=>x[0]===qd.id);if(q){const c=mCtx();if(q[2].every(g=>c[g]))return q}}
+ const q=mPickQ([],mHash(td+'|'+Object.keys(S.mente.qa).length));S.mente.qd={d:td,id:q[0]};return q}
+const mLeftQ=()=>{const td=mToday();return S.mente.q.filter(q=>!q.done&&q.for<=td).sort((a,b)=>a.at<b.at?-1:1)[0]||null};
+// seguimiento según lo que escribes (como mucho dos por pregunta, para no agobiar)
+const MFU=[['nose',/\bno se\b|\bni idea\b|no lo se/,['A veces cuesta ponerle nombre. ¿Y si lo intentas con una sola palabra?']],
+ ['triste',/triste|llor|fatal|hundid|deprim|vacio|bajon|me siento mal|estoy mal|no estoy bien|nada bien|no me siento bien/,['Siento que estés así. ¿Qué necesitarías ahora mismo?','¿Esto viene de algo concreto o es más general?']],
+ ['agob',/agobi|estres|ansied|nervio|presion|no llego|no me da tiempo|saturad|demasiad/,['Suena a mucho a la vez. De todo eso, ¿qué depende de ti y qué no?','¿Qué es lo primero que podrías quitarte de encima, aunque sea pequeño?']],
+ ['enfado',/enfad|rabia|cabre|molest|odio|harto|harta|injust/,['¿Qué te ha molestado exactamente? ¿Qué te gustaría que pasara?']],
+ ['solo',/soledad|me siento sol[oa]|estoy sol[oa]|nadie me|aislad|sin nadie/,['¿Hay alguien con quien te apetezca hablar, aunque sea un mensaje?']],
+ ['sueno',/cansad|sueño|sueno|dormi|agotad|insomni|reventad|sin energia/,['¿Cómo estás durmiendo estos días? ¿Qué te ayudaría a descansar mejor esta noche?']],
+ ['uni',/\buni\b|universidad|facultad|entrega|examen|clase|proyecto|maqueta|estudi|profe|correcci|lamina|plano/,['¿Cuál sería el siguiente paso pequeño? Algo que te lleve 10 minutos.','¿Qué te diría alguien que ya pasó por esto?']],
+ ['gente',/amig|famili|pareja|novi|madre|padre|herman|compañer|abuel/,['¿Cómo te sentiste con esa persona?','¿Qué te gustaría decirle?']],
+ ['mov',/gym|gimnasio|entren|correr|corri|deporte|pesas|pasear|paseo|caminar/,['¿Cómo te sentiste después de moverte?']],
+ ['bien',/bien|genial|feliz|content|guay|alegr|orgullos|tranquil|a gusto/,['¡Qué bien! ¿Qué parte de eso dependió de ti?','¿Cómo puedes guardarte esto para otro día?'],1]];
+const MFG=['Cuéntame un poco más.','¿Y cómo te hace sentir eso?','¿Qué crees que hay detrás?','¿Qué te gustaría que pasara?'];
+function mDataBit(k,o){const f1=x=>fmtN(x,1),u=x=>{if(!x||o&&o.bits&&o.bits.includes(x.k))return null;if(o)(o.bits=o.bits||[]).push(x.k);return x};
+ if(k==='sueno'){const s=u(mIns('sl3'));if(s)return ' Tus datos dicen que cuando duermes bien estás mejor ('+f1(s.a)+' frente a '+f1(s.b)+').'}
+ if(k==='mov'){const g=u(mIns('gym'))||u(mIns('run'));if(g)return ' Por cierto: '+low1(g.l)+' sueles estar mejor ('+f1(g.a)+' frente a '+f1(g.b)+').'}
+ if(k==='gente'){const a=u(mIns('t:amigos'))||u(mIns('t:familia'));if(a)return ' Por cierto: '+low1(a.l)+' sueles estar mejor.'}
+ if(k==='triste'||k==='agob'){const g=u(mIns('gym'))||u(mIns('t:paseo'))||u(mIns('t:amigos'));if(g)return ' Una pista de tus datos: '+low1(g.l)+' sueles estar mejor.'}
+ return ''}
+function mFollow(o,txt){const t=mNorm(txt);if(mRisk(txt))return {t:MHELPT,k:'help'};
+ if(o.fu>=2)return {t:['Gracias por contármelo.','Gracias por pararte a pensarlo.','Apuntado. Gracias por contármelo.'][txt.length%3]+' ¿Seguimos con otra pregunta o lo dejamos aquí?'};
+ const neg=/\b(no|nada|nunca|tampoco|ni)\b/.test(t);
+ const fut=/\b(manana|voy a|ire|intentare|quiero|igual|a lo mejor|pienso|tengo que|deberia)\b/.test(t);
+ for(const [k,re,R,nb] of MFU){if(o.used.includes(k)||nb&&neg||!re.test(t))continue;o.used.push(k);o.fu++;
+  if(k==='mov'&&fut)return {t:'Me parece un buen plan. ¿Qué te ayudaría a que salga de verdad?'+mDataBit(k,o)};
+  return {t:R[o.fu>1&&R[1]?1:0]+mDataBit(k,o),...(k==='agob'?{k:'br'}:{})}}
+ o.fu++;const G=MFG.filter(x=>!o.used.includes(x));const r=G.length?G[txt.length%G.length]:MFG[0];o.used.push(r);return {t:r}}
+const mGreet=()=>{const h=new Date().getHours(),nm=S.settings.name;return (h>=5&&h<13?'Buenos días':h>=13&&h<21?'Buenas tardes':'Buenas noches')+(nm?', '+nm:'')+'. '+['Una pregunta para ti:','Te dejo una pregunta:','Vamos con una pregunta:'][new Date().getDate()%3]};
+function mNoteNext(not){const N=S.mente.n.filter(n=>n.id!==not);if(!N.length)return S.mente.n[0]||null;return [...N].sort((a,b)=>String(a.ls||'').localeCompare(String(b.ls||'')))[0]}
+function mNudge(){const td=mToday(),SD=mSalDays(),f1=x=>fmtN(x,1);const box=(t,b)=>`<div class="card mn-nud"><p>${t}</p>${b||''}</div>`;
+ const g=mIns('gym');if(g&&!SD.g[td])return box(`Una pista de tus datos: los días que entrenas sueles estar mejor (${f1(g.a)} frente a ${f1(g.b)}). ¿Te animas a moverte un poco hoy, aunque sea poco?`,`<button class="btn g s" data-act="mGo" data-a="train">${I('lift')} Ir a Gym y correr</button>`);
+ const r=mIns('run');if(r&&!(SD.r[td]||[]).length)return box(`Los días que corres sueles estar mejor (${f1(r.a)} frente a ${f1(r.b)}). ¿Una salida suave?`,`<button class="btn g s" data-act="mGo" data-a="train">${I('run')} Ir a correr</button>`);
+ const p=mIns('t:paseo');if(p)return box('Pasear te sienta bien. ¿Una vuelta de diez minutos?');
+ const a=mIns('t:amigos')||mIns('t:familia');if(a)return box(cap(low1(a.l))+' estás mejor. ¿Le escribes a alguien?');
+ const s=mIns('sl3');if(s)return box('Cuando duermes bien estás mejor: esta noche intenta acostarte un poco antes.');
+ const W=mWeekData(day(monday(parseDay(td))));const L=[W.gym?W.gym+(W.gym===1?' entreno':' entrenos'):'',W.runs?fmtN(W.km,1)+' km corriendo':'',W.tasks?W.tasks+(W.tasks===1?' tarea de casa':' tareas de casa'):''].filter(Boolean);
+ if(L.length)return box('Esta semana ya llevas '+L.join(', ').replace(/, ([^,]*)$/,' y $1')+'. Lo estás haciendo mejor de lo que crees.');
+ return ''}
+/* ---- pantalla principal ---- */
+function menteView(){return salHead()+mHelpC()+ordSecs('mente',{hoy:mHoyC,habla:mHablaC,semana:mSemC,bien:mBienC,notas:mNotasC,diario:mDiarioC})+ordBtn('mente')+mFoot()}
+const mFaces=(act,cur,big)=>`<div class="mn-faces${big?' big':''}${cur?' pick':''}">${[1,2,3,4,5].map(m=>`<button class="mn-fb ${cur===m?'on':''}" data-act="${act}" data-a="${m}" aria-label="${MLAB[m]}">${mFace(m)}<span>${MLAB[m]}</span></button>`).join('')}</div>`;
+function mHoyC(){const td=mToday(),L=mOfDay(td),nm=S.settings.name;
+ if(!L.length)return `<div class="hero mn-hero"><h2>¿Cómo estás${nm?', '+esc(nm):''}?</h2><p class="sm mute mn-p">Apúntalo en un toque. Luego, si quieres, le pones nombre a lo que sientes.</p>${mFaces('mNew',0)}</div>`;
+ const x=L[L.length-1],em=(x.w||[]).map(k=>(MEO(k)||[])[1]).filter(Boolean);
+ return `<div class="hero mn-hero"><div class="row"><div class="sp"><div class="xs mute">${esc(cap(fmtDL(td)))}</div><h2>Hoy</h2></div><button class="btn g s" data-act="mDay" data-a="${td}">Ver el día</button></div>
+ <div class="mn-tl">${L.map(e=>`<button class="mn-te" data-act="mEdit" data-a="${esc(e.id)}" data-k="mt-${esc(e.id)}">${mFace(e.m)}<span>${e.pd?'Después':mHM(e.at)}</span></button>`).join('')}</div>
+ ${em.length?`<p class="sm mn-p" style="margin-top:10px">${esc(em.slice(0,5).join(', '))}${em.length>5?'…':''}</p>`:''}
+ <div class="mn-sep"></div><h3 class="mn-h0">¿Y ahora qué tal?</h3>${mFaces('mNew',0)}</div>`}
+function mHablaC(){const td=mToday(),lq=mLeftQ(),q=lq?null:mQDay();const n=S.mente.c.filter(c=>c.d===td&&c.msgs.some(m=>m.f)).length;
+ const lbl=lq?(mDayOf(lq.at)===addDays(td,-1)?'Ayer te dejaste esta pregunta':'Te dejaste esta pregunta el '+fmtD(mDayOf(lq.at))):'';
+ return `<div class="card mn-hab"><div class="row"><span class="mn-li" style="--c:var(--acc)">${I('edit')}</span><h3 class="sp" style="margin:0">Habla contigo</h3>${n?`<span class="xs mute">Hoy: ${n} ${n===1?'charla':'charlas'}</span>`:''}</div>
+ ${lq?`<p class="xs mute" style="margin:14px 2px 2px">${esc(lbl)}</p><p class="mn-q">«${esc(lq.t)}»</p>`:`<p class="mn-q">${esc(q[1])}</p>`}
+ <div class="row tkb"><button class="btn s" data-act="mChat" data-a="${lq?'l:'+esc(lq.id):'q:'+q[0]}">Responder</button><button class="btn g s" data-act="mChat" data-a="libre">Escribir libre</button></div>
+ ${lq?`<button class="mn-lnk" data-act="mQOff" data-a="${esc(lq.id)}">Quitar esta pregunta</button>`:`<button class="mn-lnk" data-act="mQNext">Otra pregunta</button>`}</div>`}
+function mSemC(){const td=mToday(),mon=day(monday(parseDay(td))),W=mWeekData(mon);const u=W.lb?'lb':'kg',kg=v=>fmtN(W.lb?v*2.20462:v,1);
+ const strip=`<div class="mn-wk">${W.wk.map((d,i)=>{const a=mDayAvg(d),fu=d>td;return `<button class="mn-wd ${d===td?'td':''} ${fu?'fu':''}" ${fu?'disabled':`data-act="mDay" data-a="${d}"`} aria-label="${esc(cap(DOWL[i]))}"><span>${DOW[i]}</span>${a!=null?mFace(a):'<i></i>'}</button>`}).join('')}</div>`;
+ const L=[];const row=(ic,c,t,s)=>`<div class="mn-ln"><span class="mn-li" style="--c:${c}">${ic}</span><div class="sp"><b>${t}</b>${s?`<div class="xs mute">${s}</div>`:''}</div></div>`;
+ if(W.mood!=null)L.push(row(mFace(W.mood),MCOL[Math.round(W.mood)],'Tu ánimo: '+MLAB[Math.round(W.mood)].toLowerCase(),W.pm!=null?'La semana pasada: '+MLAB[Math.round(W.pm)].toLowerCase()+(W.mood-W.pm>=.3?' · vas mejor':W.pm-W.mood>=.3?' · esta va algo más floja':''):''));
+ if(W.gym)L.push(row(I('lift'),'var(--gym)',W.gym+(W.gym===1?' entreno':' entrenos'),(W.gym>=W.goal?'¡Objetivo cumplido!':'Te '+(W.goal-W.gym===1?'queda 1':'quedan '+(W.goal-W.gym))+' para tu objetivo de '+W.goal)+(W.prev?' · tu media: '+fmtN(W.prev,1)+' a la semana':'')));
+ if(W.pr.length)L.push(row(I('spark'),'#FF9500',W.pr.length===1?'1 récord nuevo':W.pr.length+' récords nuevos',W.pr.slice(0,3).map(p=>esc(p.n)+' '+kg(p.kg)+' '+u).join(' · ')));
+ if(W.runs)L.push(row(I('run'),'var(--run)',fmtN(W.km,1)+' km corriendo',W.runs+(W.runs===1?' salida':' salidas')+' · objetivo: '+fmtN(W.rg,0)+' km'));
+ if(W.tasks)L.push(row(I('broom'),'#FF9500',W.tasks+(W.tasks===1?' tarea de casa':' tareas de casa'),W.mins?minTxt(W.mins)+' en total':''));
+ return fH('mnSem','Tu semana')+strip+`<p class="mn-mot">${esc(mMotiv(W,td))}</p>${L.join('')}</div>`}
+function mBienC(){const R=mInsights();let body;
+ if(!R.list.length&&!R.wd){const n=R.n,k=Math.min(n,7);
+  body=`<p class="sm mute mn-p">${n<7?'Cuando lleves unos días apuntando cómo estás, aquí verás qué te sienta bien: si estás mejor los días que entrenas, cuando duermes bien o cuando quedas con amigos.':'De momento no veo nada claro. Sigue apuntando y aquí irán saliendo cosas.'}</p>${n<7?`<div class="prog"><i style="width:${(k/7*100).toFixed(1)}%"></i></div><p class="xs mute" style="margin:0 2px">${n} de 7 días</p>`:''}`}
+ else{const P=R.list.filter(x=>x.df>0).slice(0,4),N=R.list.filter(x=>x.df<0).slice(0,3);
+  const row=x=>`<div class="mn-in"><div class="row"><b class="sp">${esc(x.l)}</b><span class="mn-dif" style="--c:${x.df>0?'#2FB457':'#F07A12'}">${x.df>0?'+':'−'}${fmtN(Math.abs(x.df),1)}</span></div><div class="mn-cmp"><span>${mFace(x.a)}${fmtN(x.a,1)} esos días</span><span>${mFace(x.b)}${fmtN(x.b,1)} el resto</span></div></div>`;
+  body=(P.length?`<p class="mn-sh">Estás mejor</p>${P.map(row).join('')}`:'')+(N.length?`<p class="mn-sh">Estás peor</p>${N.map(row).join('')}`:'')+
+   (R.wd?`<p class="sm mn-p" style="margin-top:12px">Tu mejor día suele ser el <b>${DOWL[R.wd.hi.i]}</b> y el más flojo, el ${DOWL[R.wd.lo.i]}.</p>`:'')+
+   `<p class="xs mute mn-p" style="margin-top:10px">Sale de tus últimos ${R.n} días apuntados. Que dos cosas vayan juntas no quiere decir que una cause la otra, pero da pistas.</p>`}
+ return fH('mnBien','Lo que te sienta bien')+body+'</div>'}
+function mNotasC(){const N=S.mente.n;return fH('mnNot','Para los días grises',N.length?`<span class="pill">${N.length}</span>`:'')+`<p class="sm mute mn-p">${N.length?'Notas que te escribiste en un buen momento. Te las enseño cuando estés de bajón.':'Cuando estés bien, escríbete algo para un día malo: qué te ayuda, algo que te guste de ti, un recuerdo bonito, a quién llamar.'}</p><div class="row tkb"><button class="btn s" data-act="mNotes" data-a="w">${I('edit')} Nueva nota</button>${N.length?`<button class="btn g s" data-act="mNotes">Ver ${N.length===1?'la nota':'las notas'}</button>`:''}</div><button class="mn-lnk" data-act="mBreath">${I('wind')} Respirar un minuto</button></div>`}
+function mDiarioC(){const ym=mToday().slice(0,7);return fH('mnDia','Tu diario',`<span class="xs mute">${esc(cap(mMonthName(ym)))}</span>`)+mCal(ym)+`<div class="row tkb"><button class="btn g s" data-act="mDiary">${I('cal')} Abrir el diario</button><button class="btn g s" data-act="mDiary" data-a="q">${I('list')} Buscar</button></div></div>`}
+function mHelpC(){const td=mToday();if(S.ui.mHelpOff===td)return '';const from=addDays(td,-3);
+ const risk=S.mente.e.some(x=>x.d>=from&&x.x&&mRisk(x.x))||S.mente.c.some(c=>c.d>=from&&c.msgs.some(m=>m.f&&mRisk(m.t)));
+ const ds=[0,1,2,3,4].map(i=>addDays(td,-i)).filter(d=>mOfDay(d).length);const low=ds.length>=3&&ds.slice(0,3).every(d=>mDayAvg(d)<=2);
+ if(!risk&&!low)return '';
+ return `<div class="card mn-sos"><div class="row"><span class="mn-li" style="--c:#F2453D">${I('heart')}</span><b class="sp">${risk?'Lo que escribiste importa':'Llevas unos días regular'}</b></div>
+ <p class="sm mn-p" style="margin:10px 2px 12px">${risk?'Si estás pensando en hacerte daño, no tienes por qué pasarlo a solas. El 024 te atiende gratis, a cualquier hora y sin juzgarte.':'Hablarlo con alguien de confianza ayuda. Y si en algún momento lo necesitas, el 024 te atiende gratis y a cualquier hora.'}</p>
+ <div class="row tkb"><a class="btn s" href="tel:024">${I('phone')} Llamar al 024</a><button class="btn g s" data-act="mHelpOff">Ahora no</button></div></div>`}
+const mFoot=()=>`<div class="mn-foot"><p class="xs mute">Lo que escribes en Mente se queda en tu móvil y en tu copia de Google Drive: no se comparte con nadie ni pasa por ninguna IA. Mente te acompaña, pero no es terapia: si lo estás pasando mal, el <a href="tel:024">024</a> te atiende gratis a cualquier hora.</p><button class="btn g s" data-act="mOpt">${I('gear')} Opciones de Mente</button></div>`;
+const mMonthName=ym=>parseDay(ym+'-01').toLocaleDateString('es-ES',{month:'long',year:'numeric'});
+function mCal(ym){const [y,m]=ym.split('-').map(Number),off=(new Date(y,m-1,1).getDay()+6)%7,n=new Date(y,m,0).getDate(),td=mToday();
+ const ch=new Set(S.mente.c.filter(c=>c.d.startsWith(ym)&&c.msgs.some(x=>x.f)).map(c=>c.d));let cells='';for(let i=0;i<off;i++)cells+='<i class="x"></i>';
+ for(let dd=1;dd<=n;dd++){const d=ym+'-'+String(dd).padStart(2,'0'),a=mDayAvg(d),fu=d>td;
+  cells+=`<button class="mn-cd ${a!=null?'on':''} ${d===td?'td':''} ${fu?'fu':''} ${ch.has(d)?'ch':''}" ${fu?'disabled':`data-act="mDay" data-a="${d}"`} ${a!=null?`style="--c:${MCOL[Math.round(a)]}"`:''} aria-label="${esc(fmtDL(d))}">${dd}</button>`}
+ return `<div class="mn-cal"><div class="mn-g7 hd">${DOW.map(x=>`<span>${x}</span>`).join('')}</div><div class="mn-g7">${cells}</div></div>`}
+/* ---- capas ---- */
+function mEntC(x){const em=(x.w||[]).map(k=>MEO(k)).filter(Boolean),tg=(x.t||[]).map(k=>mTagO(k)).filter(Boolean);
+ return `<div class="card mn-ent" data-k="me-${esc(x.id)}"><div class="row">${mFace(x.m)}<div class="sp"><b>${MLAB[x.m]}</b><div class="xs mute">${x.pd?'Apuntado después':mHM(x.at)}${x.sl?' · Dormiste '+MSL[x.sl]:''}</div></div><button class="ib" data-act="mEdit" data-a="${esc(x.id)}" aria-label="Editar">${I('edit')}</button></div>
+ ${em.length?`<div class="mn-ems">${em.map(e=>`<span class="mn-em" style="--c:${MEG[e[2]][1]}">${e[1]}</span>`).join('')}</div>`:''}
+ ${tg.length?`<p class="xs mute" style="margin:10px 2px 0">${tg.map(t=>esc(t[1])).join(' · ')}</p>`:''}${x.x?`<p class="mn-tx">${esc(x.x)}</p>`:''}</div>`}
+function mChatC(c){const n=c.msgs.filter(m=>m.f).length;return `<div class="card mn-cc" data-k="mc-${esc(c.id)}"><div class="row"><span class="mn-li" style="--c:var(--acc)">${I('edit')}</span><div class="sp"><b>Hablaste contigo</b><div class="xs mute">${mHM(c.at)} · ${n} ${n===1?'respuesta':'respuestas'}</div></div><button class="ib" data-act="mChatDel" data-a="${esc(c.id)}" aria-label="Borrar la charla">${I('trash')}</button></div>
+ <div class="mn-chat sm">${c.msgs.map(m=>`<div class="mn-b ${m.f?'me':'ap'}">${esc(m.t)}</div>`).join('')}</div><button class="btn g w s" style="margin-top:12px" data-act="mChatGo" data-a="${esc(c.id)}">Seguir hablando</button></div>`}
+Object.assign(OV,{
+ mchk(o){if(o.step===1)return mChkDone(o);const d=o.d,ed=!!o.id,td=mToday(),past=o.day!==td;
+  let body='';
+  if(d.m){const G=mEOrder(d.m),vis=G.filter((g,i)=>o.all||i<2||d.w.some(k=>(MEO(k)||[])[2]===g));
+   body+=`<h3 class="mn-h">¿Qué sientes?</h3><p class="xs mute mn-p">Elige todas las que quieras. Ponerle nombre a lo que sientes ayuda a entenderlo.</p>`+
+    vis.map(g=>`<div class="mn-eg"><span class="mn-egl" style="--c:${MEG[g][1]}">${MEG[g][0]}</span><div class="chips cw">${MEMO.filter(e=>e[2]===g).map(e=>`<button class="chip mn-ec ${g} ${d.w.includes(e[0])?'on':''}" style="--c:${MEG[g][1]}" data-act="mW" data-a="${e[0]}">${e[1]}</button>`).join('')}</div></div>`).join('')+
+    (vis.length<4?`<button class="mn-lnk" data-act="mAll">Ver más emociones</button>`:'');
+   const th=S.mente.o.th||[];
+   body+=`<h3 class="mn-h">¿Con qué tiene que ver?</h3><div class="chips cw">${mTags().filter(t=>!th.includes(t[0])||d.t.includes(t[0])).map(t=>chip('mT',t[0],t[1],d.t.includes(t[0]))).join('')}<button class="chip" data-act="mTNew">${I('plus')} Otra</button></div>`;
+   const F=mFacts(o.day);if(F.length)body+=`<div class="mn-auto">${F.map(f=>`<span class="mn-af">${I(f.ic)}${esc(f.t)}</span>`).join('')}</div><p class="xs mute mn-p">Esto ya lo sé por lo que apuntas en la app: no hace falta que lo pongas.</p>`;
+   if(S.mente.o.sl!==false&&(d.sl!=null||!mOfDay(o.day).some(x=>x.sl&&x.id!==o.id)))body+=`<h3 class="mn-h">¿Qué tal has dormido?</h3><div class="seg">${[[1,'Mal'],[2,'Regular'],[3,'Bien']].map(([v,l])=>`<button class="${d.sl===v?'on':''}" data-act="mSl" data-a="${v}">${l}</button>`).join('')}</div>`;
+   body+=`<h3 class="mn-h">¿Quieres contar algo más?</h3><textarea class="f mn-ta" id="mnX" data-f="mn:x" placeholder="Lo que te pase por la cabeza. Solo lo ves tú.">${esc(d.x||'')}</textarea>
+   <button class="btn w" style="margin-top:18px" data-act="mSaveE">${ed?'Guardar cambios':'Guardar'}</button>${ed?`<button class="btn d w" style="margin-top:10px" data-act="mDel">${I('trash')} Borrar este momento</button>`:''}`}
+  else body=`<p class="sm mute" style="text-align:center;margin:16px 0 0">Toca la cara que más se parezca a cómo estás.</p>`;
+  return layerHead(ed?'Editar':past?'Otro día':'¿Cómo estás?',back)+`<div class="lb"><div class="in mn-chk"><p class="xs mute mn-when">${esc(cap(fmtDL(o.day)))}${!past&&!ed?' · '+mHM(Date.now()):''}</p>${mFaces('mM',d.m,1)}${body}</div></div>`},
+ mday(o){const d=o.d,L=mOfDay(d),C=S.mente.c.filter(c=>c.d===d&&c.msgs.some(m=>m.f)),F=mFacts(d);
+  return layerHead(cap(fmtDL(d)),back)+`<div class="lb"><div class="in">${L.length?L.map(mEntC).join(''):`<p class="sm mute" style="text-align:center;margin:18px 0 6px">${d===mToday()?'Hoy aún no has apuntado cómo estás.':'Este día no apuntaste cómo estabas.'}</p>`}
+  ${C.map(mChatC).join('')}${F.length?`<div class="card"><h3 style="margin:0 0 10px">Ese día también</h3><div class="mn-auto">${F.map(f=>`<span class="mn-af">${I(f.ic)}${esc(f.t)}</span>`).join('')}</div></div>`:''}
+  <button class="btn g w" style="margin-top:6px" data-act="mNew" data-a="0|${d}">${I('plus')} ${L.length?'Añadir otro momento':'Apuntar cómo estabas'}</button></div></div>`},
+ mchat(o){const c=o.c,n=c.msgs.length,hid=o.hold?1:0,vis=c.msgs.slice(0,n-hid),wrote=c.msgs.some(m=>m.f);
+  const bub=(m,i)=>`<div class="mn-b ${m.f?'me':'ap'}${m.k==='q'?' q':''} nw" data-k="mb${i}_${Math.floor(mHash(m.t)*1e6).toString(36)}">${esc(m.t)}${m.k==='help'?`<a class="btn s mn-hb" href="tel:024">${I('phone')} Llamar al 024</a><button class="btn g s mn-hb" data-act="mHelp">Ver más ayuda</button>`:m.k==='br'?`<button class="btn g s mn-hb" data-act="mBreath">${I('wind')} Respirar un minuto</button>`:''}</div>`;
+  const ctl=o.end?`<div class="mn-acts"><button class="btn s" data-act="mLeave">${I('edit')} Dejarme una pregunta</button><button class="btn g s" data-act="back">Cerrar</button></div>`
+   :`<div class="mn-comp"><textarea id="mnT" class="f" data-f="mn:ct" rows="1" placeholder="${o.free?'Escribe…':'Tu respuesta…'}">${esc(o.t||'')}</textarea><button class="ib mn-send" data-act="mSend" aria-label="Enviar">${I('send')}</button></div>
+    <div class="mn-acts">${o.free?'':`<button class="btn g s" data-act="mNextQ">${I('refresh')} Otra pregunta</button>`}<button class="btn g s" data-act="mEnd">${wrote?'Terminar':'Ahora no'}</button></div>`;
+  return layerHead(o.free?'Escribir libre':'Habla contigo',back)+`<div class="lb"><div class="in"><p class="xs mute mn-when">${esc(cap(fmtDL(c.d)))}</p><div class="mn-chat">${vis.map(bub).join('')}${hid?'<div class="mn-typ" data-k="mtyp"><i></i><i></i><i></i></div>':''}</div>${ctl}<p class="xs mute" style="text-align:center;margin:18px 8px 0">Se guarda en tu diario. Solo lo ves tú.</p></div></div>`},
+ mnotes(o){const N=S.mente.n;
+  return layerHead('Para los días grises',back)+`<div class="lb"><div class="in"><div class="card"><textarea class="f mn-ta" id="mnNT" data-f="mn:nt" placeholder="Para cuando estés de bajón: …">${esc(o.t||'')}</textarea><button class="btn w" style="margin-top:12px" data-act="mNoteSave">Guardar la nota</button></div>
+  ${N.length?[...N].reverse().map(n=>`<div class="card mn-note" data-k="mn-${esc(n.id)}"><p>${esc(n.t)}</p><div class="row"><span class="xs mute sp">Escrita el ${esc(fmtD(day(n.at)))}</span><button class="ib" data-act="mNoteDel" data-a="${esc(n.id)}" aria-label="Borrar la nota">${I('trash')}</button></div></div>`).join(''):`<p class="sm mute mn-p" style="text-align:center;margin:14px 12px">Ideas: qué te ayuda cuando estás mal, algo que te guste de ti, un recuerdo bonito, a quién llamar, algo que hayas superado.</p>`}</div></div>`},
+ mnote1(o){const n=S.mente.n.find(x=>x.id===o.id)||S.mente.n[0];if(!n)return layerHead('Una nota tuya',back)+'<div class="lb"><div class="in"></div></div>';
+  return layerHead('Una nota tuya',back)+`<div class="lb"><div class="in"><div class="hero mn-nt1"><div class="oblogo">${I('heart')}</div><p class="xs mute">Te la escribiste el ${esc(fmtDL(day(n.at)))}</p><blockquote>${esc(n.t)}</blockquote></div>
+  ${S.mente.n.length>1?`<button class="btn g w" data-act="mNoteOther">Otra nota</button>`:''}<button class="btn w" style="margin-top:10px" data-act="back">Gracias</button></div></div>`},
+ mdiary(o){const ym=o.ym,q=(o.q||'').trim(),cur=mToday().slice(0,7);
+  return layerHead('Tu diario',back)+`<div class="lb"><div class="in"><input class="f mn-qi" id="mnQ" type="search" data-f="mn:q" placeholder="Busca palabras o emociones…" value="${esc(o.q||'')}" autocomplete="off" enterkeyhint="search">
+  ${q?mSearch(q):`<div class="card"><div class="row"><button class="ib" data-act="mYm" data-a="-1" aria-label="Mes anterior">${I('back')}</button><h3 class="sp mn-mt">${esc(cap(mMonthName(ym)))}</h3><button class="ib mn-flip" data-act="mYm" data-a="1" aria-label="Mes siguiente" ${ym>=cur?'disabled':''}>${I('back')}</button></div>${mCal(ym)}${mMonthSum(ym)}</div>${mMonthList(ym)}`}</div></div>`},
+ mbreath(o){return layerHead('Respira un minuto',back)+`<div class="lb"><div class="in mn-br"><p class="mute mn-sub">${o.done?'Bien hecho. Respirar despacio le dice a tu cuerpo que puede bajar el ritmo.':'Sigue el círculo: coge aire mientras crece y suéltalo despacio mientras se encoge.'}</p>
+  <div class="mn-brc ${o.run?'on':''}"><i class="mn-bro"></i><div class="mn-brb" id="mnBB"></div></div><p class="mn-brl">${esc(o.lbl||(o.done?'Hecho':'Cuando quieras'))}</p><p class="xs mute mn-brn">${esc(o.cnt||(o.done?'':'5 respiraciones · 1 minuto'))}</p>
+  ${o.done?`<h3 class="mn-h" style="text-align:center">¿Qué tal ahora?</h3>${mFaces('mNew',0)}<button class="btn g w" style="margin-top:18px" data-act="mBrGo">Otra vez</button>`:o.run?`<button class="btn g w" data-act="back">Parar</button>`:`<button class="btn w" data-act="mBrGo">Empezar</button>`}</div></div>`},
+ mhelp(){return layerHead('Pide ayuda',back)+`<div class="lb"><div class="in mn-help"><div class="oblogo" style="background:#F2453D">${I('heart')}</div><h2>Lo que sientes importa</h2>
+  <p class="mute">Si estás pensando en hacerte daño o en no seguir, no tienes por qué pasarlo a solas. Hay gente preparada para escucharte ahora mismo.</p>
+  <a class="btn w" href="tel:024">${I('phone')} Llamar al 024</a><p class="xs mute">Gratis, confidencial y a cualquier hora. Es la línea de atención a la conducta suicida.</p>
+  <a class="btn g w" href="tel:112">${I('phone')} Llamar al 112</a><p class="xs mute">Si hay peligro ahora mismo.</p>
+  <p class="sm" style="margin-top:18px">También ayuda escribirle a alguien de confianza: un amigo, alguien de tu familia… Aunque solo sea un «¿puedes hablar?».</p></div></div>`},
+ mopt(){const M=S.mente,th=M.o.th||[];
+  return layerHead('Opciones de Mente',back)+`<div class="lb"><div class="in"><div class="card"><div class="row"><div class="sp"><b>Preguntarme qué tal he dormido</b><div class="xs mute">En lo primero que apuntes cada día</div></div><input type="checkbox" data-f="mn:osl" ${M.o.sl!==false?'checked':''} aria-label="Preguntarme qué tal he dormido"></div>
+  <div class="row mn-opr"><div class="sp"><b>Ocultar lo que escribes en la lista del diario</b><div class="xs mute">Para que no se lea de un vistazo si alguien ve tu pantalla</div></div><input type="checkbox" data-f="mn:ohide" ${M.o.hide?'checked':''} aria-label="Ocultar lo que escribes en la lista del diario"></div></div>
+  <label class="fl">Etiquetas</label><div class="card"><p class="xs mute" style="margin:0 2px 10px">Toca las que no uses para quitarlas de la lista (no se borra nada de lo que ya apuntaste).</p><div class="chips cw">${mTags().map(t=>`<button class="chip ${th.includes(t[0])?'':'on'}" data-act="mTHide" data-a="${esc(t[0])}">${esc(t[1])}</button>`).join('')}</div>
+  <button class="btn g w s" style="margin-top:10px" data-act="mTNew">${I('plus')} Añadir etiqueta</button>${M.tg.length?`<p class="xs mute" style="margin:12px 2px 6px">Tus etiquetas</p>${M.tg.map(t=>`<div class="row mn-tgr"><span class="sp">${esc(t.l)}</span><button class="ib" data-act="mTDel" data-a="${esc(t.k)}" aria-label="Borrar ${esc(t.l)}">${I('trash')}</button></div>`).join('')}`:''}</div>
+  <label class="fl">Tus datos</label><div class="card"><p class="xs mute" style="margin:0 2px 12px">${M.e.length} ${M.e.length===1?'momento apuntado':'momentos apuntados'} · ${M.c.filter(c=>c.msgs.some(m=>m.f)).length} charlas · ${M.n.length} ${M.n.length===1?'nota':'notas'}. Van en la copia de Perfil › Datos y en tu Google Drive.</p><button class="btn d w" data-act="mWipe">${I('trash')} Borrar todo lo de Mente</button></div></div></div>`}
+});
+function mChkDone(o){const e=S.mente.e.find(x=>x.id===o.e);if(!e)return layerHead('Apuntado',back)+'<div class="lb"><div class="in"></div></div>';
+ const m=e.m,nm=S.settings.name,em=(e.w||[]).map(k=>MEO(k)).filter(Boolean);let h,sub,acts;
+ if(m>=4){h=m===5?'¡Qué bien'+(nm?', '+esc(nm):'')+'!':'Me alegro'+(nm?', '+esc(nm):'')+'.';sub='Guárdate este momento: escríbele una nota a tu yo de un día gris. Te la enseñaré cuando la necesites.';
+  acts=`<button class="btn w" data-act="mNotes" data-a="w">${I('edit')} Escribir una nota para un día gris</button><button class="btn g w" data-act="mChat" data-a="auto">Hablar un poco</button>`}
+ else if(m===3){h='Apuntado.';sub='Los días normales también cuentan. ¿Te apetece pensar un poco en cómo estás?';acts=`<button class="btn w" data-act="mChat" data-a="auto">${I('edit')} Hablarlo un poco</button>${em.some(x=>x[2]==='r')?`<button class="btn g w" data-act="mBreath">${I('wind')} Respirar un minuto</button>`:''}`}
+ else{h=m===1?'Siento que estés así.':'Vaya, no es tu mejor momento.';sub='Gracias por apuntarlo: ponerle nombre a lo que sientes ya es un paso.';
+  acts=`<button class="btn w" data-act="mChat" data-a="auto">${I('edit')} Hablarlo</button><button class="btn g w" data-act="mBreath">${I('wind')} Respirar un minuto</button>${S.mente.n.length?`<button class="btn g w" data-act="mReadNote">${I('heart')} Leer una nota que te dejaste</button>`:''}${mNudge()}`}
+ return layerHead('Apuntado',back)+`<div class="lb"><div class="in mn-done"><div class="mn-big">${mFace(m)}</div><h2>${h}</h2><p class="mute mn-sub">${sub}</p>
+ ${em.length?`<div class="mn-ems mn-c">${em.map(x=>`<span class="mn-em" style="--c:${MEG[x[2]][1]}">${x[1]}</span>`).join('')}</div>`:''}<div class="mn-da">${acts}<button class="btn g w" data-act="back">Listo</button></div></div></div>`}
+function mMonthSum(ym){const BD=mByDay(),days=Object.keys(BD).filter(d=>d.startsWith(ym));if(!days.length)return '';
+ const a=avgN(days.map(d=>avgN(BD[d].map(x=>x.m)))),cnt={};for(const d of days)for(const x of BD[d])for(const k of x.w||[])cnt[k]=(cnt[k]||0)+1;
+ const top=Object.entries(cnt).sort((x,y)=>y[1]-x[1]).slice(0,5);
+ return `<div class="mn-ms"><div class="row">${mFace(a)}<div class="sp"><b>${days.length} ${days.length===1?'día apuntado':'días apuntados'}</b><div class="xs mute">Ánimo medio: ${MLAB[Math.round(a)].toLowerCase()} (${fmtN(a,1)})</div></div></div>
+ ${top.length?`<p class="xs mute" style="margin:12px 2px 6px">Lo que más has sentido</p><div class="mn-ems">${top.map(([k,n])=>{const e=MEO(k);return e?`<span class="mn-em" style="--c:${MEG[e[2]][1]}">${e[1]} · ${n}</span>`:''}).join('')}</div>`:''}</div>`}
+function mMonthList(ym){const BD=mByDay(),C={};for(const c of S.mente.c)if(c.d.startsWith(ym)&&c.msgs.some(m=>m.f))(C[c.d]=C[c.d]||[]).push(c);
+ const days=[...new Set([...Object.keys(BD).filter(d=>d.startsWith(ym)),...Object.keys(C)])].sort().reverse();
+ if(!days.length)return `<p class="sm mute" style="text-align:center;margin:18px 0">Este mes aún no has apuntado nada.</p>`;
+ return `<div class="card">${days.map(d=>{const L=BD[d]||[],a=L.length?avgN(L.map(x=>x.m)):null,em=[...new Set(L.flatMap(x=>x.w||[]))].slice(0,4).map(k=>(MEO(k)||[])[1]).filter(Boolean),nc=(C[d]||[]).length;
+  const tx=S.mente.o.hide?'':(L.map(x=>x.x).filter(Boolean)[0]||(C[d]?((C[d][0].msgs.find(m=>m.f)||{}).t||''):''));
+  return `<button class="mn-res" data-act="mDay" data-a="${d}">${a!=null?mFace(a):`<span class="mn-li" style="--c:var(--acc)">${I('edit')}</span>`}<div class="sp"><b class="sm">${esc(cap(fmtDL(d)))}</b><div class="xs mute">${esc([em.join(', '),nc?(nc===1?'1 charla':nc+' charlas'):''].filter(Boolean).join(' · ')||(a!=null?MLAB[Math.round(a)]:''))}</div>${tx?`<div class="xs mn-sn">${esc(tx.slice(0,110))}${tx.length>110?'…':''}</div>`:''}</div></button>`}).join('')}</div>`}
+function mSearch(q){const n=mNorm(q),R=[];
+ for(const x of S.mente.e){const em=(x.w||[]).map(k=>(MEO(k)||[])[1]).filter(Boolean),tg=(x.t||[]).map(k=>(mTagO(k)||[])[1]).filter(Boolean);
+  if(mNorm([x.x||'',...em,...tg,MLAB[x.m]].join(' · ')).includes(n))R.push({d:x.d,at:x.at,m:x.m,t:x.x&&mNorm(x.x).includes(n)?x.x:[...em,...tg].join(', ')||x.x||MLAB[x.m]})}
+ for(const c of S.mente.c)for(const m of c.msgs)if(m.f&&mNorm(m.t).includes(n))R.push({d:c.d,at:m.at||c.at,chat:1,t:m.t});
+ R.sort((a,b)=>a.at<b.at?1:-1);
+ if(!R.length)return `<p class="sm mute" style="text-align:center;margin:24px 0">No encuentro «${esc(q)}» en tu diario.</p>`;
+ return `<p class="xs mute" style="margin:12px 4px 6px">${R.length} ${R.length===1?'resultado':'resultados'}</p><div class="card">${R.slice(0,80).map(r=>`<button class="mn-res" data-act="mDay" data-a="${r.d}">${r.chat?`<span class="mn-li" style="--c:var(--acc)">${I('edit')}</span>`:mFace(r.m)}<div class="sp"><div class="xs mute">${esc(cap(fmtD(r.d)))}${r.chat?' · charla':''}</div><div class="sm">${mMark(r.t,n)}</div></div></button>`).join('')}</div>`}
+function mMark(t,n){t=String(t||'');const N=mNorm(t),i=N.indexOf(n);if(i<0||N.length!==t.length)return esc(t.length>140?t.slice(0,140)+'…':t);
+ const a=Math.max(0,i-50),b=Math.min(t.length,i+n.length+80);return (a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+n.length))+'</mark>'+esc(t.slice(i+n.length,b))+(b<t.length?'…':'')}
+function mRe(){const L=liveLayers().pop();if(!L||L._o!==top()||!busy(L)){render();return}const html=ovHTML(L._o);if(html===L._h)return;const sc=L.querySelector('.lb'),y=sc?sc.scrollTop:0;morph(L,html);L._h=html;const s2=L.querySelector('.lb');if(s2&&s2.scrollTop!==y)s2.scrollTop=y}
+// baja la charla hasta que la caja de escribir quede justo encima del teclado (o del borde de la pantalla)
+// respiración guiada: coge aire 4 s, aguanta 2 s y suéltalo en 6 s, cinco veces (un minuto)
+function mBreathRun(o){const P=[['Coge aire',4000,1],['Aguanta',2000,2],['Suéltalo despacio',6000,0]];let r=0,i=0;o.run=true;o.done=false;clearTimeout(o.tm);
+ const step=()=>{if(!S.ov.includes(o)||!o.run)return;if(i===P.length){i=0;r++}
+  if(r>=5){o.run=false;o.done=true;o.lbl='';o.cnt='';mRe();return}
+  const [t,ms,up]=P[i];o.lbl=t;o.cnt='Respiración '+(r+1)+' de 5';mRe();const L=liveLayers().find(x=>x._o===o),B=L&&L.querySelector('#mnBB');
+  if(B&&up!==2){B.getAnimations().forEach(a=>a.cancel());B.animate([{transform:`scale(${up?.5:1})`},{transform:`scale(${up?1:.5})`}],{duration:RM?1:ms,easing:'cubic-bezier(.45,0,.55,1)',fill:'forwards'})}
+  i++;o.tm=setTimeout(step,ms)};step()}
+function mScrollEnd(){const L=liveLayers().pop(),lb=L&&L.querySelector('.lb');if(!lb)return;const box=L.querySelector('.mn-comp')||L.querySelector('.mn-acts');const sm=RM?'auto':'smooth';
+ if(!box){lb.scrollTo({top:lb.scrollHeight,behavior:sm});return}const vv=window.visualViewport,bot=vv?vv.offsetTop+vv.height:innerHeight,r=box.getBoundingClientRect();
+ const d=r.bottom-(bot-14);if(d>0)lb.scrollTo({top:lb.scrollTop+d,behavior:sm})}
+// el botón de enviar no le quita el foco a la caja: así el teclado no se cierra entre mensaje y mensaje
+document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.mn-send'))e.preventDefault()},true);
+function mChatOpen(a){a=String(a||'auto');const td=mToday(),cur=top();if(cur&&cur.k==='mchk')S.ov.pop();
+ const o={k:'mchat',tint:'salud',fu:0,used:[],t:'',qs:[],end:false,free:false,hold:0};
+ if(a.startsWith('c:')){const c=S.mente.c.find(x=>x.id===a.slice(2));if(!c){render();return}o.c=c;o.saved=true;push(o);setTimeout(mScrollEnd,450);return}
+ const now=nowISO(),msgs=[];
+ if(a==='libre'){o.free=true;msgs.push({f:0,t:'Escribe lo que quieras, como te salga. Nadie más lo va a leer.',at:now})}
+ else if(a.startsWith('l:')&&S.mente.q.some(x=>x.id===a.slice(2))){const q=S.mente.q.find(x=>x.id===a.slice(2));o.lq=q.id;msgs.push({f:0,t:mDayOf(q.at)===addDays(td,-1)?'Ayer te dejaste esta pregunta:':'Te dejaste esta pregunta:',k:'li',at:now},{f:0,t:q.t,k:'q',at:now})}
+ else{const id=a.startsWith('q:')?a.slice(2):null,L=mOfDay(td),lm=L.length?L[L.length-1].m:3,q=(id&&MQ.find(x=>x[0]===id))||mPickQ([],null,a==='auto'?(lm<=2?'baj':lm>=4?'alt':null):null);o.qid=q[0];o.qs.push(q[0]);msgs.push({f:0,t:mGreet(),k:'g',at:now},{f:0,t:q[1],k:'q',at:now})}
+ o.c={id:uid(),at:now,d:td,msgs};push(o)}
+function mSendNow(){const o=top();if(!o||o.k!=='mchat'||o.end)return;const ta=inTop('#mnT'),v=String((ta&&ta.value)||o.t||'').trim();if(!v){if(ta)ta.focus();return}
+ const c=o.c,now=nowISO();o.hold=0;c.msgs.push({f:1,t:v.slice(0,5000),at:now});
+ if(!o.saved){S.mente.c.push(c);o.saved=true}
+ if(o.lq){const q=S.mente.q.find(x=>x.id===o.lq);if(q)q.done=true;o.lq=null}
+ if(o.qid){S.mente.qa[o.qid]=mToday();if(S.mente.qd&&S.mente.qd.id===o.qid)S.mente.qd=null}
+ const R=o.free?(mRisk(v)?{t:MHELPT,k:'help'}:null):mFollow(o,v);
+ if(R){c.msgs.push({f:0,t:R.t,at:now,...(R.k?{k:R.k}:{})});o.hold=1}
+ o.t='';mSave();if(ta){ta.value='';ta.style.height=''}mRe();mScrollEnd();if(ta&&document.activeElement!==ta)ta.focus();
+ if(o.hold){const tk=o.tk=(o.tk||0)+1;setTimeout(()=>{if(o.tk!==tk||!o.hold)return;o.hold=0;if(top()===o){mRe();mScrollEnd()}},R.k==='help'?250:850)}}
+Object.assign(ACT,{
+ mNew(a){const tb=top();if(tb&&tb.k==='mbreath'){clearTimeout(tb.tm);S.ov.pop()}const [m,d]=String(a||'').split('|');const dd=d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<=mToday()?d:mToday();push({k:'mchk',tint:'salud',d:{m:+m>=1&&+m<=5?+m:0,w:[],t:[],sl:null,x:''},day:dd,step:0})},
+ mEdit(a){const e=S.mente.e.find(x=>x.id===a);if(e)push({k:'mchk',tint:'salud',id:e.id,d:{m:e.m,w:[...e.w],t:[...e.t],sl:e.sl??null,x:e.x||''},day:e.d,step:0})},
+ mM(a){const o=top();if(o&&o.d){o.d.m=+a;mRe()}},
+ mW(a){const d=top().d;d.w=d.w.includes(a)?d.w.filter(x=>x!==a):[...d.w,a];mRe()},
+ mAll(){top().all=true;mRe()},
+ mT(a){const d=top().d;d.t=d.t.includes(a)?d.t.filter(x=>x!==a):[...d.t,a];mRe()},
+ mTNew(){ask('Nueva etiqueta','Por ejemplo: Fútbol','',v=>{v=v.trim().slice(0,30);if(!v)return;let t=mTags().find(x=>mNorm(x[1])===mNorm(v));
+  if(!t){const k='c'+uid();S.mente.tg.push({k,l:v});t=[k,v]}S.mente.o.th=(S.mente.o.th||[]).filter(x=>x!==t[0]);const o=top();if(o&&o.k==='mchk'&&o.d&&!o.d.t.includes(t[0]))o.d.t.push(t[0]);mSave()})},
+ mSl(a){const d=top().d;d.sl=d.sl===+a?null:+a;mRe()},
+ mSaveE(){const o=top();if(!o||o.k!=='mchk')return;const d=o.d;if(!d.m)return;const ta=inTop('#mnX');if(ta)d.x=ta.value;const x=String(d.x||'').trim().slice(0,5000);
+  if(o.id){const e=S.mente.e.find(y=>y.id===o.id);if(e){e.m=d.m;e.w=[...d.w];e.t=[...d.t];if(d.sl)e.sl=d.sl;else delete e.sl;if(x)e.x=x;else delete e.x}mSave();pop();toast('Cambios guardados');if(mRisk(x))setTimeout(()=>push({k:'mhelp',tint:'salud'}),450);return}
+  const td=mToday(),e={id:uid(),at:o.day===td?nowISO():new Date(parseDay(o.day).setHours(21,0,0,0)).toISOString(),d:o.day,m:d.m,w:[...d.w],t:[...d.t]};
+  if(o.day!==td)e.pd=1;if(d.sl)e.sl=d.sl;if(x)e.x=x;
+  if(o.day===today()){const tr=aTripOpen();if(aTrV(tr)&&tr.d<=today())e.vj=1;else{const w=H()&&aWxDay(H(),today());if(w&&w.c!=null){e.wx=w.c;if(aRain(w))e.rn=1}}}
+  S.mente.e.push(e);mSave();o.step=1;o.e=e.id;mRe();const up=()=>{const L=liveLayers().find(y=>y._o===o),b=L&&L.querySelector('.lb');if(b)b.scrollTop=0};up();requestAnimationFrame(up);if(mRisk(x))setTimeout(()=>{if(top()===o)push({k:'mhelp',tint:'salud'})},500)},
+ mDel(){const o=top();sheet('¿Borrar este momento?',[{l:'Sí, borrar',dg:1,f:()=>{S.mente.e=S.mente.e.filter(x=>x.id!==o.id);mSave();S.ov=S.ov.filter(x=>x!==o);toast('Borrado')}}])},
+ mDay(a){if(/^\d{4}-\d{2}-\d{2}$/.test(a||''))push({k:'mday',tint:'salud',d:a})},
+ mChat(a){mChatOpen(a)},
+ mChatGo(a){mChatOpen('c:'+a)},
+ mChatDel(a){sheet('¿Borrar esta charla?',[{l:'Sí, borrar',dg:1,f:()=>{S.mente.c=S.mente.c.filter(x=>x.id!==a);mSave();toast('Charla borrada')}}])},
+ mSend(){mSendNow()},
+ mNextQ(){const o=top();if(!o||o.k!=='mchat')return;const c=o.c,q=mPickQ(o.qs),now=nowISO();o.qs.push(q[0]);o.qid=q[0];o.fu=0;o.used=[];o.hold=0;o.lq=null;
+  if(!c.msgs.some(m=>m.f)){c.msgs=c.msgs.filter(m=>m.k!=='q'&&m.k!=='li');if(!c.msgs.length)c.msgs.push({f:0,t:mGreet(),k:'g',at:now});c.msgs.push({f:0,t:q[1],k:'q',at:now})}
+  else{const l=c.msgs[c.msgs.length-1];if(l&&l.k==='q')c.msgs.pop();c.msgs.push({f:0,t:q[1],k:'q',at:now})}
+  if(o.saved)mSave();mRe();mScrollEnd()},
+ mEnd(){const o=top();if(!o||o.k!=='mchat')return;if(!o.c.msgs.some(m=>m.f)){pop();return}o.hold=0;
+  o.c.msgs.push({f:0,t:'Guardado en tu diario. ¿Te dejas una pregunta para mañana? Te la haré yo.',at:nowISO()});o.end=true;mSave();const ta=inTop('#mnT');if(ta)ta.blur();render();mScrollEnd()},
+ mLeave(){const o=top();ask('Una pregunta para mañana','¿Qué te quieres preguntar?','',v=>{v=v.trim().slice(0,300);if(!v)return;S.mente.q.push({id:uid(),at:nowISO(),t:v,for:addDays(mToday(),1),done:false});mSave();S.ov=S.ov.filter(x=>x!==o);toast('Mañana te la hago')})},
+ mQNext(){const td=mToday(),cur=mQDay();S.mente.qa[cur[0]]=td;const q=mPickQ([cur[0]]);S.mente.qd={d:td,id:q[0]};mSave();render()},
+ mQOff(a){const q=S.mente.q.find(x=>x.id===a);if(q){q.done=true;mSave();render()}},
+ mNotes(a){const o=top();if(o&&o.k==='mchk')S.ov.pop();push({k:'mnotes',tint:'salud',t:''});if(a==='w')setTimeout(()=>{const t=inTop('#mnNT');if(t)t.focus()},380)},
+ mNoteSave(){const o=top();const ta=inTop('#mnNT');const t=String((ta&&ta.value)||o.t||'').trim();if(!t){toast('Escribe algo primero');if(ta)ta.focus();return}
+  S.mente.n.push({id:uid(),at:nowISO(),t:t.slice(0,3000)});o.t='';if(ta){ta.value='';ta.blur()}mSave();render();toast('Nota guardada para un día gris')},
+ mNoteDel(a){sheet('¿Borrar esta nota?',[{l:'Sí, borrar',dg:1,f:()=>{S.mente.n=S.mente.n.filter(x=>x.id!==a);mSave()}}])},
+ mReadNote(){const n=mNoteNext();if(!n)return;n.ls=nowISO();mSave();push({k:'mnote1',tint:'salud',id:n.id})},
+ mNoteOther(){const o=top(),n=mNoteNext(o.id);if(n){n.ls=nowISO();o.id=n.id;mSave();render()}},
+ mDiary(a){push({k:'mdiary',tint:'salud',ym:mToday().slice(0,7),q:''});if(a==='q')setTimeout(()=>{const t=inTop('#mnQ');if(t)t.focus()},380)},
+ mYm(a){const o=top(),[y,m]=o.ym.split('-').map(Number),d=new Date(y,m-1+(+a),1),ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');if(ym>mToday().slice(0,7))return;o.ym=ym;render()},
+ mOpt(){push({k:'mopt',tint:'salud'})},
+ mTHide(a){const th=S.mente.o.th||[];S.mente.o.th=th.includes(a)?th.filter(x=>x!==a):[...th,a];mSave();render()},
+ mTDel(a){const t=S.mente.tg.find(x=>x.k===a);if(!t)return;sheet('¿Borrar «'+t.l+'»?',[{l:'Sí, borrar',dg:1,f:()=>{S.mente.tg=S.mente.tg.filter(x=>x.k!==a);for(const e of S.mente.e)if(e.t.includes(a))e.t=e.t.filter(x=>x!==a);mSave()}}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Se quita también de los días en los que la pusiste.</p>`)},
+ mWipe(){sheet('¿Borrar todo lo de Mente?',[{l:'Sí, borrar todo',dg:1,f:()=>{S.mente=menNorm({o:S.mente.o});mSave();S.ov=[];freshMain=true;toast('Mente está vacía')}}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Se borran todos tus momentos, charlas, notas y preguntas. No se puede deshacer.</p>`)},
+ mGo(a){S.ov=[];S.sheet=null;ACT.sSec(a)},
+ mHelp(){push({k:'mhelp',tint:'salud'})},
+ mBreath(){const t=top();if(t&&(t.k==='mchk'||t.k==='mbreath'))S.ov.pop();push({k:'mbreath',tint:'salud'})},
+ mBrGo(){const o=top();if(!o||o.k!=='mbreath'||o.run)return;mBreathRun(o)},
+ mHelpOff(){S.ui.mHelpOff=mToday();save();render()}
+});
+function mnInput(f,v,t){const o=top();if(!o)return;
+ if(f==='mn:x'&&o.d){o.d.x=v;return}
+ if(f==='mn:ct'){o.t=v;t.style.height='auto';t.style.height=Math.min(t.scrollHeight+2,190)+'px';return}
+ if(f==='mn:nt'){o.t=v;return}
+ if(f==='mn:q'){o.q=v;mRe();return}}
+function mnChange(f,t){if(f==='mn:osl'){S.mente.o.sl=t.checked;mSave();return}if(f==='mn:ohide'){S.mente.o.hide=t.checked;mSave();return}}
+
 /* ============ arranque ============ */
 S.ui.hsec='tareas';S.ui.ssec='home';S.tab=navigator.webdriver&&!localStorage.getItem('acg.t0')?'home':'perfil';
 if(S.cur&&!homeOf(S.cur))S.cur=S.homes[0]?S.homes[0].id:null;
@@ -3352,7 +3872,7 @@ const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getIt
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
-let hidAt=0,swOld='';const APPV="acougo-v35",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
+let hidAt=0,swOld='';const APPV="acougo-v36",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();armAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync();if(swOld)setTimeout(()=>{if(document.visibilityState==='hidden'&&!gSync.busy)swGo(swOld)},1500)}});
 setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:3000}),2500);
 // Actualización sin parpadeos: si la página ya es la versión nueva (primero la red), no se recarga; si es una copia vieja, se recarga ya (sin nada abierto) o al salir de la app
