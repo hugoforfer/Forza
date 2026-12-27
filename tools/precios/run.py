@@ -105,7 +105,7 @@ def main():
                     continue
                 tam = guarda(os.path.join(args.salida, f"{clave}.json"),
                              catalogo_compacto(nombre, zona, d["filas"], fecha))
-                cesta_out["s"][clave] = cesta.empareja_catalogo(d["filas"], ING)
+                cesta_out["s"][clave] = cesta.empareja_catalogo(d["filas"], ING, log_nombre=clave)
                 hits = sum(1 for z in cesta_out["s"][clave] if z)
                 meta["z"][clave] = {"n": d.get("nombre"), "cp": d.get("cp"), "productos": len(d["filas"]),
                                     "api": d.get("total"), "kb": round(tam / 1024), "cesta": hits}

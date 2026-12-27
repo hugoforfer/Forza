@@ -213,6 +213,12 @@ def tamano(texto):
     if m:
         u, f = _U[m.group(3)]
         return round(int(m.group(1)) * float(m.group(2)) * f, 4), u
+    # 'pack de 3 latas de 112 g', '4 botes de 400 g', '2 bandejas de 250 g'
+    m = re.search(r"(\d+)\s*(?:latas?|botes?|briks?|bricks?|bandejas?|bolsas?|tarros?|envases?|botellas?|sobres?|tarrinas?|paquetes?|unidades|uds?)"
+                  r"\s*de\s*(\d+(?:\.\d+)?)\s*" + _RU, t)
+    if m and int(m.group(1)) > 1:
+        u, f = _U[m.group(3)]
+        return round(int(m.group(1)) * float(m.group(2)) * f, 4), u
     m = re.search(r"(\d+(?:\.\d+)?)\s*" + _RU, t)
     if m:
         u, f = _U[m.group(2)]

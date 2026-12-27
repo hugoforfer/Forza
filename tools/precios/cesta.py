@@ -113,15 +113,31 @@ def candidatos(filas, ing):
 
 
 def mejor(filas, ing):
+    """[€/unidad, precio, tamaño, nombre, enlace, oferta, nº de candidatos, (envase pequeño)].
+
+    El octavo campo, si está, es otro envase más pequeño y más barato en total
+    ([precio, tamaño, nombre, enlace]) por si se necesita poca cantidad: así el plan
+    semanal no compra 5 kg de patatas para una tortilla."""
     cs = candidatos(filas, ing)
     if not cs:
         return 0
     rc, precio, tc, f = cs[0]
-    return [common.r3(rc), common.r2(precio), common.r3(tc), f[0], f[6], f[7] or "", len(cs)]
+    out = [common.r3(rc), common.r2(precio), common.r3(tc), f[0], f[6], f[7] or "", len(cs)]
+    if tc:
+        peq = [z for z in cs[1:] if z[2] and z[2] < tc * 0.75 and z[1] < precio - 0.01 and z[0] <= rc * 2.0]
+        if peq:
+            peq.sort(key=lambda z: (z[1], z[0]))
+            z = peq[0]
+            out.append([common.r2(z[1]), common.r3(z[2]), z[3][0], z[3][6]])
+    return out
 
 
-def empareja_catalogo(filas, ingredientes):
-    return [mejor(filas, ing) for ing in ingredientes]
+def empareja_catalogo(filas, ingredientes, log_nombre=""):
+    out = [mejor(filas, ing) for ing in ingredientes]
+    sin = [ing["k"] for ing, e in zip(ingredientes, out) if not e and ing.get("m")]
+    if sin and log_nombre:
+        common.log(f"{log_nombre}: sin pareja ({len(sin)}): " + ", ".join(sin))
+    return out
 
 
 def empareja_buscando(busca, ingredientes, max_peticiones=260, log_nombre=""):
@@ -148,5 +164,8 @@ def empareja_buscando(busca, ingredientes, max_peticiones=260, log_nombre=""):
                 common.log(f"{log_nombre}: falla la búsqueda '{t}': {e}")
                 filas = []
             vistos[t] = filas
-        out.append(mejor(filas, ing))
+        e = mejor(filas, ing)
+        if not e and filas and log_nombre:
+            common.log(f"{log_nombre}: sin pareja para {ing['k']} ('{t}'): " + "; ".join(str(f[0])[:48] for f in filas[:4]))
+        out.append(e)
     return out

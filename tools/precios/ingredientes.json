@@ -98,7 +98,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.9,
@@ -198,7 +199,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.4,
@@ -289,7 +291,14 @@
 "alioli",
 "pan",
 "guindilla",
-"pimienta"
+"pimienta",
+"pimiento",
+"piquillo",
+"tira",
+"champin",
+"seta",
+"gamba",
+"patata"
 ],
 "c":[
 "fruta",
@@ -301,7 +310,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"u",
 "min":5,
@@ -411,7 +421,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.4,
@@ -504,7 +515,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.2,
@@ -606,7 +618,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.15,
@@ -708,7 +721,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.15,
@@ -802,7 +816,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.1,
@@ -897,7 +912,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.2,
@@ -993,7 +1009,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.2,
@@ -1095,7 +1112,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.4,
@@ -1200,7 +1218,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.15,
@@ -1301,7 +1320,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.1,
@@ -1454,7 +1474,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.2,
@@ -1552,7 +1573,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.4,
@@ -1653,7 +1675,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.15,
@@ -1756,7 +1779,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.2,
@@ -1850,7 +1874,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.15,
@@ -1947,7 +1972,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.3,
@@ -2042,7 +2068,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.15,
@@ -2134,7 +2161,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.15,
@@ -2249,7 +2277,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.2,
@@ -2341,7 +2370,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.9,
@@ -2440,7 +2470,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.5,
@@ -2540,7 +2571,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.5,
@@ -2637,7 +2669,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.5,
@@ -2732,7 +2765,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.5,
@@ -2834,7 +2868,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.2,
@@ -2991,7 +3026,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.3,
@@ -3236,7 +3272,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.4,
@@ -4548,7 +4585,7 @@
 "lomos de bacalao"
 ],
 "m":{
-"t":"bacalao desalado",
+"t":"bacalao",
 "r":[
 "bacalao"
 ],
@@ -4600,11 +4637,17 @@
 "pimientos",
 "esgarrad",
 "seco",
-"salado",
+"salado=",
 "migas",
 "desmigado",
 "merluza",
-"atun"
+"atun",
+"croqueta",
+"brandada",
+"con=",
+"dorada",
+"fritura",
+"rebozad"
 ],
 "c":[
 "pescado",
@@ -4693,14 +4736,27 @@
 "microondas",
 "nuggets",
 "gabardina",
-"noruego ahumado",
+"ahumad",
 "huevas",
 "carpaccio",
 "gravlax",
 "rillettes",
 "queso",
 "trucha",
-"atun"
+"atun",
+"templado",
+"calabaza",
+"alta cocina",
+"plato",
+"preparad",
+"sushi",
+"tartar",
+"poke",
+"con=",
+"verdura",
+"arroz",
+"pasta",
+"quinoa"
 ],
 "c":[
 "pescado",
@@ -5011,7 +5067,7 @@
 "mejillon gallego"
 ],
 "m":{
-"t":"mejillon",
+"t":"mejillon de galicia",
 "r":[
 "mejillon"
 ],
@@ -6779,7 +6835,20 @@
 "teriyaki",
 "cerdo",
 "pato",
-"mini"
+"mini",
+"golosina",
+"gominola",
+"chuche",
+"red noodles",
+"damel",
+"regaliz",
+"caramelo"
+],
+"xc":[
+"golosina",
+"dulce",
+"snack",
+"chuche"
 ],
 "u":"k",
 "min":0.15,
@@ -7422,7 +7491,27 @@
 "provenzales",
 "fresco",
 "planta",
-"molinillo"
+"molinillo",
+"galleta",
+"cracker",
+"snack",
+"pan",
+"picos",
+"regana",
+"patata",
+"chips",
+"tostada"
+],
+"c":[
+"especia",
+"condimento",
+"hierba",
+"sal",
+"aceite",
+"salsa",
+"despensa",
+"aliño",
+"alino"
 ],
 "u":"k",
 "min":0.005,
@@ -8540,12 +8629,8 @@
 "crema",
 "champu",
 "bebe",
-"sin gluten",
-"integral",
 "tortita",
 "porridge",
-"instant",
-"ecologic",
 "trigo",
 "espelta",
 "copos de maiz"
@@ -8733,7 +8818,17 @@
 "naranja",
 "limon",
 "coco",
-"canela"
+"canela",
+"preparado",
+"lacteo",
+"leche",
+"crecimiento",
+"cereales",
+"bebida",
+"batido",
+"postre",
+"natilla",
+"flan"
 ],
 "u":"k",
 "min":0.3,
@@ -9110,7 +9205,14 @@
 "torta",
 "polvoron",
 "cereal",
-"proteina"
+"proteina",
+"lino",
+"semilla",
+"coco",
+"chia",
+"mezcla",
+"avena",
+"nuez"
 ],
 "u":"k",
 "min":0.1,
@@ -9162,7 +9264,21 @@
 "polvo",
 "batido",
 "cafe",
-"coco rallado"
+"coco rallado",
+"pouch",
+"infantil",
+"bebe",
+"mango",
+"avena",
+"fruta",
+"manzana",
+"platano",
+"pina",
+"smoothie",
+"gel",
+"champu",
+"jabon",
+"crema corporal"
 ],
 "u":"l",
 "min":0.15,
@@ -9788,7 +9904,16 @@
 "curcuma",
 "encurtid",
 "sushi",
-"polvo"
+"polvo",
+"smoothie",
+"zumo",
+"mandarina",
+"zanahoria",
+"manzana",
+"naranja",
+"defensa",
+"kombucha",
+"chicle"
 ],
 "c":[
 "fruta",
@@ -9800,7 +9925,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.05,
@@ -10255,7 +10381,8 @@
 "champin"
 ],
 "xc":[
-"congelad"
+"congelad",
+"conserva"
 ],
 "u":"k",
 "min":0.3,
@@ -10589,7 +10716,8 @@
 "profesional",
 "pack",
 "2 en 1",
-"2en1"
+"2en1",
+"solido"
 ],
 "u":"l",
 "min":0.2,
@@ -10612,6 +10740,7 @@
 ],
 "g":"casa",
 "cad":3650,
+"gu":75,
 "s":[
 "dentifrico",
 "pasta dental"
