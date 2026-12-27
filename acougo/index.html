@@ -975,6 +975,106 @@ button.awx:active{transform:scale(.97);transition-duration:.12s}
 .cpp:active,.cpst:active,.cpr:active,.cpcr:active,.cpmini:active{transform:scale(.97);transition-duration:.12s}
 @media (min-width:700px){.cpk{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){.cpspin{animation-duration:2.4s}}
+
+/* ===== Ordenador: html.dk = ventana de 1000 px o más · html.dks = con barra lateral (ya hiciste la bienvenida) ===== */
+#dside{display:none}
+html.dk{--sw:264px}
+html.dk #tabs{display:none!important}
+html.dks #app{padding-left:var(--sw)}
+html.dks #ov .layer,html.dks #salf,html.dks #nav,html.dks .zdim,html.dks #shbd{left:var(--sw)}
+html.dks #ov .layer{box-shadow:none}
+html.dk #mini{bottom:18px}
+html.dks #mini{left:var(--sw)}
+html.dks #toast,html.dks .prpop{left:calc(50% + var(--sw) / 2)}
+html.dk .wrap{max-width:720px;padding-bottom:64px}
+html.dk .lh .in{max-width:720px}
+html.dk .lb .in{max-width:720px;padding-bottom:72px}
+html.dkf [data-act]{cursor:pointer}
+html.dkf{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 22%,transparent) transparent}
+html.dkf .lb{scrollbar-width:thin}
+/* la barra lateral */
+html.dks #dside{display:flex;flex-direction:column;position:fixed;left:12px;top:12px;bottom:12px;width:calc(var(--sw) - 24px);z-index:78;border-radius:26px;padding:14px 10px 10px;box-sizing:border-box;overflow:hidden;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 10px 34px var(--sh)}
+html.dks #dside[hidden]{display:none}
+#dside .dc-home{--c:light-dark(#E5352B,#FF453A)}
+#dside .dc-salud{--c:var(--sal)}
+#dside .dc-perfil{--c:light-dark(#3A3A3C,#D2C7B3);--cf:light-dark(#fff,#1C1C1E)}
+#dside .dc-prod{--c:light-dark(#007AFF,#0A84FF)}
+#dside .dc-ges{--c:light-dark(#AF52DE,#BF5AF2)}
+#dside .dsh{display:flex;align-items:center;gap:11px;padding:2px 8px 14px}
+#dside .dsh img{width:38px;height:38px;border-radius:10px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+#dside .dsh .sp{min-width:0}
+#dside .dsh b{display:block;font-size:18px;letter-spacing:-.3px;line-height:1.15}
+#dside .dsh span{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dside .dsn{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;gap:1px;scrollbar-width:none;padding-bottom:6px}
+#dside .dsn::-webkit-scrollbar{display:none}
+#dside button{appearance:none;-webkit-appearance:none;border:0;margin:0;background:none;font:inherit;color:inherit;text-align:left;-webkit-tap-highlight-color:transparent;cursor:pointer}
+#dside .dst,#dside .dsi,#dside .dsu{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;border-radius:12px;transition:background-color .15s,color .15s}
+#dside .dst{padding:7px 8px;font-size:15px;font-weight:600;color:var(--ink);margin-top:6px}
+#dside .dst:first-child{margin-top:0}
+#dside .dst .sp,#dside .dsi .sp{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dside .dic{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--c);flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+#dside .dic svg{width:17px;height:17px;stroke:var(--cf,#fff)}
+#dside .dsub{display:flex;flex-direction:column;gap:1px;margin:2px 0 2px}
+#dside .dsi{position:relative;min-height:34px;padding:6px 8px 6px 46px;font-size:14px;font-weight:500;color:var(--mute)}
+#dside .dsi>svg{position:absolute;left:14px;top:50%;width:16px;height:16px;margin-top:-8px;stroke:currentColor}
+#dside .dst:hover,#dside .dsi:hover,#dside .dsu:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+#dside .dst.on,#dside .dsu.on{background:color-mix(in srgb,var(--c) 14%,transparent)}
+#dside .dst.cur{color:var(--c)}
+#dside .dc-perfil.dst.cur{color:var(--ink)}
+#dside .dsi.on{background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c);font-weight:600}
+#dside button:focus-visible{outline:2px solid var(--c,var(--acc));outline-offset:-2px}
+#dside .dbd{width:8px;height:8px;border-radius:50%;background:#FF3B30;flex:none;margin-left:auto}
+#dside .dpill{margin-left:auto;flex:none;font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--mute)}
+#dside .dsf{border-top:1px solid var(--line);padding-top:8px;display:flex;flex-direction:column;gap:4px}
+#dside .dsu{padding:7px 8px}
+#dside .dav{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:var(--cf,#fff);font-weight:700;font-size:15px;flex:none}
+#dside .dav svg{width:18px;height:18px;stroke:currentColor}
+#dside .dsu .sp{min-width:0}
+#dside .dsu b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dside .dsu .sp>span{display:block;font-size:12px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+#dside .dsx{display:flex;align-items:center;gap:2px;padding:0 2px}
+#dside .dsx .ib{width:36px;height:36px;color:var(--mute);border-radius:10px}
+#dside .dsx .ib:hover{background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+#dside .dsx .ib svg{width:19px;height:19px}
+#dside .dver{font-size:11.5px;color:var(--mute);padding-right:6px;font-variant-numeric:tabular-nums}
+/* hojas: ventana centrada en la zona de la derecha */
+html.dk #sh{align-items:center;padding:24px}
+html.dks #sh{padding-left:calc(var(--sw) + 24px)}
+html.dk #sh .p{max-width:520px;border-radius:24px;padding-bottom:10px;max-height:min(84vh,820px)}
+html.dk #sh .p::before{display:none}
+html.dkf #sh .it:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+/* «Ir a…» */
+html.dk #sh .p.dkp1{align-self:flex-start;margin-top:11vh;max-width:620px;padding:8px}
+#sh .p.dkp1>[data-act=shClose]{display:none}
+#sh .dkqw{display:flex;align-items:center;gap:10px;padding:4px 12px 10px;margin:0 -8px 6px;border-bottom:1px solid var(--line)}
+#sh .dkqw>svg{width:20px;height:20px;flex:none;stroke:var(--mute)}
+#sh #dkq{flex:1;min-width:0;border:0;background:none;font:inherit;font-size:19px;color:var(--ink);outline:none;padding:8px 0}
+#sh .dkl{max-height:min(54vh,470px);overflow-y:auto;scrollbar-width:thin}
+#sh .dkc{min-height:44px;gap:12px;font-size:15px;color:var(--ink);border-radius:12px;padding:0 12px}
+#sh .dkc>svg{width:20px;height:20px;flex:none;stroke:var(--acc)}
+#sh .dkc .xs{max-width:45%}
+#sh .dkc.sel{background:var(--soft)}
+#sh .dkn{padding:14px 12px;margin:0}
+/* atajos */
+#sh .dkks{padding:2px 6px 8px}
+#sh .dkk{display:flex;align-items:center;gap:14px;padding:9px 6px;font-size:15px;border-bottom:1px solid var(--line)}
+#sh .dkk:last-child{border-bottom:0}
+#sh .dkk1{min-width:110px;display:flex;gap:4px;flex:none;align-items:center}
+#sh kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:8px;font:600 13px/1 -apple-system,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 var(--line);box-sizing:border-box;color:var(--ink)}
+#sh .dkm{font-size:13px;color:var(--mute)}
+/* Acougo abierta en otra ventana */
+#dkzz{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px;background:var(--bg);text-align:center}
+#dkzz>div{max-width:380px}
+#dkzz img{border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.18)}
+#dkzz h2{font-size:22px;margin:18px 0 8px;letter-spacing:-.3px}
+#dkzz p{color:var(--mute);margin:0 0 18px}
+/* pantallas principales: dos columnas de tarjetas si caben (las filas las calcula dkMas) */
+html.dks #salf{width:calc(100% - var(--sw))}
+@media (min-width:1240px){
+ html.dks #main.dkm{max-width:1160px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;row-gap:0;grid-auto-rows:2px;align-items:start}
+ html.dks #main.dkm>*{align-self:start;min-width:0}
+ html.dks #main.dkm>:not(.card):not(.hero){grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -1108,7 +1208,7 @@ const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 const S={settings:{...DEF},homes:[],tasks:[],log:[],shop:[],stock:[],food:[],gastos:[],market:null,day:null,cur:null,ui:{},durs:{},run:null,
  tab:'home',ov:[],sheet:null};
 (()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null;S.durs=c.durs||{};S.run=c.run||null}S.arm=armNorm(c&&c.arm);S.mente=menNorm(c&&c.mente);S.cpRaw=c&&c.compra})();
-function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run,arm:S.arm,mente:S.mente,compra:S.compra||S.cpRaw});gTouchV&&gTouchV()}
+function save(){if(ACGZZ)return;LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run,arm:S.arm,mente:S.mente,compra:S.compra||S.cpRaw});gTouchV&&gTouchV()}
 function applyPal(){const r=document.documentElement,st=S.settings;const v=st.pal==='pp'?'pp':'';if((r.dataset.pal||'')!==v){if(v)r.dataset.pal=v;else delete r.dataset.pal}const t=['light','dark'].includes(st.theme)?st.theme:'';if((r.dataset.theme||'')!==t){if(t)r.dataset.theme=t;else delete r.dataset.theme}}
 applyPal();
 
@@ -1336,11 +1436,11 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  const tl=liveLayers(),x=e.target;if(tl.length&&x.closest&&(x.closest('#main')||(x.closest('#ov .layer')&&!tl[tl.length-1].contains(x)))){e.stopPropagation();e.preventDefault();return}
  // doble toque: el segundo no debe pulsar nada de la pantalla que se está abriendo (salvo «atrás»)
  const L=t&&t.closest('#ov .layer');if(L&&L._t0&&performance.now()-L._t0<240&&t.dataset.act!=='back'){e.stopPropagation();e.preventDefault();return}
- if(!t||t.disabled||t.closest('#tabs,#sh,#mini,#nav,.lh')){zSrc=null;return}const cr=getComputedStyle(t).borderTopLeftRadius,r=t.getBoundingClientRect();zSrc={el:t,r,at:performance.now(),act:t.dataset.act,a:t.dataset.a??'',rad:cr.endsWith('%')?Math.min(r.width,r.height)*parseFloat(cr)/100:(parseFloat(cr)||0)}},true);
+ if(!t||t.disabled||t.closest('#tabs,#sh,#mini,#nav,.lh,#dside')){zSrc=null;return}const cr=getComputedStyle(t).borderTopLeftRadius,r=t.getBoundingClientRect();zSrc={el:t,r,at:performance.now(),act:t.dataset.act,a:t.dataset.a??'',rad:cr.endsWith('%')?Math.min(r.width,r.height)*parseFloat(cr)/100:(parseFloat(cr)||0)}},true);
 const zOk=r=>!!r&&r.width>=28&&r.height>=24&&r.top>-r.height*.5&&r.top+r.height<innerHeight+r.height*.5&&r.width<=innerWidth+4&&r.height<innerHeight*.85;
 const f2=n=>(+n).toFixed(2);
-function zG(el,r,rad){const H=el.offsetHeight||innerHeight,s=r.width/innerWidth,ch=Math.min(H,r.height/s),rr=Math.max(rad,10)/s;
- return {s,T0:`translate(${f2(r.left)}px,${f2(r.top)}px) scale(${s.toFixed(4)})`,C0:`inset(0px 0px ${f2(Math.max(0,H-ch))}px 0px round ${f2(rr)}px)`,K0:`translate(${f2(r.left)}px,${f2(r.top)}px) scale(1)`,K1:`translate(0px,0px) scale(${(1/s).toFixed(4)})`}}
+function zG(el,r,rad){const H=el.offsetHeight||innerHeight,s=r.width/dkLW(),ch=Math.min(H,r.height/s),rr=Math.max(rad,10)/s;
+ return {s,T0:`translate(${f2(r.left-dkX())}px,${f2(r.top)}px) scale(${s.toFixed(4)})`,C0:`inset(0px 0px ${f2(Math.max(0,H-ch))}px 0px round ${f2(rr)}px)`,K0:`translate(${f2(r.left)}px,${f2(r.top)}px) scale(1)`,K1:`translate(${dkX()}px,0px) scale(${(1/s).toFixed(4)})`}}
 /* copia de la tarjeta que crece/encoge junto con la pantalla para que el paso sea continuo */
 const ZV=['--acc','--soft','--acc2','--acc3','--b1','--b2','--b3','--on','color'];
 function zClone(src,r,z){try{const c=src.cloneNode(true);[c,...c.querySelectorAll('[id],[data-act]')].forEach(x=>{x.removeAttribute('id');x.removeAttribute('data-act')});
@@ -1377,26 +1477,26 @@ function zClose(el,t){const z=el._z;
  if(r&&zOk(r)){const g=zG(el,r,z.rad);const cl=tg?zClone(tg,r,(parseInt(el.style.zIndex)||300)+1):null;z.cl=cl;
   const TF={...T,fill:'forwards'};el.animate([{transform:S0},{transform:g.T0}],TF).finished.then(done,done);
   el.animate([{clipPath:`inset(0px 0px 0px 0px round ${f2(d.rad/d.k)}px)`},{clipPath:g.C0}],TF);
-  if(cl)cl.animate([{transform:`translate(${f2(d.x)}px,${f2(d.y)}px) scale(${(d.k/g.s).toFixed(4)})`,opacity:0},{opacity:0,offset:.12},{opacity:1,offset:.45},{transform:g.K0,opacity:1}],{...T,fill:'forwards'});
+  if(cl)cl.animate([{transform:`translate(${f2(dkX()+d.x)}px,${f2(d.y)}px) scale(${(d.k/g.s).toFixed(4)})`,opacity:0},{opacity:0,offset:.12},{opacity:1,offset:.45},{transform:g.K0,opacity:1}],{...T,fill:'forwards'});
   el.animate(cl?[{opacity:1},{opacity:1,offset:.15},{opacity:0,offset:.5},{opacity:0}]:[{opacity:1},{opacity:1,offset:.6},{opacity:0}],TF);
   if(tg)tg.style.visibility='hidden'}
- else{const W=innerWidth,H=el.offsetHeight||innerHeight,k2=d.k*.86;
+ else{const W=dkLW(),H=el.offsetHeight||innerHeight,k2=d.k*.86;
   anim(el,[{transform:S0,opacity:1,clipPath:`inset(0px round ${f2(d.rad/d.k)}px)`},{transform:`translate(${f2(W*(1-k2)/2)}px,${f2(H*(1-k2)/2)}px) scale(${k2.toFixed(4)})`,opacity:0,clipPath:`inset(0px round ${f2(40/k2)}px)`}],{duration:320,easing:OUT}).then(done)}}
 /* capas normales: entran desde la derecha y la de debajo se va un poco a la izquierda y se oscurece (como Ajustes) */
-function navIn(t,pv){t._t0=performance.now();anim(t,[{transform:'translateX(100%)'},{transform:'none'}],{...MO.nav});if(pv){pv.classList.add('under');anim(pv,[{transform:'none'},{transform:'translateX(-28%)'}],{...MO.nav})}}
+function navIn(t,pv){t._t0=performance.now();const dk=DK.on;anim(t,dk?[{transform:'translateX(56px)',opacity:0},{transform:'none',opacity:1}]:[{transform:'translateX(100%)'},{transform:'none'}],{...MO.nav});if(pv){pv.classList.add('under');anim(pv,[{transform:'none'},{transform:`translateX(${dk?-3:-28}%)`}],{...MO.nav})}}
 function navOut(el,t){const d=el._drag;el._drag=null;const x0=d?`translateX(${f2(d.dx)}px)`:'none';el.style.transform='';
- anim(el,[{transform:x0},{transform:'translateX(100%)'}],{...(d?MO.snap:MO.nav)}).then(()=>{el.remove();zGone()});
- if(t){t.classList.remove('under','drag');t.style.removeProperty('--ud');t.style.transform='';anim(t,[{transform:`translateX(${d?f2(-28*(1-d.p)):-28}%)`},{transform:'none'}],{...(d?MO.snap:MO.nav)})}}
+ const dk=DK.on&&!d;anim(el,dk?[{transform:'none',opacity:1},{transform:'translateX(56px)',opacity:0}]:[{transform:x0},{transform:'translateX(100%)'}],dk?{duration:220,easing:OUT}:{...(d?MO.snap:MO.nav)}).then(()=>{el.remove();zGone()});
+ if(t){t.classList.remove('under','drag');t.style.removeProperty('--ud');t.style.transform='';anim(t,[{transform:`translateX(${d?f2(-28*(1-d.p)):dk?-3:-28}%)`},{transform:'none'}],{...(d?MO.snap:MO.nav)})}}
 /* ---- volver deslizando desde el borde izquierdo ---- */
 let EG=null;const vel=(pts,i)=>{const n=pts.length;if(n<2)return 0;const a=pts[n-1];let b=pts[0];for(let j=n-2;j>=0;j--){b=pts[j];if(a[0]-b[0]>80)break}const dt=a[0]-b[0];return dt>0?(a[i]-b[i])/dt:0};
-document.addEventListener('touchstart',e=>{EG=null;if(e.touches.length!==1)return;const p=e.touches[0];if(p.clientX>26||document.querySelector('#sh.open')||zNoEdge()||(e.target.closest&&e.target.closest('.noedge')))return;
+document.addEventListener('touchstart',e=>{EG=null;if(e.touches.length!==1)return;const p=e.touches[0],ex=dkX();if(p.clientX<ex||p.clientX-ex>26||document.querySelector('#sh.open')||zNoEdge()||(e.target.closest&&e.target.closest('.noedge')))return;
  const l=liveLayers(),L=l[l.length-1];if(!L)return;const bk=L.querySelector('[data-act=back]');if(!bk)return;EG={L,bk,pv:l[l.length-2]||null,x0:p.clientX,y0:p.clientY,on:false,pts:[]}},{passive:true,capture:true});
 document.addEventListener('touchmove',e=>{const g=EG;if(!g)return;const p=e.touches[0],dx=p.clientX-g.x0,dy=p.clientY-g.y0;
  if(!g.on){if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){EG=null;return}if(dx<10)return;g.on=true;egStart(g)}
  if(e.cancelable)e.preventDefault();g.pts.push([performance.now(),dx,dy]);if(g.pts.length>12)g.pts.shift();egMove(g,dx,dy)},{passive:false,capture:true});
 const egEndEv=e=>{const g=EG;EG=null;if(g&&g.on)egEnd(g,e.type==='touchcancel')};
 document.addEventListener('touchend',egEndEv,{capture:true});document.addEventListener('touchcancel',egEndEv,{capture:true});
-function egStart(g){const L=g.L;if(L._z&&L._z.A)zEnd(L);L.getAnimations().forEach(a=>a.finish());g.zoom=!!L._z&&!RM;g.W=innerWidth;g.H=L.offsetHeight||innerHeight;
+function egStart(g){const L=g.L;if(L._z&&L._z.A)zEnd(L);L.getAnimations().forEach(a=>a.finish());g.zoom=!!L._z&&!RM;g.W=dkLW();g.H=L.offsetHeight||innerHeight;
  if(g.pv){g.pv.getAnimations().forEach(a=>a.cancel());g.pv.classList.add('under','drag')}else if(g.zoom){const d=zDim(L);d.getAnimations().forEach(a=>a.cancel());d.style.opacity=.16}
  if(g.zoom)L.style.transformOrigin='0 0';document.body.classList.add('egd')}
 function egMove(g,dx,dy){const L=g.L,p=Math.max(0,Math.min(1,dx/g.W));g.p=p;
@@ -1420,7 +1520,7 @@ const SHS=.955;let SG=null;
 const SHBD=document.createElement('div');SHBD.id='shbd';SHBD.setAttribute('aria-hidden','true');
 function shbdOn(b){if(!SHBD.isConnected)$('#ov').before(SHBD);SHBD._b=b;SHBD.style.zIndex=b.style.zIndex||60;SHBD.classList.add('on')}
 function shbdOff(){if(shB&&shB.b===SHBD._b)return;SHBD._b=null;SHBD.classList.remove('on')}
-function shBack(on){if(RM)return;const l=liveLayers(),top=l[l.length-1]||zBgSheet();
+function shBack(on){if(RM||(on&&DK.on))return;const l=liveLayers(),top=l[l.length-1]||zBgSheet();
  if(on){if(shB||!top)return;zOrg(top);const cp=top.id!=='main';if(cp&&l.includes(top))shbdOn(top);shB={b:top,cp,a:top.animate([{transform:'none',...(cp?{clipPath:'inset(0px round 0px)'}:{})},{transform:`scale(${SHS})`,...(cp?{clipPath:'inset(0px round 30px)'}:{})}],{...MO.sheet,fill:'forwards'})}}
  else if(shB){const {b,a,cp}=shB;shB=null;if(a)a.cancel();const k0=+(b.style.transform.match(/scale\(([\d.]+)\)/)||[0,SHS])[1];b.style.transform='';b.style.clipPath='';
   if(b===top&&b.isConnected)anim(b,[{transform:`scale(${k0})`,...(cp?{clipPath:`inset(0px round ${f2(30*(1-k0)/(1-SHS))}px)`}:{})},{transform:'none',...(cp?{clipPath:'inset(0px round 0px)'}:{})}],{...MO.sheetOut}).then(shbdOff);else shbdOff()}}
@@ -1436,20 +1536,20 @@ const sgEnd=e=>{const g=SG;SG=null;if(!g||!g.on)return;const sh=$('#sh'),v=vel(g
  g.p.style.transform='';sh.style.removeProperty('--shd');anim(g.p,[{transform:`translateY(${f2(y)}px)`},{transform:'none'}],{...MO.snap});
  if(shB){const b=shB.b,k=+(b.style.transform.match(/scale\(([\d.]+)\)/)||[0,SHS])[1];b.style.transform='';b.style.clipPath='';shB.a=b.animate([{transform:`scale(${k})`,...(shB.cp?{clipPath:`inset(0px round ${f2(30*(1-k)/(1-SHS))}px)`}:{})},{transform:`scale(${SHS})`,...(shB.cp?{clipPath:'inset(0px round 30px)'}:{})}],{...MO.snap,fill:'forwards'})}};
 document.addEventListener('touchend',sgEnd,{capture:true});document.addEventListener('touchcancel',sgEnd,{capture:true});
-function shOpenFx(sh){sh.style.pointerEvents='';anim(sh.firstChild,[{transform:'translateY(110%)'},{transform:'none'}],{...MO.sheet})}
-function shCloseFx(sh,p){sh.style.pointerEvents='none';const y=p&&p._dy;const x0=y?`translateY(${f2(y)}px)`:'none';if(p){p.style.transform='';p._dy=0}return anim(p,[{transform:x0},{transform:'translateY(110%)'}],{...MO.sheetOut})}
+function shOpenFx(sh){sh.style.pointerEvents='';if(DK.on){anim(sh.firstChild,[{transform:'translateY(14px) scale(.94)',opacity:0},{transform:'none',opacity:1}],{...MO.sheet});return}anim(sh.firstChild,[{transform:'translateY(110%)'},{transform:'none'}],{...MO.sheet})}
+function shCloseFx(sh,p){sh.style.pointerEvents='none';const y=p&&p._dy;const x0=y?`translateY(${f2(y)}px)`:'none';if(p){p.style.transform='';p._dy=0}if(DK.on&&!y)return anim(p,[{transform:'none',opacity:1},{transform:'translateY(8px) scale(.96)',opacity:0}],{duration:170,easing:OUT});return anim(p,[{transform:x0},{transform:'translateY(110%)'}],{...MO.sheetOut})}
 const zHome=()=>document.body.classList.contains('salon')?null:$('#main');const zGone=()=>{};const zNoEdge=()=>false;const zExt=()=>{};
 const zBgSheet=()=>{if(document.body.classList.contains('salon'))return salEl;const m=$('#main');return m.querySelector('.dock')?null:m};
 /* Salud abierta desde Perfil: la tarjeta de aquí acompaña al zoom que hace Salud por dentro */
 const ZP={cur:null,
- open(z){const s=z.r.width/innerWidth,cl=zClone(z.el,z.r,45);z.el.style.visibility='hidden';const c=this.cur={z,cl,a:null};
+ open(z){const s=z.r.width/dkLW(),cl=zClone(z.el,z.r,45);z.el.style.visibility='hidden';const c=this.cur={z,cl,a:null};
   if(!cl){z.el.style.visibility='';return}
-  c.a=cl.animate([{transform:`translate(${f2(z.r.left)}px,${f2(z.r.top)}px) scale(1)`,opacity:1},{opacity:0,offset:.5},{transform:`translate(0px,0px) scale(${(1/s).toFixed(4)})`,opacity:0}],{...MO.open,fill:'both'});
+  c.a=cl.animate([{transform:`translate(${f2(z.r.left)}px,${f2(z.r.top)}px) scale(1)`,opacity:1},{opacity:0,offset:.5},{transform:`translate(${dkX()}px,0px) scale(${(1/s).toFixed(4)})`,opacity:0}],{...MO.open,fill:'both'});
   c.a.finished.then(()=>{if(this.cur===c&&!c.closing){cl.remove();c.cl=null;z.el.style.visibility=''}},()=>{})},
  rev(){const c=this.cur;if(!c)return;c.closing=true;if(c.a&&c.cl&&c.a.playState==='running'){c.a.reverse();c.a.finished.then(()=>this.fin(c),()=>{})}else this.fin(c)},
  land(d){const c=this.cur;if(!c)return;c.closing=true;if(c.a)c.a.cancel();if(c.cl)c.cl.remove();const el=c.z.el,r=c.z.r;if(!el.isConnected){this.fin(c);return}
-  d=d||{x:0,y:0,k:1};const s=r.width/innerWidth,cl=c.cl=zClone(el,r,45);el.style.visibility='hidden';if(!cl){this.fin(c);return}
-  c.a=cl.animate([{transform:`translate(${f2(d.x)}px,${f2(d.y)}px) scale(${(d.k/s).toFixed(4)})`,opacity:0},{opacity:0,offset:.12},{opacity:1,offset:.45},{transform:`translate(${f2(r.left)}px,${f2(r.top)}px) scale(1)`,opacity:1}],{...MO.close,fill:'both'});
+  d=d||{x:0,y:0,k:1};const s=r.width/dkLW(),cl=c.cl=zClone(el,r,45);el.style.visibility='hidden';if(!cl){this.fin(c);return}
+  c.a=cl.animate([{transform:`translate(${f2(dkX()+d.x)}px,${f2(d.y)}px) scale(${(d.k/s).toFixed(4)})`,opacity:0},{opacity:0,offset:.12},{opacity:1,offset:.45},{transform:`translate(${f2(r.left)}px,${f2(r.top)}px) scale(1)`,opacity:1}],{...MO.close,fill:'both'});
   c.a.finished.then(()=>this.fin(c),()=>{})},
  fin(c){if(this.cur===c)this.cur=null;if(c.cl){c.cl.remove();c.cl=null}c.z.el.style.visibility=''}};
 window.ZP=ZP;
@@ -1468,18 +1568,173 @@ function renderOvs(){const host=$('#ov');const live=liveLayers();let k=0;while(k
  else if(t){if(!busy(t)){const html=ovHTML(t._o);if(html!==t._h){const sc=t.querySelector('.lb');const y=sc?sc.scrollTop:0;morph(t,html);t._h=html;const s2=t.querySelector('.lb');if(s2&&s2.scrollTop!==y)s2.scrollTop=y}}}
  if(sc)navOut(sc,t);if(zc)zClose(zc,t)}
 let shLast=null;
+/* ===== Ordenador (ventanas de 1000 px o más): barra lateral, ventanas centradas, teclado, atrás del navegador =====
+   Todo cuelga de html.dk; en el móvil no cambia nada. */
+var ACGZZ=false;// true: esta ventana se ha quedado en pausa porque Acougo está abierta en otra
+const DKQ=matchMedia('(min-width: 1000px)'),DKF=matchMedia('(hover: hover) and (pointer: fine)');
+const DK={on:DKQ.matches,fine:DKF.matches,sw:264,h:false,ign:0,ht:0,act:0,ev:null,id:'',t0:Date.now()};
+function dkX(){return DK.on&&document.documentElement.classList.contains('dks')?DK.sw:0}
+function dkLW(){return Math.max(1,innerWidth-dkX())}
+function dkCls(){const r=document.documentElement;r.classList.toggle('dk',DK.on);r.classList.toggle('dkf',DK.on&&DK.fine)}
+dkCls();
+IC.search='<circle cx="11" cy="11" r="6.6"/><path d="M20.2 20.2l-4.6-4.6"/>';
+IC.kbd='<rect x="2.6" y="6.2" width="18.8" height="11.8" rx="2.6"/><path d="M6.7 10h.01M10.2 10h.01M13.8 10h.01M17.3 10h.01M7.8 14.2h8.4"/>';
+const DKV="acougo-v38".replace(/^\D+/,'');
+const DEVN=(()=>{const u=navigator.userAgent||'';if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return 'iPad';if(/iPhone|iPod/.test(u))return 'iPhone';if(/Android/.test(u))return 'móvil';return 'ordenador'})();
+const DKMAC=/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent||'');
+const dkTyping=t=>!!t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName||''));
+const dkTxt=()=>{const a=document.activeElement;return dkTyping(a)&&a.tagName!=='SELECT'&&!!String(a.value||'').trim()};
+function dkMode(){const on=DKQ.matches,f=DKF.matches;if(on===DK.on&&f===DK.fine)return;DK.on=on;DK.fine=f;dkCls();if(!on&&DK.h){DK.h=false;DK.ign++;try{history.back()}catch(e){DK.ign--}}freshMain=true;try{render()}catch(e){console.error(e)}}
+[DKQ,DKF].forEach(q=>{try{q.addEventListener('change',dkMode)}catch(e){try{q.addListener(dkMode)}catch(_){}}});
+const dkToday=sh=>{const s=new Date().toLocaleDateString('es-ES',{weekday:sh?'short':'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
+// orden de la barra lateral (y de las teclas 1-5): Hogar, Salud, Productividad, Gestión y Perfil
+const dkList=()=>['home','salud','prod','ges','perfil'].filter(k=>!tabOff(k));
+function dkSideHTML(){const t=S.tab,hs=(SECS.find(x=>x[0]===S.ui.hsec)||SECS[1])[0],ss=ssec();
+ const top=(k,l,ic,on,x,sb)=>`<button class="dst dc-${k}${on?(sb?' cur':' on'):''}" data-act="dkGo" data-a="${k}"${on&&!sb?' aria-current="page"':''}><span class="dic">${I(ic)}</span><span class="sp">${l}</span>${x||''}</button>`;
+ const sub=(k,s,l,ic,on,b)=>`<button class="dsi dc-${k}${on?' on':''}" data-act="dkGo" data-a="${k}:${s}"${on?' aria-current="page"':''}>${I(ic)}<span class="sp">${l}</span>${b?'<i class="dbd" aria-label="Avisos"></i>':''}</button>`;
+ let nav='';
+ for(const k of dkList()){if(k==='perfil')continue;const [,l,ic]=TABS.find(x=>x[0]===k);
+  if(k==='home')nav+=top(k,l,ic,t===k,'',1)+`<div class="dsub">${SECS.map(([s,sl,si])=>sub(k,s,sl,si,t===k&&hs===s,s==='stock'&&fAlerts(H()).length||s==='armario'&&(armPend()||armAlerts(H()).length))).join('')}</div>`;
+  else if(k==='salud')nav+=top(k,l,ic,t===k,'',1)+`<div class="dsub">${SSECS.map(([s,sl,si])=>sub(k,s,sl,si,t===k&&ss===s,0)).join('')}</div>`;
+  else nav+=top(k,l,ic,t===k,'<span class="dpill">Pronto</span>')}
+ const nm=String(S.settings.name||'').trim(),ini=nm.charAt(0).toUpperCase();
+ return `<div class="dsh"><img src="icons/icon-192.png" alt="" width="36" height="36"><div class="sp"><b>Acougo</b><span>${esc(dkToday())}</span></div></div>`
+  +`<nav class="dsn">${nav}</nav>`
+  +`<div class="dsf"><button class="dsu dc-perfil${t==='perfil'?' on':''}" data-act="dkGo" data-a="perfil"${t==='perfil'?' aria-current="page"':''}><span class="dav">${ini?esc(ini):I('user')}</span><span class="sp"><b>${esc(nm||'Perfil')}</b><span>${gIn()?'Copia en Google Drive':'En este '+DEVN}</span></span></button>`
+  +`<div class="dsx"><button class="ib" data-act="dkCmd" title="Ir a… (${DKMAC?'⌘':'Ctrl'} K)" aria-label="Ir a…">${I('search')}</button><button class="ib" data-act="dkKeys" title="Atajos de teclado (?)" aria-label="Atajos de teclado">${I('kbd')}</button><span class="sp"></span><span class="dver">v${esc(DKV)}</span></div></div>`}
+function dkSide(){let a=document.getElementById('dside');const on=DK.on&&!!S.settings.onb;if(document.documentElement.classList.contains('dks')!==on)document.documentElement.classList.toggle('dks',on);if(!on){if(a&&!a.hidden)a.hidden=true;return}
+ if(!a){a=document.createElement('aside');a.id='dside';a.setAttribute('aria-label','Secciones de Acougo');document.body.insertBefore(a,document.getElementById('app'))}
+ if(a.hidden)a.hidden=false;let html='';try{html=dkSideHTML()}catch(e){console.error(e);return}if(html!==a._h){if(a._h)morph(a,html);else a.innerHTML=html;a._h=html;const d=a.querySelector('.dsh span');if(d&&d.scrollWidth>d.clientWidth+1)d.textContent=dkToday(1)}}
+// en el ordenador, las tarjetas de las pantallas principales van en dos columnas si caben
+function dkCols(){const m=$('#main');if(!m)return;let on=false;if(DK.on&&!(S.tab==='salud'&&ssec()!=='mente')){let n=0;for(const c of m.children)if(c.classList.contains('card'))n++;on=n>=3}if(m.classList.contains('dkc')!==on)m.classList.toggle('dkc',on)}
+// dos columnas de tarjetas (tipo mosaico): cada tarjeta se queda en su columna aunque abras o cierres otra, y solo se reparten de nuevo al cambiar de pantalla
+const DKMS={mq:matchMedia('(min-width: 1240px)'),ss:'',sig:'',fc:null,cols:[],obs:[],h:new WeakMap(),ro:null,st:null,txt:'',last:null,w:0};
+const dkFull=el=>!(el.classList.contains('card')||el.classList.contains('hero'));
+function dkMasCss(t){if(t===DKMS.txt)return;DKMS.txt=t;if(!DKMS.st){DKMS.st=document.createElement('style');DKMS.st.id='dkms';document.head.appendChild(DKMS.st)}DKMS.st.textContent=t}
+function dkMas(force){const m=$('#main');if(!m)return;dkCols();
+ const on=DK.on&&DKMS.mq.matches&&document.documentElement.classList.contains('dks')&&m.classList.contains('dkc');
+ if(m.classList.contains('dkm')!==on)m.classList.toggle('dkm',on);
+ if(!on){dkMasCss('');DKMS.ss='';if(DKMS.ro&&DKMS.obs.length){DKMS.ro.disconnect();DKMS.obs=[]}DKMS.sig='';DKMS.fc=null;return}
+ if(!force&&DKMS.last===mainLast&&DKMS.w===innerWidth)return;
+ dkMasLay(m)}
+function dkMasLay(m){const ks=[...m.children];DKMS.last=mainLast;DKMS.w=innerWidth;
+ const vis=ks.map(el=>{const cs=getComputedStyle(el);return cs.display!=='none'&&cs.position!=='absolute'&&cs.position!=='fixed'}),full=ks.map(dkFull);
+ // una tarjeta sola entre dos cabeceras no se queda en media pantalla: va a todo el ancho
+ const one=ks.map(()=>false);{let sg=[];const fl=()=>{if(sg.length===1)one[sg[0]]=true;sg=[]};ks.forEach((el,i)=>{if(vis[i]){if(full[i])fl();else sg.push(i)}});fl()}
+ const span=ks.map((el,i)=>full[i]||one[i]),ss=span.map(x=>x?1:0).join('');
+ if(ss!==DKMS.ss){DKMS.ss=ss;dkMasCss(ks.map((el,i)=>one[i]?'#main.dkm>:nth-child('+(i+1)+'){grid-column:1/-1}':'').join(''))}
+ const sig=S.tab+'|'+(S.tab==='home'?S.ui.hsec+'|'+S.cur:S.tab==='salud'?ssec():'')+'|'+ss;
+ const fresh=ks[0]!==DKMS.fc||sig!==DKMS.sig;DKMS.fc=ks[0];DKMS.sig=sig;if(fresh)DKMS.cols=[];
+ const U=2,y=[0,0],mb=[0,0],cols=DKMS.cols;let css='';
+ ks.forEach((el,i)=>{if(!vis[i])return;const n='#main.dkm>:nth-child('+(i+1)+'){',h=el.offsetHeight;DKMS.h.set(el,h);
+  if(!h){css+=n+'grid-column:1;grid-row:1/span 1}';return}
+  const cs=getComputedStyle(el),mt=parseFloat(cs.marginTop)||0,b=parseFloat(cs.marginBottom)||0;let T,c=0;
+  if(span[i]){T=Math.max(y[0]+Math.max(mb[0],mt),y[1]+Math.max(mb[1],mt));y[0]=y[1]=T+h;mb[0]=mb[1]=b}
+  else{c=cols[i]==null?(y[0]<=y[1]+1?0:1):cols[i];cols[i]=c;T=y[c]+Math.max(mb[c],mt);y[c]=T+h;mb[c]=b}
+  css+=n+(one[i]?'grid-column:1/-1;':span[i]?'':'grid-column:'+(c+1)+';')+'grid-row:'+(Math.round((T-mt)/U)+1)+'/span '+Math.max(1,Math.ceil((mt+h+b)/U))+'}'});
+ dkMasCss(css);
+ if(!DKMS.ro)DKMS.ro=new ResizeObserver(es=>{const m=$('#main');if(!m||!m.classList.contains('dkm'))return;if(es.some(e=>e.target.offsetHeight!==DKMS.h.get(e.target)))dkMasLay(m)});
+ if(ks.length!==DKMS.obs.length||ks.some((k,i)=>k!==DKMS.obs[i])){DKMS.ro.disconnect();ks.forEach(k=>DKMS.ro.observe(k));DKMS.obs=ks}}
+DKMS.mq.addEventListener('change',()=>{try{dkMas(true)}catch(e){}});
+const dkName=()=>{if(S.tab==='perfil')return 'Perfil';const t=TABS.find(x=>x[0]===S.tab);const sc=S.tab==='home'?(SECS.find(x=>x[0]===S.ui.hsec)||SECS[1]):S.tab==='salud'?SSECS.find(x=>x[0]===ssec()):null;return (t?t[1]:'Acougo')+(sc?' · '+sc[1]:'')};
+function dkTitle(){let v='Acougo';if(DK.on){const l=liveLayers(),L=l[l.length-1],h=L&&L.querySelector('.lh h3');const t=(h&&h.textContent.trim())||dkName();if(t&&t!=='Acougo')v=t+' · Acougo'}if(document.title!==v)document.title=v}
+// Salud va en su propio documento: le pasamos el modo ordenador y escuchamos lo que haces dentro (para saber si estás usando la app)
+const DKEV=['pointerdown','keydown','wheel','touchstart','input'];
+const dkMark=()=>{DK.act=Date.now()};
+function dkSal(){if(!salEl)return;let d=null;try{d=salEl.contentDocument}catch(e){}if(!d||!d.documentElement)return;
+ if(d.documentElement.classList.contains('dk')!==DK.on){d.documentElement.classList.toggle('dk',DK.on);try{const A=SAL();if(A&&A.dkMas)A.dkMas()}catch(e){}}
+ if(d.documentElement.classList.contains('dkf')!==(DK.on&&DK.fine))d.documentElement.classList.toggle('dkf',DK.on&&DK.fine);
+ const w=salEl.contentWindow;if(w&&!w.__dkHook){w.__dkHook=1;DKEV.forEach(t=>w.addEventListener(t,dkMark,{capture:true,passive:true}))}
+ if(!salEl._dk){salEl._dk=1;salEl.addEventListener('load',()=>setTimeout(dkSal,0))}}
+DKEV.forEach(t=>addEventListener(t,dkMark,{capture:true,passive:true}));
+// algo abierto encima (pantalla, hoja o Salud con algo abierto)
+const dkOpenAny=()=>!!(S.ov.length||S.sheet||salPop||document.body.classList.contains('fzov'));
+// «atrás» del navegador y del ratón: cierra lo último que abriste en vez de salir de la app
+function dkHist(){if(!DK.on||!DK.fine||ACGZZ)return;if(DK.ign){clearTimeout(DK.ht);DK.ht=setTimeout(dkHist,90);return}
+ const o=dkOpenAny();
+ if(o&&!DK.h){try{history.pushState({acg:1},'');DK.h=true}catch(e){}}
+ else if(!o&&DK.h){DK.h=false;DK.ign++;try{history.back()}catch(e){DK.ign--}}}
+addEventListener('popstate',()=>{if(DK.ign){DK.ign--;return}if(!DK.h)return;DK.h=false;if(!dkEsc())dkHist()});
+// Esc / atrás: primero la hoja, luego la pantalla de arriba (con su botón de volver, así se anima igual que al tocarlo)
+function dkEsc(){
+ if(S.sheet){const c=document.querySelector('#sh [data-act=shClose]');if(c&&ACT.shClose)ACT.shClose('',c);else{S.sheet=null;render()}return true}
+ const l=liveLayers(),L=l[l.length-1];
+ if(L){const b=L.querySelector('.lh [data-act=back]')||L.querySelector('[data-act=back]');if(!b)return false;b.click();return true}
+ if(salPop||document.body.classList.contains('fzov')){const A=SAL();try{return !!(A&&A.esc&&A.esc())}catch(e){return false}}
+ return false}
+function dkKey(e){const k=e.key;
+ if(DK.on&&!e.altKey&&(DKMAC?e.metaKey:e.ctrlKey)&&(k==='k'||k==='K')){e.preventDefault();ACT.dkCmd();return}
+ if(k==='Escape'){if(e.defaultPrevented)return;if(!S.sheet&&dkTyping(e.target)&&String(e.target.value||'').trim()){e.target.blur();e.preventDefault();return}if(dkEsc())e.preventDefault();return}
+ if(!DK.on||e.altKey||e.isComposing||dkTyping(e.target))return;
+ if(e.metaKey||e.ctrlKey||S.sheet||!S.settings.onb)return;
+ if(k==='?'){e.preventDefault();ACT.dkKeys();return}
+ if(/^[1-9]$/.test(k)){const a=dkList()[+k-1];if(a){e.preventDefault();ACT.dkGo(a)}}}
+addEventListener('keydown',dkKey);
+window.DKKEY=o=>{try{dkKey({key:o.key,ctrlKey:!!o.ctrl,metaKey:!!o.meta,altKey:!!o.alt,isComposing:false,defaultPrevented:false,target:document.body,preventDefault(){}})}catch(e){}};
+// «Ir a…»: buscador de secciones y pantallas (Ctrl/⌘ K)
+function dkCmds(){const L=[],add=(l,s,ic,a)=>L.push({l,s,ic,a});
+ for(const k of dkList()){const [,l,ic]=TABS.find(x=>x[0]===k);
+  if(k==='home')SECS.forEach(([s,sl,si])=>add(sl,'Hogar',si,'home:'+s));
+  else if(k==='salud')SSECS.forEach(([s,sl,si])=>add(s==='home'?'Salud · Inicio':sl,'Salud',si,'salud:'+s));
+  else add(l,k==='perfil'?'Ajustes y tus datos':'Muy pronto',ic,k)}
+ if(!tabOff('home')&&H()){add('Lista de la compra','Hogar · Stock','cart','@shop');add('Plan semanal de comidas','Hogar · Stock','cal','@plan');add('Tareas pendientes','Hogar · Tareas','broom','@pend');add('Calendario de limpieza','Hogar · Tareas','cal','@cal');add('Gastos del piso','Hogar · Stock','list','@gastos')}
+ return L}
+const dkN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function dkRun2(a){a=String(a||'');const go=x=>ACT.dkGo(x);
+ if(a==='@shop'||a==='shop'){go('home:stock');setTimeout(()=>ACT.shop(),60);return}
+ if(a==='@plan'||a==='plan'){go('home:stock');setTimeout(()=>ACT.cpPlan(),60);return}
+ if(a==='@pend'){go('home:tareas');setTimeout(()=>push({k:'tasks',f:'pend'}),60);return}
+ if(a==='@cal'){go('home:tareas');setTimeout(()=>push({k:'cal',m:0}),60);return}
+ if(a==='@gastos'){go('home:stock');setTimeout(()=>push({k:'gastos'}),60);return}
+ go(a)}
+document.addEventListener('input',e=>{const t=e.target;if(!t||t.id!=='dkq')return;const q=dkN(t.value).trim().split(/\s+/).filter(Boolean);let first=null;
+ document.querySelectorAll('#sh .dkc').forEach(b=>{const ok=q.every(w=>b.dataset.q.includes(w));b.hidden=!ok;b.classList.remove('sel');if(ok&&!first)first=b});if(first)first.classList.add('sel');const n=$('#sh .dkn');if(n)n.hidden=!!first});
+document.addEventListener('keydown',e=>{const t=e.target;if(!t||t.id!=='dkq')return;const V=[...document.querySelectorAll('#sh .dkc:not([hidden])')];let i=V.findIndex(b=>b.classList.contains('sel'));
+ if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!V.length)return;if(i>=0)V[i].classList.remove('sel');i=e.key==='ArrowDown'?Math.min(V.length-1,i+1):Math.max(0,i-1);V[i].classList.add('sel');V[i].scrollIntoView({block:'nearest'})}
+ else if(e.key==='Enter'){e.preventDefault();const b=V[i>=0?i:0];if(b)b.click()}});
+// tarjeta para instalarla como programa en el ordenador (Chrome y Edge avisan con beforeinstallprompt; Safari: Archivo → Añadir al Dock)
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DK.ev=e;try{if(S.settings.onb)render()}catch(_){}});
+addEventListener('appinstalled',()=>{DK.ev=null;S.ui.noInstallD=true;save();toast('Acougo ya está instalada');try{render()}catch(_){}});
+function dkInstCard(){if(S.ui.noInstallD||standalone())return '';const u=navigator.userAgent||'';
+ const saf=/Macintosh/.test(u)&&/Safari\//.test(u)&&!/Chrome|Chromium|CriOS|Edg\/|Firefox|OPR\//.test(u);if(/Firefox\//.test(u))return '';
+ const how=DK.ev?`<button class="btn" data-act="dkInstall" style="margin-top:12px">${I('download')} Instalar Acougo</button>`:saf?`<p class="sm" style="margin:8px 0 0">En Safari abre el menú <b>Archivo</b> y elige <b>Añadir al Dock</b>.</p>`:`<p class="sm" style="margin:8px 0 0">En Chrome o Edge pulsa el botón de <b>instalar</b> que sale a la derecha de la barra de direcciones (o en el menú <b>⋮</b>).</p>`;
+ return `<div class="card install"><div class="row"><b class="sp">Instala Acougo en el ordenador</b><button class="ib" data-act="dkHideInst" aria-label="Ocultar">${I('x')}</button></div><p class="sm mute" style="margin:6px 0 0">Tendrá su ventana y su icono, como un programa más, y se actualiza sola.</p>${how}</div>`}
+const dkInstHow=()=>DEVN==='móvil'?(DK.ev?`<button class="btn" data-act="dkInstall" style="margin-top:10px">${I('download')} Instalar Acougo</button>`:`<p class="sm" style="margin:6px 0 0">En Chrome toca el menú <b>⋮</b> y después <b>Instalar aplicación</b>.</p>`):`<p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p>`;
+// Una sola ventana activa: si abres Acougo en otra pestaña o ventana, esta se queda en pausa (así no se pisan los datos)
+const DKBC=(()=>{try{return new BroadcastChannel('acougo')}catch(e){return null}})();DK.id=uid();
+if(DKBC)DKBC.addEventListener('message',e=>{const m=e.data||{};if(m.t!=='hi'||m.id===DK.id||ACGZZ)return;if(m.t0>DK.t0||(m.t0===DK.t0&&m.id>DK.id))dkSleep();else try{DKBC.postMessage({t:'hi',id:DK.id,t0:DK.t0})}catch(e){}});
+function dkSleep(){ACGZZ=true;try{if(DK.h){DK.h=false}}catch(e){}try{if(salEl){salEl.remove();salEl=null}}catch(e){}
+ const v=document.createElement('div');v.id='dkzz';v.innerHTML=`<div><img src="icons/icon-192.png" alt="" width="64" height="64"><h2>Acougo está abierta en otra ventana</h2><p>Para que no se mezclen los datos, solo funciona en una a la vez.</p><button class="btn" id="dkzzb">Usar aquí</button></div>`;document.body.appendChild(v);
+ v.querySelector('#dkzzb').addEventListener('click',()=>location.reload());document.title='Acougo (en pausa)'}
+function dkAfter(){try{dkSide();dkMas();dkTitle();dkSal();dkHist()}catch(e){console.error(e)}}
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.forza)setTimeout(dkHist,0)});
+// sin nada abierto, sin texto a medio escribir y sin tocar la app en un rato
+function dkIdle(ms){if(Date.now()-DK.act<ms||dkOpenAny()||salWk||dkTxt())return false;return !(typeof gSync==='function'&&gSync.busy)}
+function dkUpd(reg){let last=Date.now();const up=f=>{if(ACGZZ||(!f&&Date.now()-last<4*60e3))return;last=Date.now();try{reg.update().catch(()=>{})}catch(e){}};
+ setInterval(()=>{if(document.visibilityState==='visible')up(1)},20*60e3);
+ addEventListener('focus',()=>up());document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')up()});
+ // versión nueva esperando: se recarga sola en cuanto estés un minuto y medio sin tocar nada (lo tuyo ya está guardado)
+ setInterval(()=>{if(ACGZZ||document.visibilityState!=='visible'||!dkIdle(90e3))return;if(swOld){swGo(swOld);return}
+  // en el ordenador la ventana puede estar abierta horas: si Google caducó y hay cambios sin subir, se reconecta sola sin molestarte
+  if(DEVN==='ordenador'&&!document.hasFocus()&&S.settings.onb&&gWantBounce())gAuth(true)},20e3)}
+function dkBoot(){if(DKBC)try{DKBC.postMessage({t:'hi',id:DK.id,t0:DK.t0})}catch(e){}
+ try{const r=sessionStorage.getItem('acg.swr');if(r&&r==="acougo-v38"){sessionStorage.removeItem('acg.swr');const sh=()=>{if(document.visibilityState==='visible')setTimeout(()=>toast('Acougo se ha actualizado a la v'+DKV),900);else document.addEventListener('visibilitychange',sh,{once:true})};sh()}}catch(e){}
+ let q0='',first=true;try{const q=q0=new URLSearchParams(location.search).get('go')||'';if(q){history.replaceState(history.state,'',location.pathname+location.hash);if(S.settings.onb)setTimeout(()=>dkRun2(q),400)}}catch(e){}
+ // con la app ya abierta, los accesos directos (Compra, Tareas, Salud) llegan aquí en vez de abrir otra ventana
+ try{if(window.launchQueue&&launchQueue.setConsumer)launchQueue.setConsumer(p=>{try{const g=new URL(p.targetURL).searchParams.get('go')||'';const f=first;first=false;if(f&&g===q0)return;if(g&&S.settings.onb&&!ACGZZ)dkRun2(g)}catch(e){}})}catch(e){}}
+
 let mainLast=null;function render(){applyPal();if(tabOff(S.tab)||!VIEWS[S.tab]){S.tab='perfil';freshMain=true}
  renderTabs();// antes que el contenido: así la pantalla nueva se maqueta ya con los colores de su pestaña (un solo cálculo de estilos, no dos)
  const main=$('#main');const cov=!freshMain&&S.ov.length&&liveLayers().length;
- if(!cov&&!busy(main)){let html;try{html=VIEWS[S.tab]()}catch(err){console.error(err);html=`<div class="top"><h1>${esc((TABS.find(x=>x[0]===S.tab)||[,'Acougo'])[1])}</h1></div><div class="card" style="text-align:center"><p>Algo ha fallado al mostrar esta pantalla.</p><p class="xs mute">${esc(String(err&&err.message||err))}</p></div>`}if(html!==mainLast||freshMain){if(freshMain||mainLast==null)main.innerHTML=html;else morph(main,html);mainLast=html}if(freshMain){enterFx(main,true);freshMain=false}}
+ if(!cov&&!busy(main)){let html;try{html=VIEWS[S.tab]()}catch(err){console.error(err);html=`<div class="top"><h1>${esc((TABS.find(x=>x[0]===S.tab)||[,'Acougo'])[1])}</h1></div><div class="card" style="text-align:center"><p>Algo ha fallado al mostrar esta pantalla.</p><p class="xs mute">${esc(String(err&&err.message||err))}</p></div>`}if(html!==mainLast||freshMain){if(freshMain||mainLast==null)main.innerHTML=html;else morph(main,html);mainLast=html;try{dkMas(true)}catch(e){console.error(e)}}if(freshMain){enterFx(main,true);freshMain=false}}
  salFrame();renderOvs();
  const sh=$('#sh');if(S.sheet!==shLast){const was=!!shLast;shLast=S.sheet;
-  if(S.sheet){sh.innerHTML=`<div class="p" role="dialog">${S.sheet.title?`<h3>${esc(S.sheet.title)}</h3>`:''}${S.sheet.html||''}${(S.sheet.items||[]).map((it,i)=>`<button class="it ${it.dg?'dg':''} ${it.cur?'cur':''}" data-act="shItem" data-a="${i}">${esc(it.l)}</button>`).join('')}<button class="it" data-act="shClose" style="justify-content:center;color:var(--mute)">Cancelar</button></div>`;sh.classList.add('open');
+  if(S.sheet){sh.innerHTML=`<div class="p${S.sheet.dk?' dkp dkp'+S.sheet.dk:''}" role="dialog">${S.sheet.title?`<h3>${esc(S.sheet.title)}</h3>`:''}${S.sheet.html||''}${(S.sheet.items||[]).map((it,i)=>`<button class="it ${it.dg?'dg':''} ${it.cur?'cur':''}" data-act="shItem" data-a="${i}">${esc(it.l)}</button>`).join('')}<button class="it" data-act="shClose" style="justify-content:center;color:var(--mute)">Cancelar</button></div>`;sh.classList.add('open');
    if(!was){void sh.offsetWidth;sh.classList.add('dim');shBack(true);shOpenFx(sh)}
    else{sh.style.pointerEvents='';anim(sh.firstChild,[{transform:'scale(.94)',opacity:.4},{transform:'none',opacity:1}],{...MO.sheet})};
    const fi=sh.querySelector('#shIn');if(fi)setTimeout(()=>fi.focus(),350)}
   else{const p=sh.firstChild;sh.classList.remove('dim');shBack(false);shCloseFx(sh,p).then(()=>{if(!S.sheet){sh.classList.remove('open');sh.innerHTML=''}})}}
- navTitle();renderMini()}
+ navTitle();renderMini();dkAfter()}
 let salEl=null,salPop=false,salHide=0,salBye=false,salSoon=0;const SAL=()=>{try{return salEl&&salEl.contentWindow&&salEl.contentWindow.SAL||null}catch(e){return null}};
 function salMake(){if(salEl)return;const pr=document.createElement('div');pr.style.cssText='position:fixed;top:0;left:0;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden;pointer-events:none';document.body.appendChild(pr);const cs=getComputedStyle(pr);const st=Math.round(parseFloat(cs.paddingTop)||0),sb=Math.round(parseFloat(cs.paddingBottom)||0);pr.remove();
  salEl=document.createElement('iframe');salEl.id='salf';salEl.title='Salud';salEl.setAttribute('allow','camera');salEl.src='salud/?embed=1&st='+st+'&sb='+sb;document.body.insertBefore(salEl,$('#tabs'))}
@@ -1509,7 +1764,7 @@ function pfSum(k){const st=S.settings,A=SAL(),a=A?A.st():{},lw=A?A.lastW():null,
  if(k==='pers')return ['Tema '+({auto:'automático',light:'claro',dark:'oscuro'})[st.theme||'auto'],'Figura '+({auto:'según tu sexo',m:'masculina',f:'femenina'})[a.fig||'auto']+' · Colores por sección'];
  if(k==='hog'){const hm=S.homes.length,o=svOuts().length,n=svIns().length;return [hm?hm+' '+(hm===1?'hogar':'hogares'):'Aún no tienes hogares',[hm?S.homes.map(h=>h.name).join(', '):'',`Aviso ${cadAv()} ${cadAv()===1?'día':'días'} antes de caducar`,o?'Compartes '+o+' '+(o===1?'stock':'stocks'):'',n?'Ves '+n+' '+(n===1?'stock':'stocks')+' de otros':''].filter(Boolean).join(' · ')]}
  if(k==='prod'||k==='ges')return ['Muy pronto','De momento está en blanco'];
- if(k==='datos'){const c=A&&A.claude();return [gIn()?'Guardado en Google Drive':'Guardado en este móvil',['Google: '+(gIn()?(G.need?'hay que reconectar':'conectado'):'sin conectar'),'Claude: '+(c&&c.linked?'conectado':'sin conectar'),'Copias en archivo'].join(' · ')]}
+ if(k==='datos'){const c=A&&A.claude();return [gIn()?'Guardado en Google Drive':'Guardado en este '+DEVN,['Google: '+(gIn()?(G.need?'hay que reconectar':'conectado'):'sin conectar'),'Claude: '+(c&&c.linked?'conectado':'sin conectar'),'Copias en archivo'].join(' · ')]}
  return ['','']}
 function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},age=pfAge(a);
  const PTK={hog:'home',sal:'salud',prod:'prod',ges:'ges'};const tg=(k,l)=>PTK[k]?`<input type="checkbox" class="tbsw" data-act="tbsw" data-f="tab:${PTK[k]}" ${tabOff(PTK[k])?'':'checked'} aria-label="Mostrar ${l} en la barra">`:'';const cc=k=>PTK[k]&&tabOff(PTK[k])?' tboff':'';
@@ -1518,7 +1773,7 @@ function perfilView(){const st=S.settings,A=SAL(),a=A?A.st():{},age=pfAge(a);
   :(([b,d])=>`<div class="card setc${cc(k)}" data-act="pfOpen" data-a="${k}" role="button"><div class="sh"><span class="si" style="background:${bg}">${I(ic)}</span><h3 class="sp">${l}</h3>${tg(k,l)}</div>
  <div class="pr"><div class="sp"><b style="font-weight:600">${esc(b)}</b><div class="xs mute">${esc(d)}</div></div></div></div>`)(pfSum(k));
  return `<div class="top"><h1 class="sp">Hola${st.name?', '+esc(st.name):''}</h1></div>
- <div class="hero"><div class="row"><div class="av" style="width:56px;height:56px;font-size:24px;color:var(--acc)">${esc((st.name||'V').charAt(0).toUpperCase())}</div><div class="sp"><h2>${esc(st.name||'Tu perfil')}</h2><div class="lab">${age!=null?age+' años · ':''}${gIn()?'Guardado en tu Google Drive':'Guardado en este iPhone'}</div></div></div></div>
+ <div class="hero"><div class="row"><div class="av" style="width:56px;height:56px;font-size:24px;color:var(--acc)">${esc((st.name||'V').charAt(0).toUpperCase())}</div><div class="sp"><h2>${esc(st.name||'Tu perfil')}</h2><div class="lab">${age!=null?age+' años · ':''}${gIn()?'Guardado en tu Google Drive':'Guardado en este '+DEVN}</div></div></div></div>
  ${PFS.map(sec).join('')}
  <p class="xs mute" style="text-align:center;margin-top:18px">Acougo</p>`}
 // Lo que hay dentro de cada sección
@@ -1544,7 +1799,7 @@ function pfBody(k){const st=S.settings,A=SAL(),a=A?A.st():{},lw=A?A.lastW():null
  <p class="sm mute" style="margin:8px 0 0">Claude puede ver tu progreso cuando se lo pidas en un chat. Solo le llegan tus datos cuando tocas el botón, y estar conectado no gasta uso.</p>
  ${c.linked?`<button class="btn w" style="margin-top:12px" data-act="clSend">${I('spark')} Enviar a Claude</button><button class="btn g w s" style="margin-top:8px" data-act="clLink">Volver a abrir Claude</button>`:`<button class="btn w" style="margin-top:12px" data-act="clLink">Iniciar sesión en Claude</button>`}</div>`})()}
  ${gCard()}
- <div class="card"><h3>Copias</h3><p class="sm mute">${gIn()?'Se guarda en tu Google Drive. También puedes guardar una copia en un archivo.':'Todo se guarda solo en este móvil. Haz copias de vez en cuando.'} La copia de Acougo guarda Hogar; la de Salud está en Entrenamiento.</p>
+ <div class="card"><h3>Copias</h3><p class="sm mute">${gIn()?'Se guarda en tu Google Drive. También puedes guardar una copia en un archivo.':'Todo se guarda solo en este '+DEVN+'. Haz copias de vez en cuando.'} La copia de Acougo guarda Hogar; la de Salud está en Entrenamiento.</p>
  <div class="row" style="gap:8px"><button class="btn g s sp" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g s sp" data-act="bkIn">${I('upload')} Restaurar</button></div></div>
  <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo lo de Hogar</button>`;
  return ''}
@@ -1648,7 +1903,7 @@ const secHead=()=>'';
 const secBlank=([k,l,i])=>secHead(l)+`<div class="card soon"><div class="oblogo">${I(i)}</div><h2>Muy pronto</h2><p class="mute" style="margin:0">${SECTXT[k]} De momento está en blanco.</p></div>`;
 function tareasView(){const h=H();
  const head=secHead(S.settings.name?'Hola, '+esc(S.settings.name):'Tareas');
- const inst=!standalone()&&!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Acougo en tu iPhone</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div><p class="sm" style="margin:6px 0 0">En Safari toca <b>Compartir</b> y después <b>Añadir a pantalla de inicio</b>.</p></div>`:'';
+ const inst=standalone()?'':DEVN==='ordenador'?dkInstCard():!S.ui.noInstall?`<div class="card install"><div class="row"><b class="sp">Instala Acougo en tu ${DEVN}</b><button class="ib" data-act="hideInstall" aria-label="Ocultar">${I('x')}</button></div>${dkInstHow()}</div>`:'';
  if(!h)return head+inst+`<div class="hero"><div class="oblogo">${I('home')}</div><h2>Organiza tu casa</h2><p class="mute" style="margin:8px 0 16px">Crea tu primer hogar: sus estancias, si es un piso compartido y con quién vives. Después metes las tareas y cada mañana te preparo la lista según el tiempo que tengas.</p><button class="btn w" data-act="hNew">${I('plus')} Crear mi primer hogar</button></div>`;
  const fa=fAlerts(h);const warn=()=>(fa.length?`<button class="warnc red" style="width:100%;text-align:left;margin-top:0" data-act="hSec" data-a="stock">${I('apple')}<div class="sp"><b>${fa.length===1?'1 alimento caduca pronto':fa.length+' alimentos caducan pronto'}</b><div class="xs mute">${esc(fa.slice(0,3).map(p=>p.name+' ('+cadLbl(fNext(p)).toLowerCase()+')').join(', '))}${fa.length>3?'…':''}</div></div></button>`:'');return head+homeChips(h)+ordSecs('tareas',{warn,inst:()=>inst,plan:planCard,tasks:()=>tasksCard(h),ten:()=>tenantsCard(h),cal:()=>calCard(h)})+ordBtn('tareas')}
 const homeChips=h=>S.homes.length<2?'':`<div class="chips hsw">${S.homes.map(x=>`<button class="chip ${x.id===h.id?'on':''}" data-act="hSel" data-a="${esc(x.id)}">${I(x.student?'users':'home')}${esc(x.name)}</button>`).join('')}</div>`;
@@ -1739,7 +1994,7 @@ function cuentasCard(h){if(!h||!h.student)return '';const G=S.gastos.filter(g=>g
  <p class="xs mute" style="margin:8px 2px 0">Solo es la cuenta de quién debe qué: Acougo no mueve dinero.</p></div>`}
 const CLAUDE_URL='https://claude.ai/artifact/CwkocBsP3j5LeqWmN5P92Q';
 /* orden de secciones (como en Salud › Inicio) */
-const SECN={tareas:{warn:'Avisos de caducidad',inst:'Instalar en el iPhone',plan:'Plan de hoy',tasks:'Tareas',ten:'Compañeros de piso',cal:'Calendario de limpieza'},
+const SECN={tareas:{warn:'Avisos de caducidad',inst:'Instalar la app',plan:'Plan de hoy',tasks:'Tareas',ten:'Compañeros de piso',cal:'Calendario de limpieza'},
  stock:{shop:'Lista de la compra',cuentas:'Cuentas del piso',food:'Stock de alimentos',sumi:'Stock de suministros',alert:'Alimentos que caducan pronto',nevera:'Nevera',despensa:'Despensa',casa:'Suministros'},
  armario:{alert:'Avisos',hoy:'Crear outfit',stock:'Stock de ropa',joyero:'Accesorios',cesto:'Cesto de la ropa sucia',col:'Colección de outfits',cal:'Calendario de outfits',stats:'Estadísticas',maleta:'Maleta',wish:'Lista de deseos'}};
 const secOrder=pg=>{const def=Object.keys(SECN[pg]),o=((S.ui.ord||{})[pg]||[]).filter(k=>def.includes(k));if(!o.length)return def;
@@ -2026,7 +2281,7 @@ settings(){const st=S.settings;
  <label class="fl" for="s-n">Tu nombre</label><input id="s-n" class="f" data-f="s:name" value="${esc(st.name)}" placeholder="Hugo">
  <label class="fl">Tema</label><div class="seg">${[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(([k,l])=>`<button class="${st.theme===k?'on':''}" data-act="sTheme" data-a="${k}">${l}</button>`).join('')}</div>
  <label class="fl">Colores</label><div class="palc">${PALS.map(([k,l,g,r,sub])=>`<button class="${st.pal===k?'on':''}" data-act="sPal" data-a="${k}"><span class="ps"><i style="background:${g}"></i><i style="background:${r}"></i></span>${l}<small>${sub}</small></button>`).join('')}</div>
- <h3 style="margin:22px 4px 6px">Tus datos</h3><div class="card"><p class="sm mute" style="margin:0 0 12px">Todo se guarda solo en este móvil. Haz copias de vez en cuando.</p>
+ <h3 style="margin:22px 4px 6px">Tus datos</h3><div class="card"><p class="sm mute" style="margin:0 0 12px">Todo se guarda solo en este ${DEVN}. Haz copias de vez en cuando.</p>
  <button class="btn g w" data-act="bkOut">${I('download')} Guardar copia</button><button class="btn g w" style="margin-top:8px" data-act="bkIn">${I('upload')} Restaurar copia</button></div>
  <button class="btn d w" style="margin-top:10px" data-act="wipe">${I('trash')} Borrar todo</button>
  <p class="xs mute" style="text-align:center;margin-top:18px">Acougo · hermana de Forza</p></div></div>`},
@@ -2051,7 +2306,7 @@ hideInstall(){S.ui.noInstall=true;save();render()},
 settings(){ACT.tab('perfil')},
 sSec(a){const k=SSECS.some(x=>x[0]===a)?a:'home';const was=ssec();S.ui.ssec=k;save();if(k!=='mente'){const A=SAL();if(A)A.tab(k,was!==k)}if(was==='mente'||k==='mente'){freshMain=true;render();scrollTo(0,0)}else render()},
 salSt(a){const i=a.indexOf(':');salSet(a.slice(0,i),a.slice(i+1));render()},
-salOpen(a){const A=SAL();if(!A)return;const z=zSrc;zSrc=null;salPop=true;salBye=false;clearTimeout(salHide);salFrame();const zi=(!RM&&z&&z.el&&z.el.isConnected&&zOk(z.r)&&performance.now()-z.at<800)?{r:{left:z.r.left,top:z.r.top,width:z.r.width,height:z.r.height},rad:z.rad}:null;let ok=false;try{ok=A.open(a||'prof',zi)}catch(e){console.error(e)}if(zi&&ok)ZP.open(z);document.body.classList.add('fzov')},
+salOpen(a){const A=SAL();if(!A)return;const z=zSrc;zSrc=null;salPop=true;salBye=false;clearTimeout(salHide);salFrame();const zi=(!RM&&z&&z.el&&z.el.isConnected&&zOk(z.r)&&performance.now()-z.at<800)?{r:{left:z.r.left-dkX(),top:z.r.top,width:z.r.width,height:z.r.height},rad:z.rad}:null;let ok=false;try{ok=A.open(a||'prof',zi)}catch(e){console.error(e)}if(zi&&ok)ZP.open(z);document.body.classList.add('fzov')},
 hSel(a){S.cur=a;save();freshMain=true;render()},
 homes(){push({k:'homes'})},
 pfOpen(a){push({k:'pf',s:a})},
@@ -2873,7 +3128,7 @@ async function aphSync(){if(APS.busy||!S.arm.dph||!gIn()||!gTok())return;APS.bus
  catch(e){APS.st=e&&e.message==='notok'?'':'err'}
  APS.busy=false;aphUi()}
 const aphUi=()=>{const o=top();if(o&&o.k==='aset')render()};
-function aphStatus(){if(!gIn())return 'Conecta tu cuenta de Google (Perfil › Ajustes) y las fotos se guardan también en tu Drive.';if(!S.arm.dph)return 'Las fotos solo están en este móvil.';
+function aphStatus(){if(!gIn())return 'Conecta tu cuenta de Google (Perfil › Ajustes) y las fotos se guardan también en tu Drive.';if(!S.arm.dph)return 'Las fotos solo están en este '+DEVN+'.';
  if(APS.st==='sync')return 'Guardando las fotos…';if(APS.st==='err')return navigator.onLine===false?'Sin conexión: lo intento luego.':'No se pudieron guardar las fotos: lo intento luego.';
  if(APS.at)return (APS.tot?APS.n+' de '+APS.tot+(APS.tot===1?' foto guardada':' fotos guardadas'):'No hay fotos que guardar')+' · '+gSince(APS.at);return gTok()?'Listo para guardar.':'Se guardan en cuanto abras la app con Google conectado.'}
 
@@ -3007,7 +3262,7 @@ aphed(o){const ok=!!CUT.px&&CUT.id===o.id;const T=[['wand','wand','Varita'],['er
  <div class="seg cutt">${T.map(([k,ic,l])=>`<button class="${CUT.tool===k?'on':''}" data-act="aCutT" data-a="${k}">${I(ic)} ${l}</button>`).join('')}</div>
  <div class="card cuts"><label class="row"><span class="sp xs mute">${CUT.tool==='wand'?'Parecido del color':'Tamaño del pincel'}</span><input type="range" class="noedge" data-f="cut:${CUT.tool==='wand'?'tol':'br'}" min="${CUT.tool==='wand'?4:3}" max="${CUT.tool==='wand'?48:60}" value="${CUT.tool==='wand'?CUT.tol||16:CUT.br||20}" aria-label="${CUT.tool==='wand'?'Parecido del color':'Tamaño del pincel'}"></label></div>
  <div class="row tkb"><button class="btn g s" data-act="aCutUndo" ${ok&&CUT.hist&&CUT.hist.length?'':'disabled'}>${I('undo')} Deshacer</button><button class="btn g s" data-act="aCutAuto">${I('spark')} Automático</button><button class="btn g s" data-act="aCutOrig" aria-pressed="${CUT.show==='orig'?'true':'false'}">${I('camera')} ${CUT.show==='orig'?'Ver recorte':'Ver original'}</button></div>
- <p class="xs mute" style="margin:12px 6px 0">${CUT.tool==='wand'?'Toca el fondo que quede para quitarlo.':CUT.tool==='erase'?'Pinta con el dedo lo que sobra.':'Pinta lo que se haya borrado de más.'} Sale mejor con la prenda sobre un fondo liso (la cama, el suelo, una pared). Todo se hace en el móvil.</p></div></div>`}
+ <p class="xs mute" style="margin:12px 6px 0">${CUT.tool==='wand'?'Toca el fondo que quede para quitarlo.':CUT.tool==='erase'?(DEVN==='ordenador'?'Pinta con el ratón lo que sobra.':'Pinta con el dedo lo que sobra.'):'Pinta lo que se haya borrado de más.'} Sale mejor con la prenda sobre un fondo liso (la cama, el suelo, una pared). Todo se hace en el móvil.</p></div></div>`}
 });
 function aCalDetail(d){const t=today();const x=aDay(d);const L=aDayItems(x);const past=d<t,fut=d>t;
  const head=`<div class="row"><h3 class="sp" style="margin:0">${esc(aWhen(d))}</h3>${x&&x.c?aPill('Cerrado','#34C759'):x&&fut?aPill('Planeado','var(--acc)'):''}</div>`;
@@ -3021,7 +3276,7 @@ function aCalDetail(d){const t=today();const x=aDay(d);const L=aDayItems(x);cons
 const aNum=v=>{const n=parseFloat(String(v||'').replace(/[^\d.,]/g,'').replace(',','.'));return Number.isFinite(n)&&n>0?Math.round(n*100)/100:null};
 Object.assign(ACT,{
 aWx(){if(H())push({k:'awx'})},
-aWxHere(){const h=H();if(!h)return;if(!navigator.geolocation){toast('Este móvil no deja ver la ubicación: busca la ciudad');return}toast('Buscando dónde estás…');
+aWxHere(){const h=H();if(!h)return;if(!navigator.geolocation){toast('Este '+DEVN+' no deja ver la ubicación: busca la ciudad');return}toast('Buscando dónde estás…');
  navigator.geolocation.getCurrentPosition(p=>{S.arm.loc[h.id]={n:'Aquí ('+h.name+')',lat:+p.coords.latitude.toFixed(2),lon:+p.coords.longitude.toFixed(2)};delete AWX[h.id];delete AWS.fail[h.id];save();render();aWxLoad(h)},
   ()=>toast('No me has dejado ver la ubicación: busca la ciudad'),{timeout:12000,maximumAge:3600e3})},
 aWxCity(){const h=H();if(!h)return;ask('¿Dónde está «'+h.name+'»?','Ej. Ourense','',v=>{v=String(v||'').trim();if(v)aWxFind(h,v)})},
@@ -3262,6 +3517,29 @@ function calAddOn(dt){const h=H();const B=bedsOf(h);const at=dt===today()?nowISO
  sheet(B.length?'¿Qué apunto ese día?':'¿Qué estancia se limpió entera?',[...h.rooms.map(r=>({l:(B.length?'Limpieza entera · ':'')+roomName(r),f:()=>{const l={id:uid(),homeId:h.id,date:dt===today()?nowISO():(()=>{const x=parseDay(dt);x.setHours(12);return x.toISOString()})(),act:'limpiar',roomId:r.id,furnId:null,mins:0,taskId:null,who:h.student?h.me||null:null,txt:'Limpiar '+roomPh(r),full:true,manual:true};S.log.unshift(l);save();toast('Apuntado en el calendario')}})),...sab])}
 // iOS solo pinta el estado :active (el botón que se hunde al tocar) si hay alguien escuchando touchstart
 document.addEventListener('touchstart',()=>{},{passive:true});
+// acciones del modo ordenador (barra lateral, «Ir a…», atajos e instalar)
+Object.assign(ACT,{
+ dkGo(a){const [t,s]=String(a||'').split(':');if(!TABS.some(x=>x[0]===t)||tabOff(t)||ACGZZ)return;
+  if(salPop){const A=SAL();try{if(A&&A.closeAll)A.closeAll()}catch(e){}}
+  if(S.sheet)S.sheet=null;
+  const same=S.tab===t,cls=()=>{if(S.ov.length){S.ov=[];render()}else{render();scrollTo({top:0,behavior:'smooth'})}};
+  if(t==='home'){const k=SECS.some(x=>x[0]===s)?s:'tareas';if(same&&(SECS.find(x=>x[0]===S.ui.hsec)||SECS[1])[0]===k){cls();return}
+   if(!same)setTimeout(dayAsk,480);if(S.ui.hsec!==k){S.ui.hsec=k;save()}}
+  else if(t==='salud'){const k=SSECS.some(x=>x[0]===s)?s:'home',was=same?ssec():'';
+   if(was===k){if(S.ov.length){S.ov=[];render()}else if(k!=='mente'){const A=SAL();if(A)A.tab(k,true);render()}else cls();return}
+   if(S.ui.ssec!==k){S.ui.ssec=k;save()}if(k!=='mente'){const A=SAL();if(A)A.tab(k,true)}}
+  else if(same){cls();return}
+  freshMain=true;S.tab=t;S.ov=[];render();scrollTo(0,0)},
+ dkRun(a){S.sheet=null;dkRun2(a)},
+ dkCmd(){if(!S.settings.onb||ACGZZ||S.sheet)return;const C=dkCmds();
+  S.sheet={dk:1,title:'',items:[],html:`<div class="dkqw">${I('search')}<input id="dkq" type="text" placeholder="Ir a…" autocomplete="off" spellcheck="false" aria-label="Ir a"></div><div class="dkl">${C.map((c,i)=>`<button class="it dkc${i?'':' sel'}" data-act="dkRun" data-a="${esc(c.a)}" data-q="${esc(dkN(c.l+' '+c.s))}">${I(c.ic)}<span class="sp">${esc(c.l)}</span><span class="xs mute">${esc(c.s)}</span></button>`).join('')}<p class="dkn sm mute" hidden>No hay nada con ese nombre.</p></div>`};
+  render();setTimeout(()=>{const i=document.getElementById('dkq');if(i)i.focus()},40)},
+ dkKeys(){const M=DKMAC?'⌘':'Ctrl',kb=s=>`<kbd>${s}</kbd>`,r=(k,t)=>`<div class="dkk"><span class="dkk1">${k}</span><span>${t}</span></div>`;
+  const T=dkList().map((k,i)=>r(kb(i+1),(TABS.find(x=>x[0]===k)||[,''])[1])).join('');
+  S.sheet={dk:2,title:'Atajos de teclado',items:[],html:`<div class="dkks">${T}${r(kb(M)+kb('K'),'Ir a cualquier pantalla')}${r(kb('Esc'),'Cerrar o volver atrás')}${r(kb('?'),'Ver estos atajos')}${r('<span class="dkm">Botón atrás</span>','Del ratón o del navegador: vuelve atrás')}</div>`};render()},
+ dkInstall(){const e=DK.ev;if(!e){toast('Usa el botón de instalar de la barra de direcciones');return}DK.ev=null;
+  try{e.prompt();Promise.resolve(e.userChoice).then(c=>{if(c&&c.outcome==='accepted'){S.ui.noInstallD=true;save()}render()}).catch(()=>render())}catch(err){render()}},
+ dkHideInst(){S.ui.noInstallD=true;save();render()}});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;const f=ACT[t.dataset.act];if(f){e.preventDefault();f(t.dataset.a??'',t)}});
 $('#sh').addEventListener('click',e=>{if(e.target.id==='sh'){S.sheet=null;render()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.target;if(t.dataset&&t.dataset.enter){e.preventDefault();ACT[t.dataset.enter]()}});
@@ -3349,12 +3627,12 @@ async function gPull(f){const r=await gApi(`https://www.googleapis.com/drive/v3/
  const sf=$('#salf');if(sf)sf.remove();for(const k in cur)if(!(k in o.ls))localStorage.removeItem(k);for(const k in o.ls)localStorage.setItem(k,o.ls[k]);shDropBases();
  G.fid=f.id;G.h=gHash(gLs());G.at=Date.now();G.rt=f.modifiedTime;gSave();gVeil('Cargando tus datos…');setTimeout(()=>location.reload(),350);return true}
 function gConflict(f){const when=f.modifiedTime?new Date(f.modifiedTime).toLocaleString('es-ES',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
- sheet('Hay datos en tu cuenta de Google',[{l:'Usar los de Google',f:()=>gGo(()=>gPull(f))},{l:'Quedarme con los de este móvil',f:()=>gGo(gPush)}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tu cuenta tiene una copia de Acougo${when?' guardada el '+esc(when):''} distinta de lo que hay en este móvil. La que elijas sustituye a la otra.</p>`)}
+ sheet('Hay datos en tu cuenta de Google',[{l:'Usar los de Google',f:()=>gGo(()=>gPull(f))},{l:'Quedarme con los de este '+DEVN,f:()=>gGo(gPush)}],`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Tu cuenta tiene una copia de Acougo${when?' guardada el '+esc(when):''} distinta de lo que hay en este móvil. La que elijas sustituye a la otra.</p>`)}
 async function gGo(fn){G.state='sync';gUi();try{await fn();G.state='ok';G.err=''}catch(e){gFail(e)}gUi()}
 function gFail(e){if(e&&e.message==='notok'){G.state='';gSave();return}G.state='err';G.err=navigator.onLine===false?'Sin conexión':'No se pudo guardar';gSave()}
 const gUi=()=>{if(S.tab==='perfil'||S.sheet||S.ov.some(o=>o.k==='pf'))render()};
 // Sincroniza: mira la copia de Google y sube o baja según quién haya cambiado. Devuelve 'pulled', 'none', 'pushed', 'conflict' u otro.
-async function gSync(){if(gSync.busy||!gTok())return '';gSync.busy=true;G.state='sync';gUi();let out='';
+async function gSync(){if(gSync.busy||!gTok()||ACGZZ)return '';gSync.busy=true;G.state='sync';gUi();let out='';
  try{if(!G.email){const u=await (await gApi('https://www.googleapis.com/oauth2/v3/userinfo')).json();G.email=u.email||'tu cuenta';G.name=u.name||'';G.pic=u.picture||'';gSave()}
   const f=await gFind();const lh=gHash(gLs());
   if(f){G.fid=f.id;const rh=(f.appProperties||{}).h||'?';
@@ -3371,10 +3649,10 @@ const gWantBounce=()=>gIn()&&gCid()&&!G.need&&!gTok()&&Date.now()-(G.bounce||0)>
 function gSince(t){if(!t)return '';const m=Math.round((Date.now()-t)/60000);if(m<1)return 'ahora mismo';if(m<60)return 'hace '+m+' min';const h=Math.round(m/60);if(h<24)return 'hace '+h+' h';return new Date(t).toLocaleDateString('es-ES',{day:'numeric',month:'short'})}
 function gCard(){const cid=gCid();let st='Sin conectar',body='';
  if(!cid){body=`<p class="sm mute" style="margin:8px 0 0">Guarda Hogar y Salud en tu Google Drive automáticamente. Falta un paso de configuración: pega el ID de cliente de Google.</p><button class="btn g w" style="margin-top:12px" data-act="gCid">Configurar Google</button>`}
- else if(!gIn()){body=`<p class="sm mute" style="margin:8px 0 0">Inicia sesión y todo (Hogar y Salud) se guarda solo en tu Google Drive. Si cambias de móvil, entras con Google y lo tienes todo.</p><button class="btn w gbtn" style="margin-top:12px" data-act="gLogin">${GLOGO} Continuar con Google</button>`}
+ else if(!gIn()){body=`<p class="sm mute" style="margin:8px 0 0">Inicia sesión y todo (Hogar y Salud) se guarda solo en tu Google Drive. Entras con Google en el móvil o en el ordenador y lo tienes todo.</p><button class="btn w gbtn" style="margin-top:12px" data-act="gLogin">${GLOGO} Continuar con Google</button>`}
  else{const sy=G.state==='sync';st=sy?'Guardando…':G.need?'Hay que reconectar':G.state==='err'?G.err||'Error':gDirty()?(gTok()?'Guardando…':'Cambios sin subir'):G.at?'Guardado '+gSince(G.at):'Conectado';
   body=`<div class="gacc"><span class="gav">${G.pic?`<img src="${esc(G.pic)}" alt="" referrerpolicy="no-referrer">`:esc((G.name||G.email||'?').charAt(0).toUpperCase())}</span><div class="sp"><b>${esc(G.name||'Tu cuenta')}</b><div class="xs mute">${esc(G.email)}</div></div></div>
-  <p class="xs mute" style="margin:10px 2px 0">Se guarda solo cada vez que cambias algo, también las fotos del armario. Las fotos de los entrenos se quedan en el móvil.</p>
+  <p class="xs mute" style="margin:10px 2px 0">Se guarda solo cada vez que cambias algo, también las fotos del armario. Las fotos de los entrenos se quedan en este ${DEVN}.</p>
   ${G.need?`<button class="btn w gbtn" style="margin-top:12px" data-act="gLogin">${GLOGO} Reconectar con Google</button>`:`<button class="btn g w s" style="margin-top:12px" data-act="gNow" ${sy?'disabled':''}>${I('refresh')} Sincronizar ahora</button>`}
   <button class="btn g w s" style="margin-top:8px" data-act="gOut">${I('out')} Cerrar sesión</button>`}
  return `<div class="card setc"><div class="sh"><span class="si gsi">${GLOGO}</span><h3 class="sp">Google</h3><span class="xs ${G.need||G.state==='err'?'gwarn':'mute'}">${esc(st)}</span></div>${body}</div>`}
@@ -4858,14 +5136,15 @@ const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getIt
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
-let hidAt=0,swOld='';const APPV="acougo-v37",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();armAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync();if(swOld)setTimeout(()=>{if(document.visibilityState==='hidden'&&!gSync.busy)swGo(swOld)},1500)}});
+let hidAt=0,swOld='';const APPV="acougo-v38",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
+document.addEventListener('visibilitychange',()=>{if(ACGZZ)return;if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();armAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync();if(swOld)setTimeout(()=>{if(document.visibilityState==='hidden'&&!gSync.busy)swGo(swOld)},1500)}});
 setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:3000}),2500);
 // Actualización sin parpadeos: si la página ya es la versión nueva (primero la red), no se recarga; si es una copia vieja, se recarga ya (sin nada abierto) o al salir de la app
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){const SWC=navigator.serviceWorker,vn=s=>+((/v(\d+)$/.exec(s||'')||[])[1]||0);
  const swChk=()=>(self.caches?caches.keys():Promise.resolve([])).then(ks=>{const k=ks.filter(x=>/^acougo-v\d+$/.test(x)).sort((a,b)=>vn(b)-vn(a))[0];if(!k||vn(k)<=vn(APPV))return;
-  let r='';try{r=sessionStorage.getItem('acg.swr')||''}catch(e){}if(r===k)return;if(!S.ov.length&&!S.sheet){swGo(k)}else swOld=k}).catch(()=>{});
- SWC.addEventListener('controllerchange',swChk);SWC.register('sw.js').then(reg=>{reg.update();swChk()}).catch(()=>{})}
+  let r='';try{r=sessionStorage.getItem('acg.swr')||''}catch(e){}if(r===k)return;if(ACGZZ)return;if(!S.ov.length&&!S.sheet&&!dkTxt()&&(!DK.on||dkIdle(15e3))){swGo(k)}else swOld=k}).catch(()=>{});
+ SWC.addEventListener('controllerchange',swChk);SWC.register('sw.js').then(reg=>{reg.update();swChk();dkUpd(reg)}).catch(()=>{})}
+dkBoot();
 if(navigator.webdriver)window.__ev=s=>eval(s);
 }
 </script>
