@@ -1,0 +1,54 @@
+# Robot de precios de Acougo: una vez a la semana lee los precios de los súper
+# y los deja en la rama "precios" (solo datos JSON), que la app lee desde
+# raw.githubusercontent.com. Las normas de cortesía están en tools/precios/common.py.
+name: Precios de los super
+
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # los lunes de madrugada
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/precios/**"
+      - ".github/workflows/precios.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: precios
+  cancel-in-progress: false
+
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Datos de la semana anterior
+        run: |
+          mkdir -p previo
+          if git ls-remote --exit-code "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/precios >/dev/null 2>&1; then
+            git clone -q --depth 1 --branch precios "https://github.com/${GITHUB_REPOSITORY}.git" previo || true
+          fi
+          ls -la previo
+
+      - name: Leer los precios
+        run: python3 -m tools.precios.run --salida out --previo previo
+
+      - name: Publicar en la rama precios
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd out
+          ls -la
+          git init -q -b precios
+          git config user.name "acougo-precios"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Precios $(date -u +%F)"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" precios
