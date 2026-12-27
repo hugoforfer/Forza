@@ -798,6 +798,183 @@ button.awx:active{transform:scale(.97);transition-duration:.12s}
 .mn-brl{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em;min-height:32px}
 .mn-brn{margin:6px 0 22px;min-height:18px}
 .mn-mt{text-align:center;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(16px,4.6vw,19px)}
+/* ===== Compra: precios, plan semanal y recetas ===== */
+.cpd{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}
+.shi .sp{min-width:0}
+.cpsub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.cpp{flex:none;min-width:56px;height:30px;padding:0 10px;border-radius:999px;background:var(--soft);color:var(--acc);font-weight:700;font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cpp.ap{background:var(--field);color:var(--ink);font-weight:600}
+.cpp.no{background:transparent;border:1px dashed color-mix(in srgb,var(--mute) 55%,transparent);color:var(--mute);font-weight:600}
+.cpp.ok{background:transparent;color:var(--mute);font-weight:600;min-width:0;padding:0 4px}
+.cpsum{padding:14px 16px;margin:0 0 12px;border-radius:24px;background:var(--card);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 6px 24px var(--sh)}
+.cpsum .row{align-items:center;gap:10px}
+.cptot{white-space:nowrap;font-family:var(--hd);font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums;margin:2px 0 4px}
+.cpsum.cpbig .cptot{font-size:36px}
+.cpst{flex:none;display:inline-flex;align-items:center;gap:6px;max-width:62%;height:34px;padding:0 10px 0 12px;border-radius:999px;background:var(--field);font-size:13px;font-weight:600;color:var(--ink)}
+.cpst span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpst .i{width:14px;height:14px;color:var(--mute);flex:none}
+.cpsrc{margin-top:6px;line-height:1.42;white-space:normal}
+.cpbt{flex-wrap:wrap;gap:8px;margin-top:12px}
+.cpbt .btn{flex:1 1 140px;width:auto;min-width:0}
+.cpmini{display:flex;align-items:center;gap:10px;width:100%;padding:10px 2px 2px;margin-top:2px;border-top:1px solid var(--line);text-align:left}
+.cpmini b{font-variant-numeric:tabular-nums}
+.cpmini .xs:last-child{display:inline-flex;align-items:center;gap:5px;max-width:38%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.mkb.cpb{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 22%,var(--card)),color-mix(in srgb,var(--acc) 8%,var(--card)));color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--edge));box-shadow:0 6px 18px color-mix(in srgb,var(--acc) 16%,transparent)}
+.mkb.cpb .fic{background:var(--acc);color:#fff}
+.mkb.cpb .xs{opacity:1;color:var(--mute)}
+.mkb.cpb .sp{min-width:0}
+.mkb.cpb .xs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill.cpnew{background:var(--acc);color:#fff;flex:none}
+.dgt{color:var(--fail)!important}
+.chips.cpwr{flex-wrap:wrap;overflow:visible}
+/* hojas */
+.cpsl{padding:0 2px}
+#sh .it.cpsi,#sh .it.cpalt{color:var(--ink);gap:12px;padding:8px 14px;min-height:58px;font-size:16px}
+#sh .it.cpsi.cur{background:var(--soft)}
+#sh .it.cpsi .i{color:var(--acc);flex:none}
+#sh .it.cpsi .sp,#sh .it.cpalt .sp{min-width:0}
+#sh .it.cpalt .xs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpis .mkq{gap:12px;margin:4px 0 2px}
+.cpis .mkq .ib{background:var(--soft);color:var(--acc);width:38px;height:38px;font-size:20px;font-weight:700}
+.cpis .mkq b{min-width:28px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
+.cpprod{display:flex;align-items:center;gap:10px;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--field)}
+.cpprod .sp{min-width:0}
+.cpprod b{display:block;font-size:15px;line-height:1.25}
+.pill.cpof{background:color-mix(in srgb,var(--warm) 18%,transparent);color:light-dark(#A05A00,#FFB340);flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpnote{margin:10px 4px 0;line-height:1.4}
+.btn.cplk{margin-top:12px;text-decoration:none}
+.cpoth{display:flex;flex-direction:column;gap:2px}
+.cpoth .row{padding:7px 4px;border-bottom:1px solid var(--line);gap:8px}
+.cpoth .row:last-child{border-bottom:0}
+.cpoth .sp{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* catálogo y recetario */
+.cpres{padding:6px 10px}
+.cpr{display:flex;align-items:center;gap:10px;width:100%;padding:11px 4px;border-bottom:1px solid var(--line);text-align:left}
+.cpr:last-child{border-bottom:0}
+.cpr .sp{min-width:0}
+.cpr b{font-size:15px;line-height:1.3}
+.cpr .sp>b{display:block}
+.cpr .sm{flex:none;font-variant-numeric:tabular-nums}
+.cpr.no .sp>b{color:var(--mute)}
+.cpr .xs{margin-top:2px;line-height:1.35}
+.cpr .sp .pill.cpof{display:inline-block;margin-top:5px;max-width:100%}
+.cpfh .i{width:14px;height:14px;color:var(--fail);fill:var(--fail);margin-right:5px;vertical-align:-2px}
+/* plan */
+.cpintro{text-align:center;padding:22px 18px 18px}
+.cpintro h2{font-family:var(--hd);font-size:22px;line-height:1.15;margin:12px 0 8px;letter-spacing:-.02em}
+.cpintro p{line-height:1.45;margin:0 auto;max-width:460px}
+.cpic{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:18px;background:var(--acc);color:#fff;box-shadow:0 8px 22px color-mix(in srgb,var(--acc) 35%,transparent)}
+.cpic .i{width:28px;height:28px}
+.cpsumm{margin-top:14px;text-align:left;border-radius:16px;background:var(--field);padding:4px 12px}
+.cpsumm .row{padding:8px 0;border-bottom:1px solid var(--line)}
+.cpsumm .row:last-child{border-bottom:0}
+.cpsumm b{text-align:right;max-width:62%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cpbusy{text-align:center;padding:34px 22px}
+.cpbusy b{display:block;font-size:17px;margin:16px 0 6px}
+.cpbusy .xs{line-height:1.45;white-space:normal}
+.cpspin{display:inline-block;width:38px;height:38px;border-radius:50%;border:3.5px solid var(--soft);border-top-color:var(--acc);animation:cpspin .8s linear infinite}
+@keyframes cpspin{to{transform:rotate(360deg)}}
+.cph .row{align-items:center;gap:10px}
+.cpbad{color:var(--fail)}
+.cpbar{height:8px;margin-top:12px;--pc:var(--acc)}
+.cpbar.over{--pc:var(--fail)}
+.cpdh{display:flex;align-items:baseline;gap:8px;margin:18px 6px 6px}
+.cpdh b{font-family:var(--hd);font-size:17px}
+.cpdh.hoy b{color:var(--acc)}
+.cpdh .pill{margin-left:auto}
+.pill.cpw{display:inline-flex;align-items:center;gap:4px;background:color-mix(in srgb,var(--warm) 16%,transparent);color:light-dark(#A05A00,#FFB340)}
+.pill.cpw .i{width:13px;height:13px}
+.card.cpday{padding:4px 12px;margin:0 0 6px}
+.cps{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);min-height:62px}
+.cps:last-child{border-bottom:0}
+.cps>.sp{min-width:0;display:flex;flex-direction:column;gap:1px;text-align:left}
+.cpsm{padding:0;background:none}
+.cps b{font-size:15.5px;line-height:1.28}
+.cps .xs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cps .xs .i{width:13px;height:13px;vertical-align:-2px}
+.cps .xs.cpmt{white-space:normal;line-height:1.35}
+.cps.ok b{color:var(--mute);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--mute) 60%,transparent)}
+.cps.off b,.cps.none b{color:var(--mute)}
+.cps.lo b{font-weight:600}
+.cps .ib{width:34px;height:34px;background:var(--field);color:var(--mute)}
+.cps .ib .i{width:17px;height:17px}
+.cps .ib.cplk.on{background:var(--soft);color:var(--acc)}
+.cps .ck{width:34px;height:34px;flex:none}
+.cps .btn.s{flex:none}
+.cptg{display:block;font-size:12px;font-weight:600;color:var(--acc);margin-top:2px;line-height:1.35}
+.cptg .i{width:13px;height:13px;vertical-align:-2px}
+.cpdl{flex:none;font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mute)}
+.cpdl.up{color:var(--fail)}
+.cpdl.dn{color:light-dark(#248A3D,#30D158)}
+.cpnut h3{margin-bottom:10px}
+.cpk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cpk>div{padding:10px 12px;border-radius:14px;background:var(--field);min-width:0}
+.cpk b{display:block;font-size:19px;font-variant-numeric:tabular-nums}
+.cpk span{display:block;font-size:12px;color:var(--mute);line-height:1.3;margin-top:2px}
+.cpk.cpk4{grid-template-columns:repeat(4,1fr)}
+.cpk.cpk4>div{padding:8px 6px;text-align:center}
+.cpk.cpk4 b{font-size:16px}
+.cphr{padding:8px 0;border-bottom:1px solid var(--line)}
+.cphr:last-of-type{border-bottom:0}
+.cphr .sp{min-width:0}
+.cphr .sp .xs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* ajustes */
+.cpstp{margin-top:14px;gap:12px}
+.cpstp .sp{min-width:0}
+.cpstp .stp .ib{width:36px;height:36px;background:var(--soft);color:var(--acc)}
+.cpstp .stp b{min-width:28px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
+.cpstp input[type=checkbox]{flex:none}
+.cpsug{margin-top:8px;min-height:0}
+.cpsug:empty{display:none}
+.chip .i{width:14px;height:14px;margin-left:2px}
+.chip.on .i{color:#fff}
+/* receta */
+.cpmeta{margin:2px 0 4px}
+.cpmeta .chip{min-height:32px;padding:0 12px;font-size:13px;gap:5px;background:var(--field);border-color:transparent}
+.cpmeta .chip .i{width:14px;height:14px;margin:0}
+.cpi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.cpi:last-of-type{border-bottom:0}
+.cpi .sp{min-width:0}
+.cpi b{font-size:15px;font-weight:600}
+.cpi>.sm{flex:none;font-variant-numeric:tabular-nums}
+.cpic2{flex:none;min-width:62px;text-align:right;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.cpstep{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);line-height:1.45;font-size:15.5px}
+.cpstep:last-child{border-bottom:0}
+.cpn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--acc);font-weight:700;font-size:13px;margin-top:1px}
+.cptms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip.cptm{min-height:32px;padding:0 12px;font-size:13px;font-weight:600;gap:5px;color:var(--acc);background:var(--soft);border-color:transparent}
+.chip.cptm .i{width:15px;height:15px;margin:0}
+.chip.cptm.on{background:var(--acc);color:#fff;font-variant-numeric:tabular-nums}
+.ib.cpfav .i{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.ib.cpfav.on{color:var(--fail)}
+.ib.cpfav.on .i{fill:var(--fail);transform:scale(1.08)}
+/* lista del plan */
+.cpli{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cpli:last-child{border-bottom:0}
+.cpli .sp{min-width:0}
+.cpli b{font-size:15px}
+.cpli .xs{line-height:1.35;margin-top:2px}
+.cpli>b.sm{flex:none;font-variant-numeric:tabular-nums}
+.btn.cphv{flex:none;min-height:32px;padding:0 10px;font-size:13px}
+.pill.cpok{flex:none;display:inline-flex;align-items:center;gap:4px;color:light-dark(#248A3D,#30D158);background:color-mix(in srgb,var(--run) 14%,transparent)}
+.pill.cpok .i{width:14px;height:14px}
+.cpli.dn>.sp b{color:var(--mute);text-decoration:line-through}
+/* comparar súper */
+.cpcr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border-bottom:1px solid var(--line);text-align:left}
+.cpcr:last-child{border-bottom:0}
+.cpcr .sp{min-width:0}
+.cpcr>b{flex:none;font-size:17px;font-variant-numeric:tabular-nums}
+.cpcr.cur{background:var(--soft);border-radius:14px;padding:12px 10px;margin:0 -6px;width:calc(100% + 12px);border-bottom-color:transparent}
+.cpcr .cpd{width:11px;height:11px}
+.cpci{gap:8px;padding:4px 0}
+.cpci .sp{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cpci .xs{max-width:30%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* modo supermercado */
+.cpmk{flex:none;font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.cpp,.cpst,.cpr,.cpcr,.cpmini,.cpsm{transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s}
+.cpp:active,.cpst:active,.cpr:active,.cpcr:active,.cpmini:active{transform:scale(.97);transition-duration:.12s}
+@media (min-width:700px){.cpk{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:reduce){.cpspin{animation-duration:2.4s}}
 </style>
 </head>
 <body>
@@ -930,8 +1107,8 @@ const KEY='vida.v1';
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const S={settings:{...DEF},homes:[],tasks:[],log:[],shop:[],stock:[],food:[],gastos:[],market:null,day:null,cur:null,ui:{},durs:{},run:null,
  tab:'home',ov:[],sheet:null};
-(()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null;S.durs=c.durs||{};S.run=c.run||null}S.arm=armNorm(c&&c.arm);S.mente=menNorm(c&&c.mente)})();
-function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run,arm:S.arm,mente:S.mente});gTouchV&&gTouchV()}
+(()=>{const c=LS.get(KEY,null);if(c){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])if(Array.isArray(c[k]))S[k]=c[k];if(c.settings)S.settings={...DEF,...c.settings};S.day=c.day||null;S.cur=c.cur||null;S.ui=c.ui||{};S.market=c.market||null;S.durs=c.durs||{};S.run=c.run||null}S.arm=armNorm(c&&c.arm);S.mente=menNorm(c&&c.mente);S.cpRaw=c&&c.compra})();
+function save(){LS.set(KEY,{v:1,settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,day:S.day,cur:S.cur,ui:S.ui,market:S.market,durs:S.durs,run:S.run,arm:S.arm,mente:S.mente,compra:S.compra||S.cpRaw});gTouchV&&gTouchV()}
 function applyPal(){const r=document.documentElement,st=S.settings;const v=st.pal==='pp'?'pp':'';if((r.dataset.pal||'')!==v){if(v)r.dataset.pal=v;else delete r.dataset.pal}const t=['light','dark'].includes(st.theme)?st.theme:'';if((r.dataset.theme||'')!==t){if(t)r.dataset.theme=t;else delete r.dataset.theme}}
 applyPal();
 
@@ -1417,13 +1594,13 @@ function tasksCard(h){const P=pending(h);const rt=rotaTasks(h);const list=[...rt
 function shopCard(h){const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);
  return `${fH('shShut','Lista de la compra',`<span class="pill">${L.length}</span>`)}
  ${L.slice(0,5).map(shopRow).join('')}${L.length>5?`<div class="xs mute" style="padding:6px 2px">y ${L.length-5} más…</div>`:''}
- ${!L.length?`<p class="sm mute" style="margin:10px 0 0">La lista está vacía.</p>`:''}
+ ${!L.length?`<p class="sm mute" style="margin:10px 0 0">La lista está vacía.</p>`:''}${cpSumMini(h)}
  <div class="qadd"><input class="f" id="qShop" placeholder="Añadir a la lista…" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
- <button class="btn g w s" style="margin-top:10px" data-act="shop">Abrir la lista</button>${mkBtn(h)}</div>`}
+ <button class="btn g w s" style="margin-top:10px" data-act="shop">Abrir la lista</button>${cpPlanBtn(h)}${mkBtn(h)}</div>`}
 function buyStats(h){if(!h.student||!(h.tenants||[]).length)return '';const mon=today().slice(0,7);const B=S.shop.filter(x=>x.homeId===h.id&&x.done&&x.by&&day(x.at||x.added).slice(0,7)===mon);if(!B.length)return '';
  const T=h.tenants.map(t=>({t,n:B.filter(x=>x.by===t.id).length})).sort((a,b)=>b.n-a.n);const mx=Math.max(1,...T.map(x=>x.n));
  return `<div class="card"><div class="row"><h3 class="sp">¿Quién compra?</h3><span class="xs mute">${cap(new Date().toLocaleDateString('es-ES',{month:'long'}))}</span></div>${T.map(({t,n})=>`<div class="bys"><span class="who"><i style="background:${esc(t.color)}"></i>${esc(t.name)}${t.id===h.me?' (yo)':''}</span><div class="lvl sp" style="--pc:${esc(t.color)};margin:0"><i style="width:${n/mx*100}%"></i></div><b class="sm">${n}</b></div>`).join('')}</div>`}
-function shopRow(x){return `<div class="shi ${x.done?'dn':''}"><button class="ck ${x.done?'on':''}" data-act="shTog" data-a="${esc(x.id)}" aria-label="Comprado">${I('check')}</button><div class="sp"><b>${esc(x.name)}</b>${x.stockId?'<div class="xs mute">Del stock</div>':x.foodId&&S.food.find(f=>f.id===x.foodId)?'<div class="xs mute">'+PLN[S.food.find(f=>f.id===x.foodId).place]+'</div>':''}</div>${(()=>{if(!x.done)return '';const h=homeOf(x.homeId);const t=h&&h.student&&x.by&&tenant(h,x.by);return t?`<button class="byc" data-act="shBy" data-a="${esc(x.id)}" aria-label="Cambiar quién lo compró"><span class="who"><i style="background:${esc(t.color)}"></i>${esc(t.name)}</span></button>`:''})()}<button class="qty" data-act="shQty" data-a="${esc(x.id)}">×${esc(x.qty||1)}</button></div>`}
+function shopRow(x){return `<div class="shi ${x.done?'dn':''}"><button class="ck ${x.done?'on':''}" data-act="shTog" data-a="${esc(x.id)}" aria-label="Comprado">${I('check')}</button><div class="sp"><b>${esc(x.name)}</b>${cpSubL(x)}</div>${(()=>{if(!x.done)return '';const h=homeOf(x.homeId);const t=h&&h.student&&x.by&&tenant(h,x.by);return t?`<button class="byc" data-act="shBy" data-a="${esc(x.id)}" aria-label="Cambiar quién lo compró"><span class="who"><i style="background:${esc(t.color)}"></i>${esc(t.name)}</span></button>`:''})()}${cpRowPx(x)}<button class="qty" data-act="shQty" data-a="${esc(x.id)}">×${esc(x.qty||1)}</button></div>`}
 function stockCard(h){const P=S.stock.filter(p=>p.homeId===h.id);const low=P.filter(p=>stOf(p)!=='ok');const rv=P.filter(reviewDue);
  return `${fT('Suministros',`<span class="pill">${P.length}</span>`)}
  ${rv.length?`<button class="warnc" style="width:100%;text-align:left" data-act="review" data-a="${esc(h.id)}">${I('alert')}<div class="sp"><b>Toca revisar ${rv.length} ${rv.length===1?'producto':'productos'}</b><div class="xs mute">${esc(rv.slice(0,3).map(p=>p.name).join(', '))}${rv.length>3?'…':''}</div></div></button>`:''}
@@ -1590,7 +1767,7 @@ function salPend(){const A=SAL(),p=S.settings.pend;if(!A||!p)return;for(const k 
 // siguiente sincronización junte (sin borrar nada) en vez de tomar lo que falta en la copia por borrado.
 function shDropBases(){try{const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('acg.fbb.'))ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}catch(e){}}
 function moveRestore(t){let o=null;try{o=JSON.parse(t)}catch(e){}if(!o||o.app!=='acougo-move'||!o.ls)return false;const sf=document.querySelector('#salf');if(sf)sf.remove();for(const k in o.ls)if(/^(vida|ferro)\./.test(k))localStorage.setItem(k,o.ls[k]);const v=JSON.parse(localStorage.getItem('vida.v1')||'{}');v.settings={...(v.settings||{}),onb:true};localStorage.setItem('vida.v1',JSON.stringify(v));shDropBases();toast('Datos recuperados');setTimeout(()=>location.reload(),700);return true}
-function vidaRestore(o){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=Array.isArray(o[k])?o[k]:[];S.durs=o.durs&&typeof o.durs==='object'?o.durs:{};S.cur=S.homes[0]?S.homes[0].id:null;S.day=null;S.arm=armNorm(o.arm);if(o.mente)S.mente=menNorm(o.mente);shDropBases()}
+function vidaRestore(o){for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=Array.isArray(o[k])?o[k]:[];S.durs=o.durs&&typeof o.durs==='object'?o.durs:{};S.cur=S.homes[0]?S.homes[0].id:null;S.day=null;S.arm=armNorm(o.arm);if(o.mente)S.mente=menNorm(o.mente);if(o.compra)S.compra=cpNorm(o.compra);CPV=null;shDropBases()}
 const OBN=6;
 const OV={
 pf(o){const x=PFS.find(y=>y[0]===o.s)||PFS[0];return layerHead(x[1],back)+`<div class="lb"><div class="in">${pfBody(o.s)}</div></div>`},
@@ -1633,9 +1810,9 @@ ord(o){const pg=o.pg,l=secOrder(pg);
 market(o){const h=homeOf(S.market&&S.market.homeId);if(!h)return layerHead('Supermercado',back)+'<div class="lb"><div class="in"><div class="empty">No hay ninguna compra en curso.</div></div></div>';
  const P=mkPend(h),got=P.filter(x=>S.market.got[x.id]),to=P.filter(x=>!S.market.got[x.id]);const tot=mkTot(h);
  return layerHead('Supermercado',back,`<button class="btn g s" data-act="mkCancel">Cancelar</button>`)+`<div class="lb"><div class="in">
- <div class="hero mkh"><div class="row"><span class="mklive"></span><b class="sp">En el súper · ${esc(h.name)}</b><span class="xs mute" id="mkT" data-clock="${S.market.start}">${clk((Date.now()-new Date(S.market.start))/1000)}</span></div><div class="mktot">${eur(tot)}</div><div class="sm mute">${got.length} de ${P.length} en el carro</div><div class="lvl" style="margin-top:10px"><i style="width:${P.length?got.length/P.length*100:0}%"></i></div></div>
+ <div class="hero mkh"><div class="row"><span class="mklive"></span><b class="sp">En el súper · ${esc(h.name)}</b><span class="xs mute" id="mkT" data-clock="${S.market.start}">${clk((Date.now()-new Date(S.market.start))/1000)}</span></div><div class="mktot">${eur(tot)}</div><div class="sm mute">${got.length} de ${P.length} en el carro</div>${cpMkLeft(h,to)}<div class="lvl" style="margin-top:10px"><i style="width:${P.length?got.length/P.length*100:0}%"></i></div></div>
  <div class="qadd" style="margin-top:12px"><input class="f" id="mkIn" placeholder="Algo que no estaba en la lista…" data-enter="mkAdd" autocomplete="off"><button class="ib" data-act="mkAdd" aria-label="Añadir">${I('plus')}</button></div>
- <h3 style="margin:16px 4px 6px">Por coger</h3><div class="card">${to.map(x=>`<div class="shi"><button class="ck" data-act="mkTog" data-a="${esc(x.id)}" aria-label="Coger">${I('check')}</button><div class="sp"><b>${esc(x.name)}</b></div><span class="xs mute">×${esc(x.qty||1)}</span></div>`).join('')||'<div class="empty" style="padding:14px">¡Lo tienes todo!</div>'}</div>
+ <h3 style="margin:16px 4px 6px">Por coger</h3><div class="card">${to.map(x=>`<div class="shi"><button class="ck" data-act="mkTog" data-a="${esc(x.id)}" aria-label="Coger">${I('check')}</button><div class="sp"><b>${esc(x.name)}</b></div><span class="xs mute">×${esc(x.qty||1)}</span>${cpMkRow(x)}</div>`).join('')||'<div class="empty" style="padding:14px">¡Lo tienes todo!</div>'}</div>
  ${got.length?`<h3 style="margin:16px 4px 6px">En el carro</h3><div class="card">${got.map(x=>{const g=S.market.got[x.id];return `<div class="shi dn"><button class="ck on" data-act="mkUn" data-a="${esc(x.id)}" aria-label="Sacar del carro">${I('check')}</button><button class="sp" style="text-align:left" data-act="mkTog" data-a="${esc(x.id)}"><b>${esc(x.name)}</b><div class="xs mute">${esc(g.q)} ${g.q===1?'unidad':'unidades'}${g.q>1&&g.p?' · '+eur(g.p/g.q)+' c/u':''}</div></button><b class="sm">${g.p?eur(g.p):'—'}</b></div>`}).join('')}</div>`:''}
  <div style="height:90px"></div></div></div><div class="mkf"><button class="btn w" data-act="mkFin" ${got.length?'':'disabled'}>Finalizar compra · ${eur(tot)}</button></div>`},
 mksplit(o){const h=homeOf(S.market.homeId);const got=mkGot(h);const T=buyers(h);const d=o.d;
@@ -1706,8 +1883,8 @@ tasks(o){const h=H();const f=o.f||'pend';
  <div class="card" style="padding-top:6px;padding-bottom:6px">${body}</div></div></div>`},
 shop(o){const h=H();const L=S.shop.filter(x=>x.homeId===h.id);const pend=L.filter(x=>!x.done),dn=L.filter(x=>x.done&&!x.arch);
  const low=S.stock.filter(p=>p.homeId===h.id&&stOf(p)!=='ok'&&!pend.some(x=>x.stockId===p.id));const lowF=S.food.filter(p=>p.homeId===h.id&&!p.tup&&fSt(p)!=='ok'&&!pend.some(x=>x.foodId===p.id));
- return layerHead('Lista de la compra',back)+`<div class="lb"><div class="in">${mkBtn(h).replace('margin-top:8px','margin:0 0 12px')}
- <div class="qadd" style="margin-top:0"><input class="f" id="qShop" placeholder="Añadir producto…" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
+ return layerHead('Lista de la compra',back)+`<div class="lb"><div class="in">${cpSumCard(h,1)}${cpPlanBtn(h)}${mkBtn(h).replace('margin-top:8px','margin:10px 0 12px')}
+ <div class="qadd" style="margin-top:0"><input class="f" id="qShop" placeholder="Añadir (ej. Leche 1,20)" data-enter="shopAdd" autocomplete="off"><button class="ib" data-act="shopAdd" aria-label="Añadir">${I('plus')}</button></div>
  ${lowF.length?`<div class="card"><h3>Alimentos: queda poco</h3>${lowF.map(p=>`<div class="shi"><b class="sp">${esc(p.name)}</b><span class="pp stt ${fSt(p)}">${STN[fSt(p)]}</span><button class="btn g s" data-act="fShop" data-a="${esc(p.id)}">Añadir</button></div>`).join('')}</div>`:''}${low.length?`<div class="card"><h3>Del stock: queda poco</h3>${low.map(p=>`<div class="shi"><b class="sp">${esc(p.name)}</b><span class="pp stt ${stOf(p)}">${STN[stOf(p)]}</span><button class="btn g s" data-act="pShop" data-a="${esc(p.id)}">Añadir</button></div>`).join('')}</div>`:''}
  <div class="card">${pend.map(shopRow).join('')||'<div class="empty" style="padding:16px">Nada que comprar</div>'}</div>${buyStats(h)}
  ${dn.length?`<div class="row" style="margin:16px 4px 0"><h3 class="sp">Comprado</h3><button class="btn g s" data-act="shClear">Vaciar</button></div><div class="card">${dn.map(shopRow).join('')}</div><p class="xs mute" style="margin:0 4px">Al marcar como comprado algo del stock, la nevera o la despensa, se suma a lo que tienes en casa.</p>`:''}</div></div>`},
@@ -1903,7 +2080,7 @@ hSave(){const o=top();const d=o.d;hSort(d);d.name=(d.name||'').trim();if(!d.name
  if(d.rota)d.rota.zones=d.rota.zones.filter(z=>ids.has(z));if(d.rota)d.rota.order=d.rota.order.filter(id=>d.tenants.some(t=>t.id===id));
  if(isNew)S.cur=d.id;save();freshMain=true;pop();toast(isNew?'Hogar creado':'Guardado');
  if(isNew&&S.homes.length===1&&!S.ov.some(o=>o.k==='onb'))setTimeout(()=>sheet('¿Metemos ya las primeras tareas?',[{l:'Crear una tarea',f:()=>ACT.tNew()},{l:'Luego'}]),500)},
-hDel(){const d=top().d;if(d.sh){shLeaveAsk(d.id);return}const an=S.arm.it.filter(x=>x.homeId===d.id).length,ao=S.homes.find(h=>h.id!==d.id);sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos'+(an&&!ao?' (y su armario)':''),dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);armHomeGone(d.id);for(const k of ['tasks','log','shop','stock','food','gastos'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}],an&&ao?`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Lo que hay en su armario (${an}) pasa a «${esc(ao.name)}».</p>`:'')},
+hDel(){const d=top().d;if(d.sh){shLeaveAsk(d.id);return}const an=S.arm.it.filter(x=>x.homeId===d.id).length,ao=S.homes.find(h=>h.id!==d.id);sheet('¿Eliminar «'+d.name+'»?',[{l:'Eliminar con sus tareas, compra, stock y alimentos'+(an&&!ao?' (y su armario)':''),dg:1,f:()=>{S.homes=S.homes.filter(h=>h.id!==d.id);armHomeGone(d.id);cpHomeGone(d.id);for(const k of ['tasks','log','shop','stock','food','gastos'])S[k]=S[k].filter(x=>x.homeId!==d.id);if(S.cur===d.id)S.cur=S.homes[0]?S.homes[0].id:null;save();S.ov=[];freshMain=true}}],an&&ao?`<p class="sm mute" style="margin:0 10px 10px;text-align:center">Lo que hay en su armario (${an}) pasa a «${esc(ao.name)}».</p>`:'')},
 tNew(){const h=H();if(!h){ACT.hNew();return}S.sheet={title:'¿Qué tipo de tarea?',items:[],html:`<div class="tcats big">${TCATS.map(([k,l,ic,ej])=>`<button data-act="tNewCat" data-a="${k}">${I(ic)}<span>${l}</span><small>${ej}</small></button>`).join('')}</div>`};render()},
 tNewCat(a){const h=H();if(!h)return;S.sheet=null;const d=taskDraft(h);tCatTo(d,a,h);push({k:'task',d})},
 tCat(a){const d=top().d;tCatTo(d,a,homeOf(d.homeId));render()},
@@ -1984,9 +2161,9 @@ mkGo(){push({k:'market'})},
 mkCancel(){sheet('¿Cancelar la compra?',[{l:'Sí, cancelar',dg:1,f:()=>{S.market=null;S.ov=[];save();toast('Compra cancelada')}},{l:'Seguir comprando',f:()=>{}}])},
 mkTog(a){const x=S.shop.find(s=>s.id===a);if(!x||!S.market)return;const g=S.market.got[a]||{q:x.qty||1,p:null};S.mkCur={id:a,q:g.q};
  S.sheet={title:x.name,items:[],html:`<div style="padding:4px 8px 6px"><div class="fl">¿Cuántas unidades coges?</div><div class="row mkq"><button class="ib" data-act="mkQ" data-a="-1" aria-label="Disminuir">−</button><b id="mkQv">${esc(g.q)}</b><button class="ib" data-act="mkQ" data-a="1" aria-label="Aumentar">${I('plus')}</button></div>
- <label class="fl" for="mkP">Precio de lo que coges (€)</label><input id="mkP" class="f" inputmode="decimal" enterkeyhint="done" placeholder="Ej. 3,45" value="${g.p!=null?String(g.p).replace('.',','):''}" data-enter="mkOk">
+ <label class="fl" for="mkP">Precio de lo que coges (€)</label><input id="mkP" class="f" inputmode="decimal" enterkeyhint="done" placeholder="${esc(cpMkPh(x,g.q))}" value="${g.p!=null?String(g.p).replace('.',','):''}" data-enter="mkOk">
  <button class="btn w" data-act="mkOk" style="margin-top:12px">${I('cart')} Al carro</button></div>`};render();setTimeout(()=>{const i=$('#mkP');i&&i.focus()},350)},
-mkQ(a){if(!S.mkCur)return;S.mkCur.q=Math.max(1,S.mkCur.q+ +a);const e=$('#mkQv');if(e)e.textContent=S.mkCur.q},
+mkQ(a){if(!S.mkCur)return;S.mkCur.q=Math.max(1,S.mkCur.q+ +a);const e=$('#mkQv');if(e)e.textContent=S.mkCur.q;cpMkQ()},
 mkOk(){const c=S.mkCur;if(!c||!S.market)return;const p=num($('#mkP')&&$('#mkP').value);if(p!=null&&(p<0||p>10000)){toast('Ese precio no parece correcto');return}
  S.market.got[c.id]={q:c.q,p:p||0};S.mkCur=null;S.sheet=null;save();render()},
 mkUn(a){if(S.market){delete S.market.got[a];save();render()}},
@@ -2061,13 +2238,13 @@ dNext(){const o=top();if(o.step===1&&o.sel.every(id=>!o.mins[id])){dRemember(o);
  dRemember(o);S.day={date:today(),mins:o.mins,plan:Object.fromEntries(o.sel.map(id=>[id,o.plans[id]||buildPlan(homeOf(id),o.mins[id])]))};if(o.sel.length===1)S.cur=o.sel[0];S.tab='home';S.ui.hsec='tareas';save();freshMain=true;S.ov=S.ov.filter(x=>x!==o);render();scrollTo(0,0);toast('¡Lista lista! 💪');setTimeout(armAsk,900)},
 dSkip(){const o=top();if(o.step===0&&(!S.day||S.day.date!==today())){S.day={date:today(),skip:true,plan:{},mins:{}};save()}S.ov=S.ov.filter(x=>x!==o);freshMain=true;render();setTimeout(armAsk,700)},
 sTheme(a){S.settings.theme=a;save();salSet('theme',a);render()},sPal(a){S.settings.pal=a;save();salSet('pal',a);render()},
-bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,durs:S.durs,arm:S.arm,mente:S.mente});
+bkOut(){const txt=JSON.stringify({v:1,app:'vida',at:nowISO(),settings:S.settings,homes:S.homes,tasks:S.tasks,log:S.log,shop:S.shop,stock:S.stock,food:S.food,gastos:S.gastos,durs:S.durs,arm:S.arm,mente:S.mente,compra:S.compra});
  try{navigator.clipboard&&navigator.clipboard.writeText(txt).catch(()=>{})}catch(e){}
  try{const f=new File([txt],'acougo-copia-'+today()+'.json',{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'application/json'}));a.download='acougo-copia-'+today()+'.json';a.click();toast('Copia guardada y copiada')},
 bkIn(){push({k:'restore'})},
 bkDo(){if(moveRestore($('#bkT').value))return;try{const o=JSON.parse($('#bkT').value);if(!o||!Array.isArray(o.homes))throw 0;vidaRestore(o);if(o.settings)S.settings={...DEF,...o.settings,onb:true};save();S.ov=[];freshMain=true;render();toast('Copia restaurada')}catch(e){toast('Ese texto no es una copia válida')}},
-wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=[];S.arm.it.forEach(x=>x.ph&&aphDel(x.id));S.arm=armNorm();S.mente=menNorm();S.day=null;S.cur=null;S.market=null;save();S.ov=[];freshMain=true}}])},
+wipe(){sheet('¿Borrar todos los datos?',[{l:'Sí, borrar todo',dg:1,f:()=>{for(const k of ['homes','tasks','log','shop','stock','food','gastos'])S[k]=[];S.arm.it.forEach(x=>x.ph&&aphDel(x.id));S.arm=armNorm();S.mente=menNorm();S.compra=cpNorm();CPV=null;S.day=null;S.cur=null;S.market=null;save();S.ov=[];freshMain=true}}])},
 shItem(a){const it=S.sheet.items[+a];S.sheet=null;it.f&&it.f();render()},shClose(){S.sheet=null;render()},
 shOk(){const v=$('#shIn').value;const cb=S.sheet.cb;S.sheet=null;cb&&cb(v);render()}};
 /* ==ARM== */
@@ -3070,7 +3247,7 @@ async aFitOk(){const o=top();if(!FIT.img||!o||o.k!=='afit')return;const d=fitDra
 async function fitAfterCut(d){const b=APH.tmpc[d.id];if(!(b instanceof Blob))return;if(d.fit){try{await fitOpen(d.id,b,d.fit,true);const o=await fitExport();const k='t:'+d.id;if(APH.url[k])URL.revokeObjectURL(APH.url[k]);APH.tmp[d.id]=o;APH.url[k]=URL.createObjectURL(o);FIT.img=null;d.ph=Date.now();render()}catch(e){}return}
  ACT.aFit()}
 /* ==/ARM3== */
-function shDone(x,by,quiet){x.done=!x.done;x.by=x.done?by:null;const p=x.stockId&&S.stock.find(s=>s.id===x.stockId);
+function shDone(x,by,quiet){x.done=!x.done;x.by=x.done?by:null;cpLearn(x);const p=x.stockId&&S.stock.find(s=>s.id===x.stockId);
  if(p){if(x.done){p.qty+=x.qty||1;(p.ev=p.ev||[]).push({d:nowISO(),t:'c',q:x.qty||1,sh:x.id});toast('+'+(x.qty||1)+' '+p.unit+' de '+p.name+' al stock')}else{p.qty=Math.max(0,p.qty-(x.qty||1));p.ev=(p.ev||[]).filter(e=>e.sh!==x.id)}}
  const fp=x.foodId&&S.food.find(s=>s.id===x.foodId);
  if(fp){if(x.done){const q=x.qty||1;const lot={id:uid(),q,cad:fp.life?addDays(today(),fp.life):null,sh:x.id};(fp.lots=fp.lots||[]).push(lot);toast('+'+q+' '+fUnit(fp,q)+' de '+fp.name.toLowerCase()+' a la '+PLN[fp.place].toLowerCase());
@@ -3091,7 +3268,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const t=e.targ
 document.addEventListener('input',e=>{const t=e.target;if(!t.classList||!t.classList.contains('dmr'))return;const o=top();if(!o||o.k!=='day')return;const id=t.dataset.dm,v=DMV[+t.value]??0;o.mins[id]=v;if(o.pre)delete o.pre[id];
  const L=liveLayers().pop();if(!L)return;const b=L.querySelector('[data-dmv="'+CSS.escape(id)+'"]');if(b){b.textContent=dmTxt(v);b.classList.remove('none')}const nb=L.querySelector('[data-act=dNext]');if(nb)nb.disabled=!o.sel.every(x=>o.mins[x]!=null)});
 document.addEventListener('change',e=>{const t=e.target;if(t.classList&&t.classList.contains('dmr')&&top()&&top().k==='day')render()});
-document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f||t.type==='checkbox'||t.type==='file')return;const v=t.value;const o=top();if(f.startsWith('mn:')){mnInput(f,v,t);return}
+document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f||t.type==='checkbox'||t.type==='file')return;const v=t.value;const o=top();if(f.startsWith('mn:')){mnInput(f,v,t);return}if(f.startsWith('cp:')){cpInput(f,v,t);return}
  if(f==='d:name'){o.d.name=v;return}
  if(f.startsWith('rn:')){const r=roomIn(o.d,f.slice(3));if(r)r.name=v.trim();return}
  if(f.startsWith('fl:')){const x=(o.d.floors||[]).find(q=>q.id===f.slice(3));if(x)x.name=v.trim()||x.name;return}
@@ -3110,7 +3287,7 @@ document.addEventListener('input',e=>{const t=e.target;const f=t.dataset.f;if(!f
  if(f==='f:name'){o.d.name=v;const b=document.querySelector('.layer:last-child .tprev b');if(b)b.textContent=v||'Tupper';return}
  if(f.startsWith('ob:')){top().d[f.slice(3)]=v;if(f==='ob:birth'){const o=top(),el=document.querySelector('.layer:last-child .obp p.sm');if(el&&o.d.birth){const b=parseDay(o.d.birth),n=new Date();let y=n.getFullYear()-b.getFullYear();if(n.getMonth()<b.getMonth()||(n.getMonth()===b.getMonth()&&n.getDate()<b.getDate()))y--;el.textContent=y>=0?y+' años':''}}if(f==='ob:name'){const b=document.querySelector('.layer:last-child .obf .btn');if(b)b.disabled=!v.trim()}return}
  if(f==='s:name'){S.settings.name=v.trim();save();clearTimeout(salNT);salNT=setTimeout(()=>salSet('name',S.settings.name),300);return}});let salNT=0;
-document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!f)return;const o=top();if(f.startsWith('mn:')){mnChange(f,t);return}
+document.addEventListener('change',e=>{const t=e.target;const f=t.dataset.f;if(!f)return;const o=top();if(f.startsWith('mn:')){mnChange(f,t);return}if(f.startsWith('cp:')){cpChange(f,t);return}
  if(f.startsWith('tab:')){const k=f.slice(4),n=TABS.find(x=>x[0]===k);S.settings.tabsOff={...(S.settings.tabsOff||{}),[k]:!t.checked};save();setTimeout(render,120);renderTabs();toast(t.checked?n[1]+' vuelve a la barra':n[1]+' fuera de la barra');return}
  if(f==='dc:student'){o.d.student=t.checked;render();return}
  if(f==='ro:on'){o.d.on=t.checked;render();return}
@@ -3146,7 +3323,7 @@ const gIn=()=>!!G.email;
 function gLs(){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(vida|ferro)\./.test(k)&&k!=='vida.forceOnb')ks.push(k)}ks.sort();const o={};for(const k of ks)o[k]=localStorage.getItem(k);return o}
 function gHash(o){const s=JSON.stringify(o);let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)+'.'+s.length.toString(36)}
 const gDirty=()=>gHash(gLs())!==G.h;
-function gHasData(){if(S.homes.length||S.tasks.length||S.log.length||S.stock.length||S.food.length||S.mente.e.length||S.mente.c.length||S.mente.n.length)return true;try{const c=JSON.parse(localStorage.getItem('vida.salud.cache.v1')||'{}');return ['workouts','runs','measures'].some(k=>Array.isArray(c[k])&&c[k].length)}catch(e){return false}}
+function gHasData(){if(S.homes.length||S.tasks.length||S.log.length||S.stock.length||S.food.length||S.mente.e.length||S.mente.c.length||S.mente.n.length||S.compra&&(S.compra.plan||S.compra.hist.length))return true;try{const c=JSON.parse(localStorage.getItem('vida.salud.cache.v1')||'{}');return ['workouts','runs','measures'].some(k=>Array.isArray(c[k])&&c[k].length)}catch(e){return false}}
 function gVeil(t){let v=$('#gveil');if(!t){if(v){v.classList.remove('on');setTimeout(()=>v.remove(),300)}return}if(!v){v=document.createElement('div');v.id='gveil';document.body.appendChild(v)}v.innerHTML=`<div>${GLOGO}<p>${esc(t)}</p></div>`;void v.offsetWidth;v.classList.add('on')}
 function gAuth(silent){const cid=gCid();if(!cid){toast('Falta configurar Google');return}const st=Math.random().toString(36).slice(2)+Date.now().toString(36);
  G.st=st;G.silent=!!silent;G.bounce=Date.now();gSave();
@@ -3861,6 +4038,815 @@ function mnInput(f,v,t){const o=top();if(!o)return;
  if(f==='mn:q'){o.q=v;mRe();return}}
 function mnChange(f,t){if(f==='mn:osl'){S.mente.o.sl=t.checked;mSave();return}if(f==='mn:ohide'){S.mente.o.hide=t.checked;mSave();return}}
 
+/* ============ compra ============ */
+const CING=[{"k":"patata","n":"Patatas","p":"fv","u":"g","pk":3000,"e":1.15,"nu":[77,2,17.5,0.1,2.2],"g":"verdura","cad":30,"gu":200,"sl":1,"s":["patata","patatas nuevas"],"sub":["boniato"]},{"k":"cebolla","n":"Cebollas","p":"fv","u":"g","pk":1000,"e":1.3,"nu":[40,1.1,9.3,0.1,1.7],"g":"verdura","cad":30,"gu":150,"sl":1},{"k":"ajo","n":"Ajos","p":"fv","u":"ud","pk":10,"e":0.05,"nu":[149,6.4,33,0.5,2.1],"g":"verdura","cad":60,"gu":5,"s":["diente de ajo","dientes de ajo","cabeza de ajo","ajo"]},{"k":"tomate","n":"Tomates","p":"fv","u":"g","pk":1000,"e":2.2,"nu":[18,0.9,3.9,0.2,1.2],"g":"verdura","cad":7,"gu":150,"sl":1,"s":["tomate","tomates maduros","tomate de ensalada"],"sub":["tomate_cherry"]},{"k":"tomate_cherry","n":"Tomates cherry","p":"fv","u":"g","pk":250,"e":4.5,"nu":[18,0.9,3.9,0.2,1.2],"g":"verdura","cad":7,"sub":["tomate"]},{"k":"pimiento_rojo","n":"Pimiento rojo","p":"fv","u":"g","pk":500,"e":2.9,"nu":[31,1,6,0.3,2.1],"g":"verdura","cad":10,"gu":200,"sl":1,"sub":["pimiento_verde"]},{"k":"pimiento_verde","n":"Pimiento verde","p":"fv","u":"g","pk":500,"e":2.4,"nu":[20,0.9,4.6,0.2,1.7],"g":"verdura","cad":10,"gu":150,"sl":1,"s":["pimiento italiano"],"sub":["pimiento_rojo"]},{"k":"pimientos_padron","n":"Pimientos de Padrón","p":"fv","u":"g","pk":250,"e":7.0,"nu":[25,1.2,4,0.3,1.8],"g":"verdura","cad":5,"s":["padron","pimientos padron"]},{"k":"calabacin","n":"Calabacín","p":"fv","u":"g","pk":1000,"e":1.9,"nu":[17,1.2,3.1,0.3,1],"g":"verdura","cad":10,"gu":300,"sl":1,"sub":["berenjena","judias_verdes"]},{"k":"berenjena","n":"Berenjena","p":"fv","u":"g","pk":600,"e":2.2,"nu":[25,1,5.9,0.2,3],"g":"verdura","cad":8,"gu":300,"sl":1,"sub":["calabacin"]},{"k":"zanahoria","n":"Zanahorias","p":"fv","u":"g","pk":1000,"e":1.2,"nu":[41,0.9,9.6,0.2,2.8],"g":"verdura","cad":21,"gu":80,"sl":1},{"k":"lechuga","n":"Lechuga","p":"fv","u":"g","pk":400,"e":2.2,"nu":[15,1.4,2.9,0.2,1.3],"g":"verdura","cad":5,"gu":400,"s":["lechuga romana","lechuga iceberg","cogollos","ensalada","mezclum","canonigos"]},{"k":"espinacas","n":"Espinacas frescas","p":"fv","u":"g","pk":300,"e":6.0,"nu":[23,2.9,3.6,0.4,2.2],"g":"verdura","cad":4,"s":["espinaca","espinacas baby","brotes de espinaca"],"sub":["espinacas_cong","grelos"]},{"k":"espinacas_cong","n":"Espinacas congeladas","p":"cg","u":"g","pk":750,"e":1.6,"nu":[23,2.9,3.6,0.4,2.2],"g":"verdura","cad":180,"sub":["espinacas"]},{"k":"brocoli","n":"Brócoli","p":"fv","u":"g","pk":500,"e":2.8,"nu":[34,2.8,6.6,0.4,2.6],"g":"verdura","cad":6,"gu":400,"sl":1,"s":["brocoli","brecol"],"sub":["coliflor","judias_verdes"]},{"k":"coliflor","n":"Coliflor","p":"fv","u":"g","pk":800,"e":2.0,"nu":[25,1.9,5,0.3,2],"g":"verdura","cad":7,"gu":800,"sub":["brocoli"]},{"k":"champinones","n":"Champiñones","p":"fv","u":"g","pk":250,"e":4.4,"nu":[22,3.1,3.3,0.3,1],"g":"verdura","cad":5,"s":["champinon","champinones laminados","setas"],"sub":["calabacin"]},{"k":"judias_verdes","n":"Judías verdes","p":"fv","u":"g","pk":500,"e":3.5,"nu":[31,1.8,7,0.2,2.7],"g":"verdura","cad":6,"gu":100,"sl":1,"s":["judias verdes","vainas","judia verde"],"sub":["brocoli","calabacin"]},{"k":"puerro","n":"Puerros","p":"fv","u":"g","pk":500,"e":2.6,"nu":[61,1.5,14,0.3,1.8],"g":"verdura","cad":10,"gu":200,"sl":1,"sub":["cebolla"]},{"k":"calabaza","n":"Calabaza","p":"fv","u":"g","pk":1000,"e":1.6,"nu":[26,1,6.5,0.1,0.5],"g":"verdura","cad":14,"gu":500,"sl":1,"sub":["boniato","zanahoria"]},{"k":"pepino","n":"Pepino","p":"fv","u":"g","pk":600,"e":1.6,"nu":[15,0.7,3.6,0.1,0.5],"g":"verdura","cad":7,"gu":300,"sl":1},{"k":"aguacate","n":"Aguacate","p":"fv","u":"g","pk":400,"e":5.5,"nu":[160,2,8.5,14.7,6.7],"g":"fruta","cad":5,"gu":200,"sl":1,"sub":["hummus"]},{"k":"limon","n":"Limones","p":"fv","u":"g","pk":1000,"e":2.2,"nu":[29,1.1,9.3,0.3,2.8],"g":"fruta","cad":21,"gu":120,"sl":1,"s":["limon","zumo de limon"]},{"k":"naranja","n":"Naranjas","p":"fv","u":"g","pk":2000,"e":1.6,"nu":[47,0.9,11.8,0.1,2.4],"g":"fruta","cad":21,"gu":200,"sl":1,"sub":["mandarina"]},{"k":"mandarina","n":"Mandarinas","p":"fv","u":"g","pk":1000,"e":2.1,"nu":[53,0.8,13.3,0.3,1.8],"g":"fruta","cad":14,"gu":80,"sl":1,"s":["clementinas","clementina"],"sub":["naranja"]},{"k":"platano","n":"Plátanos","p":"fv","u":"g","pk":1000,"e":2.2,"nu":[89,1.1,22.8,0.3,2.6],"g":"fruta","cad":6,"gu":130,"sl":1,"s":["platano","banana","bananas"],"sub":["manzana"]},{"k":"manzana","n":"Manzanas","p":"fv","u":"g","pk":1000,"e":2.1,"nu":[52,0.3,13.8,0.2,2.4],"g":"fruta","cad":21,"gu":180,"sl":1,"sub":["pera"]},{"k":"pera","n":"Peras","p":"fv","u":"g","pk":1000,"e":2.3,"nu":[57,0.4,15.2,0.1,3.1],"g":"fruta","cad":8,"gu":180,"sl":1,"sub":["manzana"]},{"k":"fresas","n":"Fresas","p":"fv","u":"g","pk":500,"e":4.5,"nu":[32,0.7,7.7,0.3,2],"g":"fruta","cad":4,"s":["fresa","freson","fresones"],"sub":["frutos_rojos","platano"]},{"k":"frutos_rojos","n":"Frutos rojos congelados","p":"cg","u":"g","pk":300,"e":7.0,"nu":[45,1,9,0.4,4],"g":"fruta","cad":180,"s":["frutos rojos","frutas del bosque","arandanos","frambuesas"],"sub":["fresas"]},{"k":"kiwi","n":"Kiwis","p":"fv","u":"g","pk":1000,"e":3.8,"nu":[61,1.1,14.7,0.5,3],"g":"fruta","cad":14,"gu":90,"sl":1,"sub":["naranja"]},{"k":"perejil","n":"Perejil fresco","p":"fv","u":"g","pk":30,"e":20.0,"nu":[36,3,6.3,0.8,3.3],"g":"verdura","cad":6,"s":["perejil"]},{"k":"grelos","n":"Grelos","p":"fv","u":"g","pk":500,"e":3.5,"nu":[22,2,3,0.3,3],"g":"verdura","cad":4,"s":["grelo","nabizas","nabiza"],"sub":["espinacas","repollo"]},{"k":"repollo","n":"Repollo o berza","p":"fv","u":"g","pk":1000,"e":1.3,"nu":[25,1.3,5.8,0.1,2.5],"g":"verdura","cad":14,"gu":1000,"s":["berza","col","repollo"],"sub":["grelos"]},{"k":"pechuga_pollo","n":"Pechuga de pollo","p":"ca","u":"g","pk":500,"e":7.3,"nu":[110,23,0,1.6,0],"g":"ave","cad":3,"s":["pechugas de pollo","filetes de pollo","pollo","pechuga"],"sub":["muslos_pollo","lomo_cerdo","tofu"]},{"k":"muslos_pollo","n":"Contramuslos de pollo","p":"ca","u":"g","pk":700,"e":4.3,"nu":[180,18,0,12,0],"g":"ave","cad":3,"s":["muslos de pollo","contramuslos","muslo de pollo","jamoncitos de pollo"],"sub":["pechuga_pollo","lomo_cerdo"]},{"k":"pavo_fiambre","n":"Pechuga de pavo en lonchas","p":"ch","u":"g","pk":200,"e":9.5,"nu":[100,19,2.5,1.5,0],"g":"ave","cad":7,"s":["pavo","fiambre de pavo","pechuga de pavo"],"sub":["jamon_cocido"]},{"k":"carne_picada","n":"Carne picada","p":"ca","u":"g","pk":500,"e":7.0,"nu":[230,18,0,17,0],"g":"vacuno","cad":2,"s":["picada","carne picada mixta","carne picada de ternera","burger meat"],"sub":["lentejas_cocidas","tofu"]},{"k":"ternera_filetes","n":"Filetes de ternera","p":"ca","u":"g","pk":400,"e":13.5,"nu":[130,22,0,4.5,0],"g":"vacuno","cad":3,"s":["filete de ternera","ternera","filetes de anojo"],"sub":["lomo_cerdo","pechuga_pollo"]},{"k":"ternera_guisar","n":"Ternera para guisar","p":"ca","u":"g","pk":600,"e":11.0,"nu":[140,21,0,6,0],"g":"vacuno","cad":3,"s":["carne para guisar","ternera para estofado","morcillo","aguja de ternera"],"sub":["muslos_pollo","lomo_cerdo"]},{"k":"lomo_cerdo","n":"Lomo de cerdo en filetes","p":"ca","u":"g","pk":500,"e":7.2,"nu":[145,21,0,6.5,0],"g":"cerdo","cad":3,"s":["lomo","cinta de lomo","filetes de lomo","raxo","lomo de cerdo"],"sub":["pechuga_pollo","ternera_filetes"]},{"k":"chorizo","n":"Chorizo","p":"ch","u":"g","pk":250,"e":9.0,"nu":[455,24,2,38,0],"g":"cerdo","cad":60,"s":["chorizo asturiano","chorizo para cocinar","chorizo dulce"],"sub":["bacon","jamon_serrano"]},{"k":"bacon","n":"Bacon","p":"ch","u":"g","pk":200,"e":9.5,"nu":[400,14,1,38,0],"g":"cerdo","cad":21,"s":["beicon","panceta","bacon en tiras","taquitos de bacon"],"sub":["jamon_serrano","chorizo"]},{"k":"jamon_serrano","n":"Jamón serrano","p":"ch","u":"g","pk":150,"e":18.0,"nu":[240,30,0,13,0],"g":"cerdo","cad":60,"s":["jamon","jamon curado","jamon serrano en lonchas","taquitos de jamon"],"sub":["jamon_cocido","pavo_fiambre"]},{"k":"jamon_cocido","n":"Jamón cocido","p":"ch","u":"g","pk":200,"e":7.5,"nu":[110,18,1.5,3.5,0],"g":"cerdo","cad":7,"s":["jamon york","jamon cocido en lonchas","york"],"sub":["pavo_fiambre","jamon_serrano"]},{"k":"salchichas","n":"Salchichas","p":"ch","u":"g","pk":300,"e":5.5,"nu":[270,12,2,24,0],"g":"cerdo","cad":21,"s":["salchichas frankfurt","salchicha","frankfurt"],"sub":["chorizo","lomo_cerdo"]},{"k":"lacon","n":"Lacón","p":"ch","u":"g","pk":300,"e":9.0,"nu":[190,20,0,12,0],"g":"cerdo","cad":10,"s":["lacon cocido","lacon gallego"],"sub":["jamon_cocido","lomo_cerdo"]},{"k":"pulpo","n":"Pulpo cocido","p":"pe","u":"g","pk":200,"e":32.0,"nu":[100,20,2,1.5,0],"g":"marisco","cad":5,"al":["ml"],"s":["pulpo","patas de pulpo","pata de pulpo"],"sub":["gambas","mejillones"]},{"k":"merluza","n":"Merluza","p":"pe","u":"g","pk":400,"e":9.0,"nu":[80,17,0,1.3,0],"g":"pescado","cad":90,"al":["pe"],"s":["merluza","filetes de merluza","lomos de merluza","pescado blanco","rape","abadejo","bacaladilla","panga"],"sub":["bacalao","salmon"]},{"k":"bacalao","n":"Bacalao desalado","p":"pe","u":"g","pk":400,"e":12.0,"nu":[82,18,0,0.7,0],"g":"pescado","cad":90,"al":["pe"],"s":["bacalao","lomos de bacalao"],"sub":["merluza","salmon"]},{"k":"salmon","n":"Salmón","p":"pe","u":"g","pk":400,"e":13.5,"nu":[208,20,0,13.4,0],"g":"azul","cad":2,"al":["pe"],"s":["salmon fresco","lomos de salmon","rodajas de salmon"],"sub":["merluza","bacalao"]},{"k":"atun_lata","n":"Atún en lata","p":"co","u":"g","pk":240,"e":11.7,"nu":[198,26,0,10,0],"g":"azul","cad":1000,"al":["pe"],"s":["atun","atun claro","latas de atun","atun en aceite","bonito"],"sub":["sardinas_lata","huevo"]},{"k":"sardinas_lata","n":"Sardinas en lata","p":"co","u":"g","pk":120,"e":9.0,"nu":[208,24.6,0,11.5,0],"g":"azul","cad":1000,"al":["pe"],"s":["sardinas","sardinillas"],"sub":["atun_lata"]},{"k":"mejillones_lata","n":"Mejillones en escabeche","p":"co","u":"g","pk":110,"e":14.0,"nu":[140,17,4,6,0],"g":"marisco","cad":1000,"al":["ml"],"s":["mejillones en escabeche","lata de mejillones"],"sub":["mejillones","atun_lata"]},{"k":"gambas","n":"Gambas peladas","p":"cg","u":"g","pk":300,"e":11.0,"nu":[85,18,0.5,1,0],"g":"marisco","cad":180,"al":["cr"],"s":["gambas","langostinos","gambas congeladas","colas de gamba"],"sub":["merluza","pulpo"]},{"k":"mejillones","n":"Mejillones frescos","p":"pe","u":"g","pk":1000,"e":2.6,"nu":[22,3,0.9,0.6,0],"g":"marisco","cad":2,"al":["ml"],"s":["mejillones","mejillon de galicia","mejillon gallego"],"sub":["mejillones_lata","gambas"]},{"k":"huevo","n":"Huevos","p":"la","u":"ud","pk":12,"e":0.25,"nu":[143,12.6,0.7,9.5,0],"g":"huevo","cad":28,"gu":55,"al":["hu"],"s":["huevo","huevos camperos","docena de huevos","huevos frescos"],"sub":["tofu"]},{"k":"leche","n":"Leche semidesnatada","p":"la","u":"ml","pk":1000,"e":0.96,"nu":[46,3.2,4.8,1.6,0],"g":"lacteo","cad":60,"den":1.03,"al":["la"],"s":["leche","leche entera","leche desnatada","litro de leche","brik de leche"],"sub":["leche_sin_lactosa","bebida_vegetal"]},{"k":"leche_sin_lactosa","n":"Leche sin lactosa","p":"la","u":"ml","pk":1000,"e":1.15,"nu":[45,3.2,4.7,1.5,0],"g":"lacteo","cad":60,"den":1.03,"s":["leche sin lactosa"],"sub":["leche","bebida_vegetal"]},{"k":"bebida_vegetal","n":"Bebida vegetal","p":"la","u":"ml","pk":1000,"e":1.25,"nu":[40,2.5,4,1.6,0.5],"g":"vegetal","cad":60,"den":1.02,"al":["so"],"s":["leche de avena","leche de soja","bebida de avena","bebida de soja","bebida de almendras"],"sub":["leche_sin_lactosa","leche"]},{"k":"yogur_natural","n":"Yogur natural","p":"la","u":"g","pk":500,"e":1.4,"nu":[61,3.5,4.7,3.3,0],"g":"lacteo","cad":20,"al":["la"],"s":["yogures naturales","yogur","yogures"],"sub":["yogur_griego","queso_batido"]},{"k":"yogur_griego","n":"Yogur griego","p":"la","u":"g","pk":500,"e":3.3,"nu":[120,4.5,4.5,10,0],"g":"lacteo","cad":20,"al":["la"],"s":["yogures griegos","griego"],"sub":["yogur_natural","queso_batido"]},{"k":"queso_batido","n":"Queso fresco batido","p":"la","u":"g","pk":500,"e":2.6,"nu":[46,8,3.6,0.2,0],"g":"lacteo","cad":20,"al":["la"],"s":["queso batido","queso fresco batido 0%","skyr","quark"],"sub":["yogur_griego","yogur_natural"]},{"k":"nata","n":"Nata para cocinar","p":"la","u":"ml","pk":200,"e":2.6,"nu":[195,2.5,3.5,18,0],"g":"lacteo","cad":60,"den":1.0,"al":["la"],"s":["nata","nata liquida","nata para cocinar","crema de leche"],"sub":["leche_coco","leche"]},{"k":"mantequilla","n":"Mantequilla","p":"la","u":"g","pk":250,"e":8.2,"nu":[717,0.9,0.1,81,0],"g":"lacteo","cad":60,"al":["la"],"s":["mantequilla sin sal","mantequilla con sal"],"sub":["aceite_oliva"]},{"k":"queso_rallado","n":"Queso rallado","p":"la","u":"g","pk":200,"e":6.5,"nu":[380,27,1,30,0],"g":"lacteo","cad":30,"al":["la"],"s":["queso para gratinar","mozzarella rallada","emmental rallado","parmesano rallado","queso parmesano"],"sub":["queso_lonchas"]},{"k":"queso_lonchas","n":"Queso en lonchas","p":"la","u":"g","pk":200,"e":8.0,"nu":[350,25,1,27,0],"g":"lacteo","cad":30,"al":["la"],"s":["queso","queso tierno","queso edam","queso gouda","lonchas de queso","queso sandwich"],"sub":["queso_rallado","queso_fresco"]},{"k":"queso_fresco","n":"Queso fresco","p":"la","u":"g","pk":250,"e":7.0,"nu":[150,12,3,10,0],"g":"lacteo","cad":10,"al":["la"],"s":["queso de burgos","queso fresco burgos","queso fresco 0%"],"sub":["queso_batido","queso_lonchas"]},{"k":"queso_crema","n":"Queso de untar","p":"la","u":"g","pk":200,"e":7.5,"nu":[250,6,4,24,0],"g":"lacteo","cad":30,"al":["la"],"s":["queso crema","philadelphia","queso para untar"],"sub":["queso_fresco","queso_batido"]},{"k":"pan_barra","n":"Barra de pan","p":"pa","u":"ud","pk":1,"e":0.55,"nu":[270,9,55,1.5,3],"g":"cereal","cad":2,"gu":250,"al":["gl"],"s":["pan","barra","baguette","pan de barra","chapata","pan gallego"],"sub":["pan_molde"]},{"k":"pan_molde","n":"Pan de molde","p":"pa","u":"g","pk":700,"e":1.4,"nu":[265,8,49,4,3],"g":"cereal","cad":10,"al":["gl"],"s":["pan de molde integral","pan bimbo","pan de sandwich","rebanadas de pan"],"sub":["pan_barra","tortitas_arroz"]},{"k":"tortillas_trigo","n":"Tortillas de trigo","p":"pa","u":"g","pk":320,"e":4.0,"nu":[310,8.5,52,7,3],"g":"cereal","cad":30,"gu":40,"al":["gl"],"s":["tortillas para fajitas","wraps","tortillas mexicanas","tortitas de trigo","fajitas"],"sub":["pan_molde"]},{"k":"pan_rallado","n":"Pan rallado","p":"de","u":"g","pk":500,"e":1.6,"nu":[360,11,72,3,4],"g":"cereal","cad":180,"al":["gl"],"s":["pan rallado","panko"]},{"k":"pan_hamburguesa","n":"Pan de hamburguesa","p":"pa","u":"g","pk":300,"e":3.6,"nu":[280,9,50,5,2.5],"g":"cereal","cad":7,"gu":75,"al":["gl"],"s":["panes de hamburguesa","pan burger","pan brioche"],"sub":["pan_barra"]},{"k":"masa_pizza","n":"Masa de pizza","p":"la","u":"g","pk":260,"e":4.6,"nu":[280,7,52,5,2],"g":"cereal","cad":20,"al":["gl"],"s":["base de pizza","masa pizza"],"sub":["tortillas_trigo"]},{"k":"masa_empanada","n":"Masa de empanada u hojaldre","p":"la","u":"g","pk":500,"e":4.4,"nu":[390,6,40,23,2],"g":"cereal","cad":20,"al":["gl"],"s":["hojaldre","masa de hojaldre","masa de empanada","masa quebrada","masa brisa"],"sub":["masa_pizza"]},{"k":"arroz","n":"Arroz","p":"de","u":"g","pk":1000,"e":1.2,"nu":[360,6.6,80,0.6,1.3],"g":"cereal","cad":365,"s":["arroz redondo","arroz largo","arroz blanco","arroz bomba"],"sub":["cuscus","pasta_corta"]},{"k":"pasta_corta","n":"Macarrones","p":"de","u":"g","pk":500,"e":1.14,"nu":[360,12.5,72,1.5,3],"g":"cereal","cad":365,"al":["gl"],"s":["macarrones","pasta","penne","espirales","helices","tiburones","plumas"],"sub":["espaguetis","fideos"]},{"k":"espaguetis","n":"Espaguetis","p":"de","u":"g","pk":500,"e":1.2,"nu":[360,12.5,72,1.5,3],"g":"cereal","cad":365,"al":["gl"],"s":["espagueti","spaghetti","tallarines","tagliatelle","linguine"],"sub":["pasta_corta","noodles"]},{"k":"fideos","n":"Fideos","p":"de","u":"g","pk":500,"e":1.6,"nu":[360,12.5,72,1.5,3],"g":"cereal","cad":365,"al":["gl"],"s":["fideo fino","fideos para sopa","fideos de fideua","fideo gordo"],"sub":["pasta_corta","arroz"]},{"k":"noodles","n":"Noodles","p":"de","u":"g","pk":250,"e":4.0,"nu":[360,11,72,2,3],"g":"cereal","cad":365,"al":["gl"],"s":["fideos chinos","fideos orientales","fideos de arroz","yakisoba","ramen","udon"],"sub":["espaguetis","arroz"]},{"k":"lentejas","n":"Lentejas","p":"de","u":"g","pk":500,"e":1.94,"nu":[336,24,49,1.5,11],"g":"legumbre","cad":365,"s":["lenteja pardina","lentejas secas","lenteja castellana","lenteja"],"sub":["lentejas_cocidas"]},{"k":"lentejas_cocidas","n":"Lentejas cocidas","p":"co","u":"g","pk":400,"e":1.9,"nu":[100,8,14,0.5,5],"g":"legumbre","cad":365,"s":["lentejas de bote","bote de lentejas","lentejas en conserva"],"sub":["garbanzos_cocidos","alubias_cocidas"]},{"k":"garbanzos_cocidos","n":"Garbanzos cocidos","p":"co","u":"g","pk":400,"e":2.0,"nu":[120,7,16,2.4,6],"g":"legumbre","cad":365,"s":["garbanzos","garbanzos de bote","bote de garbanzos","garbanzo"],"sub":["alubias_cocidas","lentejas_cocidas"]},{"k":"alubias_cocidas","n":"Alubias cocidas","p":"co","u":"g","pk":400,"e":2.1,"nu":[100,7,13,0.5,6],"g":"legumbre","cad":365,"s":["alubias","judias blancas","alubias blancas","fabas","alubias rojas","judias pintas","frijoles"],"sub":["garbanzos_cocidos","lentejas_cocidas"]},{"k":"harina","n":"Harina de trigo","p":"de","u":"g","pk":1000,"e":0.6,"nu":[340,10,72,1,3],"g":"cereal","cad":365,"al":["gl"],"s":["harina"]},{"k":"azucar","n":"Azúcar","p":"de","u":"g","pk":1000,"e":0.9,"nu":[400,0,100,0,0],"g":"dulce","cad":365,"b":1,"s":["azucar blanco","azucar moreno","azucar blanquilla"]},{"k":"sal","n":"Sal","p":"ac","u":"g","pk":1000,"e":0.4,"nu":[0,0,0,0,0],"g":"condimento","cad":3650,"b":1,"s":["sal fina","sal gruesa","sal marina"]},{"k":"pimienta","n":"Pimienta negra molida","p":"ac","u":"g","pk":50,"e":22.0,"nu":[250,10,64,3,25],"g":"condimento","cad":730,"b":1,"s":["pimienta","pimienta negra"]},{"k":"pimenton","n":"Pimentón","p":"ac","u":"g","pk":75,"e":25.0,"nu":[280,14,54,13,35],"g":"condimento","cad":730,"b":1,"s":["pimenton dulce","pimenton picante","pimenton de la vera"]},{"k":"oregano","n":"Orégano","p":"ac","u":"g","pk":15,"e":45.0,"nu":[265,9,69,4,42],"g":"condimento","cad":730,"b":1},{"k":"comino","n":"Comino molido","p":"ac","u":"g","pk":40,"e":30.0,"nu":[375,18,44,22,10],"g":"condimento","cad":730},{"k":"curry","n":"Curry en polvo","p":"ac","u":"g","pk":50,"e":30.0,"nu":[325,14,58,14,53],"g":"condimento","cad":730,"s":["curry"]},{"k":"canela","n":"Canela molida","p":"ac","u":"g","pk":40,"e":32.0,"nu":[247,4,81,1.2,53],"g":"condimento","cad":730,"s":["canela","canela en rama"]},{"k":"laurel","n":"Laurel","p":"ac","u":"g","pk":10,"e":100.0,"nu":[313,7.6,75,8.4,26],"g":"condimento","cad":730,"b":1,"s":["hoja de laurel","hojas de laurel"]},{"k":"levadura","n":"Levadura química","p":"de","u":"g","pk":64,"e":20.0,"nu":[50,0,25,0,0],"g":"condimento","cad":365,"s":["levadura","levadura royal","polvo de hornear","gasificante"]},{"k":"caldo_pollo","n":"Caldo de pollo","p":"co","u":"ml","pk":1000,"e":1.2,"nu":[5,0.5,0.4,0.2,0],"g":"ave","cad":180,"s":["caldo de pollo","caldo","caldo de ave"],"sub":["caldo_verduras"]},{"k":"caldo_verduras","n":"Caldo de verduras","p":"co","u":"ml","pk":1000,"e":1.2,"nu":[5,0.2,0.8,0.1,0],"g":"verdura","cad":180,"s":["caldo vegetal","caldo de verduras"]},{"k":"caldo_pescado","n":"Caldo de pescado","p":"co","u":"ml","pk":1000,"e":1.8,"nu":[5,0.6,0.3,0.2,0],"g":"pescado","cad":180,"al":["pe","cr"],"s":["fumet","caldo de marisco","caldo para paella"],"sub":["caldo_verduras"]},{"k":"tomate_frito","n":"Tomate frito","p":"co","u":"g","pk":400,"e":1.13,"nu":[80,1.5,10,4,1.5],"g":"verdura","cad":365,"s":["tomate frito","salsa de tomate","tomate frito casero"],"sub":["tomate_triturado"]},{"k":"tomate_triturado","n":"Tomate triturado","p":"co","u":"g","pk":800,"e":1.2,"nu":[32,1.4,5.5,0.2,1.5],"g":"verdura","cad":365,"s":["tomate natural triturado","tomate tamizado","tomate en lata","tomate natural"],"sub":["tomate_frito"]},{"k":"aceite_oliva","n":"Aceite de oliva virgen extra","p":"ac","u":"ml","pk":1000,"e":4.62,"nu":[884,0,0,100,0],"g":"grasa","cad":365,"den":0.92,"b":1,"s":["aceite de oliva","aceite","aove","aceite virgen extra","aceite de oliva suave"],"sub":["aceite_girasol"]},{"k":"aceite_girasol","n":"Aceite de girasol","p":"ac","u":"ml","pk":1000,"e":1.66,"nu":[884,0,0,100,0],"g":"grasa","cad":365,"den":0.92,"s":["aceite de girasol","aceite para freir"],"sub":["aceite_oliva"]},{"k":"vinagre","n":"Vinagre","p":"ac","u":"ml","pk":1000,"e":0.8,"nu":[20,0,0.6,0,0],"g":"condimento","cad":730,"b":1,"s":["vinagre de vino","vinagre de manzana","vinagre balsamico","vinagre de jerez"]},{"k":"mayonesa","n":"Mayonesa","p":"ac","u":"g","pk":450,"e":2.4,"nu":[680,1.1,1,75,0],"g":"grasa","cad":365,"den":0.95,"al":["hu"],"s":["mahonesa","mayonesa"]},{"k":"ketchup","n":"Ketchup","p":"ac","u":"g","pk":550,"e":2.6,"nu":[110,1.5,25,0.2,0.5],"g":"condimento","cad":365,"s":["ketchup","catchup"]},{"k":"salsa_soja","n":"Salsa de soja","p":"ac","u":"ml","pk":250,"e":6.0,"nu":[53,8,5,0.6,0.8],"g":"condimento","cad":365,"den":1.15,"al":["so","gl"],"s":["salsa de soja","soja"]},{"k":"miel","n":"Miel","p":"dy","u":"g","pk":500,"e":6.5,"nu":[304,0.3,82,0,0.2],"g":"dulce","cad":730,"s":["miel de flores","miel de eucalipto","miel de brezo"],"nv":1,"sub":["azucar"]},{"k":"avena","n":"Copos de avena","p":"dy","u":"g","pk":500,"e":1.6,"nu":[370,13,60,7,10],"g":"cereal","cad":365,"al":["gl"],"s":["avena","copos de avena","harina de avena"],"sub":["galletas_maria"]},{"k":"cafe_molido","n":"Café molido","p":"dy","u":"g","pk":250,"e":9.0,"nu":[0,0,0,0,0],"g":"otros","cad":365,"s":["cafe","cafe molido natural","cafe mezcla"],"sub":[]},{"k":"cacao_soluble","n":"Cacao soluble","p":"dy","u":"g","pk":500,"e":4.7,"nu":[375,5,80,3,6],"g":"dulce","cad":365,"s":["cola cao","colacao","nesquik","cacao en polvo","cacao"]},{"k":"galletas_maria","n":"Galletas María","p":"dy","u":"g","pk":800,"e":1.7,"nu":[440,7,72,14,3],"g":"dulce","cad":365,"al":["gl"],"s":["galletas","galletas maria","galletas tostadas"],"sub":["avena"]},{"k":"chocolate_negro","n":"Chocolate negro","p":"dy","u":"g","pk":150,"e":9.0,"nu":[550,8,40,40,10],"g":"dulce","cad":365,"al":["la"],"s":["chocolate","chocolate negro 70%","chocolate negro 85%","chocolate fondant"]},{"k":"crema_cacahuete","n":"Crema de cacahuete","p":"dy","u":"g","pk":350,"e":6.5,"nu":[600,25,16,50,6],"g":"fsecos","cad":365,"al":["ca"],"s":["mantequilla de cacahuete","crema de cacahuete","peanut butter"],"sub":["almendras"]},{"k":"nueces","n":"Nueces peladas","p":"fs","u":"g","pk":200,"e":9.5,"nu":[654,15,14,65,7],"g":"fsecos","cad":365,"al":["fs"],"s":["nueces","nuez","frutos secos"],"sub":["almendras"]},{"k":"almendras","n":"Almendras","p":"fs","u":"g","pk":200,"e":12.0,"nu":[600,21,8,52,12],"g":"fsecos","cad":365,"al":["fs"],"s":["almendras tostadas","almendra marcona","almendras crudas"],"sub":["nueces"]},{"k":"almendra_molida","n":"Almendra molida","p":"de","u":"g","pk":200,"e":13.0,"nu":[600,21,8,52,12],"g":"fsecos","cad":365,"al":["fs"],"s":["harina de almendra","almendra en polvo"]},{"k":"leche_coco","n":"Leche de coco","p":"co","u":"ml","pk":400,"e":3.8,"nu":[197,2,3,21,0],"g":"vegetal","cad":365,"den":1.0,"s":["leche de coco","crema de coco"],"sub":["nata"]},{"k":"maiz_lata","n":"Maíz dulce","p":"co","u":"g","pk":280,"e":3.0,"nu":[90,3,17,1.5,2.5],"g":"verdura","cad":365,"s":["maiz","maiz dulce","lata de maiz"]},{"k":"guisantes_cong","n":"Guisantes congelados","p":"cg","u":"g","pk":1000,"e":1.9,"nu":[81,5.4,14,0.4,5],"g":"verdura","cad":180,"s":["guisantes","guisantes finos","guisante"],"sub":["judias_verdes"]},{"k":"verduras_cong","n":"Verduras congeladas para saltear","p":"cg","u":"g","pk":1000,"e":2.0,"nu":[50,2.5,8,0.4,3],"g":"verdura","cad":180,"s":["menestra","salteado de verduras","verduras congeladas","verduras para wok","mezcla de verduras"],"sub":["judias_verdes","brocoli"]},{"k":"patatas_fritas_cong","n":"Patatas fritas congeladas","p":"cg","u":"g","pk":1000,"e":1.3,"nu":[150,2.5,24,5,2.5],"g":"verdura","cad":180,"s":["patatas prefritas","patatas congeladas","patatas para freidora"]},{"k":"tofu","n":"Tofu","p":"la","u":"g","pk":400,"e":4.9,"nu":[145,15,2,9,1],"g":"vegetal","cad":30,"al":["so"],"s":["tofu firme","tofu natural"]},{"k":"hummus","n":"Hummus","p":"la","u":"g","pk":240,"e":6.0,"nu":[240,7,14,17,6],"g":"legumbre","cad":20,"al":["se"],"s":["humus","hummus clasico"],"sub":["aguacate"]},{"k":"proteina_polvo","n":"Proteína en polvo","p":"dy","u":"g","pk":1000,"e":25.0,"nu":[380,78,6,5,0],"g":"lacteo","cad":365,"al":["la"],"s":["whey","proteina whey","batido de proteinas","proteina"]},{"k":"aceitunas","n":"Aceitunas","p":"co","u":"g","pk":350,"e":5.0,"nu":[145,1,4,15,3],"g":"grasa","cad":365,"s":["olivas","aceitunas verdes","aceitunas negras","aceitunas sin hueso"]},{"k":"mostaza","n":"Mostaza","p":"ac","u":"g","pk":250,"e":6.0,"nu":[66,4,5,3.5,3],"g":"condimento","cad":365,"al":["mo"],"s":["mostaza dijon","mostaza antigua"]},{"k":"jengibre","n":"Jengibre fresco","p":"fv","u":"g","pk":100,"e":8.0,"nu":[80,1.8,18,0.8,2],"g":"verdura","cad":21,"s":["jengibre"]},{"k":"maicena","n":"Maicena","p":"de","u":"g","pk":400,"e":4.0,"nu":[380,0.3,91,0.1,0.9],"g":"cereal","cad":365,"s":["harina fina de maiz","almidon de maiz","maizena"],"sub":["harina"]},{"k":"mermelada","n":"Mermelada","p":"dy","u":"g","pk":350,"e":5.0,"nu":[250,0.4,60,0.1,1],"g":"dulce","cad":365,"s":["confitura","mermelada de fresa","mermelada de melocoton"]},{"k":"tortitas_arroz","n":"Tortitas de arroz","p":"dy","u":"g","pk":130,"e":9.0,"nu":[385,8,81,3,4],"g":"cereal","cad":180,"s":["tortitas","tortitas de maiz","tortitas de arroz integral"]},{"k":"vino_blanco","n":"Vino blanco para cocinar","p":"be","u":"ml","pk":750,"e":2.5,"nu":[82,0.1,2.6,0,0],"g":"otros","cad":365,"den":1.0,"s":["vino blanco","vino de cocina","vino blanco seco"],"sub":["caldo_verduras"]},{"k":"placas_lasana","n":"Placas de lasaña","p":"de","u":"g","pk":250,"e":6.0,"nu":[360,12,72,1.5,3],"g":"cereal","cad":365,"al":["gl","hu"],"s":["lasana","laminas de lasana","pasta para lasana","canelones"],"sub":["pasta_corta"]},{"k":"cuscus","n":"Cuscús","p":"de","u":"g","pk":500,"e":2.6,"nu":[376,12.8,77,0.6,5],"g":"cereal","cad":365,"al":["gl"],"s":["cous cous","couscous","cuscus"],"sub":["arroz"]},{"k":"boniato","n":"Boniato","p":"fv","u":"g","pk":1000,"e":2.2,"nu":[86,1.6,20,0.1,3],"g":"verdura","cad":21,"gu":300,"sl":1,"s":["batata","patata dulce","boniato"],"sub":["patata","calabaza"]},{"k":"papel_higienico","n":"Papel higiénico","p":"li","u":"ud","pk":12,"e":0.2,"nu":[0,0,0,0,0],"g":"casa","cad":3650,"s":["papel de bano","rollos de papel"]},{"k":"papel_cocina","n":"Papel de cocina","p":"li","u":"ud","pk":3,"e":0.9,"nu":[0,0,0,0,0],"g":"casa","cad":3650,"s":["rollo de cocina","papel absorbente"]},{"k":"lavavajillas","n":"Lavavajillas a mano","p":"li","u":"ml","pk":750,"e":2.6,"nu":[0,0,0,0,0],"g":"casa","cad":3650,"s":["fairy","jabon de platos","lavavajillas mano"]},{"k":"detergente","n":"Detergente para la ropa","p":"li","u":"ml","pk":2000,"e":2.6,"nu":[0,0,0,0,0],"g":"casa","cad":3650,"s":["detergente","jabon de ropa","detergente liquido"]},{"k":"bolsas_basura","n":"Bolsas de basura","p":"li","u":"ud","pk":15,"e":0.1,"nu":[0,0,0,0,0],"g":"casa","cad":3650,"s":["bolsas basura","bolsas de la basura"]},{"k":"gel_ducha","n":"Gel de ducha","p":"hi","u":"ml","pk":750,"e":2.5,"nu":[0,0,0,0,0],"g":"casa","cad":3650,"s":["gel","jabon de ducha","gel de bano"]},{"k":"champu","n":"Champú","p":"hi","u":"ml","pk":400,"e":5.5,"nu":[0,0,0,0,0],"g":"casa","cad":3650,"s":["shampoo"]},{"k":"pasta_dientes","n":"Pasta de dientes","p":"hi","u":"ud","pk":1,"e":1.8,"nu":[0,0,0,0,0],"g":"casa","cad":3650,"gu":75,"s":["dentifrico","pasta dental"]}];
+// Recetario del plan semanal. Cantidades POR PERSONA en la unidad del ingrediente (g, ml o ud).
+// [id, nombre, tipo (de/pl/sn/po), minutos, utensilios ("f"=fuego, "h"=horno, "m"=micro, "a"=freidora de aire, "b"=batidora;
+//  grupos separados por espacio y letras juntas = cualquiera de ellas), etiquetas, días que aguanta en la nevera, ingredientes, pasos]
+const CRC=[
+// ---------------------------------------------------------------- desayunos
+['tostada_tomate','Tostada con tomate y aceite','de',5,'','',0,'pan_barra:0.4 tomate:60 aceite_oliva:8 sal:0.5','Tuesta el pan.|Ralla el tomate (o córtalo en rodajas) y ponlo encima.|Un chorrito de aceite y una pizca de sal.'],
+['avena_platano','Porridge de avena con plátano y canela','de',8,'fm','',0,'avena:50 leche:200 platano:70 canela:1 miel:6','Pon la avena y la leche en un cazo o en un bol para el micro.|Cuece a fuego suave removiendo (5 min) o 2 min en el micro.|Añade el plátano en rodajas, la canela y la miel.'],
+['yogur_frutos_rojos','Yogur griego con frutos rojos y nueces','de',3,'','',0,'yogur_griego:125 frutos_rojos:50 nueces:15 miel:8','Saca los frutos rojos un rato antes o pásalos 30 segundos por el micro.|Pon el yogur en un bol y por encima la fruta, las nueces troceadas y la miel.'],
+['tostada_aguacate_huevo','Tostada de aguacate con huevo','de',10,'f','',0,'pan_molde:60 aguacate:70 huevo:1 aceite_oliva:3 sal:0.5 pimienta:0.2','Tuesta el pan.|Chafa el aguacate con sal, pimienta y unas gotas de aceite y úntalo.|Haz el huevo a la plancha o poché (3 min) y ponlo encima.'],
+['revuelto_pavo','Revuelto de huevo y pavo con tostada','de',8,'f','',0,'huevo:2 pavo_fiambre:40 pan_molde:40 aceite_oliva:5 sal:0.3','Corta el pavo en tiras.|Bate los huevos con sal y cuájalos en la sartén con el aceite y el pavo, removiendo (3 min).|Sírvelo con la tostada.'],
+['cafe_galletas','Café con leche y galletas María','de',5,'fm','',0,'leche:200 cafe_molido:10 galletas_maria:30','Prepara el café en la cafetera.|Calienta la leche (1 min en el micro) y mézclala con el café.|Acompaña con unas galletas.'],
+['cacao_tostadas','Cacao con leche y tostadas con mantequilla y mermelada','de',5,'','',0,'leche:250 cacao_soluble:15 pan_molde:50 mantequilla:8 mermelada:15','Calienta la leche y disuelve el cacao.|Tuesta el pan y úntalo con mantequilla y mermelada.'],
+['tortitas_avena','Tortitas de avena y plátano','de',15,'f','',1,'avena:40 huevo:1 platano:100 leche:50 miel:8 aceite_girasol:3','Tritura o chafa el plátano y mézclalo con el huevo, la avena y la leche.|Unta la sartén con unas gotas de aceite y haz tortitas pequeñas a fuego medio (2 min por cada lado).|Sírvelas con la miel.'],
+['batido_proteina','Batido de proteína con plátano y avena','de',3,'b','',0,'proteina_polvo:30 leche:250 platano:100 avena:30','Pon todo en el vaso de la batidora.|Tritura hasta que no queden grumos (1 min).'],
+['queso_batido_fresas','Queso batido con fresas y avena','de',3,'','',0,'queso_batido:200 fresas:100 avena:20 miel:8','Lava y corta las fresas.|Mézclalas con el queso batido, la avena y la miel.'],
+['tostada_cacahuete','Tostada con crema de cacahuete y plátano','de',4,'','',0,'pan_molde:50 crema_cacahuete:20 platano:70','Tuesta el pan.|Unta la crema de cacahuete y pon el plátano en rodajas.'],
+['sandwich_mixto','Sándwich mixto','de',8,'f','',0,'pan_molde:60 jamon_cocido:30 queso_lonchas:25 mantequilla:5','Monta el sándwich con el jamón y el queso.|Unta la mantequilla por fuera y dóralo en la sartén a fuego medio (2 min por cada lado).'],
+['yogur_kiwi_avena','Yogur natural con kiwi y avena','de',3,'','',0,'yogur_natural:125 kiwi:90 avena:20 miel:5','Pela y trocea el kiwi.|Ponlo sobre el yogur con la avena y la miel.'],
+['tostada_jamon','Tostada con tomate y jamón','de',5,'','',0,'pan_barra:0.4 tomate:50 jamon_serrano:30 aceite_oliva:6','Tuesta el pan y ralla el tomate encima.|Aceite y el jamón por encima.'],
+['tostada_queso_miel','Tostada de queso fresco, miel y nueces','de',4,'','',0,'pan_barra:0.4 queso_fresco:50 miel:10 nueces:10','Tuesta el pan.|Pon el queso fresco en lonchas, las nueces y un hilo de miel.'],
+['avena_remojada','Avena remojada con yogur y frutos rojos','de',5,'','',2,'avena:45 yogur_natural:100 leche:100 frutos_rojos:60 miel:8','La noche antes, mezcla la avena con el yogur, la leche y la miel en un tarro.|Déjalo en la nevera toda la noche.|Por la mañana añade los frutos rojos.'],
+// ---------------------------------------------------------------- platos: cocina gallega
+['pulpo_feira','Pulpo á feira con cachelos','pl',30,'f','gal',1,'pulpo:150 patata:200 pimenton:2 aceite_oliva:15 sal:1','Cuece las patatas con piel en agua con sal (20 min).|Calienta el pulpo cocido en esa misma agua (2 min) y córtalo con tijera en rodajas.|Ponlo sobre las patatas en rodajas con sal gorda, pimentón y un buen chorro de aceite.'],
+['caldo_gallego','Caldo gallego','pl',60,'f','gal inv tup',4,'grelos:100 alubias_cocidas:80 patata:150 lacon:50 chorizo:20 sal:1','Cuece el lacón y el chorizo en 1,5 l de agua (20 min).|Añade la patata cascada y los grelos picados (25 min).|Agrega las alubias y deja que se mezcle todo a fuego suave (10 min).|Rectifica de sal y deja reposar un rato: al día siguiente está aún mejor.'],
+['lacon_grelos','Lacón con grelos','pl',50,'f','gal inv',2,'lacon:150 grelos:150 patata:200 chorizo:40 aceite_oliva:5','Cuece el lacón y el chorizo en agua (20 min).|Añade las patatas peladas en trozos grandes (15 min).|Mete los grelos limpios y cuécelos (10 min).|Escurre y sirve con un chorrito de aceite y pimentón si quieres.'],
+['empanada_atun','Empanada de atún','pl',60,'f h','gal tup',3,'masa_empanada:125 atun_lata:60 cebolla:60 pimiento_rojo:40 tomate_frito:40 huevo:0.5 aceite_oliva:10','Pocha la cebolla y el pimiento picados en el aceite (15 min).|Añade el tomate y el atún escurrido y mezcla (2 min).|Extiende una lámina de masa, pon el relleno, tapa con la otra y cierra los bordes.|Pinta con huevo batido y hornea a 190 °C (30 min).'],
+['merluza_galega','Merluza á galega','pl',35,'f','gal',1,'merluza:180 patata:200 cebolla:40 ajo:2 pimenton:2 aceite_oliva:15 laurel:0.3 sal:1','Cuece las patatas en rodajas gruesas con la cebolla, el laurel y sal (15 min).|Añade la merluza y cuécela (5 min).|Mientras, dora los ajos laminados en el aceite, apártalo del fuego y añade el pimentón.|Escurre, sirve y riega con la ajada.'],
+['mejillones_vapor','Mejillones al vapor con limón','pl',15,'f','gal',1,'mejillones:400 limon:20 laurel:0.3 vino_blanco:30 pan_barra:0.3','Limpia los mejillones y quítales las barbas.|Ponlos en una olla con el vino y el laurel, tapa a fuego fuerte (5 min) hasta que se abran.|Sírvelos con limón y pan para mojar.'],
+['raxo_patatas','Raxo con patatas y pimientos','pl',30,'f','gal',2,'lomo_cerdo:170 patata:200 pimiento_verde:60 ajo:2 pimenton:1 aceite_oliva:15 perejil:3 sal:1','Corta el lomo en dados y adóbalo con ajo, perejil, pimentón y sal (10 min).|Fríe o haz las patatas (15 min) y los pimientos aparte.|Saltea el raxo a fuego fuerte (5 min) y sirve todo junto.'],
+['tortilla_patatas','Tortilla de patatas','pl',35,'f','gal tup',2,'patata:180 huevo:2 cebolla:40 aceite_oliva:20 sal:1','Pela las patatas y córtalas en láminas finas; pica la cebolla.|Pocha patata y cebolla en el aceite a fuego medio-bajo (20 min), hasta que estén tiernas.|Bate los huevos con sal y mézclalos con la patata escurrida (5 min de reposo).|Cuaja en la sartén (3 min), dale la vuelta con un plato y otros 2 min.'],
+['padron_huevos','Pimientos de Padrón con huevos fritos y patatas','pl',25,'f','gal',0,'pimientos_padron:100 huevo:2 patata:150 aceite_oliva:15 sal:1','Fríe las patatas en bastones (15 min) o hazlas en la freidora.|Fríe los pimientos a fuego fuerte hasta que se arruguen (3 min) y ponles sal gorda.|Fríe los huevos y sirve todo junto.'],
+['bacalao_coliflor','Bacalao con coliflor á galega','pl',30,'f','gal inv',1,'bacalao:180 coliflor:200 patata:150 ajo:2 pimenton:2 aceite_oliva:15 sal:0.5','Cuece la coliflor y las patatas en agua con sal (15 min).|Añade el bacalao (6 min).|Haz la ajada: ajos dorados en el aceite y fuera del fuego el pimentón.|Sirve y riega con la ajada.'],
+['mejillones_marinera','Mejillones a la marinera','pl',25,'f','gal',1,'mejillones:400 tomate_triturado:80 cebolla:40 ajo:1 vino_blanco:30 pimenton:1 pan_barra:0.3 aceite_oliva:10','Abre los mejillones al vapor con el vino (5 min) y guarda el caldo.|Sofríe cebolla y ajo picados (8 min), añade pimentón y tomate (5 min).|Añade un poco del caldo y los mejillones y deja que se mezcle (3 min).|Con pan para mojar.'],
+['sopa_ajo','Sopa de ajo','pl',20,'f','inv',1,'pan_barra:0.3 ajo:3 pimenton:1 huevo:1 caldo_pollo:300 jamon_serrano:15 aceite_oliva:12','Dora los ajos laminados y el jamón en el aceite (2 min).|Añade el pan en rebanadas y el pimentón, remueve y echa el caldo (10 min).|Casca el huevo dentro y deja que cuaje (3 min).'],
+// ---------------------------------------------------------------- legumbres
+['lentejas_chorizo','Lentejas estofadas con chorizo','pl',50,'f','inv tup',4,'lentejas:80 chorizo:30 patata:80 zanahoria:50 cebolla:40 pimiento_verde:30 ajo:1 pimenton:1 laurel:0.2 aceite_oliva:8 sal:1','Sofríe la cebolla, el pimiento y el ajo picados (8 min).|Añade el chorizo en rodajas y el pimentón (1 min).|Echa las lentejas, la zanahoria, la patata cascada, el laurel y agua que las cubra de sobra.|Cuece a fuego suave (35 min) hasta que estén tiernas; en olla rápida, 12 min.'],
+['lentejas_rapidas','Lentejas de bote salteadas con verduras','pl',15,'f','tup',3,'lentejas_cocidas:200 cebolla:40 pimiento_rojo:40 zanahoria:40 tomate_triturado:60 comino:0.5 aceite_oliva:8 sal:0.5','Lava las lentejas del bote.|Sofríe las verduras picadas (8 min).|Añade tomate, comino y las lentejas y calienta todo (5 min).'],
+['garbanzos_espinacas','Garbanzos con espinacas','pl',20,'f','inv tup',3,'garbanzos_cocidos:200 espinacas_cong:150 ajo:2 pimenton:1 comino:0.5 pan_barra:0.1 aceite_oliva:12 sal:0.5','Fríe una rebanada de pan y los ajos en el aceite; sácalos y machácalos con el pimentón y el comino.|En el mismo aceite saltea las espinacas (6 min).|Añade los garbanzos lavados, el majado y un poco de agua (6 min).'],
+['alubias_chorizo','Alubias con chorizo','pl',25,'f','inv tup',4,'alubias_cocidas:200 chorizo:40 cebolla:40 pimiento_verde:30 tomate_triturado:50 pimenton:1 laurel:0.2 aceite_oliva:8','Sofríe cebolla y pimiento (8 min) y añade el chorizo en rodajas (2 min).|Pimentón, tomate y laurel (3 min).|Añade las alubias lavadas y un vaso de agua y cuece suave (10 min).'],
+['curry_garbanzos','Curry de garbanzos y espinacas con arroz','pl',30,'f','tup',4,'garbanzos_cocidos:180 espinacas:80 leche_coco:100 cebolla:50 tomate_triturado:80 curry:3 ajo:1 jengibre:3 arroz:60 aceite_girasol:8 sal:0.5','Cuece el arroz (15 min).|Sofríe cebolla, ajo y jengibre picados (6 min) y añade el curry (1 min).|Echa el tomate y la leche de coco (5 min) y luego los garbanzos y las espinacas (4 min).|Sirve con el arroz.'],
+['ensalada_garbanzos','Ensalada de garbanzos','pl',10,'','fr tup',2,'garbanzos_cocidos:160 tomate:80 pimiento_rojo:40 cebolla:20 pepino:50 atun_lata:50 aceite_oliva:12 vinagre:6 sal:0.5','Lava y escurre los garbanzos.|Pica las verduras pequeñitas.|Mezcla todo con el atún, aceite, vinagre y sal.'],
+['bol_burrito','Bol de arroz, alubias y aguacate','pl',25,'f','tup',2,'arroz:70 alubias_cocidas:120 aguacate:60 maiz_lata:40 tomate:60 cebolla:20 comino:1 limon:10 sal:0.5','Cuece el arroz (15 min).|Calienta las alubias con el comino (3 min).|Monta el bol con arroz, alubias, maíz, tomate y cebolla picados y el aguacate con limón.'],
+['bolonesa_lentejas','Espaguetis con boloñesa de lentejas','pl',25,'f','tup',3,'espaguetis:90 lentejas_cocidas:150 tomate_triturado:120 cebolla:40 zanahoria:40 ajo:1 oregano:0.5 aceite_oliva:10 sal:0.5','Sofríe cebolla, zanahoria y ajo bien picados (8 min).|Añade el tomate y el orégano (8 min) y luego las lentejas (3 min).|Cuece la pasta (10 min) y mézclala con la salsa.'],
+// ---------------------------------------------------------------- arroz y pasta
+['arroz_pollo','Arroz con pollo y verduras','pl',45,'f','tup',2,'arroz:80 muslos_pollo:150 pimiento_rojo:40 judias_verdes:40 tomate_triturado:40 ajo:1 pimenton:1 caldo_pollo:250 aceite_oliva:10 sal:0.5','Dora el pollo troceado con sal (8 min).|Añade pimiento, judías y ajo (5 min), luego el tomate y el pimentón (3 min).|Echa el arroz, remueve y el caldo caliente.|Cuece a fuego medio sin remover (18 min) y deja reposar tapado (5 min).'],
+['arroz_cubana','Arroz a la cubana','pl',25,'f','',1,'arroz:80 tomate_frito:80 huevo:1 aceite_oliva:10 sal:0.5','Cuece el arroz (15 min) y escúrrelo.|Calienta el tomate.|Fríe el huevo y sirve todo junto.'],
+['arroz_tres_delicias','Arroz tres delicias casero','pl',25,'f','tup',2,'arroz:80 huevo:1 jamon_cocido:40 guisantes_cong:30 zanahoria:30 maiz_lata:20 salsa_soja:10 aceite_girasol:8','Cuece el arroz (15 min) y déjalo enfriar un poco.|Haz una tortilla fina y córtala en tiras.|Saltea zanahoria, guisantes y jamón (5 min), añade el arroz, el maíz y la soja (3 min) y por último la tortilla.'],
+['pollo_curry','Pollo al curry con arroz','pl',30,'f','tup',3,'pechuga_pollo:150 arroz:70 cebolla:50 leche_coco:100 curry:3 ajo:1 aceite_girasol:8 sal:0.5','Cuece el arroz (15 min).|Dora el pollo en dados (6 min) y sácalo.|Sofríe la cebolla y el ajo (6 min), añade el curry y la leche de coco (4 min).|Vuelve a meter el pollo (3 min) y sirve con el arroz.'],
+['macarrones_bolonesa','Macarrones con boloñesa','pl',35,'f','tup',3,'pasta_corta:90 carne_picada:110 tomate_triturado:100 cebolla:40 zanahoria:30 ajo:1 oregano:0.5 queso_rallado:15 aceite_oliva:8 sal:0.5','Sofríe cebolla, zanahoria y ajo picados (8 min).|Añade la carne y dórala desmenuzándola (6 min).|Echa el tomate y el orégano y deja que reduzca (12 min).|Cuece la pasta (10 min), mezcla y pon el queso por encima.'],
+['carbonara','Espaguetis a la carbonara (sin nata)','pl',20,'f','',1,'espaguetis:100 huevo:1.5 bacon:50 queso_rallado:25 pimienta:0.5 sal:0.5','Cuece la pasta (10 min) y guarda un vaso del agua.|Dora el bacon en tiras sin aceite (4 min).|Bate huevo, queso y pimienta.|Fuera del fuego, mezcla la pasta con el bacon y el huevo, añadiendo agua de cocción hasta que quede cremosa.'],
+['espaguetis_gambas','Espaguetis con gambas al ajillo','pl',20,'f','',1,'espaguetis:100 gambas:100 ajo:2 perejil:3 aceite_oliva:15 sal:0.5','Cuece la pasta (10 min).|Dora los ajos laminados en el aceite (2 min) y añade las gambas (3 min).|Mezcla con la pasta y el perejil picado.'],
+['macarrones_atun','Macarrones con atún y tomate','pl',20,'f','tup',3,'pasta_corta:90 atun_lata:60 tomate_frito:80 cebolla:30 oregano:0.5 queso_rallado:10 sal:0.5','Cuece la pasta (10 min).|Pocha la cebolla (6 min), añade el tomate y el atún (3 min).|Mezcla con la pasta, orégano y queso.'],
+['lasana','Lasaña de carne','pl',70,'f h','tup',3,'placas_lasana:50 carne_picada:120 tomate_triturado:100 cebolla:40 leche:150 harina:15 mantequilla:12 queso_rallado:25 sal:0.5','Haz la boloñesa: cebolla (6 min), carne (6 min) y tomate (12 min).|Bechamel: derrite la mantequilla, tuesta la harina (1 min) y añade la leche poco a poco removiendo (6 min).|Hidrata las placas si lo pide el paquete.|Monta capas de placa, carne y bechamel, queso arriba, y hornea a 200 °C (25 min).'],
+['pasta_calabacin','Pasta con calabacín y champiñones','pl',25,'f','',2,'pasta_corta:90 calabacin:120 champinones:80 ajo:1 nata:40 queso_rallado:15 aceite_oliva:8 sal:0.5','Cuece la pasta (10 min).|Saltea el ajo, el calabacín en dados y los champiñones laminados (8 min).|Añade la nata (2 min), mezcla con la pasta y el queso.'],
+['fideua','Fideuá','pl',35,'f','',1,'fideos:90 gambas:70 merluza:60 tomate_triturado:40 ajo:1 pimenton:1 caldo_pescado:250 aceite_oliva:12','Dora las gambas y sácalas (2 min).|Tuesta los fideos en ese aceite (3 min), añade ajo, pimentón y tomate (2 min).|Echa el caldo caliente y la merluza en trozos (8 min).|Vuelve a poner las gambas y deja reposar (3 min).'],
+['sopa_fideos','Sopa de fideos con huevo y jamón','pl',15,'f','inv',2,'fideos:30 caldo_pollo:350 huevo:1 jamon_serrano:15','Cuece un huevo (10 min) y pícalo.|Calienta el caldo y cuece los fideos (4 min).|Sirve con el huevo y el jamón picados.'],
+['tres_delicias_noodles','Wok de pollo con noodles y verduras','pl',20,'f','tup',2,'pechuga_pollo:130 noodles:70 verduras_cong:150 salsa_soja:15 jengibre:3 ajo:1 aceite_girasol:8','Cuece los noodles (4 min) y escúrrelos.|Saltea el pollo en tiras a fuego fuerte (5 min).|Añade las verduras, el ajo y el jengibre (5 min).|Mezcla con los noodles y la soja (2 min).'],
+['noodles_tofu','Noodles con tofu y verduras','pl',20,'f','tup',2,'noodles:70 tofu:120 verduras_cong:150 salsa_soja:15 jengibre:3 aceite_girasol:8','Seca el tofu y córtalo en dados; dóralo (8 min).|Saltea las verduras y el jengibre (5 min).|Cuece los noodles (4 min) y mezcla todo con la soja.'],
+['cuscus_pollo','Cuscús con verduras y pollo','pl',20,'f','tup',3,'cuscus:70 pechuga_pollo:120 calabacin:80 pimiento_rojo:40 cebolla:30 comino:1 caldo_pollo:120 aceite_oliva:10 sal:0.5','Saltea el pollo en dados (5 min) y luego las verduras con el comino (6 min).|Hierve el caldo, échalo sobre el cuscús, tapa y espera (5 min).|Suelta el cuscús con un tenedor y mézclalo con el salteado.'],
+['salteado_pollo_soja','Salteado de verduras y pollo con arroz','pl',20,'f','tup',2,'verduras_cong:200 pechuga_pollo:120 salsa_soja:12 ajo:1 aceite_oliva:8 arroz:50','Cuece el arroz (15 min).|Saltea el pollo en tiras (5 min) y añade las verduras y el ajo (6 min).|Termina con la soja y sirve con el arroz.'],
+// ---------------------------------------------------------------- carne y aves
+['pollo_plancha_ensalada','Pechuga a la plancha con ensalada','pl',15,'f','fr',0,'pechuga_pollo:170 lechuga:80 tomate:80 pepino:50 aceite_oliva:12 vinagre:5 sal:1','Haz la pechuga a la plancha con sal (4 min por cada lado).|Prepara la ensalada y aliña con aceite, vinagre y sal.'],
+['pollo_horno','Muslos de pollo al horno con patatas','pl',55,'h','tup',3,'muslos_pollo:250 patata:200 cebolla:60 limon:15 ajo:2 oregano:0.5 aceite_oliva:12 sal:1','Precalienta el horno a 200 °C.|Pon las patatas en rodajas y la cebolla en la bandeja y el pollo encima con ajo, limón, orégano, sal y aceite.|Hornea (45 min) dándole la vuelta a mitad.'],
+['pollo_freidora','Contramuslos en freidora de aire con boniato','pl',30,'a','tup',3,'muslos_pollo:220 boniato:200 pimenton:1 ajo:1 aceite_oliva:6 sal:1','Adoba el pollo con pimentón, ajo, sal y un poco de aceite.|Corta el boniato en gajos.|Freidora a 190 °C: boniato y pollo (22 min), moviéndolos a mitad.'],
+['fajitas_pollo','Fajitas de pollo','pl',25,'f','',2,'pechuga_pollo:140 tortillas_trigo:80 pimiento_rojo:50 pimiento_verde:40 cebolla:50 comino:1 pimenton:1 yogur_natural:40 aceite_oliva:8 sal:0.5','Corta pollo, pimientos y cebolla en tiras.|Saltea el pollo con comino, pimentón y sal (5 min) y luego las verduras (6 min).|Calienta las tortillas y rellénalas; el yogur con sal hace de salsa.'],
+['pollo_ajillo','Pollo al ajillo con arroz blanco','pl',40,'f','tup',3,'muslos_pollo:220 ajo:4 vino_blanco:40 laurel:0.3 arroz:60 aceite_oliva:15 perejil:3 sal:1','Dora el pollo troceado con sal (10 min).|Añade los ajos enteros machacados y el laurel (3 min).|Echa el vino y deja que se haga tapado (15 min).|Cuece el arroz (15 min) y sirve con perejil.'],
+['albondigas','Albóndigas en salsa de tomate con arroz','pl',50,'f','tup',4,'carne_picada:130 huevo:0.3 pan_rallado:12 ajo:1 perejil:2 tomate_triturado:120 cebolla:40 arroz:50 aceite_oliva:12 sal:1','Mezcla la carne con huevo, pan rallado, ajo, perejil y sal y forma bolitas.|Dóralas (8 min) y sácalas.|Sofríe la cebolla (6 min), añade el tomate (8 min) y las albóndigas (12 min).|Sirve con arroz blanco (15 min).'],
+['hamburguesa','Hamburguesa casera con patatas','pl',25,'f ha','',0,'carne_picada:150 pan_hamburguesa:75 lechuga:20 tomate:40 queso_lonchas:20 cebolla:20 patatas_fritas_cong:150 ketchup:15 sal:1','Haz las patatas en el horno o la freidora (18 min).|Forma la hamburguesa con sal y hazla a la plancha (3 min por cada lado), con el queso al final.|Monta con lechuga, tomate y cebolla.'],
+['filete_patatas','Filete de ternera con patatas y pimientos','pl',25,'f ha','',0,'ternera_filetes:160 patatas_fritas_cong:150 pimiento_verde:60 aceite_oliva:10 sal:1','Haz las patatas en el horno o la freidora (18 min).|Fríe los pimientos (6 min).|Haz el filete a la plancha muy caliente (1–2 min por cada lado) con sal.'],
+['estofado_ternera','Estofado de ternera con patatas','pl',90,'f','inv tup',4,'ternera_guisar:160 patata:180 zanahoria:60 cebolla:60 guisantes_cong:30 tomate_triturado:60 vino_blanco:40 laurel:0.3 pimenton:1 aceite_oliva:10 sal:1','Dora la carne con sal (8 min) y sácala.|Sofríe cebolla y zanahoria (8 min), añade tomate y pimentón (3 min).|Vuelve a poner la carne, el vino, el laurel y agua que la cubra (50 min); en olla rápida, 20 min.|Añade las patatas cascadas y los guisantes (20 min).'],
+['lomo_champinones','Lomo en salsa de champiñones con arroz','pl',30,'f','tup',3,'lomo_cerdo:160 champinones:100 nata:60 cebolla:40 arroz:60 aceite_oliva:8 sal:1','Cuece el arroz (15 min).|Haz el lomo a la plancha con sal (2 min por cada lado) y sácalo.|Pocha la cebolla (5 min), añade los champiñones (5 min) y la nata (3 min).|Mete el lomo en la salsa (2 min).'],
+['salchichas_horno','Salchichas con patatas y pimientos al horno','pl',40,'ha','',1,'salchichas:120 patata:200 pimiento_rojo:60 cebolla:40 aceite_oliva:8 sal:1','Corta patatas, pimiento y cebolla y mézclalos con aceite y sal.|Hornea a 200 °C (25 min) o freidora a 190 °C (18 min).|Añade las salchichas y sigue (10 min).'],
+['berenjenas_rellenas','Berenjenas rellenas de carne','pl',55,'h f','tup',3,'berenjena:250 carne_picada:90 cebolla:40 tomate_frito:50 queso_rallado:25 aceite_oliva:8 sal:1','Parte las berenjenas a lo largo, hazles cortes y ásalas a 200 °C (25 min).|Vacía la pulpa y pícala.|Sofríe cebolla y carne (10 min), añade la pulpa y el tomate (5 min).|Rellena, pon queso y gratina (10 min).'],
+['pizza_casera','Pizza casera de jamón y champiñones','pl',25,'h','',1,'masa_pizza:130 tomate_frito:50 queso_rallado:60 jamon_cocido:40 champinones:40 oregano:0.5','Precalienta el horno a 220 °C.|Extiende la masa, pon el tomate, el queso, el jamón y los champiñones laminados.|Hornea (12 min) y añade el orégano.'],
+['quesadillas','Quesadillas de pollo y queso','pl',20,'f','',1,'tortillas_trigo:80 pechuga_pollo:100 queso_rallado:40 pimiento_rojo:40 cebolla:30 aceite_oliva:5 sal:0.5','Saltea el pollo en tiras con la cebolla y el pimiento (8 min).|Pon el relleno y el queso en media tortilla y dóblala.|Dórala en la sartén sin aceite (2 min por cada lado).'],
+['wrap_hummus','Wrap de hummus, pollo y verduras','pl',15,'f','',0,'tortillas_trigo:80 hummus:60 pechuga_pollo:90 lechuga:30 tomate:50 zanahoria:30 sal:0.5','Haz el pollo a la plancha en tiras (6 min).|Unta la tortilla con hummus.|Rellena con pollo, lechuga, tomate y zanahoria rallada y enrolla.'],
+['bocadillo_lomo','Bocadillo de lomo con queso y pimientos','pl',15,'f','',0,'pan_barra:0.5 lomo_cerdo:100 queso_lonchas:25 pimiento_verde:40 aceite_oliva:6 sal:0.5','Fríe los pimientos en tiras (6 min).|Haz el lomo a la plancha con sal (1 min por cada lado).|Monta el bocadillo con el queso.'],
+['ensalada_cesar','Ensalada César con pollo','pl',20,'f','fr',0,'lechuga:100 pechuga_pollo:120 queso_rallado:15 pan_molde:25 yogur_griego:30 mostaza:3 limon:5 aceite_oliva:10 sal:0.5','Haz el pollo a la plancha (8 min) y córtalo.|Tuesta el pan en dados en la sartén (3 min).|Salsa: yogur, mostaza, limón, aceite, sal y la mitad del queso.|Mezcla la lechuga con todo.'],
+['patatas_riojana','Patatas a la riojana','pl',40,'f','inv tup',3,'patata:250 chorizo:50 cebolla:40 pimiento_verde:30 ajo:1 pimenton:2 laurel:0.3 aceite_oliva:10 sal:1','Sofríe cebolla, pimiento y ajo (8 min) y el chorizo en rodajas (2 min).|Añade el pimentón y las patatas cascadas, cubre con agua y el laurel.|Cuece a fuego suave (25 min) hasta que el caldo espese.'],
+['judias_patata','Judías verdes con patata y jamón','pl',30,'f','tup',3,'judias_verdes:200 patata:150 jamon_serrano:30 ajo:1 aceite_oliva:12 pimenton:0.5 sal:1','Cuece judías y patata en agua con sal (18 min).|Dora el ajo y el jamón en el aceite y añade el pimentón fuera del fuego.|Escurre la verdura y saltéala con el refrito (2 min).'],
+// ---------------------------------------------------------------- pescado
+['merluza_horno','Merluza al horno con patatas panadera','pl',45,'h','',1,'merluza:180 patata:200 cebolla:60 pimiento_verde:40 ajo:1 vino_blanco:30 aceite_oliva:15 sal:1','Hornea patata, cebolla y pimiento en láminas con aceite y sal a 200 °C (30 min).|Pon la merluza encima con ajo picado y el vino.|Sigue horneando (10 min).'],
+['salmon_verduras','Salmón al horno con verduras','pl',25,'ha','',1,'salmon:150 brocoli:120 zanahoria:60 limon:15 aceite_oliva:10 sal:1','Pon el brócoli en ramitos y la zanahoria en rodajas con aceite y sal.|Horno a 200 °C (10 min) o freidora a 190 °C (6 min).|Añade el salmón con sal y limón y sigue (12 min en horno, 9 en freidora).'],
+['salmon_soja','Salmón a la plancha con arroz y brócoli','pl',25,'f','',1,'salmon:150 arroz:70 salsa_soja:15 miel:5 brocoli:100','Cuece el arroz (15 min) y el brócoli al vapor o en el micro (5 min).|Haz el salmón a la plancha, empezando por la piel (3 min por cada lado).|Glasea con soja y miel al final (1 min).'],
+['bacalao_tomate','Bacalao con tomate','pl',30,'f','tup',2,'bacalao:170 tomate_triturado:120 cebolla:50 pimiento_verde:40 ajo:1 aceite_oliva:12 sal:0.5','Sofríe cebolla, pimiento y ajo (10 min).|Añade el tomate y deja que reduzca (10 min).|Mete el bacalao y cuécelo en la salsa (6 min).'],
+['merluza_verde','Merluza en salsa verde con guisantes','pl',25,'f','',1,'merluza:180 guisantes_cong:50 ajo:2 perejil:5 harina:5 vino_blanco:30 caldo_pescado:100 aceite_oliva:12 sal:0.5','Dora el ajo picado (1 min), añade la harina (1 min) y el vino.|Echa el caldo poco a poco y el perejil (3 min).|Mete la merluza y los guisantes y mueve la cazuela para que ligue (6 min).'],
+['merluza_rebozada','Merluza rebozada con ensalada','pl',20,'f','',0,'merluza:170 harina:15 huevo:0.5 aceite_girasol:20 lechuga:60 tomate:60 sal:1','Sala la merluza, pásala por harina y huevo.|Fríela en aceite caliente (3 min por cada lado).|Sirve con la ensalada.'],
+['tostas_sardinas','Tostas de sardinas y tomate','pl',5,'','',0,'pan_barra:0.4 sardinas_lata:80 tomate:60 aceite_oliva:5','Tuesta el pan y ralla el tomate encima.|Pon las sardinas y un poco de su aceite.'],
+['ensalada_mixta','Ensalada mixta con atún y huevo','pl',15,'f','fr',0,'lechuga:80 tomate:100 atun_lata:60 huevo:1 cebolla:20 aceitunas:15 maiz_lata:30 aceite_oliva:12 vinagre:5 sal:0.5','Cuece el huevo (10 min).|Lava y corta la lechuga, el tomate y la cebolla.|Monta con el atún, el maíz, las aceitunas y el huevo y aliña.'],
+['ensaladilla','Ensaladilla rusa','pl',35,'f','fr tup',2,'patata:180 zanahoria:40 guisantes_cong:30 atun_lata:50 huevo:1 mayonesa:40 aceitunas:10 sal:1','Cuece patata y zanahoria en dados con sal (15 min), los guisantes al final (3 min) y el huevo aparte (10 min).|Enfría todo.|Mezcla con el atún, el huevo picado y la mayonesa y pon las aceitunas.'],
+['ensalada_pasta','Ensalada de pasta con atún','pl',15,'f','fr tup',2,'pasta_corta:80 atun_lata:60 tomate_cherry:80 maiz_lata:40 aceitunas:20 aceite_oliva:10 sal:0.5','Cuece la pasta (10 min) y enfríala con agua.|Mezcla con el atún, los tomates partidos, el maíz y las aceitunas.|Aliña con aceite y sal.'],
+// ---------------------------------------------------------------- huevos y verdura
+['tortilla_francesa','Tortilla francesa con ensalada','pl',10,'f','',0,'huevo:2 lechuga:60 tomate:80 aceite_oliva:10 sal:0.5','Bate los huevos con sal y cuájalos en la sartén (2 min).|Acompaña con lechuga y tomate aliñados.'],
+['huevos_rotos','Huevos rotos con jamón','pl',25,'fa','',0,'patata:200 huevo:2 jamon_serrano:40 aceite_oliva:15 sal:1','Fríe las patatas en bastones o rodajas (15 min) o en la freidora (20 min).|Fríe los huevos.|Pon los huevos sobre las patatas con el jamón y rómpelos.'],
+['revuelto_champi','Revuelto de champiñones y gambas','pl',15,'f','',0,'huevo:2 champinones:120 gambas:60 ajo:1 aceite_oliva:10 pan_barra:0.3 sal:0.5','Saltea el ajo y los champiñones laminados (5 min) y las gambas (2 min).|Añade los huevos batidos con sal y remueve hasta que cuajen (2 min).|Con pan.'],
+['tortilla_calabacin','Tortilla de calabacín y cebolla','pl',20,'f','tup',2,'huevo:2 calabacin:150 cebolla:50 aceite_oliva:12 sal:1','Pocha el calabacín y la cebolla en dados (10 min).|Mézclalos con el huevo batido y sal.|Cuaja la tortilla (3 min por cada lado).'],
+['pisto_huevo','Pisto con huevo','pl',45,'f','tup',4,'calabacin:120 berenjena:80 pimiento_rojo:60 pimiento_verde:40 cebolla:60 tomate_triturado:120 huevo:1 aceite_oliva:15 sal:1','Pocha cebolla y pimientos (10 min).|Añade berenjena y calabacín en dados (10 min).|Echa el tomate y deja que se haga despacio (15 min).|Sirve con un huevo frito o a la plancha.'],
+['crema_calabaza','Crema de calabaza y zanahoria','pl',35,'f b','inv tup',4,'calabaza:200 zanahoria:80 cebolla:50 patata:80 caldo_verduras:250 aceite_oliva:8 queso_fresco:30 sal:0.5','Sofríe la cebolla (5 min).|Añade calabaza, zanahoria y patata en trozos y el caldo (20 min).|Tritura y sirve con queso fresco en dados.'],
+['crema_calabacin','Crema de calabacín y puerro','pl',30,'f b','tup',4,'calabacin:220 puerro:80 patata:80 caldo_verduras:250 queso_crema:20 aceite_oliva:8 sal:0.5','Pocha el puerro (5 min).|Añade calabacín y patata en trozos y el caldo (18 min).|Tritura con el queso de untar.'],
+['sopa_verduras','Sopa de verduras con fideos','pl',25,'f','inv tup',3,'caldo_verduras:350 fideos:25 zanahoria:50 puerro:40 judias_verdes:40 aceite_oliva:5 sal:0.5','Sofríe el puerro y la zanahoria picados (5 min).|Añade las judías en trozos y el caldo (12 min).|Echa los fideos (4 min).'],
+['coliflor_gratinada','Coliflor gratinada con bechamel','pl',35,'f h','',2,'coliflor:250 leche:120 harina:12 mantequilla:10 queso_rallado:30 sal:1','Cuece la coliflor en ramitos con sal (10 min).|Haz la bechamel: mantequilla, harina (1 min) y la leche poco a poco (6 min).|Cubre la coliflor, pon el queso y gratina a 220 °C (10 min).'],
+['tofu_brocoli','Bol de tofu crujiente con arroz y brócoli','pl',30,'fa','tup',2,'tofu:150 arroz:70 brocoli:120 salsa_soja:15 maicena:8 aceite_girasol:10','Cuece el arroz (15 min) y el brócoli (5 min).|Seca el tofu, córtalo en dados y rebózalo en maicena.|Dóralo en la sartén (8 min) o en la freidora a 200 °C (12 min).|Mezcla con la soja y sirve sobre el arroz.'],
+['gazpacho','Gazpacho','pl',10,'b','fr tup',3,'tomate:250 pepino:60 pimiento_verde:40 ajo:0.5 aceite_oliva:20 vinagre:8 pan_barra:0.1 sal:1','Trocea todo.|Tritura con el aceite, el vinagre, el pan y la sal hasta que quede fino (2 min).|Enfría en la nevera.'],
+// ---------------------------------------------------------------- tentempiés
+['fruta_nueces','Una pieza de fruta y unas nueces','sn',1,'','',0,'manzana:180 nueces:20',''],
+['yogur_miel','Yogur griego con miel','sn',1,'','',0,'yogur_griego:125 miel:10',''],
+['hummus_zanahoria','Hummus con bastones de zanahoria','sn',5,'','',0,'hummus:60 zanahoria:100','Pela la zanahoria y córtala en bastones.'],
+['bocadillo_jamon','Bocadillo pequeño de jamón','sn',3,'','',0,'pan_barra:0.25 jamon_serrano:30 tomate:20 aceite_oliva:3',''],
+['almendras_mandarinas','Almendras y mandarinas','sn',1,'','',0,'almendras:25 mandarina:160',''],
+['tortitas_cacahuete','Tortitas de arroz con crema de cacahuete y plátano','sn',3,'','',0,'tortitas_arroz:20 crema_cacahuete:15 platano:60',''],
+['queso_tomate','Queso fresco con tomate y orégano','sn',3,'','',0,'queso_fresco:80 tomate:80 oregano:0.3 aceite_oliva:5',''],
+['batido_platano','Batido de plátano y canela','sn',3,'b','',0,'platano:120 leche:200 canela:0.5','Tritura todo (1 min).'],
+['huevos_duros','Dos huevos duros','sn',12,'f','',3,'huevo:2 sal:0.3','Cuece los huevos (10 min) y enfríalos en agua fría.'],
+['chocolate_naranja','Onzas de chocolate negro y una naranja','sn',1,'','',0,'chocolate_negro:20 naranja:200',''],
+['tortitas_pavo','Tortitas de arroz con pavo y queso fresco','sn',3,'','',0,'tortitas_arroz:20 pavo_fiambre:40 queso_fresco:40',''],
+['queso_batido_frutos','Queso batido con frutos rojos','sn',2,'','',0,'queso_batido:150 frutos_rojos:60',''],
+// ---------------------------------------------------------------- postres
+['arroz_leche','Arroz con leche','po',45,'f','gal',3,'arroz:20 leche:200 azucar:20 canela:0.5 limon:5','Cuece la leche con la piel de limón y la canela en rama o molida (5 min).|Añade el arroz y cuece a fuego muy suave removiendo a menudo (35 min).|Añade el azúcar al final (3 min) y enfría.'],
+['filloas','Filloas','po',30,'f','gal',2,'harina:30 leche:80 huevo:0.5 mantequilla:5 azucar:8 sal:0.2','Bate harina, leche, huevo y sal sin grumos y deja reposar (10 min).|Unta la sartén con mantequilla y echa una capa muy fina (1 min por cada lado).|Sírvelas con azúcar o miel.'],
+['tarta_santiago','Tarta de Santiago','po',50,'h','gal',5,'almendra_molida:32 azucar:30 huevo:0.6 limon:3 canela:0.3','Bate los huevos con el azúcar hasta que blanqueen (3 min).|Añade la almendra, la ralladura de limón y la canela.|Hornea en un molde a 180 °C (35 min) y espolvorea azúcar glas cuando enfríe.'],
+['natillas','Natillas caseras','po',25,'f','',3,'leche:150 huevo:0.5 azucar:18 maicena:5 canela:0.3 galletas_maria:8','Calienta la leche con la canela (5 min).|Bate las yemas con el azúcar y la maicena y añade la leche poco a poco.|Vuelve al fuego suave sin dejar de remover hasta que espese (6 min).|Sirve con una galleta encima y enfría.'],
+['flan','Flan de huevo','po',40,'hm','',3,'leche:100 huevo:1 azucar:20','Haz un caramelo con la mitad del azúcar y ponlo en el molde.|Bate huevo, leche y el resto del azúcar.|Al baño maría en el horno a 170 °C (35 min) o en el micro a media potencia (8 min).'],
+['bizcocho_yogur','Bizcocho de yogur','po',50,'h','',4,'yogur_natural:21 harina:30 azucar:25 huevo:0.5 aceite_girasol:12 levadura:2 limon:3','Bate los huevos con el azúcar, añade el yogur, el aceite y la ralladura de limón.|Incorpora la harina con la levadura.|Hornea a 180 °C (35 min) sin abrir el horno.'],
+['manzana_asada','Manzana asada con canela','po',30,'hma','',2,'manzana:200 azucar:8 canela:0.5 mantequilla:5','Quítale el corazón a la manzana y rellena el hueco con azúcar, canela y mantequilla.|Horno a 190 °C (25 min), freidora a 180 °C (15 min) o micro (5 min).'],
+['macedonia','Macedonia de fruta','po',10,'','',1,'naranja:100 platano:60 kiwi:50 manzana:60 mandarina:60','Pela y trocea la fruta.|Mézclala con el zumo de la naranja.'],
+['yogur_nueces_miel','Yogur con nueces y miel','po',2,'','',0,'yogur_natural:125 nueces:15 miel:10',''],
+['mousse_chocolate','Mousse de chocolate','po',20,'fm','',2,'chocolate_negro:30 huevo:1 azucar:5','Funde el chocolate al baño maría o en el micro a ratos de 30 segundos.|Mezcla las yemas con el chocolate templado.|Monta las claras con el azúcar y mézclalas con cuidado.|Enfría en la nevera (2 h).'],
+['platano_chocolate','Plátano con chocolate fundido','po',5,'m','',0,'platano:120 chocolate_negro:15','Funde el chocolate en el micro (40 segundos).|Échalo sobre el plátano en rodajas.'],
+['fresas_queso','Fresas con queso batido','po',5,'','',0,'fresas:120 queso_batido:100 azucar:5','Lava y corta las fresas y mézclalas con el queso batido y el azúcar.'],
+];
+/* ============ compra: precios de los súper, lista con precios y plan semanal ============ */
+const CIK={};for(const i of CING)CIK[i.k]=i;
+const CPURL='https://raw.githubusercontent.com/hugoforfer/Forza/precios/';
+const CPX={meta:null,ces:null,ki:{},cat:{},catN:{},catL:{},ld:null,net:0,err:'',bus:''};
+// Súper: los siete primeros traen precios solos cada semana; el resto los vas apuntando tú.
+const CPS=[['gadis-coruna','Gadis','A Coruña','#d6001c'],['gadis-ourense','Gadis','Ourense','#d6001c'],
+ ['mercadona-coruna','Mercadona','A Coruña','#00843d'],['mercadona-ourense','Mercadona','Ourense','#00843d'],
+ ['carrefour','Carrefour','','#1d4f91'],['dia','Dia','','#e30613'],['eroski','Eroski','','#c4001a'],
+ ['froiz','Froiz','','#a3141c',1],['vegalsa','Eroski (Vegalsa)','','#c4001a',1],['lidl','Lidl','','#0050aa',1],['familia','Familia','','#e4002b',1],
+ ['alcampo','Alcampo','','#e2001a',1],['aldi','Aldi','','#1e3c78',1],['otro','Otro súper','','#8e8e93',1]].map(([k,n,z,c,m])=>({k,n,z,c,m:!!m}));
+const CPK=Object.fromEntries(CPS.map(s=>[s.k,s]));
+const cpSN=k=>{const s=CPK[k];return s?s.n+(s.z?' · '+s.z:''):'Súper'};
+const cpCh=k=>String(k||'').split('-')[0];
+const CPWEB={gadis:'Gadisline',mercadona:'la web de Mercadona',carrefour:'la web de Carrefour',dia:'la web de Dia',eroski:'la web de Eroski'};
+const CPAIS=[['fv','Fruta y verdura'],['ca','Carne'],['pe','Pescado'],['ch','Charcutería'],['la','Lácteos y huevos'],['pa','Pan'],['de','Despensa'],['co','Conservas'],['ac','Aceite, salsas y especias'],['dy','Desayuno y dulces'],['fs','Frutos secos'],['cg','Congelados'],['be','Bebidas'],['li','Limpieza'],['hi','Higiene']];
+const CPAN=Object.fromEntries(CPAIS);
+const CPML=[['de','Desayuno'],['co','Comida'],['sn','Merienda'],['ce','Cena'],['po','Postre']];const CPMN=Object.fromEntries(CPML);
+const CPDIET=[['todo','De todo'],['pesc','Pescetariana'],['veg','Vegetariana'],['vegan','Vegana']];
+const CPAL=[['gl','Gluten'],['la','Lactosa'],['hu','Huevo'],['pe','Pescado'],['cr','Marisco'],['fs','Frutos secos'],['so','Soja'],['se','Sésamo'],['mo','Mostaza']];
+const CPUT=[['f','Fuego o vitro'],['h','Horno'],['m','Microondas'],['a','Freidora de aire'],['b','Batidora']];
+function cpNorm(c){const o=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};const A=v=>Array.isArray(v)?v.filter(x=>typeof x==='string'):[];c=o(c);const f=o(c.cfg);const n=(v,d,a,b)=>Number.isFinite(v)&&v>=a&&v<=b?v:d;
+ const com={de:1,co:1,ce:1,sn:0,po:0,...o(f.com)};for(const k in com)com[k]=com[k]?1:0;if(!Object.values(com).some(Boolean))com.co=1;
+ return {v:1,sup:o(c.sup),mem:o(c.mem),gx:o(c.gx),fav:A(c.fav),ban:A(c.ban),hist:Array.isArray(c.hist)?c.hist.slice(-12):[],plan:c.plan&&Array.isArray(c.plan.slots)?c.plan:null,
+  cfg:{pres:n(f.pres,40,0,2000),pers:n(f.pers,1,1,12),dias:n(f.dias,7,1,14),ini:['hoy','man','lun'].includes(f.ini)?f.ini:'hoy',com,diet:CPDIET.some(d=>d[0]===f.diet)?f.diet:'todo',
+   al:A(f.al),no:A(f.no).filter(k=>CIK[k]),prot:n(f.prot,0,0,400),ut:typeof f.ut==='string'?f.ut.replace(/[^fhmab]/g,''):'fhm',tmax:n(f.tmax,40,5,240),tup:f.tup===0?0:1,
+   siempre:A(f.siempre).filter(k=>CIK[k]),ok:f.ok?1:0}}}
+S.compra=cpNorm(S.cpRaw);delete S.cpRaw;
+/* ---------- nombres ---------- */
+const cpN=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const cpSg=w=>w.length>4&&/[lnrdzj]es$/.test(w)?w.slice(0,-2):w.length>3&&w.endsWith('s')?w.slice(0,-1):w;
+const cpNS=s=>cpN(s).split(' ').filter(Boolean).map(cpSg).join(' ');
+let CPSY=null;const CPIC={};
+function cpSyn(){if(CPSY)return CPSY;const L=[];for(const i of CING){const T=new Set([i.n,i.k.replace(/_/g,' '),...(i.s||[])].map(cpNS).filter(Boolean));for(const t of T)L.push([' '+t+' ',i.k])}L.sort((a,b)=>b[0].length-a[0].length);return CPSY=L}
+// Reconoce qué ingrediente es algo de la lista («2 bricks de leche» → leche). Gana la coincidencia más larga.
+function cpIng(name){const n=cpNS(name);if(!n)return null;if(n in CPIC)return CPIC[n];const s=' '+n+' ';let r=null;for(const [t,k] of cpSyn())if(s.includes(t)){r=k;break}return CPIC[n]=r}
+const cpF=i=>i.u==='ud'?1:1000;
+const cpUN=i=>i.u==='g'?'kg':i.u==='ml'?'l':'ud';
+/* ---------- datos del robot ---------- */
+async function cpGet(f,fresh){const u=CPURL+f;let c=null;try{c=await caches.open('precios')}catch(e){}
+ if(!fresh&&c){try{const r=await c.match(u);if(r)return await r.json()}catch(e){}}
+ try{const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);const t=await r.text();const j=JSON.parse(t);if(c)c.put(u,new Response(t,{headers:{'content-type':'application/json'}})).catch(()=>{});return j}
+ catch(e){if(c){const r=await c.match(u).catch(()=>null);if(r)return r.json()}throw e}}
+function cpSet(m,c){if(m&&typeof m==='object')CPX.meta=m;if(c&&Array.isArray(c.k)&&c.s){CPX.ces=c;CPX.ki={};c.k.forEach((k,i)=>CPX.ki[k]=i)}}
+// Primero lo guardado (al momento) y después la red; si cambia algo, se vuelve a pintar.
+function cpLoad(){if(CPX.ld)return CPX.ld;CPX.ld=(async()=>{const was=CPX.ces&&CPX.ces.f;
+  try{const [m,c]=await Promise.all([cpGet('meta.json'),cpGet('cesta.json')]);cpSet(m,c)}catch(e){}
+  if(CPX.ces&&CPX.ces.f!==was)cpRe();
+  try{const [m,c]=await Promise.all([cpGet('meta.json',1),cpGet('cesta.json',1)]);const old=CPX.ces&&CPX.ces.f;cpSet(m,c);CPX.net=1;CPX.err='';if(!old||old!==CPX.ces.f)cpRe()}
+  catch(e){CPX.err=CPX.ces?'':'Sin conexión: aún no tengo precios guardados';cpRe()}})();return CPX.ld}
+let cpReT=0;function cpRe(){clearTimeout(cpReT);cpReT=setTimeout(()=>{const ae=document.activeElement;if(S.sheet||ae&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)){cpReT=setTimeout(cpRe,1500);return}render()},60)}
+const cpHas=st=>{const c=CPX.ces;if(!c||!c.s)return false;let v=c.s[st];if(typeof v==='string')v=c.s[v];return Array.isArray(v)};
+function cpRow(st,k){const c=CPX.ces;if(!c||!c.s)return null;let v=c.s[st];if(typeof v==='string')v=c.s[v];if(!Array.isArray(v))return null;const i=CPX.ki[k];return i!=null&&Array.isArray(v[i])?v[i]:null}
+const cpAuto=()=>CPS.filter(s=>!s.m&&cpHas(s.k));
+// Por qué un súper automático no trae precios: Mercadona prohíbe a los robots leer su web y Eroski los bloquea.
+function cpWhy(st){const s=CPK[st];if(!s||s.m||cpHas(st))return '';const m=CPX.meta&&CPX.meta.s&&CPX.meta.s[cpCh(st)];const w=m&&m.motivo;
+ return w==='robots'?s.n+' no deja que un robot lea sus precios':w==='bloqueo'?'Su web no deja entrar al robot':m&&m.ok===false?'Esta semana no ha traído precios':CPX.ces?'Aún no trae precios':''}
+const cpMan=st=>{const s=CPK[st];return !!s&&(s.m||!!CPX.ces&&!cpHas(st))};
+function cpFecha(st){const m=CPX.meta;const ch=cpCh(st);const f=m&&m.s&&m.s[ch]&&m.s[ch].f||(CPX.ces&&cpHas(st)?CPX.ces.f:'');if(!f)return '';const d=new Date(f);return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'numeric',month:'short'})}
+function cpLink(st,l,name){const ch=cpCh(st);l=String(l||'');if(/^https?:\/\//.test(l))return l;
+ if(ch==='gadis'&&l)return 'https://www.gadisline.com/'+l.replace(/^\/+/,'');if(ch==='mercadona'&&l)return 'https://tienda.mercadona.es/product/'+l.replace(/^\/+/,'');
+ if(ch==='carrefour'&&l)return 'https://www.carrefour.es'+(l.startsWith('/')?'':'/')+l;if(ch==='dia'&&l)return 'https://www.dia.es'+(l.startsWith('/')?'':'/')+l;
+ if(ch==='eroski'&&name)return 'https://supermercado.eroski.es/es/search/results/?q='+encodeURIComponent(name);return ''}
+/* ---------- el súper de cada casa ---------- */
+function cpSup(h){const c=S.compra;const v=h&&c.sup[h.id];if(v&&CPK[v])return v;const z=/ouren/.test(cpN(h&&h.name))?'ourense':'coruna';
+ const pref=['gadis-'+z,'mercadona-'+z,'dia','carrefour','eroski'];return pref.find(cpHas)||pref[0]}
+/* ---------- precios ---------- */
+// Envases de una fila del robot. Las filas a granel antiguas traían el precio del kilo con el peso de una pieza: se separan en kilo y pieza.
+function cpOpts(e){const r2=v=>Math.round(v*100)/100;const A=[];const z=v=>v>=2&&Math.abs(v-Math.round(v))<.08?Math.round(v):v;
+ if(!Array.isArray(e[7])&&Math.abs(e[1]-e[0])<.006&&e[2]>0&&Math.abs(e[2]-1)>.02)A.push({p:r2(e[0]),sz:1,n:e[3],l:e[4],of:e[5]||''},{p:r2(e[0]*e[2]),sz:e[2],n:e[3],l:e[4],of:''});
+ else{A.push({p:e[1],sz:z(e[2]),n:e[3],l:e[4],of:e[5]||''});if(Array.isArray(e[7]))A.push({p:e[7][0],sz:z(e[7][1]),n:e[7][2],l:e[7][3],of:''})}
+ const B=A.filter(a=>a.p>0);return B.length?B:A}
+// De los envases, el que más se parece al habitual de ese producto (un brick de leche, una docena de huevos…).
+function cpPack(e,i){const want=i.pk/cpF(i);const A=cpOpts(e);
+ const d=a=>a.sz>0&&want>0?Math.abs(Math.log(a.sz/want)):5;return A.reduce((b,a)=>d(a)<d(b)-.05?a:b)}
+const cpEst=i=>Math.round(i.e*i.pk/cpF(i)*100)/100;
+const cpMed=a=>{const s=[...a].sort((x,y)=>x-y);const m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2};
+// Precio de un ingrediente en los demás súper con datos: la mediana, y dónde sale más barato.
+function cpOther(k,st){const i=CIK[k];const P=[];for(const s of cpAuto()){if(s.k===st||cpRes(s.k)===cpRes(st))continue;const e=cpRow(s.k,k);if(e){const a=cpPack(e,i);P.push({s:s.k,p:a.p,n:a.n,l:a.l,sz:a.sz})}}
+ if(!P.length)return null;const lo=P.reduce((a,b)=>b.p<a.p?b:a);return {u:Math.round(cpMed(P.map(x=>x.p))*100)/100,src:'otro',lo,nst:P.length,k}}
+const cpRes=st=>{const v=CPX.ces&&CPX.ces.s&&CPX.ces.s[st];return typeof v==='string'?v:st};
+// Precio por unidad de algo de la lista y de dónde sale: tuyo, aprendido, del producto elegido, del robot o aproximado.
+function cpPx(x,st){if(x.pu>0)return {u:x.pu,src:'yo'};const nm=cpN(x.name),M=S.compra.mem[nm];
+ if(M&&M[st]&&M[st].p>0)return {u:M[st].p,src:'mem',n:M[st].n,l:M[st].l,d:M[st].d};
+ if(x.prod&&x.prod.s===st&&x.prod.p>0)return {u:x.prod.p,src:'prod',n:x.prod.n,l:x.prod.l,sz:x.prod.sz};
+ const k=x.ing&&CIK[x.ing]?x.ing:cpIng(x.name);const i=k&&CIK[k];
+ if(i){const e=cpRow(st,k);if(e){const a=cpPack(e,i);return {u:a.p,src:'est',n:a.n,l:a.l,of:a.of,sz:a.sz,ref:e[0],k}}
+  if(x.prod&&x.prod.p>0)return {u:x.prod.p,src:'otro',lo:{s:x.prod.s,p:x.prod.p,n:x.prod.n},k};
+  return cpOther(k,st)||{u:cpEst(i),src:'aprox',k}}
+ if(M){const v=Object.entries(M).filter(([,z])=>z&&z.p>0).sort((a,b)=>String(b[1].d||'').localeCompare(String(a[1].d||'')))[0];if(v)return {u:v[1].p,src:'mem2',st2:v[0]}}
+ if(x.prod&&x.prod.p>0)return {u:x.prod.p,src:'otro',lo:{s:x.prod.s,p:x.prod.p,n:x.prod.n}};
+ return null}
+const cpSure=r=>r&&(r.src==='yo'||r.src==='mem'||r.src==='prod'||r.src==='est');
+function cpTot(h,L){const st=cpSup(h);let t=0,n=0,ap=0;for(const x of L){const r=cpPx(x,st);if(r&&r.u>0){t+=r.u*(x.qty||1);if(!cpSure(r))ap++}else n++}return {t:Math.round(t*100)/100,n,ap,st}}
+const cpE=(n,ap)=>(ap?'≈\u00a0':'')+eur(n);
+// Lo que pagas en el súper se apunta: la próxima vez ese producto ya sale con su precio.
+function cpLearn(x){const c=S.compra;if(!x||!x.id)return;const h=homeOf(x.homeId);
+ if(x.done&&x.price>0){const q=x.qty||1,u=Math.round(x.price/q*100)/100;const st=cpSup(h);const nm=cpN(x.name);
+  if(nm&&u>0&&u<5000){const M=c.mem[nm]=c.mem[nm]||{};M[st]={...(M[st]||{}),p:u,d:today()}}c.gx[x.id]={d:today(),p:Math.round(x.price*100)/100,h:x.homeId}}
+ // Comprado sin apuntar el precio: cuenta lo que se esperaba que costase (marcado como aproximado).
+ else if(x.done&&h){const r=cpPx(x,cpSup(h));if(r&&r.u>0)c.gx[x.id]={d:today(),p:Math.round(r.u*(x.qty||1)*100)/100,h:x.homeId,...(cpSure(r)?{}:{e:1})}}
+ else if(!x.done)delete c.gx[x.id];
+ const old=addDays(today(),-200);for(const [k,v] of Object.entries(c.gx))if(!v||v.d<old)delete c.gx[k]}
+function cpSpent(from,to,hid){let t=0,e=0,n=0;for(const v of Object.values(S.compra.gx))if(v&&v.d>=from&&v.d<to&&(!hid||v.h===hid)){t+=v.p||0;n++;if(v.e)e++}return {t:Math.round(t*100)/100,e,n}}
+/* ---------- lista de la compra con precios ---------- */
+const cpDot=st=>`<i class="cpd" style="background:${(CPK[st]||{}).c||'#8e8e93'}"></i>`;
+// Botón de precio de cada fila: lo pagado si ya está comprado; si no, lo que costará (≈ si es aproximado).
+function cpRowPx(x){if(x.done){return x.price>0?`<button class="cpp ok" data-act="cpIt" data-a="${esc(x.id)}">${eur(x.price)}</button>`:''}
+ const h=homeOf(x.homeId);const r=cpPx(x,cpSup(h));if(!r||!(r.u>0))return `<button class="cpp no" data-act="cpIt" data-a="${esc(x.id)}" aria-label="Poner precio">+\u00a0€</button>`;
+ return `<button class="cpp ${cpSure(r)?'':'ap'}" data-act="cpIt" data-a="${esc(x.id)}" aria-label="Precio">${cpE(r.u*(x.qty||1),!cpSure(r))}</button>`}
+// Tarjeta del total, con el súper donde compras siempre.
+function cpSumCard(h,big){if(!h)return '';cpLoad();const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);const T=cpTot(h,L);const st=T.st;const f=cpFecha(st);const s=CPK[st];
+ const sub=!L.length?'Añade cosas y te digo cuánto cuesta la lista':`${L.length} ${L.length===1?'producto':'productos'}${T.n?` · ${T.n} sin precio`:''}${T.ap?` · ${T.ap} ${T.ap===1?'aproximado':'aproximados'}`:''}`;
+ const src=s&&s.m?'Precios que vas apuntando tú · lo que no tengas, aproximado con otros súper':cpHas(st)?`Precios de ${s?s.n:'tu súper'} del ${f}`:CPX.err||(CPX.ces?`${cpWhy(st)||(s?s.n:'Este súper')+' no trae precios'}: apuntas tú los precios y el resto los aproximo con otros súper`:'Cargando precios…');
+ return `<div class="cpsum ${big?'cpbig':''}"><div class="row"><div class="sp xs mute">La lista te cuesta</div>
+ <button class="cpst" data-act="cpSupPick" aria-label="Cambiar de súper">${cpDot(st)}<span>${esc(cpSN(st))}</span>${I('down')}</button></div><div class="cptot">${L.length?cpE(T.t,T.ap||T.n):'0,00\u00a0€'}</div>
+ <div class="xs mute">${esc(sub)}</div><div class="xs mute cpsrc">${esc(src)}</div>
+ ${big&&L.length&&cpAuto().length>1?`<div class="row cpbt"><button class="btn g s" data-act="cpCmp">${I('chart')} Comparar súper</button>${cpCatOk(st)?`<button class="btn g s" data-act="cpBus" data-a="">${I('list')} Catálogo de ${esc(s.n)}</button>`:''}</div>`:big&&cpCatOk(st)?`<div class="row cpbt"><button class="btn g s" data-act="cpBus" data-a="">${I('list')} Catálogo de ${esc(s.n)}</button></div>`:''}</div>`}
+const cpCatOk=st=>/^(gadis|mercadona)-/.test(st)&&!!(CPX.meta&&CPX.meta.z&&CPX.meta.z[st]);
+// Botón del plan semanal, encima del modo supermercado.
+function cpPlanBtn(h){const p=S.compra.plan;const live=!!h&&!!p&&p.homeId===h.id&&cpLiveP(p);
+ const sub=live?`${cpDiaC(p.ini)} · ${p.dias} días · ≈ ${eur(p.est||0)}${p.pres?' de '+eur(p.pres):''}`:'Menú y compra con tu presupuesto';
+ return `<button class="mkb cpb" data-act="cpPlan"><span class="fic">${I('cal')}</span><div class="sp"><b>Plan de la semana</b><div class="xs">${esc(sub)}</div></div>${live?'':'<span class="pill cpnew">Nuevo</span>'}</button>`}
+const cpDiaC=d=>{const x=new Date(d+'T12:00');return 'Semana del '+x.toLocaleDateString('es-ES',{day:'numeric',month:'short'})};
+/* ---------- elegir súper ---------- */
+function cpSupSheet(){const h=H();const st=cpSup(h);const A=cpAuto().map(s=>s.k);
+ const row=s=>{const ok=cpHas(s.k);const sub=s.m?'Vas apuntando tú los precios':ok?`Precios automáticos del ${cpFecha(s.k)}`:cpWhy(s.k)?cpWhy(s.k)+': apuntas tú los precios':'Cargando precios…';
+  return `<button class="it cpsi ${s.k===st?'cur':''}" data-act="cpSupSet" data-a="${s.k}">${cpDot(s.k)}<span class="sp" style="text-align:left"><b>${esc(cpSN(s.k))}</b><span class="xs mute" style="display:block">${esc(sub)}</span></span>${s.k===st?I('check'):''}</button>`};
+ S.sheet={cp:1,title:'¿Dónde compras normalmente?',items:[],html:`<div class="xs mute" style="text-align:center;margin:-4px 14px 8px">Los precios de la lista y del plan salen de aquí. Si compras en otro, apunta los precios y la app se los aprende.</div>
+ <div class="cpsl"><div class="fl" style="margin:2px 8px 4px">Precios automáticos cada semana</div>${CPS.filter(s=>!cpMan(s.k)).map(row).join('')}<div class="fl" style="margin:10px 8px 4px">Apuntas tú los precios</div>${CPS.filter(s=>cpMan(s.k)).map(row).join('')}</div>
+ ${A.length?'':`<div class="xs mute" style="text-align:center;margin:8px 14px 0">${esc(CPX.err||'Cargando los precios de esta semana…')}</div>`}`};render()}
+/* ---------- precio de un producto ---------- */
+function cpItSheet(id){const x=S.shop.find(s=>s.id===id);if(!x)return;const h=homeOf(x.homeId);const st=cpSup(h);const r=cpPx(x,st);const s=CPK[st]||{};
+ const k=x.ing&&CIK[x.ing]?x.ing:cpIng(x.name);const i=k&&CIK[k];const q=x.qty||1;
+ const pv=x.done?(x.price>0?x.price/q:null):(x.pu>0?x.pu:null);
+ const ph=r&&r.u>0?'≈ '+String(r.u.toFixed(2)).replace('.',','):'Ej. 1,25';
+ const lk=r&&r.l?cpLink(st,r.l,r.n):r&&r.lo?cpLink(r.lo.s,'',r.lo.n):'';
+ let prod='';
+ if(r&&r.n&&(r.src==='est'||r.src==='prod'||r.src==='mem')){prod=`<div class="cpprod">${cpDot(st)}<div class="sp"><b>${esc(r.n)}</b><div class="xs mute">${eur(r.u)}${r.ref&&i?' · '+eur(r.ref)+'/'+cpUN(i):''}${r.src==='mem'&&r.d?' · lo apuntaste el '+new Date(r.d+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}):''}</div></div>${r.of?`<span class="pill cpof">${esc(r.of)}</span>`:''}</div>`}
+ else if(r&&r.src==='otro'&&r.lo)prod=`<div class="cpprod">${cpDot(r.lo.s)}<div class="sp"><b>${esc(r.lo.n||'')}</b><div class="xs mute">En ${esc(cpSN(r.lo.s))} cuesta ${eur(r.lo.p)}. ${s.m?'Apunta lo que vale en '+esc(s.n)+' y me lo aprendo.':'En tu súper no lo encuentro esta semana.'}</div></div></div>`;
+ else if(r&&r.src==='aprox')prod=`<div class="xs mute cpnote">Precio aproximado: aún no tengo el de ${esc(s.n||'tu súper')}.</div>`;
+ const others=i?cpAuto().filter(z=>cpRes(z.k)!==cpRes(st)).map(z=>{const e=cpRow(z.k,k);if(!e)return null;const a=cpPack(e,i);return {s:z.k,a}}).filter(Boolean).sort((a,b)=>a.a.p-b.a.p):[];
+ const seen=new Set();const oth=others.filter(o=>{const c=cpCh(o.s)+'|'+o.a.n;if(seen.has(c))return false;seen.add(c);return true}).slice(0,5);
+ S.sheet={cp:1,title:x.name,items:[],html:`<div class="cpis" style="padding:2px 8px 6px">
+ ${x.done?'':`<div class="row mkq"><span class="sp xs mute">Cantidad</span><button class="ib" data-act="cpQ" data-a="-1" aria-label="Menos">−</button><b id="cpQv">${esc(q)}</b><button class="ib" data-act="cpQ" data-a="1" aria-label="Más">${I('plus')}</button></div>`}
+ <label class="fl" for="cpPu">${x.done?'Lo que pagaste por unidad (€)':'Precio por unidad en '+esc(s.n||'tu súper')+' (€)'}</label>
+ <input id="cpPu" class="f" inputmode="decimal" enterkeyhint="done" placeholder="${esc(ph)}" value="${pv!=null?String(Math.round(pv*100)/100).replace('.',','):''}" data-enter="cpItOk">
+ <div class="xs mute" style="margin:6px 4px 0">${x.done?'Corrige lo que pagaste si hace falta.':'Se queda guardado: la próxima vez que lo compres en '+esc(s.n||'este súper')+' ya sale con su precio.'}</div>
+ ${prod}
+ ${lk?`<a class="btn g s w cplk" href="${esc(lk)}" target="_blank" rel="noopener">${I('out')} Ver en ${esc(CPWEB[cpCh(r&&r.lo&&!r.n?r.lo.s:st)]||'la web')}</a>`:''}
+ ${cpCatOk(st)&&!x.done?`<button class="btn g s w" data-act="cpBus" data-a="${esc(x.id)}" style="margin-top:8px">${I('list')} Elegir el producto en el catálogo de ${esc(s.n)}</button>`:''}
+ ${oth.length?`<div class="fl" style="margin-top:14px">En otros súper</div><div class="cpoth">${oth.map(o=>`<div class="row">${cpDot(o.s)}<span class="sp xs"><b>${esc(CPK[o.s].n)}</b> · ${esc(o.a.n)}</span><b class="sm">${eur(o.a.p)}</b></div>`).join('')}</div>`:''}
+ <button class="btn w" data-act="cpItOk" style="margin-top:14px">Guardar</button>
+ ${x.done?'':`<button class="btn g w dgt" data-act="cpItDel" style="margin-top:8px">Quitar de la lista</button>`}</div>`};
+ S.cpCur={id,q,pv};render()}
+function cpItOk(){const c=S.cpCur;const x=c&&S.shop.find(s=>s.id===c.id);if(!x){S.sheet=null;render();return}const el=$('#cpPu');const raw=el&&el.value.trim();const p=raw?num(raw):null;
+ if(raw&&(p==null||p<0||p>5000)){toast('Ese precio no parece correcto');return}
+ const h=homeOf(x.homeId);const st=cpSup(h);const nm=cpN(x.name);
+ if(x.done){if(p!=null){x.price=Math.round(p*(x.qty||1)*100)/100;cpLearn(x)}}
+ else{x.qty=c.q;if(p!=null&&p>0){x.pu=p;const M=S.compra.mem[nm]=S.compra.mem[nm]||{};M[st]={...(M[st]||{}),p,d:today()}}else if(raw===''&&c.pv!=null){delete x.pu;const M=S.compra.mem[nm];if(M&&M[st]){delete M[st];if(!Object.keys(M).length)delete S.compra.mem[nm]}}}
+ S.cpCur=null;S.sheet=null;save();render()}
+/* ---------- comparar súper ---------- */
+function cpCmpData(h){const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);const seen=new Set();const R=[];
+ for(const s of CPS){if(s.m||!cpHas(s.k))continue;const rk=cpRes(s.k);if(seen.has(rk))continue;seen.add(rk);let t=0,n=0,ok=0;
+  for(const x of L){const nm=cpN(x.name),M=S.compra.mem[nm];let u=null;if(M&&M[s.k]&&M[s.k].p>0)u=M[s.k].p;else if(x.prod&&x.prod.s===s.k&&x.prod.p>0)u=x.prod.p;else{const k=x.ing&&CIK[x.ing]?x.ing:cpIng(x.name);const e=k&&cpRow(s.k,k);if(e)u=cpPack(e,CIK[k]).p}
+   if(u>0){t+=u*(x.qty||1);ok++}else n++}
+  R.push({s:s.k,t:Math.round(t*100)/100,n,ok})}
+ // Lo mismo, pero cada cosa donde sale más barata.
+ let best=0,bn=0;const per=L.map(x=>{let b=null;for(const r of R){const nm=cpN(x.name),M=S.compra.mem[nm];let u=null;if(M&&M[r.s]&&M[r.s].p>0)u=M[r.s].p;else{const k=x.ing&&CIK[x.ing]?x.ing:cpIng(x.name);const e=k&&cpRow(r.s,k);if(e)u=cpPack(e,CIK[k]).p}if(u>0&&(!b||u<b.u))b={u,s:r.s}}if(b)best+=b.u*(x.qty||1);else bn++;return {x,b}});
+ return {L,R,best:Math.round(best*100)/100,bn,per}}
+/* ---------- buscar en el catálogo (Gadis y Mercadona) ---------- */
+async function cpCat(st){if(CPX.cat[st])return CPX.cat[st];if(CPX.catL[st])return CPX.catL[st];
+ CPX.catL[st]=(async()=>{const f=CPX.ces&&CPX.ces.f;let j=null;try{j=await cpGet(st+'.json');if(f&&j&&j.f&&j.f<f){try{j=await cpGet(st+'.json',1)}catch(e){}}}catch(e){j=null}
+  if(!j||!Array.isArray(j.p)){CPX.catL[st]=null;throw new Error('sin catálogo')}CPX.cat[st]=j;CPX.catN[st]=j.p.map(p=>' '+cpNS(p[0])+' ');return j})();return CPX.catL[st]}
+function cpBusRes(o){const st=o.st;const j=CPX.cat[st];if(!j)return `<div class="empty" style="padding:18px">${o.err?esc(o.err):'Abriendo el catálogo…'}</div>`;
+ const q=cpNS(o.q||'');if(q.length<2)return `<div class="xs mute" style="padding:14px 6px">${esc((CPK[st]||{}).n||'')} tiene ${j.p.length.toLocaleString('es-ES')} productos. Escribe qué buscas.</div>`;
+ const W=q.split(' ');const N=CPX.catN[st];const R=[];for(let i=0;i<N.length&&R.length<400;i++){const n=N[i];let ok=true,sc=0;for(const w of W){const at=n.indexOf(' '+w);if(at<0){if(n.indexOf(w)<0){ok=false;break}sc+=2}else sc+=n.startsWith(' '+w,at)&&n[at+w.length+1]===' '?0:1}if(ok)R.push([sc,n.length,i])}
+ R.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);if(!R.length)return `<div class="empty" style="padding:18px">No encuentro «${esc(o.q)}» en ${esc((CPK[st]||{}).n||'')}</div>`;
+ return R.slice(0,60).map(([,,i])=>{const p=j.p[i];const u=p[3]==='k'?'kg':p[3]==='l'?'l':'ud';return `<button class="cpr" data-act="cpPick" data-a="${i}"><div class="sp"><b>${esc(p[0])}</b><div class="xs mute">${esc(String(j.c[p[5]]||'').split('>').pop().trim())}${p[2]>0&&!(u==='ud'&&Math.abs(p[2]-p[1])<.01)?' · '+eur(p[2])+'/'+u:''}${p[8]?' · a granel':''}</div>${p[7]?`<span class="pill cpof">${esc(p[7])}</span>`:''}</div><b class="sm">${eur(p[1])}</b></button>`}).join('')+(R.length>60?`<div class="xs mute" style="padding:10px 6px">Y ${R.length-60} más: afina la búsqueda</div>`:'')}
+function cpBusTxt(o){const el=inTop('#cpRes');if(el)el.innerHTML=cpBusRes(o)}
+/* ---------- plan semanal: recetas ---------- */
+const CPDR={todo:0,pesc:1,veg:2,vegan:3};
+const cpDC=i=>['ave','vacuno','cerdo'].includes(i.g)?0:['pescado','azul','marisco'].includes(i.g)?1:['huevo','lacteo'].includes(i.g)||i.nv?2:3;
+const cpAlB=cfg=>{const b=new Set();for(const a of cfg.al){b.add(a);if(a==='cr')b.add('ml');if(a==='fs')b.add('ca')}return b};
+// Cambios sencillos por dieta o alergia; el resto de sustitutos solo si algo no te gusta o no lo puedes tomar.
+const CPDSUB={leche:['leche_sin_lactosa','bebida_vegetal'],caldo_pollo:['caldo_verduras'],caldo_pescado:['caldo_verduras'],mantequilla:['aceite_oliva'],miel:['azucar'],nata:['leche_coco'],yogur_natural:['bebida_vegetal'],queso_rallado:[],pavo_fiambre:[]};
+const cpGW=i=>i.u==='g'?1:i.u==='ml'?(i.den||1):(i.gu||0);
+let CPR=null;
+function cpRecs(){if(CPR)return CPR;CPR={};
+ for(const [id,n,t,min,ut,tg,keep,ing,st] of CRC){const I=String(ing).split(/\s+/).filter(Boolean).map(s=>{const [k,q]=s.split(':');return {k,q:+q||0}}).filter(z=>CIK[z.k]);
+  CPR[id]={id,n,t,min:+min||0,ut:String(ut).split(' ').filter(Boolean),tg:String(tg).split(/[\s,]+/).filter(Boolean),keep:+keep||0,I,st:String(st).split('|').map(s=>s.trim()).filter(Boolean)}}
+ return CPR}
+function cpNut(I){let kc=0,pr=0,hc=0,gr=0;const gp={};for(const {k,q} of I){const i=CIK[k];const g=q*cpGW(i);const nu=i.nu||[0,0,0,0];kc+=g*nu[0]/100;const p=g*nu[1]/100;pr+=p;hc+=g*(nu[2]||0)/100;gr+=g*(nu[3]||0)/100;
+  if(['ave','vacuno','cerdo','pescado','azul','marisco','huevo','legumbre','vegetal'].includes(i.g))gp[i.g]=(gp[i.g]||0)+p}
+ const mg=Object.entries(gp).sort((a,b)=>b[1]-a[1])[0];return {kc:Math.round(kc),pr:Math.round(pr*10)/10,hc:Math.round(hc),gr:Math.round(gr),mg:mg&&mg[1]>=6?mg[0]:''}}
+const cpIOk=(i,cfg,alB)=>!cfg.no.includes(i.k)&&cpDC(i)>=CPDR[cfg.diet]&&!(i.al||[]).some(a=>alB.has(a));
+// La receta adaptada a tus gustos: null si no encaja.
+function cpAdapt(r,cfg,alB){if(S.compra.ban.includes(r.id))return null;if(!r.ut.every(g=>[...g].some(c=>cfg.ut.includes(c))))return null;const I=[],subs=[];
+ for(const z of r.I){const i=CIK[z.k];if(cpIOk(i,cfg,alB)){I.push(z);continue}
+  const dietBad=cpDC(i)<CPDR[cfg.diet];const opts=[...(CPDSUB[z.k]||[]),...(dietBad?[]:i.sub||[])];const s=opts.find(k=>CIK[k]&&cpIOk(CIK[k],cfg,alB));
+  if(s){const j=CIK[s];I.push({k:s,q:Math.round(z.q*cpGW(i)/(cpGW(j)||cpGW(i)||1)*10)/10||z.q});subs.push([z.k,s])}else if(i.b&&!dietBad&&!(i.al||[]).some(a=>alB.has(a)))continue;else return null}
+ return {I,subs,...cpNut(I)}}
+/* ---------- despensa y precios por ingrediente ---------- */
+function cpPantry(hid){const have={},exp={};for(const p of S.food){if(p.homeId!==hid||p.tup)continue;const k=cpIng(p.name);if(!k)continue;const i=CIK[k];const q=fQty(p);if(!(q>0))continue;
+  const u=p.unit||'uds';const a=u==='kg'?(i.u==='ud'?q*1000/(i.gu||100):q*1000):u==='uds'?(i.u==='ud'?q:q*(i.gu||i.pk)):q*i.pk;have[k]=(have[k]||0)+a;
+  const cad=(p.lots||[]).map(l=>l.cad).filter(Boolean).sort()[0];if(cad&&cad<=addDays(today(),4))exp[k]=1}
+ return {have,exp}}
+// Envases del súper elegido (o de los demás, o aproximados) para cada ingrediente.
+function cpPk(k,st){const i=CIK[k],f=cpF(i);let e=cpRow(st,k),from=st,aprox=0;
+ if(!e){const M=S.compra.mem[cpN(i.n)];const m=M&&M[st];if(m&&m.p>0)return {ref:m.p/(i.pk/f),P:[[i.pk/f,m.p,i.n,'']],sl:i.sl,from:st,mem:1};
+  const R=cpAuto().filter(s=>cpRes(s.k)!==cpRes(st)).map(s=>[s.k,cpRow(s.k,k)]).filter(z=>z[1]).sort((a,b)=>a[1][1]-b[1][1]);if(R.length){[from,e]=R[(R.length-1)>>1];aprox=1}}
+ if(!e)return {ref:i.e,P:[[i.pk/f,cpEst(i),i.n,'']],sl:i.sl,from:'',aprox:2};
+ const P=cpOpts(e).map(a=>[a.sz,a.p,a.n,a.l,a.of]);return {ref:e[0],P,sl:i.sl,from,aprox}}
+// Cuánto cuesta comprar lo que falta: envases enteros (o a granel si se vende suelto).
+function cpBuy(k,net,pk){const i=CIK[k],q=net/cpF(i);const v=q*pk.ref;
+ if(pk.sl){const mn=(i.gu||0)/cpF(i);const w=Math.max(q,mn);return {c:Math.round(w*pk.ref*1.05*100)/100,v,w,loose:1}}
+ let b=null;for(const [s,p,n,l] of pk.P){const m=s>0?Math.max(1,Math.ceil(q/s-.02)):1;const c={c:m*p,v,L:[[m,s,p,n,l]]};if(!b||c.c<b.c-1e-9)b=c}
+ if(pk.P.length>1){const [s1,p1,n1,l1]=pk.P[0],[s2,p2,n2,l2]=pk.P[1];if(s1>0&&s2>0){const a=Math.floor(q/s1+.02),rem=q-a*s1;if(a>0&&rem>s2*.02){const m=Math.ceil(rem/s2-.02);const c=a*p1+m*p2;if(c<b.c-1e-9)b={c,v,L:[[a,s1,p1,n1,l1],[m,s2,p2,n2,l2]]}}}}
+ b.c=Math.round(b.c*100)/100;return b}
+/* ---------- plan semanal: huecos ---------- */
+function cpIni(w){const t=today();if(w==='man')return addDays(t,1);if(w==='lun'){const d=new Date(t+'T12:00').getDay();return d===1?t:addDays(t,(8-d)%7||7)}return t}
+function cpTrip(d){for(const tr of (S.arm&&S.arm.trips)||[]){if(tr.ty!=='viaje'||!tr.d)continue;const end=tr.ret||tr.d;if(d>=tr.d&&d<=end)return {tr,dep:d===tr.d,ret:!!tr.ret&&d===tr.ret}}return null}
+function cpSlots(ini,cfg,h){const out=[];const av=S.ui.avail||{};
+ for(let di=0;di<cfg.dias;di++){const d=addDays(ini,di);const tp=cpTrip(d);const a=av[d];
+  for(const [m] of CPML){if(!cfg.com[m])continue;let off=0,why='';
+   if(tp){const keep=(tp.dep&&m==='de')||(tp.ret&&m==='ce');if(!keep){off=1;why='viaje'}}
+   if(!off&&a!=null)why=a===0?'nada':a<30?'poco':'';
+   out.push({d,di,m,r:null,L:-1,T:null,lock:0,ok:0,off,why,dst:tp&&tp.tr.dst||''})}}
+ // Primero lo que ya tienes en tuppers, antes de que caduque.
+ const T=S.food.filter(p=>p.homeId===h.id&&p.tup&&fQty(p)>0).map(p=>({p,cad:(p.lots||[]).map(l=>l.cad).filter(Boolean).sort()[0]||'9999',q:fQty(p)})).sort((a,b)=>a.cad.localeCompare(b.cad));
+ for(const t of T){for(const s of out){if(t.q<1)break;if(s.off||s.T||(s.m!=='co'&&s.m!=='ce')||s.d>t.cad)continue;s.T=t.p.id;s.Tn=t.p.name;t.q-=Math.min(cfg.pers,t.q)}}
+ return out}
+/* ---------- plan semanal: el buscador ---------- */
+function cpRng(seed){let a=seed>>>0||1;return ()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
+const cpFam=m=>m==='co'||m==='ce'?'pl':m;
+const CPMW={de:.25,co:.35,sn:.1,ce:.3,po:0};
+function cpProtT(cfg){if(cfg.prot>0)return cfg.prot;try{const c=JSON.parse(localStorage.getItem('vida.salud.cache.v1')||'{}');const M=(c.measures||[]).filter(m=>m&&m.weight>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));const w=M.length?M[M.length-1].weight:0;if(w>30&&w<250)return Math.round(Math.min(200,Math.max(50,w*1.6))/5)*5}catch(e){}return 90}
+function cpCtx(plan,cfg){const R=cpRecs();const alB=cpAlB(cfg);const ri={};for(const r of Object.values(R)){const a=cpAdapt(r,cfg,alB);if(a)ri[r.id]=a}
+ // Lo que ya está fijado en el plan (bloqueado o hecho) cuenta aunque hayas cambiado los ajustes después.
+ for(const s of plan.slots){if(s.r&&!ri[s.r]&&R[s.r])ri[s.r]={I:R[s.r].I,subs:[],...cpNut(R[s.r].I),old:1}}
+ const {have,exp}=cpPantry(plan.homeId);const skip={};for(const i of CING)if(i.b)skip[i.k]=1;for(const k of cfg.siempre)skip[k]=1;for(const k in plan.have||{})if(plan.have[k])skip[k]=1;
+ const slots=plan.slots;const mo=new Date(plan.ini+'T12:00').getMonth();const inv=mo===11||mo<=1,ver=mo>=5&&mo<=7;
+ const av=new Set(plan._av||[]);const sea={};for(const id in ri){const r=R[id];let v=av.has(id)?1.2:0;if(r.tg.includes('inv'))v+=inv?-.5:ver?1:0;if(r.tg.includes('fr'))v+=inv?1:ver?-.5:0;if(S.compra.fav.includes(id))v-=2;if(r.I.some(z=>exp[z.k]))v-=1.5;sea[id]=v}
+ const cand=slots.map(s=>{if(s.off||s.T)return [];const tp=s.m==='co'||s.m==='ce'?'pl':s.m;return Object.keys(ri).filter(id=>R[id].t===tp&&!ri[id].old)});
+ const cs=cand.map(c=>new Set(c));const pt=cpProtT(cfg);
+ const dayT=[];for(const s of slots){if(s.off)continue;dayT[s.di]=(dayT[s.di]||0)+CPMW[s.m]*pt}
+ const pk={};const st=plan.sup;
+ return {R,ri,have,exp,skip,slots,cand,cs,sea,pt,dayT,pers:plan.pers||cfg.pers,pres:plan.pres||0,tmax:cfg.tmax,tup:cfg.tup,st,pk:k=>pk[k]||(pk[k]=cpPk(k,st))}}
+// Puntuación de un plan (cuanto menos, mejor): presupuesto, variedad, tiempo, temporada, proteína y lo que caduca.
+function cpEval(A,ctx){const S_=ctx.slots,n=S_.length,pers=ctx.pers;const sv=new Array(n).fill(0);
+ for(let i=0;i<n;i++){const a=A[i];if(a&&a.r&&!(a.L>=0))sv[i]+=pers}
+ for(let i=0;i<n;i++){const a=A[i];if(a&&a.L>=0&&sv[a.L])sv[a.L]+=pers}
+ const need={};for(let i=0;i<n;i++){if(!sv[i])continue;const x=ctx.ri[A[i].r];if(!x)continue;for(const z of x.I)need[z.k]=(need[z.k]||0)+z.q*sv[i]}
+ let spend=0,val=0;const cost={};for(const k in need){if(ctx.skip[k])continue;const net=need[k]-(ctx.have[k]||0);if(net<=1e-6)continue;const c=cpBuy(k,net,ctx.pk(k));cost[k]=c;spend+=c.c;val+=c.v}
+ let pen=spend*.6;if(ctx.pres>0&&spend>ctx.pres)pen+=(spend-ctx.pres)*8;
+ const cnt={},gw={},dep=new Array(n).fill(0),dp=[];let pg=null,pr=null,nL=0,nP=0;
+ for(let i=0;i<n;i++){const a=A[i],s=S_[i];if(!a)continue;if(a.T){dp[s.di]=(dp[s.di]||0)+22;pg=null;pr=null;continue}const r=ctx.R[a.r],x=ctx.ri[a.r];if(!r||!x)continue;
+  dp[s.di]=(dp[s.di]||0)+x.pr;
+  if(a.L>=0){pen+=ctx.tup?.2:1.2;dep[a.L]++;nL++;if(s.why==='nada'||s.why==='poco')pen-=1}
+  else{cnt[a.r]=(cnt[a.r]||0)+1;const lim=s.why==='nada'?10:s.why==='poco'?20:ctx.tmax;if(r.min>lim)pen+=Math.ceil((r.min-lim)/15)*(s.why==='nada'?8:5);pen+=ctx.sea[a.r]||0;if(s.m==='ce'&&x.kc>750)pen+=1;if(ctx.tup&&r.t==='pl')pen+=r.min*.04}if(r.t==='pl')nP++;
+  if(r.t==='pl'){if(x.mg){if(x.mg===pg)pen+=3;gw[x.mg]=(gw[x.mg]||0)+1}pg=x.mg;if(a.r===pr)pen+=2;pr=a.r}}
+ for(const id in cnt){const c=cnt[id];pen+=ctx.R[id].t==='de'?Math.max(0,c-2)*1.5:(c-1)*6}
+ for(const g in gw)if(gw[g]>3)pen+=(gw[g]-3)*2;for(const d of dep)pen+=d>2?4:d===2?1:0;if(ctx.tup){const cap=Math.max(1,Math.round(nP*.4));if(nL>cap)pen+=(nL-cap)*1.5}
+ for(let d=0;d<ctx.dayT.length;d++){const t=ctx.dayT[d];if(t>0&&(dp[d]||0)<t)pen+=(t-(dp[d]||0))*.08}
+ return {sc:pen,spend:Math.round(spend*100)/100,val:Math.round(val*100)/100,need,cost,sv,dp}}
+// Las sobras solo valen si la receta se guarda bien y aguanta hasta ese día.
+function cpLOk(A,i,ctx){const a=A[i];const j=a.L;if(!(j>=0)||j>=i)return false;const b=A[j];if(!b||!b.r||b.L>=0||b.T)return false;const r=ctx.R[b.r];const s=ctx.slots;
+ return r.tg.includes('tup')&&cpFam(s[i].m)===cpFam(s[j].m)&&s[i].di-s[j].di<=r.keep}
+function cpFix(A,ctx,pick){const dep={};for(let i=0;i<A.length;i++){const a=A[i];if(!a||!(a.L>=0))continue;
+  if(cpLOk(A,i,ctx)&&(dep[a.L]||0)<3){a.r=A[a.L].r;dep[a.L]=(dep[a.L]||0)+1}else{const b=A[a.L];A[i]=ctx.cand[i].length?{r:b&&b.r&&ctx.cs[i].has(b.r)?b.r:pick(i)}:null}}}
+function cpSolve(plan,cfg,seed){const ctx=cpCtx(plan,cfg);const n=ctx.slots.length;const rnd=cpRng(seed||Date.now());const pick=i=>{const c=ctx.cand[i];return c[Math.floor(rnd()*c.length)]};
+ const fixed=i=>{const s=ctx.slots[i];return s.off||s.T||(s.lock&&s.r)||s.ok};
+ const A=ctx.slots.map(s=>s.off?null:s.T?{T:s.T}:(s.lock||s.ok)&&s.r?(s.L>=0?{r:s.r,L:s.L}:{r:s.r}):null);
+ for(let i=0;i<n;i++){if(fixed(i))continue;const C=ctx.cand[i];if(!C.length){A[i]=null;continue}
+  const opts=(C.length<=28?C:Array.from({length:28},()=>pick(i))).map(r=>({r}));
+  if(ctx.tup)for(let j=Math.max(0,i-12);j<i;j++){const b=A[j];if(b&&b.r&&!(b.L>=0))opts.push({r:b.r,L:j})}
+  let best=null,bs=Infinity;for(const o of opts){A[i]=o;if(o.L>=0&&!cpLOk(A,i,ctx))continue;const e=cpEval(A,ctx);if(e.sc<bs){bs=e.sc;best=o}}A[i]=best}
+ const free=[...Array(n).keys()].filter(i=>!fixed(i)&&ctx.cand[i].length);
+ let cur=cpEval(A,ctx).sc,B=A.map(a=>a&&{...a}),bs=cur;const it=free.length?Math.min(4200,700+free.length*150):0;
+ for(let t=0;t<it;t++){const T=3*Math.pow(.05/3,t/it);const i=free[Math.floor(rnd()*free.length)];const old=A.map(a=>a&&{...a});const m=rnd();
+  if(m<.6)A[i]={r:pick(i)};
+  else if(m<.82){if(!ctx.tup)continue;const js=[];for(let j=Math.max(0,i-12);j<i;j++){const b=A[j];if(b&&b.r&&!(b.L>=0)&&cpFam(ctx.slots[j].m)===cpFam(ctx.slots[i].m))js.push(j)}if(!js.length)continue;const j=js[Math.floor(rnd()*js.length)];A[i]={r:A[j].r,L:j}}
+  else{const k=free[Math.floor(rnd()*free.length)];const a=A[i],b=A[k];if(k===i||!a||!b||a.L>=0||b.L>=0||!a.r||!b.r||!ctx.cs[i].has(b.r)||!ctx.cs[k].has(a.r))continue;A[i]={r:b.r};A[k]={r:a.r}}
+  cpFix(A,ctx,pick);const sc=cpEval(A,ctx).sc;const d=sc-cur;
+  if(d<=0||rnd()<Math.exp(-d/T)){cur=sc;if(sc<bs-1e-9){bs=sc;B=A.map(a=>a&&{...a})}}else for(let z=0;z<n;z++)A[z]=old[z]}
+ return {A:B,ctx,ev:cpEval(B,ctx)}}
+const cpAof=plan=>plan.slots.map(s=>s.off?null:s.T?{T:s.T}:s.r?(s.L>=0?{r:s.r,L:s.L}:{r:s.r}):null);
+function cpApply(plan,A){plan.slots.forEach((s,i)=>{const a=A[i];if(s.off)return;if(a&&a.T){s.T=a.T;s.r=null;s.L=-1;return}s.T=null;s.Tn='';s.r=a&&a.r||null;s.L=a&&a.L>=0?a.L:-1})}
+function cpRecalc(plan){const ctx=cpCtx(plan,S.compra.cfg);const A=cpAof(plan);cpFix(A,ctx,i=>ctx.cand[i][0]);cpApply(plan,A);const ev=cpEval(A,ctx);plan.est=ev.spend;plan.val=ev.val;return {ctx,ev,A}}
+/* ---------- plan semanal: ayudas para pintar ---------- */
+const cpLiveP=p=>!!p&&!!p.ini&&addDays(p.ini,p.dias)>today();
+const cpDel=d=>d===today()?'de hoy':d===addDays(today(),1)?'de mañana':d===addDays(today(),-1)?'de ayer':'del '+parseDay(d).toLocaleDateString('es-ES',{weekday:'long'});
+const cpDayN=d=>d===today()?'Hoy':d===addDays(today(),1)?'Mañana':cap(parseDay(d).toLocaleDateString('es-ES',{weekday:'long'}));
+const cpDM=d=>parseDay(d).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+const CPUN={f:'fuego',h:'horno',m:'microondas',a:'freidora de aire',b:'batidora'};
+// Cantidades para leer: ½ huevo, 250 g, 1,2 kg…
+const CPUW={ajo:['diente','dientes'],papel_higienico:['rollo','rollos'],papel_cocina:['rollo','rollos'],bolsas_basura:['bolsa','bolsas'],pasta_dientes:['tubo','tubos']};
+function cpQf(i,q){if(i.u==='ud'){const w=Math.floor(q+1e-9),f=q-w;const fr=f<.13?'':f<.38?'¼':f<.63?'½':f<.88?'¾':'';const n=f>=.88?w+1:w;const t=((n||!fr)?String(n||''):'')+fr||'0';const u=CPUW[i.k];return u?t+' '+(t==='1'||/^[¼½¾]$/.test(t)?u[0]:u[1]):t}
+ if(q>=1000)return fmtN(q/1000,q>=10000?0:1)+(i.u==='g'?' kg':' l');const v=q>=50?Math.round(q/5)*5:q>=10?Math.round(q):Math.round(q*10)/10;return fmtN(v,1)+(i.u==='g'?' g':' ml')}
+// Lo que cuesta una ración: lo que gastas de cada envase, no el envase entero.
+function cpRCost(ctx,id){const x=ctx.ri[id];if(!x)return 0;let t=0;for(const z of x.I){const i=CIK[z.k];if(i.b)continue;t+=z.q/cpF(i)*ctx.pk(z.k).ref}return Math.round(t*100)/100}
+// El plan tal y como se ve (con las sobras corregidas), recalculado solo si cambia algo.
+let CPV=null;
+function cpView(p){const cfg=S.compra.cfg;let fq=0;for(const f of S.food)if(f.homeId===p.homeId)fq+=fQty(f)||0;
+ const key=[p.id,p._v||0,CPX.ces&&CPX.ces.f,JSON.stringify(cfg),p.sup,S.compra.ban.join(),S.compra.fav.join(),S.food.length,fq,Object.keys(S.compra.mem).length,JSON.stringify(p.have||{}),today()].join('|');
+ if(CPV&&CPV.key===key)return CPV;const ctx=cpCtx(p,cfg);const A=cpAof(p);cpFix(A,ctx,i=>ctx.cand[i][0]);const ev=cpEval(A,ctx);p.est=ev.spend;p.val=ev.val;return CPV={key,ctx,ev,A}}
+// Para el recetario sin plan: recetas que te encajan y precios de tu súper.
+let CPL=null;
+function cpCtxL(h){const cfg=S.compra.cfg;const st=cpSup(h);const key=[st,CPX.ces&&CPX.ces.f,JSON.stringify(cfg),S.compra.ban.join(),Object.keys(S.compra.mem).length].join('|');if(CPL&&CPL.key===key)return CPL;
+ const R=cpRecs(),alB=cpAlB(cfg),ri={},pk={};for(const r of Object.values(R)){const a=cpAdapt(r,cfg,alB);if(a)ri[r.id]=a}
+ return CPL={key,R,ri,st,pk:k=>pk[k]||(pk[k]=cpPk(k,st))}}
+// Por qué una receta no entra en tus planes.
+function cpWhyNot(r,cfg){if(S.compra.ban.includes(r.id))return 'La quitaste de tus planes';
+ for(const g of r.ut)if(![...g].some(ch=>cfg.ut.includes(ch)))return 'Necesita '+[...g].map(ch=>CPUN[ch]).join(' o ');
+ const alB=cpAlB(cfg);const AL=Object.fromEntries(CPAL);
+ for(const z of r.I){const i=CIK[z.k];if(cpIOk(i,cfg,alB))continue;const dietBad=cpDC(i)<CPDR[cfg.diet];const opts=[...(CPDSUB[z.k]||[]),...(dietBad?[]:i.sub||[])];
+  if(opts.some(k=>CIK[k]&&cpIOk(CIK[k],cfg,alB)))continue;if(i.b&&!dietBad&&!(i.al||[]).some(a=>alB.has(a)))continue;
+  if(cfg.no.includes(i.k))return 'Lleva '+i.n.toLowerCase()+', que no te gusta';const al=(i.al||[]).find(a=>alB.has(a));
+  if(al)return 'Lleva '+(AL[al]?AL[al].toLowerCase():al==='ml'?'moluscos':al==='ca'?'cacahuete':'algo que no puedes tomar');if(dietBad)return 'Lleva '+i.n.toLowerCase()+' y no va con tu dieta'}
+ return 'No encaja con tus ajustes'}
+// Envases para la lista: cuántos, de qué producto y a qué precio.
+// Los productos a granel de Gadis se llaman «… kilo»: en la lista va el peso que compras.
+function cpWl(i,v){const l=i.u==='ml';return v>=1-1e-9?String(+v.toFixed(2)).replace('.',',')+(l?' l':' kg'):Math.round(v*1000)+(l?' ml':' g')}
+function cpPkN(i,sz,n){n=n||i.n;return i.u!=='ud'&&sz>0&&/\s(kilo|kg|litro)$/i.test(n)?n.replace(/\s+(kilo|kg|litro)$/i,'')+' ('+cpWl(i,sz)+')':n}
+function cpLine(k,c,pk,st){const i=CIK[k];const s=pk.from||st;if(c.loose)return {qty:1,prod:pk.aprox===2?null:{s,n:(pk.P[0]&&pk.P[0][2])||i.n,p:c.c,sz:c.w,gr:1}};
+ if(c.L.length===1){const [m,sz,p,n,l]=c.L[0];return {qty:m,prod:pk.aprox===2?null:{s,n:cpPkN(i,sz,n),p,l:l||'',sz}}}
+ return {qty:1,prod:pk.aprox===2?null:{s,n:c.L.map(([m,sz,p,n])=>m+' × '+cpPkN(i,sz,n)).join(' + '),p:c.c,sz:0}}}
+const cpInShop=(h,k)=>S.shop.find(x=>x.homeId===h.id&&!x.done&&((x.ing&&x.ing===k)||cpIng(x.name)===k));
+// Debajo del nombre en la lista: el producto concreto o si viene del plan.
+function cpSubL(x){const f=x.foodId&&S.food.find(z=>z.id===x.foodId);const a=x.stockId?'Del stock':f?PLN[f.place]:'';const n=x.prod&&x.prod.n&&cpN(x.prod.n)!==cpN(x.name)?x.prod.n:x.plan?'Del plan de la semana':'';const t=[a,n].filter(Boolean).join(' · ');return t?`<div class="xs mute cpsub">${esc(t)}</div>`:''}
+// Precio que se espera en el modo supermercado.
+function cpMkPh(x,q){const h=homeOf(x.homeId);const r=h&&cpPx(x,cpSup(h));return r&&r.u>0?'≈ '+String((r.u*(q||1)).toFixed(2)).replace('.',','):'Ej. 3,45'}
+function cpMkQ(){const c=S.mkCur;const x=c&&S.shop.find(s=>s.id===c.id);const e=$('#mkP');if(x&&e)e.placeholder=cpMkPh(x,c.q)}
+// Total pequeño en la tarjeta de Hogar.
+function cpSumMini(h){const L=S.shop.filter(x=>x.homeId===h.id&&!x.done);if(!L.length)return '';cpLoad();const T=cpTot(h,L);const s=CPK[T.st]||{};
+ return `<button class="cpmini" data-act="shop"><span class="sp xs mute">La lista te cuesta</span><b>${cpE(T.t,T.ap||T.n)}</b><span class="xs mute">${cpDot(T.st)}${esc(s.n||'')}</span></button>`}
+/* ---------- temporizadores de las recetas ---------- */
+const CPT={};let cpTI=0;
+const cpClk=end=>{const s=Math.max(0,Math.round((end-Date.now())/1000));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+function cpTmB(t,key){const out=[];const re=/(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|a|o)\s*(\d+(?:[.,]\d+)?))?\s*(horas?|h|minutos?|min|segundos?|seg)\b/gi;let m,j=0;
+ while((m=re.exec(t))&&out.length<3){const a=parseFloat(m[1].replace(',','.'));const u=m[3].toLowerCase();const sec=Math.round(a*(u[0]==='h'?3600:u[0]==='s'?1:60));if(!(sec>=10&&sec<=6*3600))continue;
+  const k=key+'.'+(j++);const T=CPT[k];const lb=(m[2]?m[1]+'-'+m[2]:m[1])+' '+(u[0]==='h'?'h':u[0]==='s'?'s':'min');
+  out.push(T?`<button class="chip cptm on" data-act="cpTmX" data-a="${esc(k)}" aria-label="Parar el temporizador">${I('timer')} <span data-cpt="${esc(k)}">${cpClk(T.end)}</span></button>`:`<button class="chip cptm" data-act="cpTm" data-a="${esc(k)}|${sec}|${esc(lb)}">${I('timer')} ${esc(lb)}</button>`)}
+ return out.length?`<div class="cptms">${out.join('')}</div>`:''}
+function cpBeep(){try{const c=cpBeep.c;if(!c)return;if(c.state==='suspended')c.resume().catch(()=>{});const t=c.currentTime+.05;
+ for(let k=0;k<3;k++){const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=880;const t0=t+k*.42;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.3,t0+.02);g.gain.linearRampToValueAtTime(0,t0+.28);o.connect(g);g.connect(c.destination);o.start(t0);o.stop(t0+.3)}}catch(e){}}
+function cpRing(lb){toast('¡Tiempo! '+lb+' listos');try{navigator.vibrate&&navigator.vibrate([400,180,400,180,400])}catch(e){}cpBeep()}
+function cpTick(){const ks=Object.keys(CPT);if(!ks.length){clearInterval(cpTI);cpTI=0;return}const now=Date.now();
+ for(const k of ks){const T=CPT[k];if(T.end<=now){delete CPT[k];cpRing(T.lb);cpRe()}else document.querySelectorAll('[data-cpt="'+CSS.escape(k)+'"]').forEach(e=>e.textContent=cpClk(T.end))}}
+/* ---------- plan semanal: piezas ---------- */
+function cpHistCard(h){const L=S.compra.hist.filter(x=>x.h===h.id).slice(-4).reverse();if(!L.length)return '';
+ return `<div class="card"><h3>Semanas anteriores</h3>${L.map(x=>{const sp=cpSpent(x.ini,addDays(x.ini,x.dias),h.id);return `<div class="row cphr"><span class="sp"><b class="sm">${esc(cpDiaC(x.ini))}</b><span class="xs mute" style="display:block">${x.n} comidas · plan ≈ ${eur(x.est)}${x.pres?' de '+eur(x.pres):''}</span></span><span class="sm">${sp.n?(sp.e?'≈\u00a0':'')+eur(sp.t):'—'}</span></div>`}).join('')}
+ <div class="xs mute" style="margin-top:6px">A la derecha, lo que gastaste esa semana según tu lista de la compra.</div></div>`}
+function cpEmpty(h,p){const cfg=S.compra.cfg;const st=cpSup(h);const ml=CPML.filter(([k])=>cfg.com[k]).map(([,l])=>l.toLowerCase());
+ let ol='';const old=p&&p.homeId===h.id&&!cpLiveP(p)?p:null;
+ if(old){const sp=cpSpent(old.ini,addDays(old.ini,old.dias),h.id);ol=`<div class="card"><div class="xs mute">${esc(cpDiaC(old.ini))} · terminado</div><div class="row" style="margin-top:4px"><span class="sp sm">Previsto ≈ ${eur(old.est||0)}</span>${sp.n?`<span class="sm">Gastado ${sp.e?'≈\u00a0':''}${eur(sp.t)}</span>`:''}</div></div>`}
+ else if(p&&p.homeId!==h.id)ol=`<div class="xs mute" style="margin:0 6px 10px">Tienes un plan en ${esc((homeOf(p.homeId)||{}).name||'otra casa')}. Si haces uno aquí, aquel pasa a las semanas anteriores.</div>`;
+ return `<div class="hero cpintro"><span class="cpic">${I('cal')}</span><h2>Tu menú y tu compra de la semana</h2>
+ <p class="sm mute">Te propongo qué comer cada día según tu presupuesto, lo que ya tienes en casa, tus gustos y el tiempo que tienes. Después te hago la lista de la compra con los precios de ${esc(cpSN(st))}.</p>
+ <div class="cpsumm">${[['Presupuesto',cfg.pres?eur(cfg.pres):'Sin límite'],['Personas',cfg.pers],['Días',cfg.dias],['Comidas',ml.join(', ')],['Dieta',(CPDIET.find(d=>d[0]===cfg.diet)||CPDIET[0])[1]]].map(([a,b])=>`<div class="row"><span class="sp xs mute">${a}</span><b class="sm">${esc(String(b))}</b></div>`).join('')}</div>
+ <button class="btn w" data-act="cpCreate" style="margin-top:14px">${I('spark')} Crear el plan</button><button class="btn g w s" data-act="cpCfg" style="margin-top:8px">${I('gear')} Cambiar ajustes</button></div>${ol}${cpHistCard(h)}
+ <button class="btn g w s" data-act="cpBrowse" data-a="-1">${I('list')} Ver las recetas</button>`}
+function cpSlotRow(p,s,i,V){const {ctx,A}=V;const a=A[i];const ml=CPMN[s.m];const past=s.d<today(),td=s.d===today();
+ const btns=sw=>`${past||td?`<button class="ck ${s.ok?'on':''}" data-act="cpOk" data-a="${i}" aria-label="${s.ok?'Desmarcar':'Hecho'}">${I('check')}</button>`:''}${!past&&!s.ok?`<button class="ib cplk ${s.lock?'on':''}" data-act="cpLock" data-a="${i}" aria-label="${s.lock?'Desbloquear':'Bloquear'}">${I(s.lock?'lock':'unlock')}</button>${sw?`<button class="ib" data-act="cpSwap" data-a="${i}" aria-label="Cambiar">${I('swap')}</button>`:''}`:''}`;
+ if(s.off)return `<div class="cps off"><div class="sp"><span class="xs mute">${ml}</span><b>${s.why==='viaje'?'Estás de viaje'+(s.dst?' · '+esc(s.dst):''):'Comes fuera'}</b></div>${s.why==='viaje'||past?'':`<button class="btn g s" data-act="cpOff" data-a="${i}">Cocinar</button>`}</div>`;
+ if(a&&a.T){const t=S.food.find(f=>f.id===a.T);return `<div class="cps ${s.ok?'ok':''}"><div class="sp"><span class="xs mute">${ml} · de la nevera</span><b>${esc(t?t.name:s.Tn||'Tupper')}</b><span class="xs mute">${I('tup')} ${t?'Ya lo tienes hecho en un tupper':'Ese tupper ya no está'}</span></div>${btns(1)}</div>`}
+ if(!a||!a.r)return `<div class="cps none"><div class="sp"><span class="xs mute">${ml}</span><b>Ninguna receta encaja</b><span class="xs mute">Mira los ajustes: dieta, utensilios o tiempo máximo</span></div>${btns(1)}</div>`;
+ const r=ctx.R[a.r],x=ctx.ri[a.r];if(!r||!x)return '';const lo=a.L>=0;const dep=A.filter((b,j)=>b&&b.L===i&&!p.slots[j].off).length;
+ const sub=lo?`${I('tup')} Sobras ${cpDel(p.slots[a.L].d)}`:[r.min+' min',x.kc+' kcal',fmtN(x.pr,0)+' g prot',eur(cpRCost(ctx,a.r))+'/ración'].join(' · ');
+ return `<div class="cps ${s.ok?'ok':''} ${lo?'lo':''}"><button class="sp cpsm" data-act="cpSlot" data-a="${i}"><span class="xs mute">${ml}${s.why==='nada'?' · sin tiempo':s.why==='poco'?' · poco tiempo':''}</span><b>${esc(r.n)}</b><span class="xs mute cpmt">${sub}</span>${dep&&!lo?`<span class="cptg">${I('tup')} Cocina para ${dep+1} comidas: el resto, en tupper</span>`:''}</button>${btns(1)}</div>`}
+// Hoja para cambiar una comida: las mejores alternativas para tu semana.
+function cpAlts(p,i,V){const {ctx}=V;const A=V.A.map(a=>a&&{...a});const base=cpEval(A,ctx);const cur=A[i];const out=[];const pick=j=>ctx.cand[j][0];
+ for(const r of ctx.cand[i]){if(cur&&cur.r===r&&!(cur.L>=0))continue;const B=A.map(a=>a&&{...a});B[i]={r};cpFix(B,ctx,pick);const e=cpEval(B,ctx);out.push({r,sc:e.sc,d:e.spend-base.spend})}
+ if(ctx.tup)for(let j=Math.max(0,i-12);j<i;j++){const b=A[j];if(!b||!b.r||b.L>=0||(cur&&cur.L===j))continue;const B=A.map(a=>a&&{...a});B[i]={r:b.r,L:j};if(!cpLOk(B,i,ctx))continue;cpFix(B,ctx,pick);const e=cpEval(B,ctx);out.push({r:b.r,L:j,sc:e.sc-1,d:e.spend-base.spend})}
+ out.sort((a,b)=>a.sc-b.sc);return out.slice(0,8)}
+function cpSwapSheet(i){const p=S.compra.plan;const s=p&&p.slots[i];if(!s)return;const V=cpView(p);const out=cpAlts(p,i,V);const {ctx}=V;
+ const rows=out.map((o,k)=>{const r=ctx.R[o.r],x=ctx.ri[o.r];const d=Math.round(o.d*100)/100;
+  return `<button class="it cpalt" data-act="cpSwapSet" data-a="${i}|${k}"><span class="sp" style="text-align:left"><b>${esc(o.L>=0?'Sobras: '+r.n:r.n)}</b><span class="xs mute" style="display:block">${o.L>=0?'Lo que cocinas '+cpDel(p.slots[o.L].d):r.min+' min'} · ${x.kc} kcal · ${fmtN(x.pr,0)} g prot</span></span><span class="cpdl ${d>.005?'up':d<-.005?'dn':''}">${Math.abs(d)<.005?'igual':(d>0?'+':'−')+eur(Math.abs(d))}</span></button>`}).join('');
+ S.cpAlt={i,out,id:p.id};
+ S.sheet={cp:1,title:CPMN[s.m]+' '+cpDel(s.d),items:[],html:`<div class="xs mute" style="text-align:center;margin:-4px 14px 8px">Primero lo que mejor encaja en tu semana: precio, variedad, tiempo y lo que tienes en casa. A la derecha, cuánto cambia la compra.</div>
+ <div class="cpsl">${rows||'<div class="empty" style="padding:14px">No hay otras recetas que encajen con tus ajustes</div>'}</div>
+ <div class="row cpbt" style="margin:10px 6px 0;justify-content:center"><button class="btn g s" data-act="cpBrowse" data-a="${i}">${I('list')} Elegir del recetario</button>${s.why!=='viaje'?`<button class="btn g s" data-act="cpOff" data-a="${i}">${I('out')} ${s.off?'Cocinar':'Como fuera'}</button>`:''}</div>`};render()}
+function cpBList(d,fixT){const h=H();const L=cpCtxL(h);const cfg=S.compra.cfg;const t=fixT||d.t||'';const q=cpNS(d.q||'');const W=q?q.split(' '):[];const fav=S.compra.fav;
+ let A=Object.values(L.R).filter(r=>!t||r.t===t);
+ if(W.length)A=A.filter(r=>{const hay=' '+cpNS(r.n)+' '+r.I.map(z=>cpNS(CIK[z.k].n)+' '+z.k.replace(/_/g,' ')).join(' ')+' ';return W.every(w=>hay.includes(' '+w))});
+ A.sort((a,b)=>(!L.ri[a.id])-(!L.ri[b.id])||fav.includes(b.id)-fav.includes(a.id)||a.n.localeCompare(b.n,'es'));
+ if(!A.length)return `<div class="empty" style="padding:18px">No encuentro esa receta</div>`;
+ return A.map(r=>{const x=L.ri[r.id];return `<button class="cpr ${x?'':'no'}" data-act="cpRec" data-a="${esc(r.id)}"><div class="sp"><b>${fav.includes(r.id)?`<span class="cpfh">${I('heart')}</span>`:''}${esc(r.n)}</b><div class="xs mute">${x?`${r.min} min · ${x.kc} kcal · ${fmtN(x.pr,0)} g prot`:esc(cpWhyNot(r,cfg))}</div></div>${x?`<b class="sm">${eur(cpRCost(L,r.id))}</b>`:''}</button>`}).join('')}
+function cpSug(q,cur,f){const n=cpNS(q);if(n.length<2)return '';const W=n.split(' ');
+ const R=CING.filter(i=>!cur.includes(i.k)&&!i.b).map(i=>{const t=' '+[i.n,...(i.s||[])].map(cpNS).join(' ')+' ';return [W.every(w=>t.includes(' '+w))?(t.startsWith(' '+W[0])?0:1):9,i]}).filter(z=>z[0]<9).sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n,'es')).slice(0,8);
+ return R.length?R.map(([,i])=>`<button class="chip" data-act="cpCfT" data-a="${f}|${i.k}">${I('plus')} ${esc(i.n)}</button>`).join(''):'<span class="xs mute">No lo encuentro</span>'}
+/* ---------- plan semanal: pantallas ---------- */
+Object.assign(OV,{
+cpplan(o){const h=H();const gear=`<button class="ib" data-act="cpCfg" aria-label="Ajustes del plan">${I('gear')}</button>`;
+ if(!h)return layerHead('Plan de la semana',back)+'<div class="lb"><div class="in"><div class="empty">Crea primero una casa</div></div></div>';
+ cpLoad();const p=S.compra.plan;
+ if(o.busy)return layerHead('Plan de la semana',back,gear)+`<div class="lb"><div class="in"><div class="hero cpbusy"><span class="cpspin"></span><b>Preparando tu semana…</b><div class="xs mute">Pruebo miles de combinaciones de recetas para que cuadren tu presupuesto, tu tiempo y lo que tienes en casa</div></div></div></div>`;
+ if(!p||p.homeId!==h.id||!cpLiveP(p))return layerHead('Plan de la semana',back,gear)+`<div class="lb"><div class="in">${cpEmpty(h,p)}</div></div>`;
+ const V=cpView(p);const {ctx,ev,A}=V;const st=p.sup||cpSup(h);const pres=p.pres||0;const over=pres>0&&ev.spend>pres+.005;
+ const sp=cpSpent(p.ini,addDays(p.ini,p.dias),h.id);const ks=Object.keys(ev.cost);const nAp=ks.filter(k=>ctx.pk(k).aprox).length;
+ const inL=S.shop.filter(x=>x.homeId===h.id&&!x.done&&x.plan===p.id).length;
+ const L=[];if(ev.spend-ev.val>1)L.push(`Lo que te comes vale ≈ ${eur(ev.val)}: el resto de los envases se queda en la despensa para otra semana.`);
+ if(nAp)L.push(`${nAp} ${nAp===1?'precio es aproximado':'precios son aproximados'}: ${!CPX.ces&&CPX.err?'sin conexión aún no tengo los de '+esc(CPK[st].n):cpMan(st)?'en '+esc(CPK[st].n)+' los apuntas tú':'no los encuentro en '+esc(CPK[st].n)}.`);
+ if(sp.n)L.push(`Llevas gastado ${sp.e?'≈\u00a0':''}${eur(sp.t)} desde el ${esc(cpDM(p.ini))}${pres?`: te quedan ${eur(Math.max(0,pres-sp.t))}`:''}.`);
+ if(over)L.push(`<b>Con tus ajustes no llego a ${eur(pres)}.</b> Prueba con menos comidas, más sobras en tupper o un poco más de presupuesto.`);
+ const days=[...new Set(p.slots.map(s=>s.d))];
+ const dayH=d=>{const t=cpTrip(d);const w=p.slots.find(s=>s.d===d&&(s.why==='nada'||s.why==='poco'));
+  return `<div class="cpdh ${d===today()?'hoy':''}"><b>${cpDayN(d)}</b><span class="xs mute">${esc(cpDM(d))}</span>${t?`<span class="pill cpw">${I('suitcase')} ${t.dep?'Te vas':t.ret?'Vuelves':'De viaje'}</span>`:w?`<span class="pill cpw">${I('clock')} ${w.why==='nada'?'Sin tiempo':'Poco tiempo'}</span>`:''}</div>`};
+ const body=days.map(d=>`${dayH(d)}<div class="card cpday">${p.slots.map((s,i)=>s.d===d?cpSlotRow(p,s,i,V):'').join('')}</div>`).join('');
+ const dd=[...new Set(p.slots.filter(s=>!s.off).map(s=>s.di))];let kc=0;A.forEach(a=>{if(a&&a.r&&ctx.ri[a.r])kc+=ctx.ri[a.r].kc;else if(a&&a.T)kc+=550});
+ const pr=dd.length?Math.round(dd.reduce((t,di)=>t+(ev.dp[di]||0),0)/dd.length):0;const nR=new Set(A.filter(a=>a&&a.r&&!(a.L>=0)).map(a=>a.r)).size;const nL=A.filter(a=>a&&(a.L>=0||a.T)).length;
+ return layerHead('Plan de la semana',back,gear)+`<div class="lb"><div class="in">
+ <div class="hero cph"><div class="row"><div class="sp xs mute">Desde el ${esc(cpDM(p.ini))} · ${p.dias} ${p.dias===1?'día':'días'} · ${p.pers} ${p.pers===1?'persona':'personas'}</div>
+  <button class="cpst" data-act="cpSupPick" aria-label="Cambiar de súper">${cpDot(st)}<span>${esc(cpSN(st))}</span>${I('down')}</button></div>
+  <div class="cptot">≈ ${eur(ev.spend)}</div><div class="xs ${over?'cpbad':'mute'}">${pres?(over?'Te pasas '+eur(ev.spend-pres)+' de ':'Te sobran '+eur(pres-ev.spend)+' de ')+eur(pres):'Sin presupuesto fijado'}</div>
+  ${pres?`<div class="lvl cpbar ${over?'over':''}"><i style="width:${Math.min(100,ev.spend/pres*100).toFixed(1)}%"></i></div>`:''}
+  ${L.length?`<div class="xs mute cpsrc">${L.join('<br>')}</div>`:''}
+  <div class="row cpbt"><button class="btn s" data-act="cpList">${I('cart')} Compra · ${ks.length}</button><button class="btn g s" data-act="cpRedo">${I('refresh')} Otro plan</button>${p.prev?`<button class="btn g s" data-act="cpUndo">${I('undo')} Deshacer</button>`:''}</div>
+  ${inL?`<div class="xs mute" style="margin-top:8px">${inL} ${inL===1?'cosa':'cosas'} del plan en tu lista de la compra</div>`:''}</div>
+ ${body}
+ <div class="card cpnut"><h3>Cada día, de media</h3><div class="cpk"><div><b>${dd.length?fmtN(kc/dd.length,0):0}</b><span>kcal</span></div><div><b>${pr} g</b><span>proteína · objetivo ${ctx.pt} g</span></div><div><b>${nR}</b><span>recetas distintas</span></div><div><b>${nL}</b><span>de tupper o sobras</span></div></div>
+  <div class="xs mute" style="margin-top:6px">Por persona y solo lo que cocinas en el plan. ${S.compra.cfg.prot?'El objetivo de proteína lo pusiste en los ajustes.':'El objetivo de proteína sale de tu peso en Salud (1,6 g por kilo).'}</div></div>
+ <button class="btn g w s" data-act="cpBrowse" data-a="-1">${I('list')} Ver todas las recetas</button>
+ ${cpHistCard(h)}</div></div>`},
+cpcfg(o){const d=o.d;const h=H();const st=h?cpSup(h):'';const c=S.compra;
+ const ch=(a,l,on)=>`<button class="chip ${on?'on':''}" data-act="${a.startsWith('pres|')||a.startsWith('tmax|')?'cpCf':'cpCfT'}" data-a="${esc(a)}">${esc(l)}</button>`;
+ const sg=(f,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button class="${String(d[f])===String(v)?'on':''}" data-act="cpCf" data-a="${f}|${v}">${esc(l)}</button>`).join('')}</div>`;
+ const stp=(f,l,mn,mx)=>`<div class="row cpstp"><span class="sp"><b>${l}</b></span><div class="stp"><button class="ib" data-act="cpCfN" data-a="${f}|-1" aria-label="Menos" ${d[f]<=mn?'disabled':''}>${I('minus')}</button><b>${d[f]}</b><button class="ib" data-act="cpCfN" data-a="${f}|1" aria-label="Más" ${d[f]>=mx?'disabled':''}>${I('plus')}</button></div></div>`;
+ const tags=(f,k)=>d[f].length?`<div class="chips cpwr">${d[f].map(x=>CIK[x]?`<button class="chip on" data-act="cpCfT" data-a="${f}|${x}">${esc(CIK[x].n)} ${I('x')}</button>`:'').join('')}</div>`:'';
+ const ban=c.ban.filter(id=>cpRecs()[id]);const pt=cpProtT({prot:0});
+ const noCook=!/[fhma]/.test(d.ut);
+ return layerHead(o.first?'Tu plan de la semana':'Ajustes del plan',back)+`<div class="lb"><div class="in">
+ ${o.first?`<div class="hero cpintro"><span class="cpic">${I('cal')}</span><h2>Organiza la comida y la compra de la semana</h2><p class="sm mute">Dime cuánto quieres gastar y cómo comes. Te preparo un menú para cada día, con recetas, sobras en tupper para los días que vas justo de tiempo y la lista de la compra con los precios reales de tu súper. Es gratis y todo se calcula en tu propio móvil.</p></div>`:''}
+ <div class="card"><label class="fl" for="cpPres" style="margin-top:0">Presupuesto para la semana (€)</label><input id="cpPres" class="f" inputmode="decimal" enterkeyhint="done" data-f="cp:pres" value="${d.pres?String(d.pres).replace('.',','):''}" placeholder="Sin límite">
+  <div class="chips" style="margin-top:8px">${[20,30,40,50,60,80,100].map(v=>ch('pres|'+v,v+' €',d.pres===v)).join('')}</div>
+  ${stp('pers','Personas',1,12)}${stp('dias','Días',1,14)}
+  <div class="fl">Empieza</div>${sg('ini',[['hoy','Hoy'],['man','Mañana'],['lun','El lunes']])}
+  <div class="row cpstp"><span class="sp"><b>Súper</b><span class="xs mute" style="display:block">${esc(st?cpSN(st):'')}</span></span><button class="btn g s" data-act="cpSupPick">Cambiar</button></div></div>
+ <div class="card"><h3>Qué comidas planifico</h3><div class="chips cpwr">${CPML.map(([k,l])=>ch('com|'+k,l,d.com[k])).join('')}</div>
+  <div class="fl">Tiempo máximo para cocinar</div><div class="chips">${[15,20,30,45,60,90].map(v=>ch('tmax|'+v,v+' min',d.tmax===v)).join('')}</div>
+  <div class="row cpstp"><div class="sp"><b>Cocinar para varios días</b><div class="xs mute">Haces de más y te lo comes otro día en tupper. Ahorra tiempo y dinero.</div></div><input type="checkbox" data-f="cp:tup" ${d.tup?'checked':''} aria-label="Sobras en tupper"></div>
+  <div class="xs mute" style="margin-top:8px">Los días que marques sin tiempo en Tareas te pongo algo rápido o sobras, y si tienes un viaje apuntado en el Armario no te pongo comidas esos días.</div></div>
+ <div class="card"><h3>Cómo comes</h3><div class="chips cpwr">${CPDIET.map(([v,l])=>`<button class="chip ${d.diet===v?'on':''}" data-act="cpCf" data-a="diet|${v}">${esc(l)}</button>`).join('')}</div><div class="fl">Alergias e intolerancias</div><div class="chips cpwr">${CPAL.map(([k,l])=>ch('al|'+k,l,d.al.includes(k))).join('')}</div>
+  <label class="fl" for="cpProt">Proteína al día (g)</label><input id="cpProt" class="f" inputmode="numeric" enterkeyhint="done" data-f="cp:prot" value="${d.prot||''}" placeholder="Automático: ${pt} g"></div>
+ <div class="card"><h3>Lo que no te gusta</h3><div class="xs mute">No te lo pongo, o lo cambio por algo parecido.</div>${tags('no')}<input class="f" id="cpNoQ" data-f="cp:noq" value="${esc(o.noq||'')}" placeholder="Busca un ingrediente…" autocomplete="off" style="margin-top:8px"><div id="cpNoS" class="chips cpwr cpsug">${cpSug(o.noq||'',d.no,'no')}</div></div>
+ <div class="card"><h3>Utensilios que tienes</h3><div class="chips cpwr">${CPUT.map(([k,l])=>ch('ut|'+k,l,d.ut.includes(k))).join('')}</div>${noCook?'<div class="xs cpbad" style="margin-top:6px">Sin fuego, horno, micro ni freidora casi no hay recetas.</div>':''}</div>
+ <div class="card"><h3>Siempre tienes en casa</h3><div class="xs mute">No te lo pongo en la lista. La sal, el aceite y las especias ya los doy por hechos.</div>${tags('siempre')}<input class="f" id="cpSiQ" data-f="cp:siq" value="${esc(o.siq||'')}" placeholder="Busca un ingrediente…" autocomplete="off" style="margin-top:8px"><div id="cpSiS" class="chips cpwr cpsug">${cpSug(o.siq||'',d.siempre,'siempre')}</div></div>
+ ${ban.length?`<div class="card"><h3>Recetas que quitaste</h3><div class="chips cpwr">${ban.map(id=>`<button class="chip" data-act="cpBan" data-a="${esc(id)}">${esc(cpRecs()[id].n)} ${I('x')}</button>`).join('')}</div></div>`:''}
+ <button class="btn w" data-act="cpCfgSave" style="margin-top:6px">${o.first?I('spark')+' Crear mi plan':(c.plan&&cpLiveP(c.plan)?'Guardar y rehacer el plan':'Guardar')}</button></div></div>`},
+cprec(o){const d=o.d;const R=cpRecs();const r=R[d.id];const h=H();if(!r||!h)return layerHead('Receta',back)+'<div class="lb"><div class="in"><div class="empty">Esta receta ya no está</div></div></div>';
+ const c=S.compra,cfg=c.cfg,p=c.plan;const live=p&&p.homeId===h.id&&cpLiveP(p);const s=live&&d.i>=0?p.slots[d.i]:null;
+ const V=live?cpView(p):null;const a=s&&V?V.A[d.i]:null;const inPlan=!!a&&a.r===r.id&&!d.put;
+ const ctx=V?V.ctx:cpCtxL(h);let x=ctx.ri[r.id];const fits=!!x&&!x.old&&!c.ban.includes(r.id);if(!x)x={I:r.I,subs:[],...cpNut(r.I)};
+ const n=d.n||1;const fav=c.fav.includes(r.id);let tot=0,ap=0;
+ const ing=x.I.map(z=>{const i=CIK[z.k];const q=z.q*n;const pk=ctx.pk(z.k);const cc=i.b?0:q/cpF(i)*pk.ref;tot+=cc;if(!i.b&&pk.aprox)ap=1;const sb=x.subs.find(t=>t[1]===z.k);
+  return `<div class="cpi"><div class="sp"><b>${esc(i.n)}</b>${sb?`<div class="xs mute">en vez de ${esc(CIK[sb[0]].n.toLowerCase())}</div>`:''}</div><span class="sm mute">${cpQf(i,q)}</span><span class="cpic2">${i.b?'<span class="xs mute">en casa</span>':(pk.aprox?'≈\u00a0':'')+eur(cc)}</span></div>`}).join('');
+ const dropped=r.I.filter(z=>!x.I.some(y=>y.k===z.k)&&!x.subs.some(t=>t[0]===z.k)).map(z=>CIK[z.k].n.toLowerCase());
+ const meta=[`${I('clock')} ${r.min} min`,...r.ut.map(g=>[...g].map(ch=>CPUN[ch]).join(' o ')),r.tg.includes('tup')&&r.keep?`${I('tup')} Aguanta ${r.keep} ${r.keep===1?'día':'días'}`:''].filter(Boolean);
+ const steps=r.st.map((t,k)=>`<div class="cpstep"><span class="cpn">${k+1}</span><div class="sp">${esc(t)}${cpTmB(t,r.id+'.'+k)}</div></div>`).join('');
+ const why=!fits?cpWhyNot(r,cfg):'';
+ let act='';
+ if(inPlan)act=`<button class="btn w ${s.ok?'g':''}" data-act="cpOk" data-a="${d.i}">${I('check')} ${s.ok?'Hecho · deshacer':a.L>=0?'Hecho: ya me lo he comido':'Hecho: ya lo he cocinado'}</button>`+(s.ok?'':`<button class="btn g w s" data-act="cpSwap" data-a="${d.i}" style="margin-top:8px">${I('swap')} Cambiar por otra</button>`);
+ else if(d.put&&s)act=`<button class="btn w" data-act="cpPut" data-a="${esc(r.id)}">${I('cal')} Poner en ${esc(CPMN[s.m].toLowerCase())} ${esc(cpDel(s.d))}</button>`;
+ act+=`<button class="btn g w s" data-act="cpRecShop" style="margin-top:8px">${I('cart')} Añadir los ingredientes a la lista</button>`;
+ act+=`<button class="btn g w s dgt" data-act="cpBan" data-a="${esc(r.id)}" style="margin-top:8px">${c.ban.includes(r.id)?'Volver a proponérmela':'No me la vuelvas a proponer'}</button>`;
+ return layerHead(r.n,back,`<button class="ib cpfav ${fav?'on':''}" data-act="cpFav" data-a="${esc(r.id)}" aria-label="${fav?'Quitar de favoritas':'Favorita'}">${I('heart')}</button>`)+`<div class="lb"><div class="in">
+ ${why?`<div class="warnc" style="margin-top:0">${I('alert')}<div class="sp"><b>No entra en tus planes</b><div class="xs mute">${esc(why)}</div></div></div>`:''}
+ <div class="chips cpmeta">${meta.map(m=>`<span class="chip">${m}</span>`).join('')}</div>
+ <div class="card"><div class="row"><span class="sp"><b>Raciones</b><div class="xs mute">${tot>0?`${ap?'≈\u00a0':''}${eur(tot/n)} por ración · ${eur(tot)} en total`:''}</div></span><div class="stp"><button class="ib" data-act="cpServ" data-a="-1" aria-label="Menos" ${n<=1?'disabled':''}>${I('minus')}</button><b>${n}</b><button class="ib" data-act="cpServ" data-a="1" aria-label="Más" ${n>=24?'disabled':''}>${I('plus')}</button></div></div>
+  <div class="cpk cpk4" style="margin-top:12px"><div><b>${x.kc}</b><span>kcal</span></div><div><b>${fmtN(x.pr,0)} g</b><span>proteína</span></div><div><b>${x.hc} g</b><span>hidratos</span></div><div><b>${x.gr} g</b><span>grasa</span></div></div><div class="xs mute" style="margin-top:6px">Por ración</div></div>
+ <div class="card"><h3>Ingredientes</h3>${ing}${dropped.length?`<div class="xs mute" style="margin-top:6px">Sin ${esc(dropped.join(', '))}: lo quitaste en tus ajustes.</div>`:''}<div class="xs mute" style="margin-top:6px">Precios de ${esc(cpSN(ctx.st||cpSup(h)))} por lo que usas, no por el envase entero.</div></div>
+ <div class="card"><h3>Cómo se hace</h3>${steps}</div>
+ ${act}</div></div>`},
+cplist(o){const h=H();const p=S.compra.plan;if(!h||!p||p.homeId!==h.id)return layerHead('Compra del plan',back)+'<div class="lb"><div class="in"><div class="empty">No hay plan esta semana</div></div></div>';
+ const V=cpView(p);const {ctx,ev}=V;const cfg=S.compra.cfg;const st=p.sup||cpSup(h);const B=cpBought(p);
+ const ks=Object.keys(ev.cost);const by={};for(const k of ks){const a=CIK[k].p||'de';(by[a]=by[a]||[]).push(k)}
+ const det=k=>{const i=CIK[k],c=ev.cost[k];return c.loose?`${cpQf(i,c.w*cpF(i))} a granel`:c.L.map(([m,s,pp,n])=>`${m} × ${cpPkN(i,s,n)}`).join(' + ')};
+ const row=k=>{const i=CIK[k],c=ev.cost[k],pk=ctx.pk(k);if(B[k])return `<div class="cpli dn"><div class="sp"><b>${esc(i.n)}</b><div class="xs mute">${esc(det(k))}</div></div><span class="pill cpok">${I('check')} Comprado</span></div>`;const fr=pk.aprox===1&&pk.from&&CPK[pk.from]?' · precio de '+CPK[pk.from].n:pk.aprox===2?' · precio aproximado':'';const hv=ctx.have[k]||0;
+  return `<div class="cpli"><div class="sp"><b>${esc(i.n)}</b><div class="xs mute">Para ${esc(cpQf(i,ev.need[k]))}${hv>0?' (tienes '+esc(cpQf(i,hv))+')':''} · ${esc(det(k))}${esc(fr)}${cpInShop(h,k)?' · ya en tu lista':''}</div></div><b class="sm">${pk.aprox?'≈\u00a0':''}${eur(c.c)}</b><button class="btn g s cphv" data-act="cpHave" data-a="${k}">Lo tengo</button></div>`};
+ const tot=ks.reduce((t,k)=>t+ev.cost[k].c,0);const kp=ks.filter(k=>!B[k]);const nB=ks.length-kp.length;const rest=kp.reduce((t,k)=>t+ev.cost[k].c,0);const nNew=kp.filter(k=>!cpInShop(h,k)).length;
+ const pan=Object.keys(ev.need).filter(k=>!ctx.skip[k]&&!ev.cost[k]&&(ctx.have[k]||0)>0);
+ const mine=Object.keys(p.have||{}).filter(k=>p.have[k]&&CIK[k]&&ev.need[k]);
+ const bas=Object.keys(ev.need).filter(k=>CIK[k].b||cfg.siempre.includes(k));
+ return layerHead('Compra del plan',back)+`<div class="lb"><div class="in">
+ <div class="hero cph"><div class="xs mute">${ks.length} productos · ${esc(cpSN(st))}</div><div class="cptot">≈ ${eur(nB?rest:tot)}</div>${nB?`<div class="xs mute">Te falta por comprar · ya llevas ${nB} de ${ks.length} (${eur(tot-rest)})</div>`:''}
+  <div class="xs mute cpsrc">Son envases enteros${ev.spend-ev.val>1?': lo que sobre (≈ '+eur(ev.spend-ev.val)+') te dura para otras semanas':''}. Si algo ya lo tienes, toca «Lo tengo» y lo quito.</div>
+  <button class="btn w" data-act="cpToShop" style="margin-top:12px" ${kp.length&&nNew?'':'disabled'}>${I('cart')} ${!ks.length?'No hace falta comprar nada':!kp.length?'Ya lo has comprado todo':nNew===kp.length?'Añadir todo a la lista':nNew?'Añadir '+nNew+' a la lista':'Ya está todo en tu lista'}</button></div>
+ ${CPAIS.filter(([a])=>by[a]).map(([a,l])=>`<div class="cpdh"><b>${esc(l)}</b><span class="xs mute">${eur(by[a].reduce((t,k)=>t+ev.cost[k].c,0))}</span></div><div class="card cpday">${by[a].sort((x,y)=>CIK[x].n.localeCompare(CIK[y].n,'es')).map(row).join('')}</div>`).join('')}
+ ${mine.length?`<div class="cpdh"><b>Dijiste que lo tienes</b></div><div class="card"><div class="chips cpwr">${mine.map(k=>`<button class="chip" data-act="cpHave" data-a="${k}">${esc(CIK[k].n)} ${I('x')}</button>`).join('')}</div></div>`:''}
+ ${pan.length?`<div class="cpdh"><b>Lo tienes en la despensa</b></div><div class="card"><div class="sm">${esc(pan.map(k=>CIK[k].n).join(', '))}</div></div>`:''}
+ ${bas.length?`<div class="cpdh"><b>Doy por hecho que lo tienes</b></div><div class="card"><div class="sm">${esc(bas.map(k=>CIK[k].n).join(', '))}</div><button class="btn g s" data-act="cpCfg" style="margin-top:10px">Cambiar en los ajustes</button></div>`:''}
+ </div></div>`},
+cpcmp(o){const h=H();if(!h)return layerHead('Comparar súper',back);const D=cpCmpData(h);const st=cpSup(h);const n=D.L.length;const mx=Math.max(1,...D.R.map(r=>r.t));
+ const R=[...D.R].sort((a,b)=>a.n-b.n||a.t-b.t);const man=CPS.filter(s=>cpMan(s.k)&&!s.m).map(s=>s.n);const manU=[...new Set(man)];
+ return layerHead('Comparar súper',back)+`<div class="lb"><div class="in">
+ <div class="xs mute" style="margin:0 4px 10px">Lo que te costaría tu lista de la compra (${n} ${n===1?'producto':'productos'}) en cada súper con los precios de esta semana. Toca uno para que sea tu súper.</div>
+ <div class="card">${R.map(r=>`<button class="cpcr ${r.s===st?'cur':''}" data-act="cpSupSet" data-a="${r.s}">${cpDot(r.s)}<div class="sp"><b>${esc(cpSN(r.s))}</b><div class="lvl" style="--pc:${(CPK[r.s]||{}).c||'var(--acc)'};margin-top:6px"><i style="width:${(r.t/mx*100).toFixed(1)}%"></i></div><div class="xs mute">${r.ok} de ${n} con precio${r.n?' · '+r.n+' sin encontrar':''}</div></div><b>${eur(r.t)}</b></button>`).join('')||'<div class="empty">Aún no tengo precios de esta semana</div>'}</div>
+ ${D.L.length&&D.R.length>1?`<div class="card"><div class="row"><b class="sp">Cada cosa donde sale más barata</b><b>${eur(D.best)}</b></div><div class="xs mute" style="margin-top:4px">Si vas a varios súper${D.bn?' · '+D.bn+' sin precio en ninguno':''}.</div>
+  <div class="cpoth" style="margin-top:8px">${D.per.map(({x,b})=>`<div class="row cpci"><span class="sp sm">${esc(x.name)}</span>${b?`${cpDot(b.s)}<span class="xs mute">${esc((CPK[b.s]||{}).n||'')}</span><b class="sm">${eur(b.u*(x.qty||1))}</b>`:'<span class="xs mute">sin precio</span>'}</div>`).join('')}</div></div>`:''}
+ <div class="xs mute" style="margin:4px 6px 0">Los precios salen de las webs de los súper una vez por semana.${manU.length?' '+esc(manU.join(' y '))+' no '+(manU.length>1?'dejan':'deja')+' que un robot lea sus precios: si compras allí, apúntalos y la app se los aprende.':''}</div></div></div>`},
+cpbus(o){const d=o.d;const st=d.st;const s=CPK[st]||{};const x=d.id&&S.shop.find(z=>z.id===d.id);
+ if(!CPX.cat[st]&&!d.ld){d.ld=1;cpCat(st).then(()=>{d.err='';cpBusTxt(d)}).catch(()=>{d.err='No he podido abrir el catálogo. Mira la conexión.';d.ld=0;cpBusTxt(d)})}
+ return layerHead('Catálogo de '+(s.n||'tu súper'),back)+`<div class="lb"><div class="in">
+ <div class="xs mute" style="margin:0 4px 8px">${x?'Elige el producto exacto de «'+esc(x.name)+'»: su precio se queda guardado.':'Toca un producto para añadirlo a la lista con su precio.'} ${esc(cpSN(st))}${cpFecha(st)?' · precios del '+esc(cpFecha(st)):''}</div>
+ <div class="qadd" style="margin-top:0"><input class="f" id="cpBusQ" data-f="cp:bus" value="${esc(d.q||'')}" placeholder="Buscar en ${esc(s.n||'el súper')}…" autocomplete="off" enterkeyhint="search"></div>
+ <div class="card cpres" id="cpRes">${cpBusRes(d)}</div></div></div>`},
+cpbrowse(o){const d=o.d;const p=S.compra.plan;const s=d.i>=0&&p&&p.slots[d.i];const fixT=s?(s.m==='co'||s.m==='ce'?'pl':s.m):'';
+ const T=[['','Todas'],['de','Desayunos'],['pl','Comidas y cenas'],['sn','Meriendas'],['po','Postres']];
+ return layerHead(s?CPMN[s.m]+' '+cpDel(s.d):'Recetario',back)+`<div class="lb"><div class="in">
+ ${s?`<div class="xs mute" style="margin:0 4px 8px">Elige qué quieres comer. Primero las que encajan con tus ajustes.</div>`:`<div class="chips">${T.map(([k,l])=>`<button class="chip ${(d.t||'')===k?'on':''}" data-act="cpBT" data-a="${k}">${l}</button>`).join('')}</div>`}
+ <div class="qadd" style="margin-top:4px"><input class="f" id="cpRQ" data-f="cp:rq" value="${esc(d.q||'')}" placeholder="Busca una receta o un ingrediente…" autocomplete="off" enterkeyhint="search"></div>
+ <div class="card cpres" id="cpBL">${cpBList(d,fixT)}</div></div></div>`}
+});
+/* ---------- plan semanal: crear, rehacer y cambiar ---------- */
+// Espera a tener precios (los guardados valen); como mucho unos segundos.
+function cpReady(ms){cpLoad();return new Promise(res=>{const t0=Date.now();const f=()=>{if(CPX.ces||Date.now()-t0>(ms||8000))res();else setTimeout(f,120)};f();CPX.ld.then(res,res)})}
+// Pinta «Preparando…» y calcula después, para que se vea el aviso.
+function cpWork(o,fn){o.busy=1;render();cpReady().then(()=>setTimeout(()=>{try{fn()}catch(e){console.error(e);toast('No he podido preparar el plan')}o.busy=0;CPV=null;save();render()},60))}
+const cpNMeals=p=>p.slots.filter(s=>!s.off&&(s.r||s.T)).length;
+function cpArch(p){if(!p||!p.ini||p.ini>today())return;const c=S.compra;c.hist=c.hist.filter(x=>!(x.ini===p.ini&&x.h===p.homeId));
+ c.hist.push({id:p.id,ini:p.ini,dias:p.dias,est:p.est||0,pres:p.pres||0,sup:p.sup,h:p.homeId,n:cpNMeals(p)});c.hist.sort((a,b)=>a.ini.localeCompare(b.ini));if(c.hist.length>12)c.hist=c.hist.slice(-12)}
+function cpSolveInto(p,av){const cfg=S.compra.cfg;if(av&&av.length)p._av=av;try{const t0=Date.now();let R=null;for(let k=0;k<4&&(!R||Date.now()-t0<700);k++){const Z=cpSolve(p,cfg,(Date.now()^Math.floor(Math.random()*1e9)^(k*0x9E3779B9))>>>0);if(!R||Z.ev.sc<R.ev.sc)R=Z}cpApply(p,R.A);p.est=R.ev.spend;p.val=R.ev.val}finally{delete p._av}p._v=(p._v||0)+1}
+function cpNew(h){const c=S.compra,cfg=c.cfg;if(c.plan)cpArch(c.plan);const ini=cpIni(cfg.ini);
+ const p={id:uid(),homeId:h.id,ini,dias:cfg.dias,pers:cfg.pers,pres:cfg.pres,sup:cpSup(h),made:nowISO(),have:{},slots:cpSlots(ini,cfg,h),est:0,val:0,_v:0};
+ cpSolveInto(p);c.plan=p;CPV=null;return p}
+// Con los ajustes nuevos, pero sin tocar lo que ya hiciste, bloqueaste o ya pasó.
+function cpRebuild(h,prev){const c=S.compra,cfg=c.cfg;const old=c.plan;if(!old||old.homeId!==h.id||!cpLiveP(old)||prev.ini!==cfg.ini)return cpNew(h);
+ const slots=cpSlots(old.ini,cfg,h);const ix={};slots.forEach((s,i)=>ix[s.d+'|'+s.m]=i);const nx=j=>{const o=old.slots[j];const v=o&&ix[o.d+'|'+o.m];return v==null?-1:v};
+ old.slots.forEach(o=>{const i=ix[o.d+'|'+o.m];if(i==null)return;const s=slots[i];if(s.off&&s.why==='viaje')return;
+  if(o.off&&o.why!=='viaje'){s.off=1;s.why='';s.T=null;s.Tn='';return}
+  if(!(o.ok||o.lock||o.d<today())||!o.r)return;s.r=o.r;s.L=o.L>=0?nx(o.L):-1;s.lock=1;s.ok=o.ok;s.T=null;s.Tn='';if(o.tup)s.tup=o.tup;if(o.ded)s.ded=o.ded});
+ slots.forEach(s=>{if(s.L>=0&&!slots[s.L].r)s.L=-1;if(s.L>=0)slots[s.L].lock=1});
+ const p={...old,dias:cfg.dias,pers:cfg.pers,pres:cfg.pres,slots,prev:{slots:old.slots,est:old.est,val:old.val,dias:old.dias,pers:old.pers,pres:old.pres}};
+ cpSolveInto(p);c.plan=p;CPV=null;return p}
+const cpSnap=p=>{p.prev={slots:JSON.parse(JSON.stringify(p.slots)),est:p.est,val:p.val,dias:p.dias,pers:p.pers,pres:p.pres}};
+// Lo que se ve (sobras ya corregidas) pasa a ser lo guardado antes de tocar nada.
+function cpSync(p){const V=cpView(p);cpApply(p,V.A)}
+const cpFixd=s=>s.off||s.T||(s.lock&&s.r)||s.ok;
+// Vuelve a elegir solo algunas comidas, con el resto del plan como está.
+function cpPatch(p,idx){const ctx=cpCtx(p,S.compra.cfg);const A=cpAof(p);const pick=j=>ctx.cand[j][0];
+ for(const i of idx){const s=p.slots[i];if(!s||cpFixd(s))continue;const C=ctx.cand[i];if(!C.length){A[i]=null;continue}
+  const opts=C.map(r=>({r}));if(ctx.tup)for(let j=Math.max(0,i-12);j<i;j++){const b=A[j];if(b&&b.r&&!(b.L>=0))opts.push({r:b.r,L:j})}
+  let best=null,bs=Infinity;for(const o of opts){A[i]=o;if(o.L>=0&&!cpLOk(A,i,ctx))continue;const B=A.map(a=>a&&{...a});cpFix(B,ctx,pick);const e=cpEval(B,ctx);if(e.sc<bs){bs=e.sc;best=o}}A[i]=best}
+ cpFix(A,ctx,pick);cpApply(p,A);const ev=cpEval(A,ctx);p.est=ev.spend;p.val=ev.val;p._v=(p._v||0)+1;CPV=null}
+const cpDeps=(p,i)=>p.slots.map((s,j)=>s.L===i&&!s.off?j:-1).filter(j=>j>=0);
+const cpLiveH=()=>{const h=H();const p=S.compra.plan;return h&&p&&p.homeId===h.id&&cpLiveP(p)?p:null};
+// Ingredientes del plan que ya compraste desde la lista.
+function cpBought(p){const B={};for(const x of S.shop)if(x.plan===p.id&&x.ing&&x.done)B[x.ing]=1;return B}
+// Cuánto descontar de la despensa al cocinar: solo si las unidades se pueden convertir sin inventar.
+function cpDedOf(p,i){const s=p.slots[i];const V=cpView(p);const a=V.A[i];if(!a||!a.r||a.L>=0)return [];const x=V.ctx.ri[a.r];if(!x)return [];
+ const n=p.pers*(1+cpDeps(p,i).length);const out=[];
+ for(const z of x.I){const i2=CIK[z.k];if(i2.b)continue;const q=z.q*n;const F=S.food.filter(f=>f.homeId===p.homeId&&!f.tup&&fQty(f)>0&&cpIng(f.name)===z.k);if(!F.length)continue;
+  const f=F[0];const u=f.unit||'uds';let d=0;
+  if(u==='kg'){const g=i2.u==='g'?q:i2.u==='ml'?q*(i2.den||1):i2.gu?q*i2.gu:0;d=Math.round(g/10)/100}
+  else if(u==='uds'){const v=i2.u==='ud'?q:i2.gu?q/i2.gu:0;d=v>=.5?Math.round(v):0}
+  else{const v=q/i2.pk;d=v>=.75?Math.round(v):0}
+  d=Math.min(d,fQty(f));if(d>0)out.push({f:f.id,q:d,n:f.name,u})}
+ return out}
+function cpDedGo(s,L){s.ded=[];for(const z of L){const f=S.food.find(x=>x.id===z.f);if(!f)continue;let r=z.q;for(const l of fLots(f)){if(r<=1e-9)break;const t=Math.min(l.q,r);l.q=Math.round((l.q-t)*1000)/1000;r-=t;s.ded.push({f:f.id,l:l.id,q:t,cad:l.cad||null})}
+  f.lots=f.lots.filter(l=>l.q>0);fLow(f)}}
+function cpDedUndo(s){for(const z of s.ded||[]){const f=S.food.find(x=>x.id===z.f);if(!f)continue;const l=(f.lots||[]).find(x=>x.id===z.l);if(l)l.q=Math.round((l.q+z.q)*1000)/1000;else (f.lots=f.lots||[]).push({id:z.l,q:z.q,cad:z.cad})}delete s.ded}
+// Comer de un tupper: quita raciones, la que antes caduca primero.
+function cpEat(fid,q){const t=S.food.find(f=>f.id===fid);if(!t)return 0;let r=q,got=0;for(const l of fLots(t)){if(r<=0)break;const u=Math.min(l.q,r);l.q-=u;r-=u;got+=u}t.lots=(t.lots||[]).filter(l=>l.q>0);if(fQty(t)<=0)S.food=S.food.filter(f=>f.id!==fid);return got}
+function cpTupFor(p,i){const s=p.slots[i];const V=cpView(p);const a=V.A[i];const r=a&&a.r&&V.ctx.R[a.r];const deps=cpDeps(p,i).filter(j=>!p.slots[j].ok);if(!r||!deps.length)return null;
+ const h=homeOf(p.homeId);const q=deps.length*p.pers;const keep=Math.max(1,r.keep||3);
+ const t={id:uid(),homeId:p.homeId,place:'nevera',tup:true,name:r.n,who:h&&h.me||'',made:today(),days:keep,lots:[{id:uid(),q,cad:addDays(today(),keep)}],plan:p.id};S.food.push(t);s.tup=t.id;return t}
+function cpOkGo(p,i,ded){const s=p.slots[i];const V=cpView(p);const a=V.A[i];s.ok=1;if(s.lock)s.lk0=1;s.lock=0;const msg=[];
+ if(a&&a.T){const got=cpEat(a.T,p.pers);if(got)msg.push('Quitado del tupper')}
+ else if(a&&a.L>=0){const src=p.slots[a.L];if(!src.ok){src.ok=1;src.lock=0}const t=src.tup&&S.food.find(f=>f.id===src.tup);if(t){cpEat(t.id,p.pers);s.ate=t.id}}
+ else if(a&&a.r){if(ded&&ded.length){cpDedGo(s,ded);msg.push('Quitado de la despensa')}const t=cpTupFor(p,i);if(t)msg.push(fQty(t)===1?'1 tupper a la nevera':fQty(t)+' raciones en tupper a la nevera')}
+ p._v=(p._v||0)+1;CPV=null;save();render();toast(msg.length?'¡Hecho! '+msg.join(' · '):'¡Hecho!')}
+function cpOkUndo(p,i){const s=p.slots[i];s.ok=0;if(s.lk0){s.lock=1;delete s.lk0}if(s.ded)cpDedUndo(s);
+ if(s.tup){const t=S.food.find(f=>f.id===s.tup);const deps=cpDeps(p,i).filter(j=>!p.slots[j].ok).length;if(t&&fQty(t)>=deps*p.pers)S.food=S.food.filter(f=>f.id!==s.tup);delete s.tup}
+ if(s.ate){const t=S.food.find(f=>f.id===s.ate);if(t)(t.lots=t.lots||[]).push({id:uid(),q:p.pers,cad:(fLots(t)[0]||{}).cad||addDays(today(),2)});delete s.ate}
+ p._v=(p._v||0)+1;CPV=null;save();render();toast('Desmarcado')}
+// Para la lista: el envase que te toca y el nombre que se ve.
+function cpAddL(h,k,ln,plan){const ex=cpInShop(h,k);if(ex){ex.qty=Math.max(ex.qty||1,ln.qty);if(!ex.ing)ex.ing=k;if(plan&&!ex.plan)ex.plan=plan;if(ln.prod&&!ex.prod&&!(ex.pu>0))ex.prod=ln.prod;return 0}
+ S.shop.unshift({id:uid(),homeId:h.id,name:CIK[k].n,qty:ln.qty,stockId:null,foodId:null,done:false,added:nowISO(),ing:k,...(plan?{plan}:{}),...(ln.prod?{prod:ln.prod}:{})});return 1}
+function cpGoShop(){const i=S.ov.findIndex(o=>o.k==='shop');if(i>=0){S.ov=S.ov.slice(0,i+1);render()}else push({k:'shop'})}
+const cpFixT=d=>{const p=S.compra.plan;const s=d.i>=0&&p&&p.slots[d.i];return s?(s.m==='co'||s.m==='ce'?'pl':s.m):''};
+const cpBusQ=n=>{const k=cpIng(n);return String(k&&CIK[k]?CIK[k].n:n).replace(/\s+\d+(?:[.,]\d+)?\s*(?:€|eur\w*)$/i,'').trim()};
+/* ---------- entradas de texto ---------- */
+let cpBT=0;
+function cpInput(f,v,t){const o=top();if(!o)return;
+ if(f==='cp:pres'&&o.d){const n=num(v);o.d.pres=v.trim()===''?0:n!=null&&n>=0?Math.min(2000,Math.round(n*100)/100):o.d.pres;return}
+ if(f==='cp:prot'&&o.d){const n=num(v);o.d.prot=v.trim()===''?0:n!=null&&n>=0?Math.min(400,Math.round(n)):o.d.prot;return}
+ if(f==='cp:noq'||f==='cp:siq'){const w=f==='cp:noq'?'no':'siempre';o[f.slice(3)]=v;const el=inTop(w==='no'?'#cpNoS':'#cpSiS');if(el)el.innerHTML=cpSug(v,o.d[w],w);return}
+ if(f==='cp:bus'&&o.d){o.d.q=v;clearTimeout(cpBT);cpBT=setTimeout(()=>cpBusTxt(o.d),110);return}
+ if(f==='cp:rq'&&o.d){o.d.q=v;const el=inTop('#cpBL');if(el)el.innerHTML=cpBList(o.d,cpFixT(o.d));return}}
+function cpChange(f,t){const o=top();if(!o)return;if(f==='cp:tup'&&o.d){o.d.tup=t.checked?1:0;render();return}if((f==='cp:pres'||f==='cp:prot')&&o.d){render();return}}
+/* ---------- acciones ---------- */
+Object.assign(ACT,{
+// lista de la compra con precios
+cpIt(a){cpItSheet(a)},
+cpQ(a){const c=S.cpCur;if(!c)return;c.q=Math.max(1,Math.min(99,c.q+ +a));const e=$('#cpQv');if(e)e.textContent=c.q},
+cpItOk(){cpItOk()},
+cpItDel(){const c=S.cpCur;if(!c)return;const x=S.shop.find(s=>s.id===c.id);S.shop=S.shop.filter(s=>s.id!==c.id);S.cpCur=null;S.sheet=null;save();render();if(x)toast(x.name+' fuera de la lista')},
+cpSupPick(){cpLoad();cpSupSheet()},
+cpSupSet(a){const h=H();if(!h||!CPK[a])return;S.compra.sup[h.id]=a;const p=S.compra.plan;if(p&&p.homeId===h.id&&cpLiveP(p)){p.sup=a;p._v=(p._v||0)+1}
+ S.sheet=null;CPV=null;CPL=null;save();if(top()&&top().k==='cpcmp')pop();else render();toast(cpMan(a)?CPK[a].n+': vas apuntando tú los precios':'Precios de '+cpSN(a))},
+cpCmp(){cpLoad();push({k:'cpcmp'})},
+cpBus(a){const h=H();const st=cpSup(h);if(!cpCatOk(st)){toast('Ese súper no tiene catálogo');return}const x=a&&S.shop.find(z=>z.id===a);S.sheet=null;S.cpCur=null;push({k:'cpbus',d:{st,q:x?cpBusQ(x.name):'',id:x?x.id:''}})},
+cpPick(a){const o=top();const d=o&&o.d;const j=d&&CPX.cat[d.st];const p=j&&j.p[+a];if(!p)return;const pr={s:d.st,n:p[0],p:p[1],l:p[6]||'',sz:p[4]||0,...(p[8]?{gr:1}:{})};
+ const x=d.id&&S.shop.find(z=>z.id===d.id);
+ if(x){x.prod=pr;delete x.pu;const nm=cpN(x.name);const M=S.compra.mem[nm]=S.compra.mem[nm]||{};M[d.st]={p:p[1],n:p[0],l:p[6]||'',d:today()};save();pop();toast(x.name+' · '+eur(p[1]));return}
+ const h=H();if(!addShop(h,p[0],1)){toast('Ya está en la lista');return}const y=S.shop[0];y.prod=pr;const k=cpIng(p[0]);if(k)y.ing=k;save();render();toast('Añadido · '+eur(p[1])+(p[8]?' el kilo':''))},
+// plan semanal
+cpPlan(){cpLoad();const c=S.compra;if(!c.cfg.ok)push({k:'cpcfg',d:JSON.parse(JSON.stringify(c.cfg)),first:1});else push({k:'cpplan'})},
+cpCreate(){const h=H();if(!h)return;cpWork(top(),()=>cpNew(h))},
+cpRedo(){const p=cpLiveH();if(!p)return;cpSync(p);const av=p.slots.filter(s=>s.r&&!cpFixd(s)).map(s=>s.r);
+ cpWork(top(),()=>{cpSnap(p);cpSolveInto(p,av);toast('Otro plan · ≈ '+eur(p.est))})},
+cpUndo(){const p=cpLiveH();if(!p||!p.prev)return;const v=p.prev;p.slots=v.slots;p.est=v.est;p.val=v.val;if(v.dias)p.dias=v.dias;if(v.pers)p.pers=v.pers;if(v.pres!=null)p.pres=v.pres;delete p.prev;p._v=(p._v||0)+1;CPV=null;save();render();toast('Plan anterior recuperado')},
+cpLock(a){const p=cpLiveH();if(!p)return;const i=+a;const s=p.slots[i];if(!s)return;cpSync(p);s.lock=s.lock?0:1;
+ if(s.lock&&s.L>=0)p.slots[s.L].lock=1;if(!s.lock)for(const j of cpDeps(p,i))p.slots[j].lock=0;p._v=(p._v||0)+1;CPV=null;save();render();toast(s.lock?'Fijada: no cambia al rehacer el plan':'Ya puede cambiar al rehacer el plan')},
+cpOk(a){const p=cpLiveH();if(!p)return;const i=+a;const s=p.slots[i];if(!s)return;cpSync(p);
+ if(s.ok){cpOkUndo(p,i);return}const L=cpDedOf(p,i);
+ if(!L.length){cpOkGo(p,i);return}
+ S.sheet={title:'¿Lo quito de tu despensa?',items:[{l:'Sí, quitar lo que he usado',f:()=>cpOkGo(p,i,L)},{l:'No, solo marcar como hecho',f:()=>cpOkGo(p,i)}],
+  html:`<div class="xs mute" style="text-align:center;margin:-4px 14px 10px">${esc(L.map(z=>z.n+' −'+fmtN(z.q,z.u==='kg'?2:0)+' '+(z.u==='kg'?'kg':z.u)).join(' · '))}</div>`};render()},
+cpSlot(a){const p=cpLiveH();if(!p)return;const i=+a;const V=cpView(p);const x=V.A[i];if(!x||!x.r)return;const lo=x.L>=0;const n=lo?p.pers:p.pers*(1+cpDeps(p,i).length);push({k:'cprec',d:{id:x.r,i,n}})},
+cpSwap(a){const p=cpLiveH();if(!p)return;cpSync(p);cpSwapSheet(+a)},
+cpSwapSet(a){const p=cpLiveH();const z=S.cpAlt;if(!p||!z||z.id!==p.id)return;const [i,k]=a.split('|').map(Number);const o=z.out[k];const s=p.slots[i];if(!o||!s)return;
+ cpSnap(p);s.r=o.r;s.L=o.L>=0?o.L:-1;s.T=null;s.Tn='';s.off=0;s.lock=1;if(s.L>=0)p.slots[s.L].lock=1;S.cpAlt=null;S.sheet=null;
+ const ctx=cpCtx(p,S.compra.cfg);const A=cpAof(p);cpFix(A,ctx,j=>ctx.cand[j][0]);cpApply(p,A);const ev=cpEval(A,ctx);p.est=ev.spend;p.val=ev.val;p._v=(p._v||0)+1;CPV=null;
+ if(S.ov.length&&S.ov[S.ov.length-1].k==='cprec')S.ov.pop();save();render();toast('Cambiado · plan ≈ '+eur(p.est))},
+cpOff(a){const p=cpLiveH();if(!p)return;const i=+a;const s=p.slots[i];if(!s||s.why==='viaje')return;cpSync(p);cpSnap(p);S.sheet=null;
+ if(s.off){s.off=0;const av=(S.ui.avail||{})[s.d];s.why=av==null?'':av===0?'nada':av<30?'poco':'';cpPatch(p,[i]);toast('Vale: comes en casa')}
+ else{const D=cpDeps(p,i);s.off=1;s.why='';s.r=null;s.L=-1;s.lock=0;s.ok=0;s.T=null;s.Tn='';for(const j of D){p.slots[j].L=-1;p.slots[j].lock=0}cpPatch(p,D);toast('Apuntado: comes fuera')}
+ save();render()},
+cpList(){const p=cpLiveH();if(!p)return;push({k:'cplist'})},
+cpHave(a){const p=cpLiveH();if(!p||!CIK[a])return;p.have=p.have||{};if(p.have[a])delete p.have[a];else p.have[a]=1;p._v=(p._v||0)+1;CPV=null;save();render();toast(p.have[a]?CIK[a].n+': fuera de la compra':CIK[a].n+' vuelve a la compra')},
+cpToShop(){const h=H();const p=cpLiveH();if(!h||!p)return;const V=cpView(p);const {ctx,ev}=V;const st=p.sup||cpSup(h);const B=cpBought(p);let n=0,m=0;
+ for(const k of Object.keys(ev.cost)){if(B[k])continue;const ln=cpLine(k,ev.cost[k],ctx.pk(k),st);if(cpAddL(h,k,ln,p.id))n++;else m++}
+ save();render();toast(n?'Añadido a la lista: '+n+(n===1?' cosa':' cosas'):m?'Ya lo tenías todo en la lista':'No hace falta comprar nada')},
+cpGoShop(){cpGoShop()},
+cpRecShop(){const o=top();const d=o&&o.d;const h=H();const r=d&&cpRecs()[d.id];if(!h||!r)return;const p=cpLiveH();const V=p?cpView(p):null;const ctx=V?V.ctx:cpCtxL(h);
+ const x=ctx.ri[r.id]||{I:r.I};const st=ctx.st||cpSup(h);const cfg=S.compra.cfg;let n=0,m=0;
+ for(const z of x.I){const i=CIK[z.k];if(i.b||cfg.siempre.includes(z.k))continue;const pk=ctx.pk(z.k);const c=cpBuy(z.k,z.q*(d.n||1),pk);if(cpAddL(h,z.k,cpLine(z.k,c,pk,st),''))n++;else m++}
+ save();render();toast(n?'Añadido a la lista: '+n+(n===1?' ingrediente':' ingredientes'):m?'Ya está todo en tu lista':'No hace falta comprar nada')},
+cpBrowse(a){S.sheet=null;S.cpAlt=null;push({k:'cpbrowse',d:{i:a===''||a==null?-1:+a,q:'',t:''}})},
+cpBT(a){const o=top();if(!o||!o.d)return;o.d.t=a;render()},
+cpRec(a){const o=top();const d=o&&o.d||{};const p=cpLiveH();const i=d.i>=0&&p?d.i:-1;push({k:'cprec',d:{id:a,i,put:i>=0?1:0,n:p?p.pers:S.compra.cfg.pers}})},
+cpPut(a){const p=cpLiveH();const o=top();const d=o&&o.d;if(!p||!d||!(d.i>=0))return;const s=p.slots[d.i];if(!s)return;cpSync(p);cpSnap(p);
+ s.r=a;s.L=-1;s.T=null;s.Tn='';if(s.why!=='viaje')s.off=0;s.lock=1;s.ok=0;const D=cpDeps(p,d.i);for(const j of D){p.slots[j].L=-1;p.slots[j].lock=0}cpPatch(p,D);
+ while(S.ov.length&&['cprec','cpbrowse'].includes(S.ov[S.ov.length-1].k))S.ov.pop();save();render();toast('Puesto en '+CPMN[s.m].toLowerCase()+' '+cpDel(s.d))},
+cpServ(a){const o=top();if(!o||!o.d)return;o.d.n=Math.max(1,Math.min(24,(o.d.n||1)+ +a));render()},
+cpFav(a){const c=S.compra;const i=c.fav.indexOf(a);if(i>=0)c.fav.splice(i,1);else c.fav.push(a);CPV=null;save();render();toast(i>=0?'Quitada de favoritas':'Favorita: te la propondré más')},
+cpBan(a){const c=S.compra;const i=c.ban.indexOf(a);if(i>=0)c.ban.splice(i,1);else c.ban.push(a);CPV=null;CPL=null;
+ const p=cpLiveH();if(i<0&&p){cpSync(p);const idx=[];p.slots.forEach((s,j)=>{if(s.r===a&&!cpFixd(s)){idx.push(j);for(const k of cpDeps(p,j))if(!cpFixd(p.slots[k]))idx.push(k)}});if(idx.length){for(const j of idx){p.slots[j].r=null;p.slots[j].L=-1}cpPatch(p,[...new Set(idx)].sort((x,y)=>x-y))}}
+ save();render();toast(i>=0?'Vuelve a tus planes':'No te la vuelvo a proponer')},
+cpTm(a){const [k,sec,lb]=a.split('|');if(!(+sec>0))return;try{if(!cpBeep.c){const A=window.AudioContext||window.webkitAudioContext;if(A)cpBeep.c=new A()}if(cpBeep.c&&cpBeep.c.state==='suspended')cpBeep.c.resume().catch(()=>{})}catch(e){}
+ CPT[k]={end:Date.now()+ +sec*1000,lb};if(!cpTI)cpTI=setInterval(cpTick,1000);render();toast('Temporizador: '+lb)},
+cpTmX(a){delete CPT[a];render();toast('Temporizador parado')},
+// ajustes del plan
+cpCfg(){S.sheet=null;push({k:'cpcfg',d:JSON.parse(JSON.stringify(S.compra.cfg))})},
+cpCf(a){const o=top();if(!o||!o.d)return;const [f,v]=a.split('|');const d=o.d;
+ if(f==='pres'){d.pres=+v;const e=inTop('#cpPres');if(e){e.value=String(d.pres).replace('.',',');e.blur()}}
+ else if(f==='tmax')d.tmax=+v;else if(f==='ini'&&['hoy','man','lun'].includes(v))d.ini=v;else if(f==='diet'&&CPDIET.some(x=>x[0]===v))d.diet=v;render()},
+cpCfT(a){const o=top();if(!o||!o.d)return;const [f,k]=a.split('|');const d=o.d;
+ if(f==='com'){const on=Object.values(d.com).filter(Boolean).length;if(d.com[k]&&on<=1){toast('Deja al menos una comida');return}d.com[k]=d.com[k]?0:1}
+ else if(f==='ut'){d.ut=d.ut.includes(k)?d.ut.replace(k,''):d.ut+k}
+ else if(f==='al'||f==='no'||f==='siempre'){const L=d[f];const i=L.indexOf(k);if(i>=0)L.splice(i,1);else{L.push(k);if(f!=='al'){const q=f==='no'?'noq':'siq';o[q]='';const e=inTop(f==='no'?'#cpNoQ':'#cpSiQ');if(e){e.value='';e.blur()}}}}
+ render()},
+cpCfN(a){const o=top();if(!o||!o.d)return;const [f,v]=a.split('|');const d=o.d;const lim={pers:[1,12],dias:[1,14]}[f];if(!lim)return;d[f]=Math.max(lim[0],Math.min(lim[1],(d[f]||lim[0])+ +v));render()},
+cpCfgSave(){const o=top();if(!o||!o.d)return;const h=H();if(!h)return;const c=S.compra;const prev=c.cfg;const nw=cpNorm({cfg:{...o.d,ok:1}}).cfg;
+ const same=JSON.stringify({...prev,ok:1})===JSON.stringify(nw);c.cfg=nw;CPV=null;CPL=null;const p=c.plan;const live=p&&p.homeId===h.id&&cpLiveP(p);
+ if(o.first||!live){S.ov.pop();const o2={k:'cpplan'};S.ov.push(o2);cpWork(o2,()=>cpNew(h));return}
+ S.ov.pop();if(same){save();render();toast('Guardado');return}const o2=S.ov[S.ov.length-1];if(o2&&o2.k==='cpplan')cpWork(o2,()=>{cpRebuild(h,prev);toast('Plan rehecho con tus ajustes')});else{cpRebuild(h,prev);save();render();toast('Plan rehecho con tus ajustes')}}
+});
+// Añadir con precio desde la lista: «Leche 1,20» o «Pan 1 €».
+{const o0=ACT.shopAdd;ACT.shopAdd=function(){const i=inTop('#qShop');const v=i&&i.value.trim();const m=v&&v.match(/^(.*?\S)\s+(\d{1,4}(?:[.,]\d{1,2})?)\s*(?:€|eur(?:os?)?)$/i)||v&&v.match(/^(.*?\S)\s+(\d{1,4}[.,]\d{1,2})$/);
+ if(!m)return o0.apply(this,arguments);const name=m[1].trim(),pr=num(m[2]);if(!name||!(pr>0)||pr>5000)return o0.apply(this,arguments);
+ const h=H();const n0=S.shop.length;i.value=name;o0.apply(this,arguments);let x=S.shop.length>n0?S.shop[0]:S.shop.find(z=>z.homeId===h.id&&!z.done&&z.name.toLowerCase()===name.toLowerCase());if(!x)return;
+ x.pu=pr;const st=cpSup(h);const nm=cpN(x.name);const M=S.compra.mem[nm]=S.compra.mem[nm]||{};M[st]={...(M[st]||{}),p:pr,d:today()};const j=inTop('#qShop');if(j)j.value='';save();render();toast(x.name+' · '+eur(pr)+(x.qty>1?' c/u':''))}}
+function cpHomeGone(id){const c=S.compra;delete c.sup[id];if(c.plan&&c.plan.homeId===id){cpArch(c.plan);c.plan=null}c.hist=c.hist.filter(x=>x.h!==id);CPV=null}
+// En el súper: lo que se espera que cueste cada cosa y lo que te falta.
+function cpMkRow(x){const h=homeOf(x.homeId);const r=h&&cpPx(x,cpSup(h));return r&&r.u>0?`<span class="xs mute cpmk">${cpE(r.u*(x.qty||1),!cpSure(r))}</span>`:''}
+function cpMkLeft(h,to){if(!to.length)return '';const T=cpTot(h,to);return T.t>0?`<div class="xs mute" style="margin-top:2px">Te falta por coger ${T.ap?'unos ':''}${eur(T.t)}${T.n?' y '+T.n+(T.n===1?' cosa':' cosas')+' sin precio':''}</div>`:''}
 /* ============ arranque ============ */
 S.ui.hsec='tareas';S.ui.ssec='home';S.tab=navigator.webdriver&&!localStorage.getItem('acg.t0')?'home':'perfil';
 if(S.cur&&!homeOf(S.cur))S.cur=S.homes[0]?S.homes[0].id:null;
@@ -3872,7 +4858,7 @@ const startUp=()=>{if(!S.settings.onb&&(!navigator.webdriver||localStorage.getIt
 if(gR==='ok'&&!S.settings.onb){gVeil('Buscando tus datos…');gSync().then(r=>{if(r==='pulled')return;gVeil();if(r==='none')toast('Tu cuenta aún no tiene datos: se guardarán ahí');else if(r==='err')toast('No se pudo conectar con Google');startUp()})}
 else if(S.settings.onb&&gWantBounce())gAuth(true);
 else{startUp();if(gR==='err')toast('No se inició sesión con Google');if(gR==='need')setTimeout(()=>toast('Reconecta Google en Perfil'),900);if(gTok())setTimeout(gSync,gR==='ok'?200:1500)}
-let hidAt=0,swOld='';const APPV="acougo-v36",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
+let hidAt=0,swOld='';const APPV="acougo-v37",swGo=k=>{try{sessionStorage.setItem('acg.swr',k)}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(hidAt&&Date.now()-hidAt>60000&&S.settings.onb&&!S.ov.length&&!S.sheet&&gWantBounce()){gAuth(true);return}render();dayAsk();armAsk();if(gTok()&&(gDirty()||Date.now()-(G.at||0)>300000))gSync()}else{hidAt=Date.now();if(gTok()&&gDirty())gSync();if(swOld)setTimeout(()=>{if(document.visibilityState==='hidden'&&!gSync.busy)swGo(swOld)},1500)}});
 setTimeout(()=>(window.requestIdleCallback||(f=>f()))(()=>salMake(),{timeout:3000}),2500);
 // Actualización sin parpadeos: si la página ya es la versión nueva (primero la red), no se recarga; si es una copia vieja, se recarga ya (sin nada abierto) o al salir de la app
