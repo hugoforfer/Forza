@@ -103,6 +103,18 @@ def productos(tienda, nivel2):
 _UNID = {"kilo": "k", "kg": "k", "litro": "l", "l": "l", "unidad": "u", "ud": "u", "docena": "d", "metro": None}
 
 
+def arregla_ref(precio, ref, u, tam, tu):
+    """A veces el €/kg que da la tienda no cuadra con el envase: el orégano de 11 g a 0,44 €/kg
+    (el precio del sobre) o un champú de 400 ml a 1,38 €/l. Si el tamaño del nombre dice otra cosa
+    muy distinta (más del triple), manda el del nombre."""
+    if not (tam and tu == u and precio > 0):
+        return ref
+    rn = precio / tam
+    if ref <= 0 or (abs(ref - precio) < 0.006 and abs(tam - 1) > 0.05) or ref > rn * 3 or rn > ref * 3:
+        return rn
+    return ref
+
+
 def fila(p, rutas):
     """Producto de la API -> fila compacta [nombre, precio, €/ref, ref, tamaño, ruta, enlace, oferta, peso]."""
     marca = p.get("brand_description") or ""
@@ -122,8 +134,8 @@ def fila(p, rutas):
         u, ref = "u", ref / 12 if ref else 0
     if not u:
         u = tu or "u"
-    if ref <= 0 and tam and tu == u:
-        ref = precio / tam
+    if not peso:
+        ref = arregla_ref(precio, ref, u, tam, tu)
     talla = 0.0
     if peso:
         talla = common.num(p.get("min_weight")) or 0.0

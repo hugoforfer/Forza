@@ -207,9 +207,20 @@ _RU = r"(kg|kilos?|gramos?|grs?|g|litros?|lt|l|ml|cl|dl)\b"
 
 def tamano(texto):
     """Saca (cantidad, unidad) de un nombre: unidad 'k' (kg), 'l' (litros) o 'u' (unidades).
-    '6 x 1 l' -> (6, 'l'); 'pack 4 x 125 g' -> (0.5, 'k'); 'docena' -> (12, 'u')."""
-    t = normaliza(texto).replace(",", ".")
-    m = re.search(r"(\d+)\s*x\s*(\d+(?:\.\d+)?)\s*" + _RU, t)
+    '6 x 1 l' -> (6, 'l'); 'pack 4 x 125 g' -> (0.5, 'k'); 'docena' -> (12, 'u').
+    Lo de entre paréntesis suele ser el calibre ('(53-63 g) 12 unidades'): solo se mira si fuera no hay nada."""
+    texto = str(texto or "")
+    sin = re.sub(r"\([^)]*\)", " ", texto)
+    r = _tamano(sin)
+    return r if r[0] or sin == texto else _tamano(texto)
+
+
+def _tamano(texto):
+    t = normaliza(texto)
+    # '1.000 ml' o '1,250 ml' son mil y mil doscientos cincuenta, no uno
+    t = re.sub(r"(?<![\d.,])([1-9]\d{0,2})[.,](\d{3})(?=\s*(?:ml|g|grs?|gramos?)\b)", r"\1\2", t).replace(",", ".")
+    t = re.sub(r"\b(\d)/(\d)\s*(kg|kilos?|l|litros?)\b", lambda m: "%s %s" % (round(int(m.group(1)) / int(m.group(2)), 4), m.group(3)) if int(m.group(2)) else m.group(0), t)
+    m = re.search(r"(\d+)\s*(?:sobres?|latas?|botes?|bolsitas?|tarrinas?|unidades|uds?)?\s*x\s*(\d+(?:\.\d+)?)\s*" + _RU, t)
     if m:
         u, f = _U[m.group(3)]
         return round(int(m.group(1)) * float(m.group(2)) * f, 4), u

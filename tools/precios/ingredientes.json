@@ -2856,7 +2856,14 @@
 "chocolate",
 "liofiliz",
 "sirope",
-"mezcla"
+"mezcla",
+"smoothie",
+"cereza",
+"licuado",
+"macedonia",
+"leche",
+"fermentad",
+"kefir"
 ],
 "c":[
 "fruta",
@@ -2869,7 +2876,13 @@
 ],
 "xc":[
 "congelad",
-"conserva"
+"conserva",
+"zumo",
+"smoothie",
+"yogur",
+"lacteo",
+"postre",
+"kefir"
 ],
 "u":"k",
 "min":0.2,
@@ -3670,7 +3683,12 @@
 "m":{
 "t":"filete de ternera",
 "a":[
-"filete"
+"filete",
+"tapa",
+"contra",
+"babilla",
+"cadera",
+"lonja"
 ],
 "a2":[
 "ternera",
@@ -4393,7 +4411,10 @@
 "pimenton",
 "queso",
 "tortilla",
-"sandwich"
+"sandwich",
+"pata",
+"pieza",
+"entero"
 ],
 "u":"k",
 "min":0.1,
@@ -4756,7 +4777,9 @@
 "verdura",
 "arroz",
 "pasta",
-"quinoa"
+"quinoa",
+"entero",
+"mitades"
 ],
 "c":[
 "pescado",
@@ -4847,7 +4870,12 @@
 ],
 "u":"k",
 "min":0.1,
-"max":1.1
+"max":0.5,
+"env":1,
+"cp":[
+"conserva",
+"lata"
+]
 },
 "sub":[
 "sardinas_lata",
@@ -4894,7 +4922,8 @@
 "ahumad",
 "salsa",
 "pimiento",
-"vinagre"
+"vinagre",
+"kilo"
 ],
 "c":[
 "conserva",
@@ -4903,7 +4932,12 @@
 ],
 "u":"k",
 "min":0.05,
-"max":0.5
+"max":0.5,
+"env":1,
+"cp":[
+"conserva",
+"lata"
+]
 },
 "sub":[
 "atun_lata"
@@ -4958,7 +4992,12 @@
 ],
 "u":"k",
 "min":0.05,
-"max":0.5
+"max":0.5,
+"env":1,
+"cp":[
+"conserva",
+"lata"
+]
 },
 "sub":[
 "mejillones",
@@ -5023,7 +5062,11 @@
 "aroma",
 "chips",
 "snack",
-"pan"
+"pan",
+"revuelto",
+"ajete",
+"esparrago",
+"mezcla"
 ],
 "c":[
 "pescado",
@@ -5162,11 +5205,48 @@
 "revuelto",
 "pato",
 "galleta",
-"huevo hilado"
+"huevo hilado",
+"macarron",
+"espagueti",
+"spaghetti",
+"lazo",
+"pajarita",
+"tiburon",
+"espiral",
+"nido",
+"hilo",
+"noqui",
+"lasana",
+"canelon",
+"tagliatel",
+"ravioli",
+"tortellin",
+"sopa",
+"flan",
+"natilla",
+"crema",
+"plumas",
+"fideu",
+"cinta",
+"helice",
+"caracol",
+"codito",
+"estrella",
+"letra",
+"galet",
+"fettucc",
+"pappardel",
+"maccheroni"
 ],
 "u":"u",
 "min":6,
-"max":24
+"max":24,
+"cp":[
+"huevo"
+],
+"xc":[
+"pasta"
+]
 },
 "sub":[
 "tofu"
@@ -5990,7 +6070,9 @@
 "queso crema",
 "queso para untar",
 "crema de queso",
-"queso fresco de untar"
+"queso fresco de untar",
+"queso untar",
+"queso untable"
 ],
 "x":[
 "sabor",
@@ -6014,11 +6096,18 @@
 "pan",
 "mini",
 "porciones",
-"quesitos"
+"quesitos",
+"lasana",
+"espinaca",
+"camembert",
+"brie"
 ],
 "u":"k",
 "min":0.1,
-"max":0.6
+"max":0.6,
+"cp":[
+"queso"
+]
 },
 "sub":[
 "queso_fresco",
@@ -6350,11 +6439,8 @@
 "m":{
 "t":"masa de pizza",
 "a":[
-"masa de pizza",
-"base de pizza",
-"masa pizza",
-"base pizza",
-"masa fresca para pizza"
+"masa",
+"base"
 ],
 "x":[
 "harina",
@@ -6369,11 +6455,40 @@
 "margarita",
 "carbonara",
 "atun",
-"pepperoni"
+"pepperoni",
+"americana",
+"caprichosa",
+"york",
+"bacon",
+"pollo",
+"kebab",
+"vegetal",
+"champin",
+"hawaiana",
+"mozzarella",
+"cuatro",
+"marinera",
+"bolonesa",
+"especial",
+"congel",
+"chorizo",
+"salami",
+"serrano",
+"cabra",
+"trufa",
+"prosciutto",
+"pina",
+"verdura"
 ],
 "u":"k",
 "min":0.15,
-"max":1.0
+"max":1.0,
+"r":[
+"pizza"
+],
+"ap":[
+"masa"
+]
 },
 "sub":[
 "tortillas_trigo"
@@ -6408,11 +6523,10 @@
 "m":{
 "t":"masa de empanada",
 "a":[
-"masa de empanada",
-"masa empanada",
+"empanada",
 "hojaldre",
-"masa quebrada",
-"masa brisa"
+"quebrada",
+"brisa"
 ],
 "x":[
 "relleno",
@@ -6450,7 +6564,13 @@
 ],
 "u":"k",
 "min":0.2,
-"max":1.1
+"max":1.1,
+"r":[
+"masa"
+],
+"ap":[
+"empanada"
+]
 },
 "sub":[
 "masa_pizza"
@@ -7403,11 +7523,20 @@
 "jamaica",
 "cayena",
 "molinillo",
-"grano"
+"grano",
+"vela",
+"perfum",
+"ambientador",
+"incienso"
 ],
 "u":"k",
 "min":0.02,
-"max":0.3
+"max":0.3,
+"cp":[
+"especia",
+"condimento",
+"sazonador"
+]
 }
 },
 {
@@ -7451,11 +7580,21 @@
 "almendra",
 "cacahuete",
 "mezcla",
-"ahumado"
+"ahumado",
+"merluza",
+"pisto",
+"pollo",
+"plato"
 ],
 "u":"k",
 "min":0.03,
-"max":0.3
+"max":0.3,
+"cp":[
+"especia",
+"pimenton",
+"condimento",
+"sazonador"
+]
 }
 },
 {
@@ -7500,7 +7639,11 @@
 "regana",
 "patata",
 "chips",
-"tostada"
+"tostada",
+"vela",
+"perfum",
+"ambientador",
+"incienso"
 ],
 "c":[
 "especia",
@@ -7515,7 +7658,12 @@
 ],
 "u":"k",
 "min":0.005,
-"max":0.1
+"max":0.1,
+"cp":[
+"especia",
+"condimento",
+"sazonador"
+]
 }
 },
 {
@@ -7546,11 +7694,20 @@
 "grano",
 "semilla",
 "pan",
-"rustico"
+"rustico",
+"vela",
+"perfum",
+"ambientador",
+"incienso"
 ],
 "u":"k",
 "min":0.01,
-"max":0.2
+"max":0.2,
+"cp":[
+"especia",
+"condimento",
+"sazonador"
+]
 }
 },
 {
@@ -7605,11 +7762,20 @@
 "tikka",
 "masala",
 "korma",
-"picante"
+"picante",
+"vela",
+"perfum",
+"ambientador",
+"incienso"
 ],
 "u":"k",
 "min":0.02,
-"max":0.3
+"max":0.3,
+"cp":[
+"especia",
+"condimento",
+"sazonador"
+]
 }
 },
 {
@@ -7660,11 +7826,20 @@
 "barrita",
 "snack",
 "crema",
-"helado"
+"helado",
+"vela",
+"perfum",
+"ambientador",
+"incienso"
 ],
 "u":"k",
 "min":0.02,
-"max":0.3
+"max":0.3,
+"cp":[
+"especia",
+"condimento",
+"sazonador"
+]
 }
 },
 {
@@ -7700,11 +7875,19 @@
 "molido",
 "aceituna",
 "jabon",
-"ambientador"
+"ambientador",
+"vela",
+"perfum",
+"incienso"
 ],
 "u":"k",
 "min":0.002,
-"max":0.1
+"max":0.1,
+"cp":[
+"especia",
+"condimento",
+"sazonador"
+]
 }
 },
 {
@@ -9058,11 +9241,17 @@
 "barrita",
 "muesli",
 "granola",
-"cereal"
+"cereal",
+"bebida",
+"avena",
+"kefir"
 ],
 "u":"k",
 "min":0.1,
-"max":1.1
+"max":1.1,
+"cp":[
+"frutos secos"
+]
 },
 "sub":[
 "almendras"
@@ -9143,11 +9332,17 @@
 "barbacoa",
 "wasabi",
 "pimenton",
-"sal"
+"sal",
+"alfajor",
+"higo",
+"pan"
 ],
 "u":"k",
 "min":0.1,
-"max":1.1
+"max":1.1,
+"cp":[
+"frutos secos"
+]
 },
 "sub":[
 "nueces"
@@ -9713,7 +9908,59 @@
 "proteina whey",
 "batido de proteinas",
 "proteina"
-]
+],
+"m":{
+"t":"proteina whey",
+"r":[
+"proteina"
+],
+"a":[
+"whey",
+"suero",
+"polvo",
+"isolate",
+"aislado",
+"concentrado"
+],
+"x":[
+"barrita",
+"barra",
+"bebida",
+"batido listo",
+"yogur",
+"natilla",
+"pudding",
+"galleta",
+"pan",
+"pasta",
+"snack",
+"crema",
+"helado",
+"chips",
+"cereal",
+"tortita",
+"gel",
+"champu",
+"mousse",
+"flan",
+"queso",
+"leche",
+"brick",
+"botella",
+"lata",
+"tableta",
+"chocolate negro"
+],
+"cp":[
+"nutricion",
+"deporte",
+"dietetica",
+"proteina"
+],
+"u":"k",
+"min":0.3,
+"max":2.5
+}
 },
 {
 "k":"aceitunas",
@@ -9760,11 +10007,23 @@
 "pizza",
 "snack",
 "chips",
-"pan"
+"pan",
+"mortadela",
+"chopped"
 ],
 "u":"k",
 "min":0.1,
-"max":1.1
+"max":1.1,
+"cp":[
+"aceituna",
+"aperitivo",
+"encurtido",
+"conserva"
+],
+"ap":[
+"sin hueso",
+"deshuesada"
+]
 }
 },
 {
@@ -9970,7 +10229,8 @@
 "bebe",
 "papilla",
 "galleta",
-"chocolate"
+"chocolate",
+"levadura"
 ],
 "u":"k",
 "min":0.2,
@@ -10717,11 +10977,29 @@
 "pack",
 "2 en 1",
 "2en1",
-"solido"
+"solido",
+"coche",
+"lavado",
+"automovil",
+"moto",
+"carroceria",
+"antipiojo",
+"piojo",
+"antiparasit",
+"liendre"
 ],
 "u":"l",
 "min":0.2,
-"max":1.1
+"max":1.1,
+"cp":[
+"cabello",
+"champu",
+"capilar",
+"higiene",
+"belleza",
+"cuidado personal",
+"perfumeria"
+]
 }
 },
 {
@@ -10766,7 +11044,17 @@
 "pack",
 "viaje",
 "mini",
-"blanqueador profesional"
+"blanqueador profesional",
+"anos",
+"junior",
+"bluey",
+"peppa",
+"patrulla",
+"disney",
+"frozen",
+"minion",
+"spiderman",
+"pokemon"
 ],
 "c":[
 "higiene",
