@@ -81,16 +81,22 @@ def robots(url):
         else:
             rp.parse(txt.splitlines())
             estado = "leído"
+            # Las reglas que nos afectan quedan en el registro, para que se vea qué se respeta.
+            reglas = [l.strip() for l in txt.splitlines()
+                      if l.strip() and l.split(":", 1)[0].strip().lower() in ("user-agent", "disallow", "allow", "crawl-delay")]
+            if reglas:
+                log(f"  reglas de {p.netloc} ({len(reglas)}): " + " | ".join(reglas[:70]))
     except urllib.error.HTTPError as e:
-        if e.code in (401, 403):
-            rp.parse(["User-agent: *", "Disallow: /"])
-            estado = f"{e.code}: lo tomamos como 'no entres'"
-        elif 400 <= e.code < 500:
-            rp.parse([])
-            estado = f"{e.code}: no tiene robots.txt"
-        else:
+        # Como dice la norma de los robots.txt (RFC 9309, apartado 2.3.1): si el servidor contesta
+        # 4xx es que no publica robots.txt y se puede entrar; con 429, 5xx o sin respuesta no se
+        # sabe qué quiere, así que no se pide nada. Si luego los datos contestan 401/403 o un
+        # desafío, `pide` lanza Bloqueado y ese súper se deja: nunca se esquiva un bloqueo.
+        if e.code == 429 or e.code >= 500:
             rp.parse(["User-agent: *", "Disallow: /"])
             estado = f"{e.code}: no responde bien, no pedimos nada"
+        else:
+            rp.parse([])
+            estado = f"{e.code}: no publica robots.txt (RFC 9309: se puede entrar)"
     except Exception as e:  # sin red, DNS, tiempo...
         rp.parse(["User-agent: *", "Disallow: /"])
         estado = f"sin respuesta ({type(e).__name__}), no pedimos nada"

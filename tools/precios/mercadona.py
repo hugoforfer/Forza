@@ -11,8 +11,20 @@ WEB = "https://tienda.mercadona.es"
 ZONAS = [("coruna", "A Coruña", "15001"), ("ourense", "Ourense", "32001")]
 
 
+# Si el robots.txt no deja preguntar por el código postal, se usa el almacén de la zona.
+# Mercadona no publica ese mapa; para Galicia la tienda online sirve desde el bloque central
+# (mad1), igual que en github.com/Pablixtico/supermercados (src/Geo/MercadonaWarehouses.php).
+# Las diferencias entre almacenes son de céntimos.
+ALMACEN_PROVINCIA = {"15": "mad1", "27": "mad1", "32": "mad1", "36": "mad1"}
+
+
 def almacen(cp):
     """El almacén (wh) que sirve un código postal, como hace la web al escribirlo."""
+    url = f"{BASE}/postal-codes/actions/change-pc/"
+    if not common.permitido(url):
+        wh = ALMACEN_PROVINCIA.get(cp[:2], "mad1")
+        common.log(f"mercadona: su robots.txt no deja preguntar por el código postal; uso el almacén {wh}")
+        return wh
     _, h = common.pide(f"{BASE}/postal-codes/actions/change-pc/", metodo="POST",
                        cuerpo={"new_postal_code": cp}, cabeceras={"Accept": "application/json"},
                        como="texto", devolver_cabeceras=True)
@@ -114,6 +126,8 @@ def catalogos():
             continue
         filas = catalogo(wh)
         common.log(f"mercadona {nombre} (almacén {wh}): {len(filas)} productos")
+        if wh and not common.permitido(f"{BASE}/postal-codes/actions/change-pc/"):
+            avisos.append(f"precios del almacén {wh} de la tienda online (pueden variar unos céntimos en tu tienda)")
         out[clave] = {"nombre": nombre, "cp": cp, "tienda": wh or "", "filas": filas, "total": len(filas)}
         hechos[k] = clave
     return out, avisos
