@@ -21,7 +21,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 
 def guarda(ruta, datos):
     with open(ruta, "w", encoding="utf-8") as f:
-        json.dump(datos, f, ensure_ascii=False, separators=(",", ":"))
+        json.dump(common.sanea(datos), f, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     return os.path.getsize(ruta)
 
 
@@ -68,10 +68,11 @@ def arrastra(previo, salida, meta, cesta_out):
                 meta["z"][clave] = pm["z"][clave]
             src = os.path.join(previo, f"{clave}.json")
             if os.path.isfile(src):
-                with open(src, encoding="utf-8") as f:
-                    datos = f.read()
-                with open(os.path.join(salida, f"{clave}.json"), "w", encoding="utf-8") as f:
-                    f.write(datos)
+                try:
+                    with open(src, encoding="utf-8") as f:
+                        guarda(os.path.join(salida, f"{clave}.json"), json.load(f))
+                except (OSError, ValueError) as e:
+                    common.log(f"{clave}: el catálogo anterior no se puede leer ({e}); no lo copio")
             copiados += 1
         if copiados:
             meta["s"][nombre] = dict(actual or {"ok": False, "motivo": "no se ha probado"}, ok=False,

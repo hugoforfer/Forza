@@ -152,7 +152,7 @@ def fila(p, rutas):
         oferta = ((o.get("icon") or {}).get("name") or o.get("type") or "Oferta")[:24]
         break
     return [nombre, common.r2(precio), common.r3(ref), u, common.r3(talla), ruta,
-            p.get("slug") or "", oferta, 1 if peso else 0]
+            common.enlace(p.get("slug") or "", "gadisline.com"), oferta, 1 if peso else 0]
 
 
 def catalogos():

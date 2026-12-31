@@ -35,7 +35,7 @@ def busca(termino, filas=40):
             ref = precio
         talla = precio / ref if ref > 0 else 0
         ruta = f"{it.get('l1_category_description') or ''} > {it.get('l2_category_description') or ''}".strip(" >")
-        enlace = it.get("url") or ""
+        enlace = common.enlace(it.get("url") or "", "dia.es")
         oferta = "Oferta" if common.num(pr.get("strikethrough_price")) > precio + 0.005 else ""
         out.append([nombre, common.r2(precio), common.r3(ref), u, common.r3(talla), ruta, enlace, oferta, 0])
     return out

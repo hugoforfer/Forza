@@ -41,7 +41,7 @@ def busca(termino, filas=24):
         if ref <= 0 and u == "u":
             ref, tam = precio, 1
         talla = precio / ref if ref > 0 else (tam or 0)
-        enlace = p.get("url_for_play_service") or ""
+        enlace = common.enlace(p.get("url_for_play_service") or "", "carrefour.es")
         oferta = "Oferta" if (common.num(p.get("list_price")) > precio + 0.005) else ""
         out.append([nombre, common.r2(precio), common.r3(ref), u, common.r3(talla), p.get("section") or "", enlace, oferta, 0])
     return out

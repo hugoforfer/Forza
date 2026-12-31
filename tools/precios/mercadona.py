@@ -79,6 +79,7 @@ def fila(p, ruta):
         enlace = su.split("/product/", 1)[1]
     elif p.get("id"):
         enlace = str(p["id"])
+    enlace = common.enlace(enlace, "mercadona.es")
     oferta = "Ha bajado" if pi.get("price_decreased") else ""
     return [nombre, common.r2(precio), common.r3(ref), u, common.r3(talla), ruta, enlace, oferta, peso]
 

@@ -1,17 +1,23 @@
 rules_version = '2';
-// Acougo · pisos compartidos
+// Acougo · pisos compartidos (v40)
+// Nadie sin sesión lee ni escribe nada. Cada dato se comprueba: qué campos, de qué tipo y cuánto ocupa.
+// El dueño del piso puede cerrar el enlace de invitación y quitar a alguien (que ya no podrá volver a entrar con el enlace).
 service cloud.firestore {
   match /databases/{db}/documents {
     function signed() { return request.auth != null; }
     function me() { return request.auth.uid; }
     function userPath() { return /databases/$(db)/documents/users/$(me()); }
     function homePath(hid) { return /databases/$(db)/documents/homes/$(hid); }
+    function idOk(x) { return x is string && x.size() > 0 && x.size() <= 40; }
     // El piso está en tu lista (máx. 2) tal y como queda tras esta escritura
     function inMyList(hid) { return existsAfter(userPath()) && hid in getAfter(userPath()).data.homes; }
     // Solo puedes quitar un piso de tu lista si ya no estás dentro (o ya no existe)
     function outOf(hid) { return !existsAfter(homePath(hid)) || !(me() in getAfter(homePath(hid)).data.members); }
     function leftOk(rm) { return rm.size() == 0 || (outOf(rm[0]) && (rm.size() < 2 || outOf(rm[1]))); }
-    function listOk(d) { return d.keys().hasOnly(['homes']) && d.homes is list && d.homes.size() <= 2; }
+    function listOk(d) {
+      return d.keys().hasOnly(['homes']) && d.homes is list && d.homes.size() <= 2
+        && (d.homes.size() < 1 || idOk(d.homes[0])) && (d.homes.size() < 2 || idOk(d.homes[1]));
+    }
 
     match /users/{uid} {
       allow read: if signed() && me() == uid;
@@ -22,29 +28,54 @@ service cloud.firestore {
 
     match /homes/{hid} {
       function isMember() { return signed() && me() in resource.data.members; }
+      function isOwner() { return isMember() && resource.data.owner == me(); }
+      function chg() { return request.resource.data.diff(resource.data).affectedKeys(); }
       function shapeOk(d) {
-        return d.keys().hasOnly(['owner', 'members', 'who', 'd', 'rev', 'at', 'by'])
-          && d.d is string && d.d.size() < 900000 && d.who is map && d.members.size() <= 12;
+        return d.keys().hasOnly(['owner', 'members', 'who', 'd', 'rev', 'at', 'by', 'ban', 'cerr'])
+          && idOk(d.owner) && d.members is list && d.members.size() <= 12
+          && d.d is string && d.d.size() < 900000 && d.who is map && d.who.size() <= 24
+          && d.get('rev', 0) is int && d.get('at', '') is string && d.get('at', '').size() <= 40
+          && d.get('by', '') is string && d.get('by', '').size() <= 40
+          && d.get('ban', []) is list && d.get('ban', []).size() <= 50 && d.get('cerr', false) is bool;
       }
-      function onlyMyWho() { return request.resource.data.who.diff(resource.data.who).affectedKeys().hasOnly([me()]); }
-      function onlyMembership() { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['members', 'who']) && onlyMyWho(); }
+      // Tu "quién soy" en el piso: un texto corto (el id de tu nombre en la lista de compañeros)
+      function whoOk() { return !(me() in request.resource.data.who) || (request.resource.data.who[me()] is string && request.resource.data.who[me()].size() <= 40); }
+      function onlyMyWho() { return request.resource.data.who.diff(resource.data.who).affectedKeys().hasOnly([me()]) && whoOk(); }
+      function onlyMembership() { return chg().hasOnly(['members', 'who']) && onlyMyWho(); }
+      function withoutMe() { return request.resource.data.members.toSet() == resource.data.members.toSet().difference([me()].toSet()); }
 
       allow read: if isMember();
       // Crear: eres el dueño y único miembro, y el piso entra en tu lista de 2
       allow create: if signed() && shapeOk(request.resource.data)
         && request.resource.data.owner == me() && request.resource.data.members == [me()]
-        && request.resource.data.who.keys().hasOnly([me()]) && inMyList(hid);
-      // Miembros: cambian los datos, nunca quién está dentro
+        && request.resource.data.who.keys().hasOnly([me()]) && whoOk()
+        && request.resource.data.get('ban', []).size() == 0 && inMyList(hid);
+      // Miembros: cambian los datos (firmando con su propia cuenta), nunca quién está dentro ni las llaves del piso
       allow update: if isMember() && shapeOk(request.resource.data)
-        && request.resource.data.members == resource.data.members
-        && request.resource.data.owner == resource.data.owner && onlyMyWho();
-      // Unirse con el enlace: solo te añades a ti mismo, y el piso entra en tu lista de 2
+        && !chg().hasAny(['owner', 'members', 'ban', 'cerr'])
+        && (!chg().hasAny(['d', 'by']) || request.resource.data.by == me())
+        && onlyMyWho();
+      // Dueño: abre o cierra el enlace de invitación y puede quitar a alguien (y vetarlo para que no vuelva con el enlace)
+      allow update: if isOwner() && shapeOk(request.resource.data)
+        && chg().hasOnly(['members', 'who', 'ban', 'cerr'])
+        && me() in request.resource.data.members
+        && resource.data.members.hasAll(request.resource.data.members)
+        && resource.data.who.keys().hasAll(request.resource.data.who.keys())
+        && request.resource.data.who.diff(resource.data.who).changedKeys().size() == 0;
+      // Unirse con el enlace: solo te añades a ti mismo, si el enlace está abierto y no te han quitado antes
       allow update: if signed() && !(me() in resource.data.members) && onlyMembership()
         && request.resource.data.members.toSet() == resource.data.members.toSet().union([me()].toSet())
-        && request.resource.data.members.size() <= 12 && inMyList(hid);
+        && request.resource.data.members.size() <= 12 && inMyList(hid)
+        && resource.data.get('cerr', false) == false && !(me() in resource.data.get('ban', []));
       // Salir: solo te quitas a ti mismo
-      allow update: if isMember() && onlyMembership()
-        && request.resource.data.members.toSet() == resource.data.members.toSet().difference([me()].toSet());
+      allow update: if isMember() && onlyMembership() && withoutMe();
+      // Salir siendo el dueño: le pasas el piso a alguien que sigue dentro
+      allow update: if isOwner() && chg().hasOnly(['members', 'who', 'owner'])
+        && request.resource.data.who.diff(resource.data.who).affectedKeys().hasOnly([me()])
+        && withoutMe() && request.resource.data.owner in request.resource.data.members;
+      // Si el dueño ya no está (versiones viejas salían sin pasarlo), el primero que queda se queda con las llaves
+      allow update: if isMember() && !(resource.data.owner in resource.data.members)
+        && resource.data.members[0] == me() && chg().hasOnly(['owner']) && request.resource.data.owner == me();
       // Borrar: solo el último que queda
       allow delete: if isMember() && resource.data.members == [me()];
     }
@@ -52,8 +83,12 @@ service cloud.firestore {
     match /shares/{sid} {
       function svShape(d) {
         return d.keys().hasOnly(['owner', 'kind', 'name', 'hn', 'd', 'at', 'vw'])
-          && d.d is string && d.d.size() < 400000 && d.vw is map && d.vw.size() <= 20 && d.kind in ['food', 'sumi'];
+          && d.d is string && d.d.size() < 900000 && d.vw is map && d.vw.size() <= 20 && d.kind in ['food', 'sumi']
+          && d.get('name', '') is string && d.get('name', '').size() <= 80
+          && d.get('hn', '') is string && d.get('hn', '').size() <= 200
+          && d.get('at', '') is string && d.get('at', '').size() <= 40;
       }
+      function vwOk() { return !(me() in request.resource.data.vw) || (request.resource.data.vw[me()] is string && request.resource.data.vw[me()].size() <= 80); }
       allow read: if signed() && (resource.data.owner == me() || me() in resource.data.vw);
       allow create: if signed() && request.resource.data.owner == me() && svShape(request.resource.data) && request.resource.data.vw.size() == 0;
       allow update: if signed() && resource.data.owner == me() && request.resource.data.owner == me() && svShape(request.resource.data);
@@ -61,7 +96,7 @@ service cloud.firestore {
       allow update: if signed() && resource.data.owner != me()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vw'])
         && request.resource.data.vw.diff(resource.data.vw).affectedKeys().hasOnly([me()])
-        && request.resource.data.vw.size() <= 20;
+        && request.resource.data.vw.size() <= 20 && vwOk();
       allow delete: if signed() && resource.data.owner == me();
     }
   }

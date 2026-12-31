@@ -253,6 +253,55 @@ def num(x):
         return 0.0
 
 
+# --- Lo que viene de webs de fuera se limpia antes de publicarlo (la app además lo escapa al pintarlo) ---
+_RARO = re.compile("[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202e\u2060-\u2069\ufeff\ufff9-\ufffb]")
+_RUTA = re.compile(r"^[\w.~%/+,;=:@!$&*\-]*(\?[\w.~%/+,;=:@!$&*?\-]*)?$")
+
+
+def limpio(t, maximo=300):
+    """Texto de una web de fuera: sin caracteres de control ni invisibles (ni los que dan la vuelta al texto),
+    espacios normales y con un tope de largo."""
+    t = _RARO.sub("", str(t if t is not None else ""))
+    return re.sub(r"\s+", " ", t).strip()[:maximo]
+
+
+def enlace(l, dominio):
+    """Enlace a un producto: una ruta dentro de la web de ESE súper (o https a esa misma web, que se deja en ruta).
+    Cualquier otra cosa (otra web, javascript:, data:, espacios raros...) se descarta y el producto sale sin enlace."""
+    l = str(l or "").strip()
+    if not l or len(l) > 300:
+        return ""
+    if re.match(r"^[a-z][a-z0-9+.-]*:", l, re.I):
+        try:
+            p = urllib.parse.urlsplit(l)
+            h = (p.hostname or "").lower()
+        except ValueError:
+            return ""
+        if p.scheme.lower() not in ("http", "https") or p.username or p.password or not (h == dominio or h.endswith("." + dominio)):
+            return ""
+        l = p.path + ("?" + p.query if p.query else "")
+    if l.startswith("//") or "\\" in l:
+        return ""
+    return l if _RUTA.match(l) else ""
+
+
+def sanea(o, prof=0):
+    """Recorre lo que se va a publicar: textos limpios, números finitos y nada de anidar sin fin."""
+    if prof > 12:
+        return None
+    if isinstance(o, str):
+        return limpio(o)
+    if isinstance(o, bool) or o is None:
+        return o
+    if isinstance(o, (int, float)):
+        return o if o == o and o not in (float("inf"), float("-inf")) else 0
+    if isinstance(o, dict):
+        return {limpio(k, 80): sanea(v, prof + 1) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [sanea(v, prof + 1) for v in o]
+    return limpio(o)
+
+
 def r2(x):
     return round(float(x) + 1e-9, 2)
 
